@@ -66,3 +66,12 @@ Ilk 1 TL ugur parasi olarak saklanacak.
 ## 29 Kasım 2026 — Blogger yayınlarında dikey boşluk
 
 - `348.html` örneğindeki peş peşe boş Blogger blokları için ortak yayın betiği güncellendi. Her boş blok dizisinden bir boşluk korunur. Yayın HTML kaynakları ve içerik korundu. Geliştirme `ba15a3e`, yayın `f6d522b`.
+
+## 29 Kasım 2026 — Flip-flop parça/güvenlik doğrulaması ve KiCad üretimi
+
+- `dogrlama/PARCA-VE-GUVENLIK.md`, `dalga_bicimi.py/.csv/.png` eklendi. Seçim: BC547B TO-92 (1=C, 2=B, 3=E), 1N4148 ters B–E kelepçesi (katot baza, anot GND), 100 µF bipolar C1/C2, 100 nF C3, 330 Ω LED ve 10 kΩ baz dirençleri.
+- Kritik kontrol: kelepçesiz baz ≈ −8,1 V, BC547B `V(BR)EBO=5 V` sınırını aşıyor; 1N4148 bazı ≈ −0,7 V'da sınırlıyor. Kelepçeli `t½=0,156 s`, `T=0,312 s`, `f≈3,2 Hz`. SimulIDE animasyonu kelepçesiz olduğu için daha yavaş; orijinal `.sim1` değiştirilmedi.
+- KiCad 10 projesi (`flipflop_9v.kicad_pro/.sch/.pcb`) ve tek kaynaklı üretim betikleri eklendi. ERC=0, DRC=0 (şema eşleştirmesi açık), yönlendirici 22/22 bağlantı.
+- Şema PDF/SVG/PNG, PCB SVG/PNG ve iki 3B render üretildi. `kicad/cikti/gerber/` içinde Gerber + Excellon drill + drill haritası + Gerber job + `flipflop_9v_GERBER.zip` + `FAB.txt` hazır.
+- ESP32 projesi için de aynı fabrikasyon paketi üretildi: ERC=0, DRC=0, `esp32_role_servo_lcd_GERBER.zip` ve `FAB.txt`. Galeri sayfasına indirme bağlantıları eklendi.
+- Ders sayfasındaki sıkı dikey boşluk standardı korundu; üretim bölümü aynı aralık kurallarına göre eklendi. Her iki proje sayfası ve README'ler üretim durumu, görseller ve güvenlik sınırıyla güncellendi. Yalnızca 9 V DC / harici 5 V; şebeke yok. Fiziksel güvenlik onayı yerine geçmez.

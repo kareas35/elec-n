@@ -2,6 +2,8 @@
 
 Elektronik Akademi yolu: `Projeler/esp32-role-servo-lcd/`
 
+Kaynak klasör: `C:\SalonAsistan\yatirim_takip\devre_esp32_role_servo_lcd`
+
 Bu, ekteki ESP32 devresi için oluşturulmuş **yeni** projedir. Doğrulanmış
 `devre_4role_5pin_duzeltilmis` klasörüne dokunulmadı.
 
@@ -67,6 +69,7 @@ doğrulama için Wokwi `diagram.json` veya link paylaşılabilir.
 | `kicad/cikti/pcb.png/.svg` | PCB görünümü |
 | `kicad/cikti/3d_ust.png`, `3d_izometrik.png` | 3B render'lar |
 | `kicad/cikti/bom.csv` | Malzeme listesi |
+| `kicad/cikti/gerber/` | Gerber + Excellon drill + `esp32_role_servo_lcd_GERBER.zip` + `FAB.txt` |
 | `sim/sketch.ino` | ESP32 kodu (düzeltilmiş) |
 | `sim/diagram.json`, `sim/wokwi.toml`, `sim/build/` | Wokwi projesi / derleme |
 | `sim/simulasyon.html` | İnternetsiz, tarayıcıda çalışan canlı simülasyon |
@@ -98,10 +101,20 @@ doğrulama için Wokwi `diagram.json` veya link paylaşılabilir.
 | Tarayıcı simülasyonu | **Doğrulandı** — START/STOP toggle, LED yanıp sönüyor, röle açılıp kapanıyor, servo 0°'ye dönüyor, LCD açıyı gösteriyor; konsol hatası yok | `sim/simulasyon.html`, `sim/kontrol.py` |
 | DRC (KiCad CLI, tüm seviyeler) | **0 ihlal** | `kicad/drc.json` |
 | DRC (kural denetimi) | **0 delik, 0 keepout, 0 sarkık iz** | `kicad/kontrol.py` |
+| Fabrikasyon çıktısı | **Gerber + Excellon drill + ZIP hazır** | `kicad/cikti/gerber/` |
 
 > **Yönlendirici notu:** Çok uçlu netlerde (GND) izler yanlış kaynaktan
 > çiziliyordu; `gen_pcb.py` artık A*'ın bulduğu gerçek kaynak noktasından iz
 > çekiyor. Bu düzeltme 38 kısa devre ve 26 iz geçişini ortadan kaldırdı.
+
+## Baskıya hazır paket
+
+`kicad/cikti/gerber/esp32_role_servo_lcd_GERBER.zip` içinde üst/alt bakır,
+solder mask, ipek, kesim, Excellon `.drl`, drill haritası, Gerber job ve
+`FAB.txt` fabrikasyon notları bulunur. Kart 220 × 150 mm, 2 katman; min iz
+0,25 mm, min aralık 0,20 mm, min delik 0,30 mm. ESP32 USB'den, röle/servo/LCD
+harici 5 V'dan beslenir; tüm GND'ler ortaktır. Şebeke/230 V kapsam dışıdır;
+gerçek yük bağlamadan önce fiziksel kablolama ve yalıtım gözden geçirilmelidir.
 
 ## Yeniden üretim
 
@@ -118,6 +131,9 @@ python kicad\cikti\svg2png.py
 & 'C:\Program Files\KiCad\10.0\bin\kicad-cli.exe' pcb render -o kicad\cikti\3d_ust.png --width 1600 --height 1000 --side top kicad\esp32_role_servo_lcd.kicad_pcb
 & 'C:\Program Files\KiCad\10.0\bin\kicad-cli.exe' pcb render -o kicad\cikti\3d_izometrik.png --width 1600 --height 1000 --side top --rotate -30,0,30 kicad\esp32_role_servo_lcd.kicad_pcb
 & 'C:\Program Files\KiCad\10.0\bin\kicad-cli.exe' sch export bom -o kicad\cikti\bom.csv kicad\esp32_role_servo_lcd.kicad_sch
+& 'C:\Program Files\KiCad\10.0\bin\kicad-cli.exe' pcb export gerbers kicad\esp32_role_servo_lcd.kicad_pcb -o kicad\cikti\gerber --layers F.Cu,B.Cu,F.Paste,B.Paste,F.Mask,B.Mask,F.SilkS,B.SilkS,Edge.Cuts,F.Fab,B.Fab --check-zones
+& 'C:\Program Files\KiCad\10.0\bin\kicad-cli.exe' pcb export drill kicad\esp32_role_servo_lcd.kicad_pcb -o kicad\cikti\gerber --format excellon --excellon-units mm --generate-map --generate-report --report-path kicad\cikti\gerber\drill_report.txt
+python kicad\cikti\uretim.py
 python sim\build_sim.py
 python gorsel\hazirla.py
 ```
