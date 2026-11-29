@@ -2,6 +2,30 @@
   const container = document.querySelector('article.panel');
   if (!container) return;
 
+  // Blogger yayınlarında art arda gelen boş satır bloklarından birini koru.
+  const isSpacer = block =>
+    block.matches('div, p') &&
+    !block.textContent.trim() &&
+    !block.querySelector(':not(span, font, br, b, strong, i, em, u)') &&
+    !block.matches('[id], [role], [hidden], [aria-label], [aria-labelledby]') &&
+    !block.querySelector('[id], [role], [hidden], [aria-label], [aria-labelledby]');
+
+  const spacers = new Set(
+    [...container.querySelectorAll('div, p')].filter(block =>
+      !block.closest('pre, code, table, blockquote, figure, [contenteditable]') &&
+      isSpacer(block)
+    )
+  );
+
+  for (const block of spacers) {
+    let previous = block.previousSibling;
+    while (previous && (previous.nodeType === Node.COMMENT_NODE ||
+      (previous.nodeType === Node.TEXT_NODE && !previous.textContent.trim()))) {
+      previous = previous.previousSibling;
+    }
+    if (spacers.has(previous)) block.style.setProperty('display', 'none', 'important');
+  }
+
   // Stil dosyasi onbellekte kalsa bile lightbox duzgun gorunsun.
   const style = document.createElement('style');
   style.textContent = `
