@@ -1,4 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 450" role="img" aria-label="Astable multivibratör bağlantı şeması"><style>text{font:18px Arial;fill:#193047}.wire{fill:none;stroke:#1572ad;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.part{fill:#fff;stroke:#193047;stroke-width:3}</style><rect width="940" height="450" fill="#f9fcff"/><text x="40" y="35" font-weight="bold">9 V DC • İki transistörlü astable multivibratör (bağlantı şeması)</text><path class="wire" d="M80 85 H860 M80 85 V130 M860 85 V130"/><text x="85" y="73">+9 V</text>
-<path class="wire" d="M235 85 V112 M235 174 V215 M705 85 V112 M705 174 V215"/><rect class="part" x="227" y="112" width="16" height="62"/><rect class="part" x="697" y="112" width="16" height="62"/><text x="250" y="149">330 Ω</text><text x="718" y="149">330 Ω</text><circle cx="235" cy="241" r="18" fill="#f04949" stroke="#193047" stroke-width="2"/><circle cx="705" cy="241" r="18" fill="#3fbf70" stroke="#193047" stroke-width="2"/><text x="204" y="279">LED kırmızı</text><text x="677" y="279">LED yeşil</text><path class="wire" d="M235 259 V320 H275 M705 259 V320 H665"/>
-<path class="wire" d="M365 85 V130 M575 85 V130"/><rect class="part" x="357" y="130" width="16" height="56"/><rect class="part" x="567" y="130" width="16" height="56"/><text x="380" y="162">10 kΩ</text><text x="585" y="162">10 kΩ</text><path class="wire" d="M365 186 V300 H320 M575 186 V300 H620"/><circle class="part" cx="300" cy="335" r="40"/><circle class="part" cx="640" cy="335" r="40"/><text x="279" y="342">Q1</text><text x="619" y="342">Q2</text><path class="wire" d="M300 375 V406 H640 V375 M300 295 V286 M640 295 V286"/><path class="wire" d="M235 320 H300 M705 320 H640"/><text x="465" y="425">GND (0 V)</text>
-<path class="wire" d="M235 320 V208 H432 M508 208 H575 V300 M705 320 V245 H508 M432 245 H365 V300"/><rect class="part" x="432" y="191" width="14" height="34"/><rect class="part" x="492" y="191" width="14" height="34"/><path class="wire" d="M446 208 H492"/><text x="449" y="182">C1 100 µF</text><rect class="part" x="432" y="230" width="14" height="30"/><rect class="part" x="492" y="230" width="14" height="30"/><path class="wire" d="M446 245 H492"/><text x="449" y="284">C2 100 µF</text><text x="35" y="444" font-size="13">Öğretici net ilişkileri; baskı devre üretim çizimi değildir. Elektrolitik kondansatör polaritesini montajdan önce doğrulayın.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 825" role="img" aria-label="İki transistörlü astable multivibratör: 9 volt besleme, iki LED, iki NPN transistör, elektrolitik kondansatör kutupları ve net etiketleri">
+<style>
+.t{font:18px Arial,sans-serif;fill:#172e46}.h{font:bold 27px Arial,sans-serif;fill:#123451}.sub{font:16px Arial,sans-serif;fill:#52677b}.lab{font:bold 19px Arial,sans-serif;fill:#15324d}.tiny{font:15px Arial,sans-serif;fill:#20364b}.net{font:bold 16px Arial,sans-serif;fill:#075eaa}.wire{stroke:#1574b2;stroke-width:3.5;fill:none;stroke-linejoin:round;stroke-linecap:round}.sym{stroke:#1c344b;stroke-width:3;fill:none}.body{fill:white;stroke:#1c344b;stroke-width:3}.dot{fill:#1574b2}.pos{font:bold 21px Arial,sans-serif;fill:#b22828}.box{fill:#edf5fb;stroke:#c7dce9;stroke-width:1.5}
+</style>
+<rect width="1180" height="825" fill="#fbfdff"/>
+<text class="h" x="45" y="47">İki Transistörlü LED Flip-Flop (Astable Multivibratör)</text>
+<text class="sub" x="45" y="77">9 V DC · NPN transistörlü, çapraz kondansatör bağlantılı LED osilatörü</text>
+<!-- supply rail -->
+<path class="wire" d="M115 132 H1060"/><text class="lab" x="115" y="119">+9 V DC</text>
+<circle class="dot" cx="225" cy="132" r="5"/><circle class="dot" cx="435" cy="132" r="5"/><circle class="dot" cx="745" cy="132" r="5"/><circle class="dot" cx="955" cy="132" r="5"/>
+<!-- resistor and LED branches -->
+<path class="wire" d="M225 132 V166 M225 236 V276 M225 309 V420 M955 132 V166 M955 236 V276 M955 309 V420"/>
+<rect class="body" x="213" y="166" width="24" height="70"/><text class="lab" x="155" y="199">R1</text><text class="t" x="151" y="223">330 Ω</text>
+<rect class="body" x="943" y="166" width="24" height="70"/><text class="lab" x="985" y="199">R4</text><text class="t" x="985" y="223">330 Ω</text>
+<!-- LED symbols and outward light arrows -->
+<path d="M205 276 L245 276 L225 305 Z" fill="#f06464" stroke="#1c344b" stroke-width="3"/>
+<path class="sym" d="M205 309 H245"/>
+<path d="M240 267 l13 -13 m-7 0 h7 v7 M248 275 l13 -13 m-7 0 h7 v7" stroke="#db4343" stroke-width="2.5" fill="none"/>
+<path d="M935 276 L975 276 L955 305 Z" fill="#66cf86" stroke="#1c344b" stroke-width="3"/>
+<path class="sym" d="M935 309 H975"/>
+<path d="M970 267 l13 -13 m-7 0 h7 v7 M978 275 l13 -13 m-7 0 h7 v7" stroke="#23984d" stroke-width="2.5" fill="none"/>
+<text class="lab" x="115" y="342">LED1 Kırmızı</text><text class="tiny" x="120" y="363">A (+) üst</text><text class="tiny" x="120" y="383">K (−) alt</text>
+<text class="lab" x="981" y="342">LED2 Yeşil</text><text class="tiny" x="980" y="363">A (+) üst</text><text class="tiny" x="980" y="383">K (−) alt</text>
+<!-- base resistors -->
+<path class="wire" d="M435 132 V166 M435 236 V480 M745 132 V166 M745 236 V480"/>
+<rect class="body" x="423" y="166" width="24" height="70"/><rect class="body" x="733" y="166" width="24" height="70"/>
+<text class="lab" x="463" y="195">R2</text><text class="t" x="463" y="220">10 kΩ</text><text class="lab" x="771" y="195">R3</text><text class="t" x="771" y="220">10 kΩ</text>
+<!-- transistor symbols Q1, Q2, base to the right Q1 and left Q2 -->
+<circle class="body" cx="323" cy="517" r="55"/><circle class="body" cx="857" cy="517" r="55"/>
+<!-- Q1 collector and base/emitter pins -->
+<path class="wire" d="M225 420 H323 V482 M435 480 V517 H347 M323 552 V603"/>
+<path class="sym" d="M347 494 V540 M347 500 L323 482 M347 534 L323 552"/>
+<path d="M332 540 L323 552 L337 548" fill="#1c344b"/>
+<text class="lab" x="278" y="459">C</text><text class="lab" x="390" y="509">B</text><text class="lab" x="339" y="591">E</text>
+<!-- Q2 mirrored -->
+<path class="wire" d="M955 420 H857 V482 M745 480 V517 H833 M857 552 V603"/>
+<path class="sym" d="M833 494 V540 M833 500 L857 482 M833 534 L857 552"/>
+<path d="M848 540 L857 552 L843 548" fill="#1c344b"/>
+<text class="lab" x="890" y="459">C</text><text class="lab" x="779" y="509">B</text><text class="lab" x="813" y="591">E</text>
+<text class="lab" x="257" y="640">Q1 · NPN</text><text class="lab" x="791" y="640">Q2 · NPN</text>
+<!-- net labels for collectors and bases -->
+<circle class="dot" cx="225" cy="420" r="5"/><circle class="dot" cx="955" cy="420" r="5"/><circle class="dot" cx="435" cy="480" r="5"/><circle class="dot" cx="745" cy="480" r="5"/>
+<text class="net" x="132" y="413">COL1</text><text class="net" x="968" y="414">COL2</text>
+<text class="net" x="454" y="475">BASE1</text><text class="net" x="651" y="475">BASE2</text>
+<!-- ground -->
+<path class="wire" d="M323 603 V664 H857 V603 M590 664 V692"/>
+<path class="sym" d="M565 692 H615 M572 703 H608 M580 714 H600"/>
+<text class="lab" x="627" y="706">GND (0 V)</text>
+<!-- Capacitor coupling box: clear net labels and polarity, no misleading crossing -->
+<rect class="box" x="43" y="730" width="1094" height="82" rx="10"/>
+<text class="lab" x="62" y="749">Çapraz bağlantılar (net adları aynı olan noktalar elektriksel olarak bağlıdır)</text>
+<path class="wire" d="M70 783 H206 M232 783 H367"/><path class="sym" d="M206 770 V796 M232 770 V796"/>
+<text class="net" x="67" y="773">COL1</text><text class="net" x="317" y="773">BASE2</text>
+<text class="pos" x="195" y="771">+</text><text class="pos" x="231" y="771">−</text><text class="tiny" x="245" y="802">C1 · 100 µF</text>
+<path class="wire" d="M605 783 H740 M766 783 H920"/><path class="sym" d="M740 770 V796 M766 770 V796"/>
+<text class="net" x="604" y="773">COL2</text><text class="net" x="870" y="773">BASE1</text>
+<text class="pos" x="727" y="771">+</text><text class="pos" x="766" y="771">−</text><text class="tiny" x="790" y="802">C2 · 100 µF</text>
+</svg>
