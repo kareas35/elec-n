@@ -39,3 +39,7 @@ Orijinal SimulIDE dosyasini koru.
 Once ziyaretci ve geri bildirim.
 Sonra dusuk maliyetli gelir denemesi.
 Ilk 1 TL ugur parasi olarak saklanacak.
+
+## 29 Kasım 2026 — Windows checkout düzeltmesi
+
+- Windows ile uyumsuz dosya adı hem geliştirme dalından (`2458b70`) hem varsayılan yayın dalı `index.html` üzerinden (`6d6fa4f`) kaldırıldı.
