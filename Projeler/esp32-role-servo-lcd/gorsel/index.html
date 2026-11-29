@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ESP32 · Röle / LED / Servo / I2C LCD | Elektronik Akademi</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--txt:#e6edf3;--mut:#8b949e;--blue:#58a6ff;--red:#f85149;--green:#3fb950;--yellow:#d29922}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.55 Segoe UI,Arial,sans-serif}
+header{padding:20px 26px;border-bottom:1px solid var(--line);background:#11161d}
+h1{margin:0;font-size:21px}h1 small{display:block;color:var(--mut);font-size:13px;font-weight:400;margin-top:4px}
+main{max-width:1500px;margin:auto;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.card h2{margin:0 0 10px;font-size:15px;color:var(--blue)}
+.card p{margin:8px 0 0;color:var(--mut);font-size:12px}
+img{width:100%;height:auto;border-radius:6px;background:#fff}
+iframe{width:100%;height:690px;border:1px solid var(--line);border-radius:8px;background:#fff}
+a{color:var(--blue)}table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:left}th{color:var(--blue)}
+.kritik{border-color:#7d3b1f;background:#2b1a12}.kritik h2{color:#ffb37c}
+.ok{border-color:#265c38;background:#10241a}.ok h2{color:#8ee0a8}
+a.btn{display:inline-block;margin:4px 6px 0 0;padding:6px 10px;border:1px solid var(--line);border-radius:6px;text-decoration:none}
+code{color:#79c0ff}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><a href="../../../index.html#projeler" style="color:var(--mut);text-decoration:none">← Elektronik Akademi / Uygulama Projeleri</a><h1>ESP32 — Röle / LED / Servo / I2C LCD <small>yeni proje · önceki 5 pinli Arduino projesine dokunulmadı · START/STOP butonlu açı döngüsü</small></h1></header>
+<main>
+<div class="card kritik" style="margin-bottom:16px">
+<h2>GÖRSELDE TESPİT EDİLEN EKSİKLER / DÜZELTMELER</h2>
+<table>
+<tr><th>Konu</th><th>Düzeltme</th></tr>
+<tr><td>GND</td><td>ESP32, röle, servo ve LCD GND'leri <b>ortak</b> bağlanmalı</td></tr>
+<tr><td>Besleme</td><td>Röle bobini + servo + LCD <b>harici 5V</b>'dan; ESP32 USB'den beslenir</td></tr>
+<tr><td>I2C</td><td>SDA = <b>GPIO21</b>, SCL = <b>GPIO22</b>; LCD adresi 0x27</td></tr>
+<tr><td>Buton</td><td>GPIO19 = <code>INPUT_PULLUP</code>, diğer uç <b>GND</b>'ye</td></tr>
+<tr><td>Kod</td><td><code>Wire.begin()</code> LCD'den <b>önce</b>, LED eklendi, 60° eklendi, toggle debounce</td></tr>
+</table>
+<p>Ek görüntü OCR ile sınırlı okunduğundan GPIO numaraları birebir doğrulanamadı; pin haritası kullanıcının önceki sketch'i temel alınarak sabitlendi.</p>
+</div>
+
+<div class="grid">
+  <div class="card"><h2>1 - Devre Şeması</h2><img src="varliklar/sema.png" alt="şema"><p>Kaynak: <code>kicad/esp32_role_servo_lcd.kicad_sch</code> · ERC: 0 ihlal · PDF/SVG: <code>kicad/cikti/</code></p></div>
+  <div class="card"><h2>2 - Baskı Devre (PCB)</h2><img src="varliklar/pcb.png" alt="PCB"><p>2 katman · 220 × 150 mm · GND dolgu · router 61/61 · DRC: 0 ihlal</p></div>
+  <div class="card"><h2>3 - 3B Görünüm (üstten)</h2><img src="varliklar/3d_ust.png" alt="3B üst"></div>
+  <div class="card"><h2>4 - 3B Görünüm (izometrik)</h2><img src="varliklar/3d_izometrik.png" alt="3B izometrik"></div>
+</div>
+
+<div class="card ok" style="margin-top:16px">
+<h2>5 - Çalışan Simülasyon (sketch.ino gömülü)</h2>
+<p>Butona basınca döngü başlar: <b>0 → 15 → 30 → 60 → 90 → 180°</b>. Tekrar basınca LED söner, röle kapanır ve servo <b>0°</b>'a döner. LCD'de anlık açı ve durum görünür. Hız etiketi 1/2/4/8x, boşluk tuşu START/STOP.</p>
+<iframe src="varliklar/simulasyon.html" title="Canlı simülasyon"></iframe>
+</div>
+
+<div class="card" style="margin-top:16px"><h2>6 - Simülasyon Kaydı (GIF)</h2><img src="simulasyon.gif" alt="animasyon"></div>
+
+<div class="card" style="margin-top:16px">
+<h2>Bağlantı özeti</h2>
+<table>
+<tr><th>GPIO</th><th>İşlev</th><th>Konaktör</th></tr>
+<tr><td>19</td><td>START/STOP buton (INPUT_PULLUP → GND)</td><td>—</td></tr>
+<tr><td>23</td><td>Röle IN (LOW aktif)</td><td>J2 / J5 yük</td></tr>
+<tr><td>18</td><td>Servo sinyal (harici 5V)</td><td>J3</td></tr>
+<tr><td>2</td><td>LED (330R)</td><td>—</td></tr>
+<tr><td>21 / 22</td><td>I2C SDA / SCL (LCD 0x27)</td><td>J4</td></tr>
+</table>
+<a class="btn" href="varliklar/sema.pdf">Şema PDF</a>
+<a class="btn" href="varliklar/bom.csv">Malzeme listesi</a>
+<a class="btn" href="varliklar/sketch.ino">ESP32 kodu</a>
+<a class="btn" href="varliklar/diagram.json">Wokwi diagram.json</a>
+<a class="btn" href="varliklar/README.md">README</a>
+</div>
+</main>
+</body>
+</html>

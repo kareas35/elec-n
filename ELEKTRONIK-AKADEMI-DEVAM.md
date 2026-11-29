@@ -43,3 +43,11 @@ Ilk 1 TL ugur parasi olarak saklanacak.
 ## 29 Kasım 2026 — Windows checkout düzeltmesi
 
 - Windows ile uyumsuz dosya adı hem geliştirme dalından (`2458b70`) hem varsayılan yayın dalı `index.html` üzerinden (`6d6fa4f`) kaldırıldı.
+
+## 29 Kasım 2026 — ESP32 uygulama projesi
+
+- `devre_esp32_role_servo_lcd` çalışması `Projeler/esp32-role-servo-lcd/` altına uygulama projesi olarak eklendi.
+- Galeri sayfası proje sayfası oldu; ana sayfadaki Uygulama Projeleri bölümüne kart eklendi.
+- Şema/PCB/3B çıktıları, ERC=0 ve DRC=0 raporları, ESP32 kodu, Wokwi `diagram.json` ve internetsiz çalışan `simulasyon.html` birlikte kopyalandı.
+- Kaynak: GPIO19 buton, GPIO23 röle (LOW aktif), GPIO18 servo, GPIO2 LED, GPIO21/22 I2C. Röle/servo/LCD harici 5 V, tüm GND'ler ortak.
+- Blogger arşivi, eski yedekler, V1 dosyaları ve doğrulanmış 5 pinli Arduino projesi değiştirilmedi.

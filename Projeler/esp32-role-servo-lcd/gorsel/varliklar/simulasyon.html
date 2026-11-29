@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ESP32 · Röle / LED / Servo / LCD · Canlı Simülasyon</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--txt:#e6edf3;--mut:#8b949e;
+      --red:#f85149;--green:#3fb950;--blue:#58a6ff;--yellow:#d29922;--orange:#db6d28}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.5 Segoe UI,Arial,sans-serif}
+header{padding:16px 24px;border-bottom:1px solid var(--line);background:#11161d}
+h1{margin:0;font-size:19px}
+h1 small{font-weight:400;color:var(--mut);font-size:13px}
+.wrap{display:grid;grid-template-columns:300px 1fr 330px;gap:16px;padding:16px;max-width:1600px;margin:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+.card h2{margin:0 0 10px;font-size:14px;color:var(--blue)}
+.badge{border:1px solid var(--line);border-radius:6px;padding:3px 8px;font:12px Consolas,monospace;color:var(--mut)}
+.badge.on{background:#12341d;border-color:var(--green);color:var(--green)}
+.badge.off{background:#2a1416;border-color:var(--red);color:var(--red)}
+.pinrow{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
+.pin{border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:11px Consolas,monospace;background:#0d1117}
+.pin b{color:var(--yellow)}
+.warn{border:1px solid #7d3b1f;background:#2b1a12;color:#ffb37c;border-radius:8px;padding:9px;font-size:12px}
+.ok{border:1px solid #265c38;background:#10241a;color:#8ee0a8;border-radius:8px;padding:9px;font-size:12px}
+button{background:#21262d;color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:8px 12px;cursor:pointer;font-size:13px}
+button:hover{border-color:var(--blue)}
+button.primary{background:#1f6feb;border-color:#1f6feb;font-weight:bold}
+button.danger{background:#8b2c26;border-color:var(--red)}
+.stage{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lcd{background:#6d7f62;border:8px solid #2a3026;border-radius:8px;padding:14px 12px;font:22px/1.45 Consolas,monospace;color:#1b2418;
+     box-shadow:inset 0 0 18px #36412f;min-height:104px;letter-spacing:1px}
+.lcd small{font-size:12px;opacity:.75;letter-spacing:0}
+.servobox{display:flex;align-items:center;justify-content:center;height:180px;position:relative}
+.servo-base{width:118px;height:118px;border-radius:14px;background:linear-gradient(145deg,#3b4149,#22272e);
+            border:1px solid #484f58;position:relative;display:flex;align-items:center;justify-content:center}
+.servo-base::after{content:"SG90";position:absolute;bottom:10px;font:11px Consolas,monospace;color:var(--mut)}
+#needle{width:6px;height:84px;background:linear-gradient(#f0f6fc,#58a6ff);border-radius:3px;position:absolute;
+        bottom:50%;left:calc(50% - 3px);transform-origin:50% 100%;transition:transform .35s ease}
+#hub{width:18px;height:18px;border-radius:50%;background:#c9d1d9;position:absolute;z-index:2}
+.angle{position:absolute;top:8px;right:8px;font:20px Consolas,monospace;color:var(--yellow)}
+.led{width:26px;height:26px;border-radius:50%;background:#30363d;border:2px solid #000;box-shadow:inset 0 0 5px #000;transition:.2s}
+.led.on{background:var(--red);box-shadow:0 0 18px var(--red)}
+.led.blue.on{background:var(--blue);box-shadow:0 0 18px var(--blue)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.kontak{font:13px Consolas,monospace;color:var(--mut)}
+.kontak.cap{color:var(--green);font-weight:bold}
+#mon{height:360px;overflow:auto;background:#070a0e;border:1px solid var(--line);border-radius:7px;padding:9px;font:12px/1.45 Consolas,monospace;white-space:pre-wrap}
+#mon .sys{color:var(--mut)} #mon .go{color:var(--green)} #mon .stop{color:var(--red)} #mon .ang{color:var(--yellow)}
+.ctrl{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+input{width:100%;background:#070a0e;border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:8px;font:13px Consolas,monospace;margin-top:8px}
+.seq{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.seq span{border:1px solid var(--line);border-radius:5px;padding:4px 7px;font:12px Consolas,monospace;color:var(--mut)}
+.seq span.act{background:#2b1d08;border-color:var(--yellow);color:var(--yellow)}
+footer{max-width:1600px;margin:auto;padding:0 16px 24px;color:var(--mut);font-size:12px}
+code{color:#79c0ff}
+details{margin-top:10px}
+pre{background:#070a0e;border:1px solid var(--line);border-radius:7px;padding:10px;max-height:260px;overflow:auto;font:11px/1.4 Consolas,monospace}
+@media(max-width:1100px){.wrap{grid-template-columns:1fr}.stage{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>ESP32 — Röle / LED / Servo / LCD <small>· buton START/STOP · 0-15-30-60-90-180°</small></h1></header>
+<div class="wrap">
+  <div>
+    <div class="card">
+      <h2>PİN HARİTASI</h2>
+      <div class="pinrow">
+        <div class="pin"><b>GPIO19</b> BUTON</div>
+        <div class="pin"><b>GPIO23</b> RÖLE IN</div>
+        <div class="pin"><b>GPIO18</b> SERVO</div>
+        <div class="pin"><b>GPIO2</b> LED</div>
+        <div class="pin"><b>GPIO21</b> SDA</div>
+        <div class="pin"><b>GPIO22</b> SCL</div>
+      </div>
+      <div class="warn">Röle bobini, servo ve LCD <b>harici 5V</b> kullanır; ESP32 USB'den beslenir. <b>Tüm GND'ler ortaktır.</b></div>
+    </div>
+    <div class="card">
+      <h2>KONTROL</h2>
+      <div class="row"><button id="btn" class="primary">BAŞLAT</button><button id="speed">hız 1x</button></div>
+      <div class="ctrl"><button onclick="jump(0)">0°</button><button onclick="jump(15)">15°</button><button onclick="jump(30)">30°</button>
+        <button onclick="jump(60)">60°</button><button onclick="jump(90)">90°</button><button onclick="jump(180)">180°</button></div>
+      <div class="ok" style="margin-top:10px">Önceki sketch düzeltilmesi: <code>Wire.begin()</code> LCD'den önce, LED eklendi, 60° eklendi, buton toggle.</div>
+      <details><summary>sketch.ino (gömülü)</summary><pre id="src"></pre></details>
+    </div>
+    <div class="card">
+      <h2>AÇI DÖNGÜSÜ</h2>
+      <div class="seq" id="seq"></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="stage">
+      <div>
+        <div class="card">
+          <h2>I2C LCD 16x2 — 0x27</h2>
+          <div class="lcd"><div id="l1">Aci: 0 derece</div><div id="l2">Durum: DURDU</div></div>
+        </div>
+        <div class="card">
+          <h2>LED (GPIO2) / RÖLE (GPIO23)</h2>
+          <div class="row"><span class="led" id="led"></span><span class="badge off" id="ledTxt">SONUK</span>
+            <span class="kontak" id="kontak">COM —| |— NO (AÇIK)</span></div>
+          <div class="row" style="margin-top:12px"><span class="led blue" id="yuk"></span><span class="badge off" id="yukTxt">YÜK KAPALI</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <h2>SERVO (GPIO18 / SG90)</h2>
+          <div class="servobox"><div class="servo-base"><div id="needle"></div><div id="hub"></div></div><div class="angle" id="angle">0°</div></div>
+          <div style="text-align:center;color:var(--mut);font-size:12px">Harici 5V · sinyal ESP32 GPIO18</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <h2>SERİ MONİTÖR (115200)</h2>
+      <div id="mon"></div>
+    </div>
+  </div>
+</div>
+<footer>Bu sayfa <code>sketch.ino</code> mantığını tarayıcıda yeniden çalıştırır. Donanım doğrulaması için <code>sim/diagram.json</code> dosyasını <a href="https://wokwi.com" target="_blank">Wokwi</a>'ye yükleyin.</footer>
+
+<script>
+const SKETCH = `/*
+  ESP32 - Röle + LED + Servo + I2C LCD + START/STOP buton
+  -------------------------------------------------------
+  GPIO19 = BUTON  (INPUT_PULLUP, diğer ucu GND)
+  GPIO23 = RÖLE IN (çok modül LOW aktif -> RELAY_ACTIVE_LOW=true)
+  GPIO18 = SERVO sinyali (harici 5V)
+  GPIO2  = LED (330R, ayrıca DevKit onboard LED)
+  GPIO21 = LCD SDA
+  GPIO22 = LCD SCL
+
+  ÖNCEKİ SKETCH'TE DÜZELTİLENLER:
+    - <Wire.h> eklendi ve Wire.begin(21,22) lcd.init()'den ÖNCE çağrıldı.
+    - LED_PIN eklendi; start/stop ile yakılıp söndürülüyor.
+    - Açı listesi 0,15,30,60,90,180 olarak düzeltildi (60° eksikti).
+    - Buton debounce tek kararlı durumla sadeleştirildi.
+    - I2C adres taraması isteğe bağlı hale getirildi (varsayılan kapalı).
+
+  Buton: basınca BAŞLAT, tekrar basınca DURDUR.
+  Durdurunca: LED söner, röle kapanır, servo 0°'a döner, LCD "DURDU" yazar.
+*/
+
+#include <Wire.h>
+#include <ESP32Servo.h>
+#include <LiquidCrystal_I2C.h>
+
+const int BUTTON_PIN = 19;
+const int RELAY_PIN  = 23;
+const int SERVO_PIN  = 18;
+const int LED_PIN    = 2;
+const int SDA_PIN    = 21;
+const int SCL_PIN    = 22;
+
+// Çoğu röle modülü LOW ile çekilir. Röle LED'i ters çalışıyorsa false yapın.
+const bool RELAY_ACTIVE_LOW = true;
+
+const byte LCD_ADDR = 0x27;
+const bool I2C_SCAN = false;   // true yaparsan seri monitörde adresleri listeler
+
+const int STEPS[] = {0, 15, 30, 60, 90, 180};
+const int STEP_COUNT = 6;
+const unsigned long STEP_MS = 900;
+const unsigned long DEBOUNCE_MS = 50;
+
+Servo servo;
+LiquidCrystal_I2C lcd(LCD_ADDR, 16, 2);
+
+bool running = false;
+int stepIndex = 0;
+unsigned long lastStepTime = 0;
+
+int stableButton = HIGH;
+int lastReading = HIGH;
+unsigned long lastDebounceTime = 0;
+
+void setRelay(bool on) {
+  bool level = RELAY_ACTIVE_LOW ? !on : on;
+  digitalWrite(RELAY_PIN, level ? HIGH : LOW);
+}
+
+void setLed(bool on) {
+  digitalWrite(LED_PIN, on ? HIGH : LOW);
+}
+
+void showAngle(int angle, const char* state) {
+  lcd.setCursor(0, 0);
+  lcd.print("Aci: ");
+  lcd.print(angle);
+  lcd.print(" derece   ");
+  lcd.setCursor(0, 1);
+  lcd.print("Durum: ");
+  lcd.print(state);
+  lcd.print("   ");
+}
+
+void moveTo(int angle) {
+  servo.write(angle);
+  showAngle(angle, running ? "CALISIYOR" : "DURDU");
+  Serial.print("Servo: ");
+  Serial.print(angle);
+  Serial.println(" derece");
+}
+
+void startSweep() {
+  running = true;
+  setRelay(true);
+  setLed(true);
+  stepIndex = 0;
+  lastStepTime = millis();
+  moveTo(STEPS[stepIndex]);
+  Serial.println("START - role ACIK, LED YANIK");
+}
+
+void stopSweep() {
+  running = false;
+  stepIndex = 0;
+  setRelay(false);
+  setLed(false);
+  moveTo(0);               // servo 0 konumuna döner
+  Serial.println("STOP - role KAPALI, LED SONUK, servo 0");
+}
+
+void scanI2C() {
+  Serial.println("I2C taramasi:");
+  for (byte a = 1; a < 127; a++) {
+    Wire.beginTransmission(a);
+    if (Wire.endTransmission() == 0) {
+      Serial.print("  bulundu: 0x");
+      Serial.println(a, HEX);
+    }
+  }
+}
+
+void setup() {
+  Serial.begin(115200);
+
+  // ONCE I2C, SONRA LCD (onceki sketch'te bu siraliydi)
+  Wire.begin(SDA_PIN, SCL_PIN);
+  if (I2C_SCAN) scanI2C();
+
+  pinMode(BUTTON_PIN, INPUT_PULLUP);
+  pinMode(RELAY_PIN, OUTPUT);
+  pinMode(LED_PIN, OUTPUT);
+  setRelay(false);
+  setLed(false);
+
+  servo.attach(SERVO_PIN, 500, 2400);
+  servo.write(0);
+
+  lcd.init();
+  lcd.backlight();
+  showAngle(0, "DURDU");
+
+  Serial.println("Hazir. Buton: bas = START, tekrar bas = STOP.");
+}
+
+void loop() {
+  int reading = digitalRead(BUTTON_PIN);
+  if (reading != lastReading) {
+    lastDebounceTime = millis();
+    lastReading = reading;
+  }
+  if ((millis() - lastDebounceTime) > DEBOUNCE_MS && reading != stableButton) {
+    stableButton = reading;
+    if (stableButton == LOW) {
+      if (running) stopSweep();
+      else startSweep();
+    }
+  }
+
+  if (running && millis() - lastStepTime >= STEP_MS) {
+    lastStepTime = millis();
+    stepIndex = (stepIndex + 1) % STEP_COUNT;
+    moveTo(STEPS[stepIndex]);
+  }
+}
+`;
+document.getElementById("src").textContent = SKETCH;
+
+const STEPS=[0,15,30,60,90,180];
+let running=false, stepIndex=0, angle=0, simTime=0, lastStepTime=0;
+let speedIdx=1; const SPEEDS=[1,2,4,8];
+
+const $=id=>document.getElementById(id);
+const seq=$("seq");
+STEPS.forEach(a=>{const s=document.createElement("span");s.textContent=a+"°";s.dataset.a=a;seq.appendChild(s);});
+
+function log(txt,cls){const d=document.createElement("div");if(cls)d.className=cls;d.textContent=txt;$("mon").appendChild(d);$("mon").scrollTop=$("mon").scrollHeight;}
+function render(){
+  $("l1").textContent="Aci: "+angle+" derece";
+  $("l2").textContent="Durum: "+(running?"CALISIYOR":"DURDU");
+  $("angle").textContent=angle+"°";
+  $("needle").style.transform="rotate("+angle+"deg)";
+  $("led").className="led"+(running?" on":"");
+  $("ledTxt").className="badge "+(running?"on":"off");
+  $("ledTxt").textContent=running?"YANIK":"SONUK";
+  $("kontak").className="kontak"+(running?" cap":"");
+  $("kontak").textContent=running?"COM —|— NO (KAPANDI)":"COM —| |— NO (AÇIK)";
+  $("yuk").className="led blue"+(running?" on":"");
+  $("yukTxt").className="badge "+(running?"on":"off");
+  $("yukTxt").textContent=running?"YÜK AÇIK":"YÜK KAPALI";
+  $("btn").textContent=running?"DURDUR":"BAŞLAT";
+  $("btn").className=running?"danger":"primary";
+  [...seq.children].forEach(el=>el.classList.toggle("act",Number(el.dataset.a)===angle));
+}
+function moveTo(a){angle=a;log("Servo: "+a+" derece","ang");render();}
+function start(){running=true;stepIndex=0;lastStepTime=simTime;log("START - role ACIK, LED YANIK","go");moveTo(STEPS[0]);}
+function stop(){running=false;stepIndex=0;log("STOP - role KAPALI, LED SONUK, servo 0","stop");moveTo(0);}
+function toggle(){running?stop():start();}
+function jump(a){angle=a;log("Manuel aci: "+a+"°","ang");render();}
+
+$("btn").addEventListener("click",toggle);
+$("speed").addEventListener("click",()=>{speedIdx=(speedIdx+1)%SPEEDS.length;$("speed").textContent="hız "+SPEEDS[speedIdx]+"x";});
+document.addEventListener("keydown",e=>{if(e.code==="Space"){e.preventDefault();toggle();}});
+
+log("Hazir. Buton: bas = START, tekrar bas = STOP.","sys");
+render();
+if (location.hash === "#auto") start();  // GIF/kayıt için otomatik başlatma
+
+setInterval(()=>{
+  simTime+=50*SPEEDS[speedIdx];
+  if(running && simTime-lastStepTime>=900){
+    lastStepTime=simTime;
+    stepIndex=(stepIndex+1)%STEPS.length;
+    moveTo(STEPS[stepIndex]);
+  }
+},50);
+</script>
+</body>
+</html>
