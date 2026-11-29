@@ -51,3 +51,9 @@ Ilk 1 TL ugur parasi olarak saklanacak.
 - Şema/PCB/3B çıktıları, ERC=0 ve DRC=0 raporları, ESP32 kodu, Wokwi `diagram.json` ve internetsiz çalışan `simulasyon.html` birlikte kopyalandı.
 - Kaynak: GPIO19 buton, GPIO23 röle (LOW aktif), GPIO18 servo, GPIO2 LED, GPIO21/22 I2C. Röle/servo/LCD harici 5 V, tüm GND'ler ortak.
 - Blogger arşivi, eski yedekler, V1 dosyaları ve doğrulanmış 5 pinli Arduino projesi değiştirilmedi.
+
+## 29 Kasım 2026 — Selamlaşma kararları ve sohbet geçişi
+
+- Flip-flop SVG düzeltmesi yayın dalına `bbe56f5` ile aktarıldı. Canlı sayfa `b7bbe62` ile sürümlü SVG adresini kullanıyor. Şemada kondansatör +/−, transistör E/B/C, LED anot/katot, +9 V ve GND işaretleri gösteriliyor.
+- Açık iş: Reis'in isteğiyle flip-flop PCB'sini asistan hazırlayacak. Önce fiziksel parça seçimi ve 9 V gerilim kontrolleri, ardından KiCad şeması ve PCB doğrulaması.
+- Sohbet çok uzadığında kaptan Reis'e yeni sohbet açıp devam etmeyi hatırlatır. Geçmeden önce son commit, açık iş ve sıradaki adım bu dosyaya yazılır. Yeni sohbet ve OpenCode bu dosyadan devam eder.
