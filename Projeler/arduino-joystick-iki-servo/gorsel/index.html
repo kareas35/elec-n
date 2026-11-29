@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arduino Joystick ile İki Servo | Elektronik Akademi</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--txt:#e6edf3;--mut:#8b949e;--blue:#58a6ff;--red:#f85149;--green:#3fb950;--yellow:#d29922}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.55 Segoe UI,Arial,sans-serif}
+header{padding:20px 26px;border-bottom:1px solid var(--line);background:#11161d}
+h1{margin:0;font-size:21px}h1 small{display:block;color:var(--mut);font-size:13px;font-weight:400;margin-top:4px}
+main{max-width:1500px;margin:auto;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.card h2{margin:0 0 10px;font-size:15px;color:var(--blue)}
+.card p{margin:8px 0 0;color:var(--mut);font-size:12px}
+img{width:100%;height:auto;border-radius:6px;background:#fff}
+iframe{width:100%;height:690px;border:1px solid var(--line);border-radius:8px;background:#fff}
+a{color:var(--blue)}table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:left}th{color:var(--blue)}
+.kritik{border-color:#7d3b1f;background:#2b1a12}.kritik h2{color:#ffb37c}
+.ok{border-color:#265c38;background:#10241a}.ok h2{color:#8ee0a8}
+a.btn{display:inline-block;margin:4px 6px 0 0;padding:6px 10px;border:1px solid var(--line);border-radius:6px;text-decoration:none}
+code{color:#79c0ff}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><a href="../../../index.html#projeler" style="color:var(--mut);text-decoration:none">← Elektronik Akademi / Uygulama Projeleri</a><h1>Arduino Uno — Joystick ile İki Servo <small>yeni proje · analog joystickten iki servo açısı · KiCad şema/PCB + Wokwi/çevrimdışı simülasyon</small></h1></header>
+<main>
+<div class="card kritik" style="margin-bottom:16px">
+<h2>ÖNEMLİ DONANIM KARARLARI / DÜZELTMELER</h2>
+<table>
+<tr><th>Konu</th><th>Karar</th></tr>
+<tr><td>Joystick besleme</td><td>VCC → Arduino <b>+5V</b>, GND → Arduino GND (düşük akım)</td></tr>
+<tr><td>Servo besleme</td><td>İki SG90 → <b>harici 5V (J5)</b>; Arduino USB 5V'una <b>bağlanmaz</b></td></tr>
+<tr><td>Ortak referans</td><td>Arduino GND, joystick GND, servo GND ve kaynak GND <b>ortak</b></td></tr>
+<tr><td>Eksen okumaları</td><td><b>VERT → A0</b> (sketch: <code>xPin</code>), <b>HORZ → A1</b> (sketch: <code>yPin</code>)</td></tr>
+<tr><td>Servo sinyali</td><td>Servo 1 → <b>D3</b>, Servo 2 → <b>D5</b> (yalnızca sinyal pini)</td></tr>
+<tr><td>SEL / SW</td><td>J2 pin 5 kullanılmıyor; sketch'te buton okuması yok</td></tr>
+<tr><td>Güvenlik</td><td>Deneysel eğitim devresi; <b>fiziksel güvenlik onayı yoktur</b></td></tr>
+</table>
+<p>Ekran görüntüsü model tarafından okunamadığından pin haritası, kullanıcının paylaştığı sketch davranışı ve verilen bağlantı listesi esas alınarak sabitlendi. Değişken adları ile fiziksel eksen adları birebir örtüşmez: <code>xPin</code> VERT'ı, <code>yPin</code> HORZ'u okur.</p>
+</div>
+
+<div class="grid">
+  <div class="card"><h2>1 - Devre Şeması</h2><img src="varliklar/sema.png" alt="şema"><p>Kaynak: <code>kicad/arduino_joystick_iki_servo.kicad_sch</code> · ERC: 0 ihlal · PDF/SVG: <code>kicad/cikti/</code></p></div>
+  <div class="card"><h2>2 - Baskı Devre (PCB)</h2><img src="varliklar/pcb.png" alt="PCB"><p>2 katman · 100 × 75 mm · GND dolgu · router 17/17 · DRC: 0 ihlal / 0 kopuk bağlantı</p></div>
+  <div class="card"><h2>3 - 3B Görünüm (üstten)</h2><img src="varliklar/3d_ust.png" alt="3B üst"></div>
+  <div class="card"><h2>4 - 3B Görünüm (izometrik)</h2><img src="varliklar/3d_izometrik.png" alt="3B izometrik"></div>
+</div>
+
+<div class="card ok" style="margin-top:16px">
+<h2>5 - Çalışan Simülasyon (sketch.ino gömülü)</h2>
+<p>Joystickteki <b>VERT / HORZ</b> oklarını tıklayın: A0 ve A1 analog okumaları 0-180° aralığına eşlenir, <b>D3</b> ve <b>D5</b> servolarının açıları güncellenir. Ham değerler ve açılar Serial Monitor'da izlenebilir.</p>
+<iframe src="varliklar/simulasyon.html" title="Canlı simülasyon"></iframe>
+</div>
+
+<div class="card" style="margin-top:16px">
+<h2>Bağlantı özeti</h2>
+<table>
+<tr><th>Arduino / pin</th><th>İşlev</th><th>Konnektör</th></tr>
+<tr><td>A0</td><td>Joystick HORZ / X (sketch <code>xPin</code>)</td><td>J1 / J2</td></tr>
+<tr><td>A1</td><td>Joystick VERT / Y (sketch <code>yPin</code>)</td><td>J1 / J2</td></tr>
+<tr><td>D3</td><td>Servo 1 sinyal (harici 5V)</td><td>J3</td></tr>
+<tr><td>D5</td><td>Servo 2 sinyal (harici 5V)</td><td>J4</td></tr>
+<tr><td>+5V / GND</td><td>Joystick besleme / ortak referans</td><td>J1 / J2</td></tr>
+<tr><td>+5V_EXT / GND</td><td>Servo gücü (harici kaynak)</td><td>J5 → J3 / J4</td></tr>
+</table>
+<a class="btn" href="varliklar/GERBER.zip"><b>Gerber + Excellon ZIP (baskıya hazır)</b></a>
+<a class="btn" href="varliklar/FAB.txt">Fabrikasyon notları</a>
+<a class="btn" href="varliklar/sema.pdf">Şema PDF</a>
+<a class="btn" href="varliklar/bom.csv">Malzeme listesi</a>
+<a class="btn" href="varliklar/sketch.ino">Arduino kodu</a>
+<a class="btn" href="varliklar/diagram.json">Wokwi diagram.json</a>
+<a class="btn" href="varliklar/README.md">README</a>
+</div>
+</main>
+</body>
+</html>

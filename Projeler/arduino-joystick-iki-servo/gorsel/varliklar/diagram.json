@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "author": "Analog joystick + iki servo (Arduino Uno)",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-text", "id": "not_baslik", "top": -370, "left": -260, "attrs": { "text": "ANALOG JOYSTICK + IKI SERVO (ARDUINO UNO)\nHORZ (X) -> A0 (sketch xPin) -> SERVO 1 / D3\nVERT (Y) -> A1 (sketch yPin) -> SERVO 2 / D5\nSEL  -> BAGLI DEGIL (sketch okumuyor)\nmap: 0..1023 -> 0..180 | seri monitor: 9600 baud" } },
+    { "type": "wokwi-text", "id": "not_joy", "top": -330, "left": 430, "attrs": { "text": "WOKWI ANALOG JOYSTICK PIN ISIMLERI\nVCC, VERT, HORZ, SEL, GND\nHORZ = yatay cikis (X), VERT = dikey cikis (Y).\nBu projede kullanici pin haritasi: HORZ(X)->A0, VERT(Y)->A1.\nWokwi dokumanindaki ornekte VERT->A0, HORZ->A1 gosterilir;\nburada sketch'in xPin=A0 / yPin=A1 haritasi korunmustur.\nHORZ: sag=0, sol=1023 | VERT: alt=0, ust=1023.\nSEL basma dugmesi bos birakilmistir." } },
+    { "type": "wokwi-text", "id": "not_servo", "top": 250, "left": 430, "attrs": { "text": "SERVO BAGLANTILARI VE GUC\nWokwi servo pinleri: PWM (sinyal), V+, GND.\ns1:PWM -> D3, s2:PWM -> D5\nWokwi'de iki servo da Arduino 5V'ten beslenir, GND ortaktir.\nGERCEK PCB'DE: servo gucu J5 harici 5V kaynagindan gelir,\nGND Arduino ile ortaktir (simulasyonda tek kaynak gosterilir)." } },
+
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-analog-joystick", "id": "joy", "top": -120, "left": -300, "attrs": {} },
+    { "type": "wokwi-servo", "id": "s1", "top": -160, "left": 430, "attrs": { "horn": "single", "hornColor": "#58a6ff" } },
+    { "type": "wokwi-servo", "id": "s2", "top": 30, "left": 430, "attrs": { "horn": "single", "hornColor": "#3fb950" } }
+  ],
+  "connections": [
+    { "from": "uno:5V", "to": "joy:VCC" },
+    { "from": "uno:GND.1", "to": "joy:GND" },
+    { "from": "uno:A0", "to": "joy:HORZ" },
+    { "from": "uno:A1", "to": "joy:VERT" },
+
+    { "from": "uno:3", "to": "s1:PWM" },
+    { "from": "uno:5V", "to": "s1:V+" },
+    { "from": "uno:GND.2", "to": "s1:GND" },
+
+    { "from": "uno:5", "to": "s2:PWM" },
+    { "from": "uno:5V", "to": "s2:V+" },
+    { "from": "uno:GND.3", "to": "s2:GND" }
+  ],
+  "dependencies": {}
+}
