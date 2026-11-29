@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "author": "ESP32 - Role / LED / Servo / LCD / Start-Stop",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-text", "id": "not1", "top": -280, "left": -40, "attrs": { "text": "ESP32 DEVKIT V1\nGPIO19=BUTON  GPIO23=ROLE\nGPIO18=SERVO  GPIO2=LED\nGPIO21=SDA    GPIO22=SCL" } },
+    { "type": "wokwi-text", "id": "not2", "top": -280, "left": 430, "attrs": { "text": "HARICI 5V (GERCEK DEVREDE AYRI KAYNAK)\nROLE VCC + SERVO V+ + LCD VCC\nTUM GND'LER ORTAK" } },
+    { "type": "wokwi-text", "id": "not3", "top": 430, "left": 430, "attrs": { "text": "ACI DONGUSU: 0 - 15 - 30 - 60 - 90 - 180\nBAS = START / TEKRAR BAS = STOP\nSTOP: LED SONER, SERVO 0'a DONER" } },
+
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-arduino-uno", "id": "psu", "top": 0, "left": 560, "attrs": {} },
+
+    { "type": "wokwi-relay-module", "id": "role", "top": -120, "left": 350, "attrs": { "transistor": "pnp" } },
+    { "type": "wokwi-servo", "id": "servo", "top": 40, "left": 350, "attrs": { "horn": "single" } },
+    { "type": "wokwi-lcd1602", "id": "lcd", "top": 190, "left": 350, "attrs": { "pins": "i2c", "i2cAddress": "0x27" } },
+
+    { "type": "wokwi-pushbutton", "id": "btn", "top": 100, "left": -160, "attrs": { "color": "green", "bounce": "0" } },
+
+    { "type": "wokwi-resistor", "id": "rled", "top": -90, "left": -160, "attrs": { "value": "330", "label": "330R" } },
+    { "type": "wokwi-led", "id": "led", "top": -90, "left": -60, "attrs": { "color": "red", "label": "LED" } },
+
+    { "type": "wokwi-resistor", "id": "ryuk", "top": -90, "left": 720, "attrs": { "value": "220", "label": "220R" } },
+    { "type": "wokwi-led", "id": "yuk", "top": -90, "left": 820, "attrs": { "color": "blue", "label": "YUK" } }
+  ],
+  "connections": [
+    ["esp:D19", "btn:1.r", "green", []],
+    ["btn:2.r", "esp:GND.1", "black", []],
+
+    ["esp:D23", "role:IN", "orange", []],
+    ["psu:5V", "role:VCC", "red", []],
+    ["psu:GND.1", "role:GND", "black", []],
+    ["esp:GND.1", "role:GND", "black", []],
+
+    ["psu:5V", "ryuk:1", "red", []],
+    ["ryuk:2", "yuk:A", "red", []],
+    ["yuk:C", "role:COM", "yellow", []],
+    ["role:NO", "psu:GND.2", "black", []],
+
+    ["esp:D18", "servo:PWM", "blue", []],
+    ["psu:5V", "servo:V+", "red", []],
+    ["psu:GND.1", "servo:GND", "black", []],
+    ["esp:GND.1", "servo:GND", "black", []],
+
+    ["esp:D21", "lcd:SDA", "green", []],
+    ["esp:D22", "lcd:SCL", "yellow", []],
+    ["psu:5V", "lcd:VCC", "red", []],
+    ["psu:GND.1", "lcd:GND", "black", []],
+    ["esp:GND.1", "lcd:GND", "black", []],
+
+    ["esp:D2", "rled:1", "green", []],
+    ["rled:2", "led:A", "red", []],
+    ["led:C", "esp:GND.2", "black", []],
+
+    ["esp:TX0", "$serialMonitor:RX", "", []],
+    ["esp:RX0", "$serialMonitor:TX", "", []]
+  ],
+  "dependencies": {}
+}

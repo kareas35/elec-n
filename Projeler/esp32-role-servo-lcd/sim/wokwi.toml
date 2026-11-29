@@ -1,0 +1,10 @@
+# Wokwi VS Code / CLI için yerel yapılandırma.
+# NOT: Bu firmware arduino:esp32:nano_nora (ESP32-S3) hedefiyle derlendi.
+# Klasik ESP32 DevKit V1 (diagram.json) için Wokwi web sitesi sketch.ino'yu
+# bulutta kendi derler; wokwi.toml yalnızca yerel Nano ESP32 kullanımı içindir.
+# esp32:esp32 çekirdeği kurulabilirse "arduino-cli compile --fqbn esp32:esp32:esp32"
+# ile yeniden derleyip bu yolları güncelleyin.
+[wokwi]
+version = 1
+firmware = "build/sketch.ino.bin"
+elf = "build/sketch.ino.elf"
