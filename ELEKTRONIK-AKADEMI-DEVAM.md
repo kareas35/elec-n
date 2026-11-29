@@ -62,3 +62,7 @@ Ilk 1 TL ugur parasi olarak saklanacak.
 
 - Selamlaşma standardı: satır yüksekliği 1,45–1,55; paragraf arası 8–12 px; başlık altı 10–14 px; bölüm arası 20–24 px.
 - İlk uygulama flip-flop sayfasında: 16 px yazı, 1,5 satır yüksekliği, 8/10/20 px aralık. Kartların ve animasyonun iç boşluğu azaltıldı. Geliştirme `dffdd5e`, yayın `1bc59a7`. Eski derslerde değişiklik tek tek incelenecek.
+
+## 29 Kasım 2026 — Blogger yayınlarında dikey boşluk
+
+- `348.html` örneğindeki peş peşe boş Blogger blokları için ortak yayın betiği güncellendi. Her boş blok dizisinden bir boşluk korunur. Yayın HTML kaynakları ve içerik korundu. Geliştirme `ba15a3e`, yayın `f6d522b`.
