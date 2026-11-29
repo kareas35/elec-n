@@ -12,6 +12,8 @@ simülasyonu, üretim (Gerber/drill/FAB) çıktıları ve görsel özet sayfası
   mevcut projelere dokunulmadı).
 - Yayın **yalnızca yerel** tutuldu: dosyalar `elec-n` içinde, görseller
   `gorsel/varliklar/` altına kopyalanır; dış bağlantı gerekmez.
+- Çalışan simülasyon ayrıca Wokwi'de herkese açık olarak yayınlandı:
+  <https://wokwi.com/projects/482054781498424321>.
 - Ekran görüntüsü model tarafından okunamadığından pin haritası, kullanıcının
   verdiği sketch davranışı ve bağlantı listesi esas alındı: **HORZ (X) → A0
   (`xPin`)**, **VERT (Y) → A1 (`yPin`)**, **Servo 1 → D3**, **Servo 2 → D5**.

@@ -35,12 +35,12 @@ code{color:#79c0ff}
 <tr><td>Joystick besleme</td><td>VCC → Arduino <b>+5V</b>, GND → Arduino GND (düşük akım)</td></tr>
 <tr><td>Servo besleme</td><td>İki SG90 → <b>harici 5V (J5)</b>; Arduino USB 5V'una <b>bağlanmaz</b></td></tr>
 <tr><td>Ortak referans</td><td>Arduino GND, joystick GND, servo GND ve kaynak GND <b>ortak</b></td></tr>
-<tr><td>Eksen okumaları</td><td><b>VERT → A0</b> (sketch: <code>xPin</code>), <b>HORZ → A1</b> (sketch: <code>yPin</code>)</td></tr>
+<tr><td>Eksen okumaları</td><td><b>HORZ / X → A0</b> (sketch: <code>xPin</code>), <b>VERT / Y → A1</b> (sketch: <code>yPin</code>)</td></tr>
 <tr><td>Servo sinyali</td><td>Servo 1 → <b>D3</b>, Servo 2 → <b>D5</b> (yalnızca sinyal pini)</td></tr>
 <tr><td>SEL / SW</td><td>J2 pin 5 kullanılmıyor; sketch'te buton okuması yok</td></tr>
 <tr><td>Güvenlik</td><td>Deneysel eğitim devresi; <b>fiziksel güvenlik onayı yoktur</b></td></tr>
 </table>
-<p>Ekran görüntüsü model tarafından okunamadığından pin haritası, kullanıcının paylaştığı sketch davranışı ve verilen bağlantı listesi esas alınarak sabitlendi. Değişken adları ile fiziksel eksen adları birebir örtüşmez: <code>xPin</code> VERT'ı, <code>yPin</code> HORZ'u okur.</p>
+<p>Ekran görüntüsü model tarafından okunamadığından pin haritası, kullanıcının paylaştığı sketch davranışı ve verilen bağlantı listesi esas alınarak sabitlendi. Bu projede <code>xPin</code> HORZ / X'i (A0), <code>yPin</code> VERT / Y'yi (A1) okur; Wokwi dokümanındaki örnekten farklı olarak kullanıcı haritası korunmuştur.</p>
 </div>
 
 <div class="grid">
@@ -52,8 +52,9 @@ code{color:#79c0ff}
 
 <div class="card ok" style="margin-top:16px">
 <h2>5 - Çalışan Simülasyon (sketch.ino gömülü)</h2>
-<p>Joystickteki <b>VERT / HORZ</b> oklarını tıklayın: A0 ve A1 analog okumaları 0-180° aralığına eşlenir, <b>D3</b> ve <b>D5</b> servolarının açıları güncellenir. Ham değerler ve açılar Serial Monitor'da izlenebilir.</p>
+<p><b>X / Y oklarını</b> tıklayın: A0 ve A1 analog okumaları 0-180° aralığına eşlenir, <b>D3</b> ve <b>D5</b> servolarının açıları güncellenir. Ham değerler ve açılar Serial Monitor'da izlenebilir.</p>
 <iframe src="varliklar/simulasyon.html" title="Canlı simülasyon"></iframe>
+<p><a class="btn" href="https://wokwi.com/projects/482054781498424321" target="_blank" rel="noopener"><b>Wokwi'de aç (yayınlanan proje)</b></a></p>
 </div>
 
 <div class="card" style="margin-top:16px">

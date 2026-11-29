@@ -61,6 +61,8 @@ geçirilmelidir.
 
 - **Wokwi + çevrimdışı simülasyon:** `sim/diagram.json`, `sim/sketch.ino`,
   `sim/simulasyon.html` (sketch gömülü, internet gerektirmez).
+  Wokwi'de yayınlanan proje: <https://wokwi.com/projects/482054781498424321>
+  (herkese açık; giriş yapmadan açılır).
 - **KiCad 10 projesi:** `kicad/arduino_joystick_iki_servo.kicad_sch/.pcb/.pro`;
   tek kaynak tanım `kicad/design.py`, üreteçler `gen_sch.py` / `gen_pcb.py`.
 - **Üretim çıktıları:** `kicad/cikti/gerber/` içinde Gerber + Excellon drill +
