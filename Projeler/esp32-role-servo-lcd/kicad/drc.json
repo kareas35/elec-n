@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-11-29T16:28:26",
+    "date": "2026-11-29T21:58:05",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -30,7 +30,1826 @@
         "exclusion"
     ],
     "kicad_version": "10.0.8",
-    "schematic_parity": [],
+    "schematic_parity": [
+        {
+            "description": "C_0805_2012Metric, sembol tarafından verilen ayak iziyle (Capacitor_SMD:C_0805_2012Metric) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi C1",
+                    "pos": {
+                        "x": 18.0,
+                        "y": 48.0
+                    },
+                    "uuid": "57f4d867-a649-43a4-9873-33160fd4299e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (+5V_USB), şematik tarafından verilen ağla (/+5V_USB) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1 için [+5V_USB] C1 ayak F.Cu",
+                    "pos": {
+                        "x": 17.05,
+                        "y": 48.0
+                    },
+                    "uuid": "f0702cc6-6416-4f41-bcd7-6f6a21cf6112"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "2 için [GND] C1 ayak F.Cu",
+                    "pos": {
+                        "x": 18.95,
+                        "y": 48.0
+                    },
+                    "uuid": "5df52143-a82f-4d3f-8cfa-cf64c9dd7433"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "C_0805_2012Metric, sembol tarafından verilen ayak iziyle (Capacitor_SMD:C_0805_2012Metric) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi C2",
+                    "pos": {
+                        "x": 40.0,
+                        "y": 55.0
+                    },
+                    "uuid": "66801d14-8fba-4105-a059-894780f60b75"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (+3V3), şematik tarafından verilen ağla (/+3V3) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1 için [+3V3] C2 ayak F.Cu",
+                    "pos": {
+                        "x": 39.05,
+                        "y": 55.0
+                    },
+                    "uuid": "846dade3-2746-4dd2-8caa-3ca9c6bcec97"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "2 için [GND] C2 ayak F.Cu",
+                    "pos": {
+                        "x": 40.95,
+                        "y": 55.0
+                    },
+                    "uuid": "93c0d3ea-3a5d-470b-ac6b-fd11202dea38"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "C_0805_2012Metric, sembol tarafından verilen ayak iziyle (Capacitor_SMD:C_0805_2012Metric) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi C3",
+                    "pos": {
+                        "x": 55.0,
+                        "y": 55.0
+                    },
+                    "uuid": "4b83bc1f-9b59-4b06-bd70-a1f0a2652ff0"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (+3V3), şematik tarafından verilen ağla (/+3V3) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1 için [+3V3] C3 ayak F.Cu",
+                    "pos": {
+                        "x": 54.05,
+                        "y": 55.0
+                    },
+                    "uuid": "dfa4969a-62ef-49b6-911b-0544e2cd4cfc"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "2 için [GND] C3 ayak F.Cu",
+                    "pos": {
+                        "x": 55.95,
+                        "y": 55.0
+                    },
+                    "uuid": "819e9de0-28ed-4a3a-8c17-5245e84ba8c1"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "C_0805_2012Metric, sembol tarafından verilen ayak iziyle (Capacitor_SMD:C_0805_2012Metric) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi C4",
+                    "pos": {
+                        "x": 188.0,
+                        "y": 140.0
+                    },
+                    "uuid": "d996c48e-5a93-4222-a2ed-f36028bb92f8"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (+5V_EXT), şematik tarafından verilen ağla (/+5V_EXT) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1 için [+5V_EXT] C4 ayak F.Cu",
+                    "pos": {
+                        "x": 187.05,
+                        "y": 140.0
+                    },
+                    "uuid": "bf163463-c4f6-440b-b07d-4215d920af82"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "2 için [GND] C4 ayak F.Cu",
+                    "pos": {
+                        "x": 188.95,
+                        "y": 140.0
+                    },
+                    "uuid": "423481cc-4eaa-4dee-98f0-fa423cf3c85e"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "C_0805_2012Metric, sembol tarafından verilen ayak iziyle (Capacitor_SMD:C_0805_2012Metric) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi C5",
+                    "pos": {
+                        "x": 205.0,
+                        "y": 140.0
+                    },
+                    "uuid": "59888ca6-0f51-4254-8727-07b7ba792e0f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (+5V_EXT), şematik tarafından verilen ağla (/+5V_EXT) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1 için [+5V_EXT] C5 ayak F.Cu",
+                    "pos": {
+                        "x": 204.05,
+                        "y": 140.0
+                    },
+                    "uuid": "eaba6a81-0dfe-4b00-9e20-e0d67f0480ad"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "2 için [GND] C5 ayak F.Cu",
+                    "pos": {
+                        "x": 205.95,
+                        "y": 140.0
+                    },
+                    "uuid": "abdb097c-51bc-43e8-b8d1-825bb5fc54e7"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "LED_D5.0mm, sembol tarafından verilen ayak iziyle (LED_THT:LED_D5.0mm) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi D1",
+                    "pos": {
+                        "x": 145.0,
+                        "y": 35.0
+                    },
+                    "uuid": "489ac67d-db08-47ed-9f1c-26fc6d404cec"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1'in Delik İçi Kaplamalı Geçit pedi [GND] D1",
+                    "pos": {
+                        "x": 145.0,
+                        "y": 35.0
+                    },
+                    "uuid": "9324c515-8865-4f5a-b7a1-60a69874c940"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (LED_A), şematik tarafından verilen ağla (/LED_A) eşleşmiyor",
+            "items": [
+                {
+                    "description": "2'in Delik İçi Kaplamalı Geçit pedi [LED_A] D1",
+                    "pos": {
+                        "x": 147.54,
+                        "y": 35.0
+                    },
+                    "uuid": "6f7b1495-a0df-4db6-8f14-7559d81cc8bf"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "PinHeader_1x02_P2.54mm_Vertical, sembol tarafından verilen ayak iziyle (Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi J1",
+                    "pos": {
+                        "x": 12.0,
+                        "y": 25.0
+                    },
+                    "uuid": "30648a28-1435-4dfa-8602-5f2b7cd6d38b"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (+5V_USB), şematik tarafından verilen ağla (/+5V_USB) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1'in Delik İçi Kaplamalı Geçit pedi [+5V_USB] J1",
+                    "pos": {
+                        "x": 12.0,
+                        "y": 25.0
+                    },
+                    "uuid": "ee8ccbb9-93fb-46dd-aa52-9835eddd74b9"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "2'in Delik İçi Kaplamalı Geçit pedi [GND] J1",
+                    "pos": {
+                        "x": 12.0,
+                        "y": 27.54
+                    },
+                    "uuid": "f33a7b05-b251-46f2-aa57-1ade2301adc4"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "PinHeader_1x03_P2.54mm_Vertical, sembol tarafından verilen ayak iziyle (Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi J2",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 30.0
+                    },
+                    "uuid": "8be52993-fb78-439e-b2cd-7a70e5e3af00"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (RELAY_IN), şematik tarafından verilen ağla (/RELAY_IN) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1'in Delik İçi Kaplamalı Geçit pedi [RELAY_IN] J2",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 30.0
+                    },
+                    "uuid": "99f42f40-7a8b-4f98-9044-93f4c163b3e7"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (+5V_EXT), şematik tarafından verilen ağla (/+5V_EXT) eşleşmiyor",
+            "items": [
+                {
+                    "description": "2'in Delik İçi Kaplamalı Geçit pedi [+5V_EXT] J2",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 32.54
+                    },
+                    "uuid": "69737b9e-0011-4220-8524-6b6b39567fef"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "3'in Delik İçi Kaplamalı Geçit pedi [GND] J2",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 35.08
+                    },
+                    "uuid": "7b7d1138-2f1d-40c9-9246-806d7a299477"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "PinHeader_1x03_P2.54mm_Vertical, sembol tarafından verilen ayak iziyle (Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi J3",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 60.0
+                    },
+                    "uuid": "b84991b3-0379-451a-b4d9-d9fbdaca4a22"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (SERVO_SIG), şematik tarafından verilen ağla (/SERVO_SIG) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1'in Delik İçi Kaplamalı Geçit pedi [SERVO_SIG] J3",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 60.0
+                    },
+                    "uuid": "d86dbb4b-f472-4215-b380-0c0c497f0394"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (+5V_EXT), şematik tarafından verilen ağla (/+5V_EXT) eşleşmiyor",
+            "items": [
+                {
+                    "description": "2'in Delik İçi Kaplamalı Geçit pedi [+5V_EXT] J3",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 62.54
+                    },
+                    "uuid": "3a69c0bf-310d-4e2f-9666-097a9011a804"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "3'in Delik İçi Kaplamalı Geçit pedi [GND] J3",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 65.08
+                    },
+                    "uuid": "2093d14b-5f3f-4546-ac8e-f4c78704ba3a"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "PinHeader_1x04_P2.54mm_Vertical, sembol tarafından verilen ayak iziyle (Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi J4",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 95.0
+                    },
+                    "uuid": "e6cf9196-504a-4a72-9a37-fa608fb1ef7b"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (+5V_EXT), şematik tarafından verilen ağla (/+5V_EXT) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1'in Delik İçi Kaplamalı Geçit pedi [+5V_EXT] J4",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 95.0
+                    },
+                    "uuid": "85120ac9-a485-44c1-900e-439ab30e4f2e"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "2'in Delik İçi Kaplamalı Geçit pedi [GND] J4",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 97.54
+                    },
+                    "uuid": "764909ed-6aeb-4bec-8e15-6a222e2564de"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (SDA), şematik tarafından verilen ağla (/SDA) eşleşmiyor",
+            "items": [
+                {
+                    "description": "3'in Delik İçi Kaplamalı Geçit pedi [SDA] J4",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 100.08
+                    },
+                    "uuid": "4323e0a4-c837-4255-8d0e-c69b8a7d9e59"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (SCL), şematik tarafından verilen ağla (/SCL) eşleşmiyor",
+            "items": [
+                {
+                    "description": "4'in Delik İçi Kaplamalı Geçit pedi [SCL] J4",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 102.62
+                    },
+                    "uuid": "c5eda85b-fcce-41da-ab3a-e01fed9a951c"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal, sembol tarafından verilen ayak iziyle (TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi J5",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 128.0
+                    },
+                    "uuid": "8eecac41-74a4-42d4-ae68-0f0b06f2b83c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (LOAD_COM), şematik tarafından verilen ağla (/LOAD_COM) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1'in Delik İçi Kaplamalı Geçit pedi [LOAD_COM] J5",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 128.0
+                    },
+                    "uuid": "262fd015-646c-4877-8b06-f1b316ed2d6b"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (LOAD_NO), şematik tarafından verilen ağla (/LOAD_NO) eşleşmiyor",
+            "items": [
+                {
+                    "description": "2'in Delik İçi Kaplamalı Geçit pedi [LOAD_NO] J5",
+                    "pos": {
+                        "x": 195.08,
+                        "y": 128.0
+                    },
+                    "uuid": "689cf238-10d1-4aeb-a18d-209f8122831e"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Eksik ayak izi K1 (ROLE MODULU (HARICI))",
+            "items": [],
+            "severity": "warning",
+            "type": "missing_footprint"
+        },
+        {
+            "description": "Eksik ayak izi PF1 (+5V_USB)",
+            "items": [],
+            "severity": "warning",
+            "type": "missing_footprint"
+        },
+        {
+            "description": "Eksik ayak izi PF2 (GND)",
+            "items": [],
+            "severity": "warning",
+            "type": "missing_footprint"
+        },
+        {
+            "description": "R_0805_2012Metric, sembol tarafından verilen ayak iziyle (Resistor_SMD:R_0805_2012Metric) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi R_EN",
+                    "pos": {
+                        "x": 35.0,
+                        "y": 18.0
+                    },
+                    "uuid": "a85fe3ec-69ef-45a4-bf78-63d5102d7464"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (+3V3), şematik tarafından verilen ağla (/+3V3) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1 için [+3V3] R_EN ayak F.Cu",
+                    "pos": {
+                        "x": 34.0875,
+                        "y": 18.0
+                    },
+                    "uuid": "4b0715ba-5b93-40ea-9d4b-2a33e7af1a66"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (EN), şematik tarafından verilen ağla (/EN) eşleşmiyor",
+            "items": [
+                {
+                    "description": "2 için [EN] R_EN ayak F.Cu",
+                    "pos": {
+                        "x": 35.9125,
+                        "y": 18.0
+                    },
+                    "uuid": "1d902c96-5db0-4e27-a1c8-4020432c1307"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "R_0805_2012Metric, sembol tarafından verilen ayak iziyle (Resistor_SMD:R_0805_2012Metric) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi R_LED",
+                    "pos": {
+                        "x": 125.0,
+                        "y": 35.0
+                    },
+                    "uuid": "c1d93bc6-dd95-4582-991b-793ebb3f3ad9"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (LED_SIG), şematik tarafından verilen ağla (/LED_SIG) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1 için [LED_SIG] R_LED ayak F.Cu",
+                    "pos": {
+                        "x": 124.0875,
+                        "y": 35.0
+                    },
+                    "uuid": "499d5fb4-1751-474a-98b4-448dbd72083e"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (LED_A), şematik tarafından verilen ağla (/LED_A) eşleşmiyor",
+            "items": [
+                {
+                    "description": "2 için [LED_A] R_LED ayak F.Cu",
+                    "pos": {
+                        "x": 125.9125,
+                        "y": 35.0
+                    },
+                    "uuid": "e20e5982-d75a-4ef1-9962-e1b230c2a3e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "R_0805_2012Metric, sembol tarafından verilen ayak iziyle (Resistor_SMD:R_0805_2012Metric) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi R_SCL",
+                    "pos": {
+                        "x": 145.0,
+                        "y": 105.0
+                    },
+                    "uuid": "c2df7a1f-e1e9-470d-89d3-2bb005ba7300"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (+3V3), şematik tarafından verilen ağla (/+3V3) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1 için [+3V3] R_SCL ayak F.Cu",
+                    "pos": {
+                        "x": 144.0875,
+                        "y": 105.0
+                    },
+                    "uuid": "acccc544-2692-4564-8328-9018a0c10cf2"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (SCL), şematik tarafından verilen ağla (/SCL) eşleşmiyor",
+            "items": [
+                {
+                    "description": "2 için [SCL] R_SCL ayak F.Cu",
+                    "pos": {
+                        "x": 145.9125,
+                        "y": 105.0
+                    },
+                    "uuid": "c53fb646-e0bc-4c48-a53f-834754d1fa89"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "R_0805_2012Metric, sembol tarafından verilen ayak iziyle (Resistor_SMD:R_0805_2012Metric) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi R_SDA",
+                    "pos": {
+                        "x": 125.0,
+                        "y": 105.0
+                    },
+                    "uuid": "b23bd089-7e12-4e17-bcac-8a95b6f8db81"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (+3V3), şematik tarafından verilen ağla (/+3V3) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1 için [+3V3] R_SDA ayak F.Cu",
+                    "pos": {
+                        "x": 124.0875,
+                        "y": 105.0
+                    },
+                    "uuid": "6ae75a1f-1f7c-442d-a9c2-681c1ff8aec9"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (SDA), şematik tarafından verilen ağla (/SDA) eşleşmiyor",
+            "items": [
+                {
+                    "description": "2 için [SDA] R_SDA ayak F.Cu",
+                    "pos": {
+                        "x": 125.9125,
+                        "y": 105.0
+                    },
+                    "uuid": "c4917915-acf0-4bb0-9476-064a8e28b881"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "SW_PUSH_6mm, sembol tarafından verilen ayak iziyle (Button_Switch_THT:SW_PUSH_6mm) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi SW1",
+                    "pos": {
+                        "x": 125.0,
+                        "y": 70.0
+                    },
+                    "uuid": "4de6b8f2-73de-4aa9-b53b-f878db10b287"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (BUTTON), şematik tarafından verilen ağla (/BUTTON) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1'in Delik İçi Kaplamalı Geçit pedi [BUTTON] SW1",
+                    "pos": {
+                        "x": 125.0,
+                        "y": 70.0
+                    },
+                    "uuid": "edaf62cd-cdf4-42e5-b3a1-0bf62ec239b8"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (BUTTON), şematik tarafından verilen ağla (/BUTTON) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1'in Delik İçi Kaplamalı Geçit pedi [BUTTON] SW1",
+                    "pos": {
+                        "x": 131.5,
+                        "y": 70.0
+                    },
+                    "uuid": "924776e4-3a9f-482a-9c46-da3f3e6c740a"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "2'in Delik İçi Kaplamalı Geçit pedi [GND] SW1",
+                    "pos": {
+                        "x": 125.0,
+                        "y": 74.5
+                    },
+                    "uuid": "0ae91a3f-b7ae-454d-8e48-911494cacca0"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "2'in Delik İçi Kaplamalı Geçit pedi [GND] SW1",
+                    "pos": {
+                        "x": 131.5,
+                        "y": 74.5
+                    },
+                    "uuid": "87151a51-a3df-4911-967b-bc21f3dc5fe7"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "SOT-223-3_TabPin2, sembol tarafından verilen ayak iziyle (Package_TO_SOT_SMD:SOT-223-3_TabPin2) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi U1",
+                    "pos": {
+                        "x": 35.0,
+                        "y": 35.0
+                    },
+                    "uuid": "823f4640-4b41-423b-9df5-6c65b5702d00"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1 için [GND] U1 ayak F.Cu",
+                    "pos": {
+                        "x": 31.85,
+                        "y": 32.7
+                    },
+                    "uuid": "ac398892-702e-4bc4-be6d-96aa39bfa254"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (+3V3), şematik tarafından verilen ağla (/+3V3) eşleşmiyor",
+            "items": [
+                {
+                    "description": "2 için [+3V3] U1 ayak F.Cu",
+                    "pos": {
+                        "x": 31.85,
+                        "y": 35.0
+                    },
+                    "uuid": "01f5ab96-09ab-49f1-b025-b6dd8a21e422"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (+3V3), şematik tarafından verilen ağla (/+3V3) eşleşmiyor",
+            "items": [
+                {
+                    "description": "2 için [+3V3] U1 ayak F.Cu",
+                    "pos": {
+                        "x": 38.15,
+                        "y": 35.0
+                    },
+                    "uuid": "6b066bf0-e666-47bd-8b82-76485e0e22e3"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (+5V_USB), şematik tarafından verilen ağla (/+5V_USB) eşleşmiyor",
+            "items": [
+                {
+                    "description": "3 için [+5V_USB] U1 ayak F.Cu",
+                    "pos": {
+                        "x": 31.85,
+                        "y": 37.3
+                    },
+                    "uuid": "2d5ff975-36f6-4f86-b308-8b564a9ec4be"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "ESP32-WROOM-32, sembol tarafından verilen ayak iziyle (RF_Module:ESP32-WROOM-32) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi U2",
+                    "pos": {
+                        "x": 85.0,
+                        "y": 75.0
+                    },
+                    "uuid": "cb34fe5a-d39f-4cda-9f89-a50c8bc608e5"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1 için [GND] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 76.25,
+                        "y": 66.75
+                    },
+                    "uuid": "7fd8f585-4482-4cdf-8ab1-8cb4fc01122a"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (+3V3), şematik tarafından verilen ağla (/+3V3) eşleşmiyor",
+            "items": [
+                {
+                    "description": "2 için [+3V3] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 76.25,
+                        "y": 68.02
+                    },
+                    "uuid": "6ae2c3e6-18a7-4c96-a24e-dc23abec0078"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (EN), şematik tarafından verilen ağla (/EN) eşleşmiyor",
+            "items": [
+                {
+                    "description": "3 için [EN] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 76.25,
+                        "y": 69.29
+                    },
+                    "uuid": "d7523f77-5b8a-4990-b2e2-cc2a71e0c27e"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U2-SENSOR_VP-Pad4)) yoksun",
+            "items": [
+                {
+                    "description": "4 için [<no net>] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 76.25,
+                        "y": 70.56
+                    },
+                    "uuid": "0886f35b-f198-4a80-892f-16dd9d88117b"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U2-SENSOR_VN-Pad5)) yoksun",
+            "items": [
+                {
+                    "description": "5 için [<no net>] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 76.25,
+                        "y": 71.83
+                    },
+                    "uuid": "42b32c54-e205-4209-a0d2-a1e43d46f231"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U2-IO34-Pad6)) yoksun",
+            "items": [
+                {
+                    "description": "6 için [<no net>] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 76.25,
+                        "y": 73.1
+                    },
+                    "uuid": "5445b235-9c4b-4303-9600-d3d4ba529e55"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U2-IO35-Pad7)) yoksun",
+            "items": [
+                {
+                    "description": "7 için [<no net>] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 76.25,
+                        "y": 74.37
+                    },
+                    "uuid": "26dc1a4a-468d-4fbe-be70-cfd335d24497"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U2-IO32-Pad8)) yoksun",
+            "items": [
+                {
+                    "description": "8 için [<no net>] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 76.25,
+                        "y": 75.64
+                    },
+                    "uuid": "fa1d17f8-6692-4b1e-9cc3-88d02fc627b9"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U2-IO33-Pad9)) yoksun",
+            "items": [
+                {
+                    "description": "9 için [<no net>] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 76.25,
+                        "y": 76.91
+                    },
+                    "uuid": "cf1311cd-cc0f-4ea6-8533-951774e1ba57"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U2-IO25-Pad10)) yoksun",
+            "items": [
+                {
+                    "description": "10 için [<no net>] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 76.25,
+                        "y": 78.18
+                    },
+                    "uuid": "489a4e47-401b-429e-8287-cdc29955b67d"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U2-IO26-Pad11)) yoksun",
+            "items": [
+                {
+                    "description": "11 için [<no net>] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 76.25,
+                        "y": 79.45
+                    },
+                    "uuid": "42a034be-ab36-4326-a5fd-7923b87cedb8"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U2-IO27-Pad12)) yoksun",
+            "items": [
+                {
+                    "description": "12 için [<no net>] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 76.25,
+                        "y": 80.72
+                    },
+                    "uuid": "026ad6d9-9427-4ceb-bc1f-28daa5844fdf"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U2-IO14-Pad13)) yoksun",
+            "items": [
+                {
+                    "description": "13 için [<no net>] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 76.25,
+                        "y": 81.99
+                    },
+                    "uuid": "c4a90ca4-a8be-4eac-88d6-bcf22845c5ec"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U2-IO12-Pad14)) yoksun",
+            "items": [
+                {
+                    "description": "14 için [<no net>] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 76.25,
+                        "y": 83.26
+                    },
+                    "uuid": "807eb8f7-a610-44b0-b36f-a3eea41c149a"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "15 için [GND] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 79.29,
+                        "y": 84.51
+                    },
+                    "uuid": "98ca891d-45b2-4bcb-9e7f-487e362e3b99"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U2-IO13-Pad16)) yoksun",
+            "items": [
+                {
+                    "description": "16 için [<no net>] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 80.56,
+                        "y": 84.51
+                    },
+                    "uuid": "c2ed2fb9-1b4a-4e68-be78-f013e0d6ed0c"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U2-SHD{slash}SD2-Pad17)) yoksun",
+            "items": [
+                {
+                    "description": "17 için [<no net>] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 81.83,
+                        "y": 84.51
+                    },
+                    "uuid": "4cd7ef90-4429-4f77-9697-667431a1d61b"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U2-SWP{slash}SD3-Pad18)) yoksun",
+            "items": [
+                {
+                    "description": "18 için [<no net>] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 83.1,
+                        "y": 84.51
+                    },
+                    "uuid": "f6e7a0df-cd3a-4b0e-bfd7-dc6b2cead8fe"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U2-SCS{slash}CMD-Pad19)) yoksun",
+            "items": [
+                {
+                    "description": "19 için [<no net>] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 84.37,
+                        "y": 84.51
+                    },
+                    "uuid": "3d8d96ca-429f-407b-83fe-97ac48cf3c75"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U2-SCK{slash}CLK-Pad20)) yoksun",
+            "items": [
+                {
+                    "description": "20 için [<no net>] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 85.64,
+                        "y": 84.51
+                    },
+                    "uuid": "ec39dd68-f339-493d-a053-d7c95e386608"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U2-SDO{slash}SD0-Pad21)) yoksun",
+            "items": [
+                {
+                    "description": "21 için [<no net>] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 86.91,
+                        "y": 84.51
+                    },
+                    "uuid": "efbcd49e-cacc-42de-9938-60dd92d9dde2"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U2-SDI{slash}SD1-Pad22)) yoksun",
+            "items": [
+                {
+                    "description": "22 için [<no net>] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 88.18,
+                        "y": 84.51
+                    },
+                    "uuid": "a356ea0a-90af-4653-8711-2f46700995e7"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U2-IO15-Pad23)) yoksun",
+            "items": [
+                {
+                    "description": "23 için [<no net>] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 89.45,
+                        "y": 84.51
+                    },
+                    "uuid": "c1d51b2f-a870-4cc2-8f03-d3611d4a95dd"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (LED_SIG), şematik tarafından verilen ağla (/LED_SIG) eşleşmiyor",
+            "items": [
+                {
+                    "description": "24 için [LED_SIG] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 90.72,
+                        "y": 84.51
+                    },
+                    "uuid": "f75d0d12-0f17-49b9-8091-ca5033f4e509"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U2-IO0-Pad25)) yoksun",
+            "items": [
+                {
+                    "description": "25 için [<no net>] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 93.75,
+                        "y": 83.26
+                    },
+                    "uuid": "4fc9bf40-1616-4531-9931-1df0fb936d1f"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U2-IO4-Pad26)) yoksun",
+            "items": [
+                {
+                    "description": "26 için [<no net>] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 93.75,
+                        "y": 81.99
+                    },
+                    "uuid": "d07322c7-a0be-485f-ba9c-1c09d47cf8a5"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U2-IO16-Pad27)) yoksun",
+            "items": [
+                {
+                    "description": "27 için [<no net>] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 93.75,
+                        "y": 80.72
+                    },
+                    "uuid": "851a97d7-e311-473b-acfb-a7cead6b7fc7"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U2-IO17-Pad28)) yoksun",
+            "items": [
+                {
+                    "description": "28 için [<no net>] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 93.75,
+                        "y": 79.45
+                    },
+                    "uuid": "2d30792a-de0e-4ab9-8b61-4041ab9d0d4a"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U2-IO5-Pad29)) yoksun",
+            "items": [
+                {
+                    "description": "29 için [<no net>] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 93.75,
+                        "y": 78.18
+                    },
+                    "uuid": "5961fc04-8a07-423f-a10c-ee5e59912259"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (SERVO_SIG), şematik tarafından verilen ağla (/SERVO_SIG) eşleşmiyor",
+            "items": [
+                {
+                    "description": "30 için [SERVO_SIG] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 93.75,
+                        "y": 76.91
+                    },
+                    "uuid": "c5a83527-7a34-49ee-9490-d6a315072afe"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (BUTTON), şematik tarafından verilen ağla (/BUTTON) eşleşmiyor",
+            "items": [
+                {
+                    "description": "31 için [BUTTON] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 93.75,
+                        "y": 75.64
+                    },
+                    "uuid": "75866a47-9238-4951-9e48-81636605a30d"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U2-NC-Pad32)) yoksun",
+            "items": [
+                {
+                    "description": "32 için [<no net>] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 93.75,
+                        "y": 74.37
+                    },
+                    "uuid": "a5fcbcdd-a8a7-4619-8e69-049d13e47fc0"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (SDA), şematik tarafından verilen ağla (/SDA) eşleşmiyor",
+            "items": [
+                {
+                    "description": "33 için [SDA] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 93.75,
+                        "y": 73.1
+                    },
+                    "uuid": "09f5c3fb-e6be-4acb-a183-5d3a12fa351f"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U2-RXD0{slash}IO3-Pad34)) yoksun",
+            "items": [
+                {
+                    "description": "34 için [<no net>] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 93.75,
+                        "y": 71.83
+                    },
+                    "uuid": "56cda2c8-8440-4d81-a6fe-f84add1e29a9"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U2-TXD0{slash}IO1-Pad35)) yoksun",
+            "items": [
+                {
+                    "description": "35 için [<no net>] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 93.75,
+                        "y": 70.56
+                    },
+                    "uuid": "0a455cf1-17d7-4e83-a071-4092c68223b1"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (SCL), şematik tarafından verilen ağla (/SCL) eşleşmiyor",
+            "items": [
+                {
+                    "description": "36 için [SCL] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 93.75,
+                        "y": 69.29
+                    },
+                    "uuid": "fb83c5c2-6d05-4594-86ad-e43d160ec06b"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (RELAY_IN), şematik tarafından verilen ağla (/RELAY_IN) eşleşmiyor",
+            "items": [
+                {
+                    "description": "37 için [RELAY_IN] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 93.75,
+                        "y": 68.02
+                    },
+                    "uuid": "37a12091-8514-4622-8e21-44bcb6af3547"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "38 için [GND] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 93.75,
+                        "y": 66.75
+                    },
+                    "uuid": "110494f7-4386-4e28-9001-d00ab810ed46"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "39 için [GND] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 82.795,
+                        "y": 72.565
+                    },
+                    "uuid": "b65624cd-0e34-46bd-86a3-ce23d6ff6eac"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "39'in Delik İçi Kaplamalı Geçit pedi [GND] U2",
+                    "pos": {
+                        "x": 82.795,
+                        "y": 73.3275
+                    },
+                    "uuid": "cc074f75-1cdd-401e-8a55-3d42a8bf983b"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "39 için [GND] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 82.795,
+                        "y": 74.09
+                    },
+                    "uuid": "33ab7691-e480-41ae-a1e5-87d52eab12e5"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "39'in Delik İçi Kaplamalı Geçit pedi [GND] U2",
+                    "pos": {
+                        "x": 82.795,
+                        "y": 74.8525
+                    },
+                    "uuid": "b6b5a109-9573-4030-940f-009b1c17b93f"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "39 için [GND] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 82.795,
+                        "y": 75.615
+                    },
+                    "uuid": "d5062c7c-0f35-4565-9563-a573d7814b31"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "39'in Delik İçi Kaplamalı Geçit pedi [GND] U2",
+                    "pos": {
+                        "x": 83.5575,
+                        "y": 72.565
+                    },
+                    "uuid": "51e292e7-32b2-4626-a52c-9885721a7ee7"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "39'in Delik İçi Kaplamalı Geçit pedi [GND] U2",
+                    "pos": {
+                        "x": 83.5575,
+                        "y": 74.09
+                    },
+                    "uuid": "1db96c58-d953-4f1e-82dd-07f395995709"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "39'in Delik İçi Kaplamalı Geçit pedi [GND] U2",
+                    "pos": {
+                        "x": 83.5575,
+                        "y": 75.615
+                    },
+                    "uuid": "537af29c-ffcd-4281-b6c3-afc0e90b0b50"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "39 için [GND] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 84.32,
+                        "y": 72.565
+                    },
+                    "uuid": "0e167e2d-a61d-4dc5-bfa9-edcd3d01f844"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "39'in Delik İçi Kaplamalı Geçit pedi [GND] U2",
+                    "pos": {
+                        "x": 84.32,
+                        "y": 73.3275
+                    },
+                    "uuid": "50654403-9037-4ce1-85a9-45cb3cb9cd9a"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "39 için [GND] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 84.32,
+                        "y": 74.09
+                    },
+                    "uuid": "bbbca0da-a9ca-4e80-92e4-69c451f66a68"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "39 için [GND] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 84.32,
+                        "y": 74.09
+                    },
+                    "uuid": "79b2eb84-b3b8-48ae-9d3c-3f07f6fdfaf5"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "39'in Delik İçi Kaplamalı Geçit pedi [GND] U2",
+                    "pos": {
+                        "x": 84.32,
+                        "y": 74.8525
+                    },
+                    "uuid": "9e44b52d-2858-4caf-9ced-559613be418f"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "39 için [GND] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 84.32,
+                        "y": 75.615
+                    },
+                    "uuid": "82db594f-2e84-4dbc-9d17-573e0692eea6"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "39'in Delik İçi Kaplamalı Geçit pedi [GND] U2",
+                    "pos": {
+                        "x": 85.0825,
+                        "y": 72.565
+                    },
+                    "uuid": "6ea12d52-4490-4fe3-b088-d65d6e5547fc"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "39'in Delik İçi Kaplamalı Geçit pedi [GND] U2",
+                    "pos": {
+                        "x": 85.0825,
+                        "y": 74.09
+                    },
+                    "uuid": "c41b9b32-8f5d-4ff0-b384-cbf91880c9ca"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "39'in Delik İçi Kaplamalı Geçit pedi [GND] U2",
+                    "pos": {
+                        "x": 85.0825,
+                        "y": 75.615
+                    },
+                    "uuid": "0f8eb059-1656-4378-864f-edd753764a82"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "39 için [GND] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 85.845,
+                        "y": 72.565
+                    },
+                    "uuid": "ea874deb-fa98-4795-acd2-28c58d77393c"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "39'in Delik İçi Kaplamalı Geçit pedi [GND] U2",
+                    "pos": {
+                        "x": 85.845,
+                        "y": 73.3275
+                    },
+                    "uuid": "c9ef0358-4fb5-4c0b-8d30-73a6d2a4e2c6"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "39 için [GND] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 85.845,
+                        "y": 74.09
+                    },
+                    "uuid": "ebc9df7c-0036-43c3-a6b9-1907f4e46171"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "39'in Delik İçi Kaplamalı Geçit pedi [GND] U2",
+                    "pos": {
+                        "x": 85.845,
+                        "y": 74.8525
+                    },
+                    "uuid": "0f6d5264-8834-454b-8412-b5da9cdd5953"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "39 için [GND] U2 ayak F.Cu",
+                    "pos": {
+                        "x": 85.845,
+                        "y": 75.615
+                    },
+                    "uuid": "6e6d4938-e7f4-4f07-a642-f376a92282ed"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        }
+    ],
     "source": "esp32_role_servo_lcd.kicad_pcb",
     "unconnected_items": [],
     "violations": []

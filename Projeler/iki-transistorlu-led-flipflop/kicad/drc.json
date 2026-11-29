@@ -1,0 +1,980 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-29T21:56:41",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [
+        {
+            "description": "CP_Radial_D5.0mm_P2.00mm, sembol tarafından verilen ayak iziyle (Capacitor_THT:CP_Radial_D5.0mm_P2.00mm) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi C1",
+                    "pos": {
+                        "x": 52.0,
+                        "y": 52.0
+                    },
+                    "uuid": "bd641e69-a9e3-4728-9e07-18dbd3e0f4b9"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (COL1), şematik tarafından verilen ağla (/COL1) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1'in Delik İçi Kaplamalı Geçit pedi [COL1] C1",
+                    "pos": {
+                        "x": 52.0,
+                        "y": 52.0
+                    },
+                    "uuid": "2c285c17-9267-4ebd-801d-f4b846682d4e"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (BASE2), şematik tarafından verilen ağla (/BASE2) eşleşmiyor",
+            "items": [
+                {
+                    "description": "2'in Delik İçi Kaplamalı Geçit pedi [BASE2] C1",
+                    "pos": {
+                        "x": 50.0,
+                        "y": 52.0
+                    },
+                    "uuid": "b157ba00-1474-4fe6-a0b9-2b85924ae466"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "CP_Radial_D5.0mm_P2.00mm, sembol tarafından verilen ayak iziyle (Capacitor_THT:CP_Radial_D5.0mm_P2.00mm) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi C2",
+                    "pos": {
+                        "x": 52.0,
+                        "y": 28.0
+                    },
+                    "uuid": "964f4628-acd8-44f4-adec-6892120b7f69"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (COL2), şematik tarafından verilen ağla (/COL2) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1'in Delik İçi Kaplamalı Geçit pedi [COL2] C2",
+                    "pos": {
+                        "x": 52.0,
+                        "y": 28.0
+                    },
+                    "uuid": "0da17e16-2a0d-4a9f-aa42-8a32c365a3da"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (BASE1), şematik tarafından verilen ağla (/BASE1) eşleşmiyor",
+            "items": [
+                {
+                    "description": "2'in Delik İçi Kaplamalı Geçit pedi [BASE1] C2",
+                    "pos": {
+                        "x": 50.0,
+                        "y": 28.0
+                    },
+                    "uuid": "3c6c1c10-53da-4d86-88e1-3620a62e11e1"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "C_Disc_D5.0mm_W2.5mm_P5.00mm, sembol tarafından verilen ayak iziyle (Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi C3",
+                    "pos": {
+                        "x": 18.0,
+                        "y": 55.0
+                    },
+                    "uuid": "7caea713-2cd2-4fba-8d3d-07aea6c029a8"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (+9V), şematik tarafından verilen ağla (/+9V) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1'in Delik İçi Kaplamalı Geçit pedi [+9V] C3",
+                    "pos": {
+                        "x": 18.0,
+                        "y": 55.0
+                    },
+                    "uuid": "ca513f42-ca05-450a-99f8-865450c2915b"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "2'in Delik İçi Kaplamalı Geçit pedi [GND] C3",
+                    "pos": {
+                        "x": 23.0,
+                        "y": 55.0
+                    },
+                    "uuid": "0610da6a-144c-4888-b9a8-cd74f9206466"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "D_DO-35_SOD27_P7.62mm_Horizontal, sembol tarafından verilen ayak iziyle (Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi D1",
+                    "pos": {
+                        "x": 25.0,
+                        "y": 48.0
+                    },
+                    "uuid": "478dd0f4-d9e1-45f9-bf9d-9423cc38045e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (BASE1), şematik tarafından verilen ağla (/BASE1) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1'in Delik İçi Kaplamalı Geçit pedi [BASE1] D1",
+                    "pos": {
+                        "x": 25.0,
+                        "y": 48.0
+                    },
+                    "uuid": "29418951-6007-4c5b-841d-de6762f5dba0"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "2'in Delik İçi Kaplamalı Geçit pedi [GND] D1",
+                    "pos": {
+                        "x": 32.62,
+                        "y": 48.0
+                    },
+                    "uuid": "45d74816-5514-4baa-86a9-9ccf8748b30c"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "D_DO-35_SOD27_P7.62mm_Horizontal, sembol tarafından verilen ayak iziyle (Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi D2",
+                    "pos": {
+                        "x": 75.0,
+                        "y": 48.0
+                    },
+                    "uuid": "e84d2f0a-436b-4e85-b187-726345b0e339"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (BASE2), şematik tarafından verilen ağla (/BASE2) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1'in Delik İçi Kaplamalı Geçit pedi [BASE2] D2",
+                    "pos": {
+                        "x": 75.0,
+                        "y": 48.0
+                    },
+                    "uuid": "fba1101f-233b-4216-995c-6d942c2627a5"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "2'in Delik İçi Kaplamalı Geçit pedi [GND] D2",
+                    "pos": {
+                        "x": 82.62,
+                        "y": 48.0
+                    },
+                    "uuid": "2ea4ed8d-eaef-45c3-9e61-b5719f30df2f"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal, sembol tarafından verilen ayak iziyle (TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi J1",
+                    "pos": {
+                        "x": 8.0,
+                        "y": 35.0
+                    },
+                    "uuid": "24930cad-eac0-4f1d-8984-e62a0c2537ab"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (+9V), şematik tarafından verilen ağla (/+9V) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1'in Delik İçi Kaplamalı Geçit pedi [+9V] J1",
+                    "pos": {
+                        "x": 8.0,
+                        "y": 35.0
+                    },
+                    "uuid": "44367a13-ccc7-47cf-a12c-8e63f1ebe86b"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "2'in Delik İçi Kaplamalı Geçit pedi [GND] J1",
+                    "pos": {
+                        "x": 13.08,
+                        "y": 35.0
+                    },
+                    "uuid": "59d6c51f-a855-46f1-972e-fcc4133fab6f"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "LED_D5.0mm, sembol tarafından verilen ayak iziyle (LED_THT:LED_D5.0mm) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi LED1",
+                    "pos": {
+                        "x": 35.0,
+                        "y": 18.0
+                    },
+                    "uuid": "61dc4660-0a84-4254-8f33-d3352a3c465b"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (COL1), şematik tarafından verilen ağla (/COL1) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1'in Delik İçi Kaplamalı Geçit pedi [COL1] LED1",
+                    "pos": {
+                        "x": 35.0,
+                        "y": 18.0
+                    },
+                    "uuid": "f0350f23-a300-47cc-a970-20be76c0fbd0"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (LED1_A), şematik tarafından verilen ağla (/LED1_A) eşleşmiyor",
+            "items": [
+                {
+                    "description": "2'in Delik İçi Kaplamalı Geçit pedi [LED1_A] LED1",
+                    "pos": {
+                        "x": 37.54,
+                        "y": 18.0
+                    },
+                    "uuid": "3abe0a20-2cc8-4dae-b8c0-75b7855be9eb"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "LED_D5.0mm, sembol tarafından verilen ayak iziyle (LED_THT:LED_D5.0mm) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi LED2",
+                    "pos": {
+                        "x": 65.0,
+                        "y": 18.0
+                    },
+                    "uuid": "31889ade-0ef1-499e-a856-6f6b45226c26"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (COL2), şematik tarafından verilen ağla (/COL2) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1'in Delik İçi Kaplamalı Geçit pedi [COL2] LED2",
+                    "pos": {
+                        "x": 65.0,
+                        "y": 18.0
+                    },
+                    "uuid": "bb60dd19-e652-42e1-b506-ecf83fa49e42"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (LED2_A), şematik tarafından verilen ağla (/LED2_A) eşleşmiyor",
+            "items": [
+                {
+                    "description": "2'in Delik İçi Kaplamalı Geçit pedi [LED2_A] LED2",
+                    "pos": {
+                        "x": 67.54,
+                        "y": 18.0
+                    },
+                    "uuid": "5b80956c-5bd5-4156-aea1-963fead453e9"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Eksik ayak izi PF1 (+9V)",
+            "items": [],
+            "severity": "warning",
+            "type": "missing_footprint"
+        },
+        {
+            "description": "Eksik ayak izi PF2 (GND)",
+            "items": [],
+            "severity": "warning",
+            "type": "missing_footprint"
+        },
+        {
+            "description": "TO-92_Inline, sembol tarafından verilen ayak iziyle (Package_TO_SOT_THT:TO-92_Inline) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi Q1",
+                    "pos": {
+                        "x": 35.0,
+                        "y": 38.0
+                    },
+                    "uuid": "f0c29abb-4f78-454a-a742-196ab617bbb0"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (COL1), şematik tarafından verilen ağla (/COL1) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1'in Delik İçi Kaplamalı Geçit pedi [COL1] Q1",
+                    "pos": {
+                        "x": 35.0,
+                        "y": 38.0
+                    },
+                    "uuid": "bb86441c-362e-4131-9da1-f930b7024c7e"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (BASE1), şematik tarafından verilen ağla (/BASE1) eşleşmiyor",
+            "items": [
+                {
+                    "description": "2'in Delik İçi Kaplamalı Geçit pedi [BASE1] Q1",
+                    "pos": {
+                        "x": 36.27,
+                        "y": 38.0
+                    },
+                    "uuid": "cb6d06be-de3f-43e8-9b44-c0c8db9aa0ef"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "3'in Delik İçi Kaplamalı Geçit pedi [GND] Q1",
+                    "pos": {
+                        "x": 37.54,
+                        "y": 38.0
+                    },
+                    "uuid": "c894fae7-fd0e-4662-bb1a-e9797c2ebf0b"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "TO-92_Inline, sembol tarafından verilen ayak iziyle (Package_TO_SOT_THT:TO-92_Inline) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi Q2",
+                    "pos": {
+                        "x": 65.0,
+                        "y": 38.0
+                    },
+                    "uuid": "4e2356a1-1ba0-471f-873a-b70a5788651f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (COL2), şematik tarafından verilen ağla (/COL2) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1'in Delik İçi Kaplamalı Geçit pedi [COL2] Q2",
+                    "pos": {
+                        "x": 65.0,
+                        "y": 38.0
+                    },
+                    "uuid": "4b7b53a9-b08c-4066-a1a1-5ba91be53c63"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (BASE2), şematik tarafından verilen ağla (/BASE2) eşleşmiyor",
+            "items": [
+                {
+                    "description": "2'in Delik İçi Kaplamalı Geçit pedi [BASE2] Q2",
+                    "pos": {
+                        "x": 66.27,
+                        "y": 38.0
+                    },
+                    "uuid": "502507c9-9467-4240-b8c1-79e6cddaeb90"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "3'in Delik İçi Kaplamalı Geçit pedi [GND] Q2",
+                    "pos": {
+                        "x": 67.54,
+                        "y": 38.0
+                    },
+                    "uuid": "d0fb1aab-d171-4ca0-a3ff-75dfe142c286"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal, sembol tarafından verilen ayak iziyle (Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi R1",
+                    "pos": {
+                        "x": 37.54,
+                        "y": 4.0
+                    },
+                    "uuid": "51ce1a12-6a2f-449f-8e0e-d02c09da986d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (+9V), şematik tarafından verilen ağla (/+9V) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1'in Delik İçi Kaplamalı Geçit pedi [+9V] R1",
+                    "pos": {
+                        "x": 37.54,
+                        "y": 4.0
+                    },
+                    "uuid": "ff4593c1-46bc-425c-9843-e43040dfc73d"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (LED1_A), şematik tarafından verilen ağla (/LED1_A) eşleşmiyor",
+            "items": [
+                {
+                    "description": "2'in Delik İçi Kaplamalı Geçit pedi [LED1_A] R1",
+                    "pos": {
+                        "x": 37.54,
+                        "y": 11.62
+                    },
+                    "uuid": "8edcfd6e-7112-4048-ac6a-f393c48410c1"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal, sembol tarafından verilen ayak iziyle (Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi R2",
+                    "pos": {
+                        "x": 66.269999,
+                        "y": 25.0
+                    },
+                    "uuid": "7a0f1353-c338-4f23-a226-909363987730"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (+9V), şematik tarafından verilen ağla (/+9V) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1'in Delik İçi Kaplamalı Geçit pedi [+9V] R2",
+                    "pos": {
+                        "x": 66.269999,
+                        "y": 25.0
+                    },
+                    "uuid": "710895da-c07c-47e6-81ee-3f8d9ff05f99"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (BASE2), şematik tarafından verilen ağla (/BASE2) eşleşmiyor",
+            "items": [
+                {
+                    "description": "2'in Delik İçi Kaplamalı Geçit pedi [BASE2] R2",
+                    "pos": {
+                        "x": 66.269999,
+                        "y": 32.62
+                    },
+                    "uuid": "ba3d9b07-74d5-4c1d-a236-07e9f23ac75a"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal, sembol tarafından verilen ayak iziyle (Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi R3",
+                    "pos": {
+                        "x": 36.27,
+                        "y": 25.0
+                    },
+                    "uuid": "68963936-c97e-4903-bd26-caf9021aa9e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (+9V), şematik tarafından verilen ağla (/+9V) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1'in Delik İçi Kaplamalı Geçit pedi [+9V] R3",
+                    "pos": {
+                        "x": 36.27,
+                        "y": 25.0
+                    },
+                    "uuid": "426c2290-c624-49c9-9f18-6e31b7b9d9f3"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (BASE1), şematik tarafından verilen ağla (/BASE1) eşleşmiyor",
+            "items": [
+                {
+                    "description": "2'in Delik İçi Kaplamalı Geçit pedi [BASE1] R3",
+                    "pos": {
+                        "x": 36.27,
+                        "y": 32.62
+                    },
+                    "uuid": "bd76de1b-91f4-47a2-8f9b-c1b3ca7541aa"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal, sembol tarafından verilen ayak iziyle (Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi R4",
+                    "pos": {
+                        "x": 67.54,
+                        "y": 4.0
+                    },
+                    "uuid": "adcaa171-64a1-40f0-a704-d1a6a172fec1"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (+9V), şematik tarafından verilen ağla (/+9V) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1'in Delik İçi Kaplamalı Geçit pedi [+9V] R4",
+                    "pos": {
+                        "x": 67.54,
+                        "y": 4.0
+                    },
+                    "uuid": "72741fb5-2567-4946-a588-80810bcac6df"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped ağı (LED2_A), şematik tarafından verilen ağla (/LED2_A) eşleşmiyor",
+            "items": [
+                {
+                    "description": "2'in Delik İçi Kaplamalı Geçit pedi [LED2_A] R4",
+                    "pos": {
+                        "x": 67.54,
+                        "y": 11.62
+                    },
+                    "uuid": "2cf09b51-8ab3-4040-90c8-79dc8900fb00"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "TestPoint_THTPad_D1.5mm_Drill0.7mm, sembol tarafından verilen ayak iziyle (TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi TP1",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 45.0
+                    },
+                    "uuid": "f8cfc2ab-23b7-437f-b852-031b545d4a14"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ayak izi nitelikleri sembolle eşleşmiyor: 'Malzeme listesinden hariç tut' ayarları farklı",
+            "items": [
+                {
+                    "description": "Ayak İzi TP1",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 45.0
+                    },
+                    "uuid": "f8cfc2ab-23b7-437f-b852-031b545d4a14"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (BASE1), şematik tarafından verilen ağla (/BASE1) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1'in Delik İçi Kaplamalı Geçit pedi [BASE1] TP1",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 45.0
+                    },
+                    "uuid": "4727a4d6-9ebd-4891-b6ac-01c3c3d15eb7"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "TestPoint_THTPad_D1.5mm_Drill0.7mm, sembol tarafından verilen ayak iziyle (TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi TP2",
+                    "pos": {
+                        "x": 88.0,
+                        "y": 45.0
+                    },
+                    "uuid": "ac9aa344-8921-4b51-b08f-0e65b56968af"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ayak izi nitelikleri sembolle eşleşmiyor: 'Malzeme listesinden hariç tut' ayarları farklı",
+            "items": [
+                {
+                    "description": "Ayak İzi TP2",
+                    "pos": {
+                        "x": 88.0,
+                        "y": 45.0
+                    },
+                    "uuid": "ac9aa344-8921-4b51-b08f-0e65b56968af"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (BASE2), şematik tarafından verilen ağla (/BASE2) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1'in Delik İçi Kaplamalı Geçit pedi [BASE2] TP2",
+                    "pos": {
+                        "x": 88.0,
+                        "y": 45.0
+                    },
+                    "uuid": "3637d93f-a91d-46d0-9a78-1d1c26255ae1"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "TestPoint_THTPad_D1.5mm_Drill0.7mm, sembol tarafından verilen ayak iziyle (TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi TP3",
+                    "pos": {
+                        "x": 25.0,
+                        "y": 15.0
+                    },
+                    "uuid": "9a0bdf79-18ff-40b4-968e-4066720a3cc8"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ayak izi nitelikleri sembolle eşleşmiyor: 'Malzeme listesinden hariç tut' ayarları farklı",
+            "items": [
+                {
+                    "description": "Ayak İzi TP3",
+                    "pos": {
+                        "x": 25.0,
+                        "y": 15.0
+                    },
+                    "uuid": "9a0bdf79-18ff-40b4-968e-4066720a3cc8"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (COL1), şematik tarafından verilen ağla (/COL1) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1'in Delik İçi Kaplamalı Geçit pedi [COL1] TP3",
+                    "pos": {
+                        "x": 25.0,
+                        "y": 15.0
+                    },
+                    "uuid": "c4b4e890-ee72-4023-897e-bafff58f24c7"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "TestPoint_THTPad_D1.5mm_Drill0.7mm, sembol tarafından verilen ayak iziyle (TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi TP4",
+                    "pos": {
+                        "x": 75.0,
+                        "y": 15.0
+                    },
+                    "uuid": "dd8cb4cc-fe16-4f40-86d0-1bd5f4901c8a"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ayak izi nitelikleri sembolle eşleşmiyor: 'Malzeme listesinden hariç tut' ayarları farklı",
+            "items": [
+                {
+                    "description": "Ayak İzi TP4",
+                    "pos": {
+                        "x": 75.0,
+                        "y": 15.0
+                    },
+                    "uuid": "dd8cb4cc-fe16-4f40-86d0-1bd5f4901c8a"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (COL2), şematik tarafından verilen ağla (/COL2) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1'in Delik İçi Kaplamalı Geçit pedi [COL2] TP4",
+                    "pos": {
+                        "x": 75.0,
+                        "y": 15.0
+                    },
+                    "uuid": "f0a464c2-aed2-4b5c-89f3-20a6998ffaa9"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "TestPoint_THTPad_D1.5mm_Drill0.7mm, sembol tarafından verilen ayak iziyle (TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi TP5",
+                    "pos": {
+                        "x": 90.0,
+                        "y": 35.0
+                    },
+                    "uuid": "d6e9938e-30ff-4a03-bfe4-baf3c2e370c6"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ayak izi nitelikleri sembolle eşleşmiyor: 'Malzeme listesinden hariç tut' ayarları farklı",
+            "items": [
+                {
+                    "description": "Ayak İzi TP5",
+                    "pos": {
+                        "x": 90.0,
+                        "y": 35.0
+                    },
+                    "uuid": "d6e9938e-30ff-4a03-bfe4-baf3c2e370c6"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (GND), şematik tarafından verilen ağla (/GND) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1'in Delik İçi Kaplamalı Geçit pedi [GND] TP5",
+                    "pos": {
+                        "x": 90.0,
+                        "y": 35.0
+                    },
+                    "uuid": "2a495f32-d018-440a-a6be-097c1802db05"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "TestPoint_THTPad_D1.5mm_Drill0.7mm, sembol tarafından verilen ayak iziyle (TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm) eşleşmiyor",
+            "items": [
+                {
+                    "description": "Ayak İzi TP6",
+                    "pos": {
+                        "x": 8.0,
+                        "y": 15.0
+                    },
+                    "uuid": "3a49a0cc-92c6-4211-91a8-0a361a801d3c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ayak izi nitelikleri sembolle eşleşmiyor: 'Malzeme listesinden hariç tut' ayarları farklı",
+            "items": [
+                {
+                    "description": "Ayak İzi TP6",
+                    "pos": {
+                        "x": 8.0,
+                        "y": 15.0
+                    },
+                    "uuid": "3a49a0cc-92c6-4211-91a8-0a361a801d3c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Ped ağı (+9V), şematik tarafından verilen ağla (/+9V) eşleşmiyor",
+            "items": [
+                {
+                    "description": "1'in Delik İçi Kaplamalı Geçit pedi [+9V] TP6",
+                    "pos": {
+                        "x": 8.0,
+                        "y": 15.0
+                    },
+                    "uuid": "ddb5d8bf-a47d-4e8c-9be9-646ad59989b0"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        }
+    ],
+    "source": "flipflop_9v.kicad_pcb",
+    "unconnected_items": [],
+    "violations": []
+}
