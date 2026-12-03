@@ -76,11 +76,11 @@ def build_components():
 
 
 SCH_NOTES = [
-    (18, 18, "9 V DC ONLY - NO MAINS. Prototype onayi: fiziksel olcum gerekir."),
-    (18, 25, "BC547B TO-92: duz yuz one, bacaklar asagi = 1:C  2:B  3:E"),
-    (18, 32, "D1/D2 1N4148: katot(1) BAZ'a, anot(2) GND'ye - ters B-E siniri asmaz."),
-    (18, 39, "C1/C2 100 uF BIPOLAR secildi; polarize kullanilirsa + kollektorde, - bazda ve >=16 V."),
-    (18, 46, "C1: COL1 -> BASE2   |   C2: COL2 -> BASE1   |   C3: 100n besleme bypass"),
+    (18, 164, "9 V DC ONLY - NO MAINS. Prototype onayi: fiziksel olcum gerekir."),
+    (18, 171, "BC547B TO-92: duz yuz one, bacaklar asagi = 1:C  2:B  3:E"),
+    (18, 178, "D1/D2 1N4148: katot(1) BAZ'a, anot(2) GND'ye - ters B-E siniri asmaz."),
+    (18, 185, "C1/C2 100 uF BIPOLAR secildi; polarize kullanilirsa + kollektorde, - bazda ve >=16 V."),
+    (18, 192, "C1: COL1 -> BASE2   |   C2: COL2 -> BASE1   |   C3: 100n besleme bypass"),
     (18, 150, "Hesaplanan: t_durum = 0.156 s, T = 0.312 s, f ~ 3.2 Hz (kelepceli surum)."),
     (18, 157, "SimulIDE orijinalinde kelepce diyot yoktur; animasyonu kavramsal, PCB surumu guvenli."),
 ]

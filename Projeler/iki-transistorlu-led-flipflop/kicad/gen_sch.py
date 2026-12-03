@@ -7,6 +7,7 @@ import uuid
 
 from design import build_components, PROJECT, SCH_NOTES
 from pin_helpers import extends_chain, lib_symbol_text, pins
+from wires import route, wire_lines
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, f"{PROJECT}.kicad_sch")
@@ -120,6 +121,18 @@ def build():
         out.append(f'  (label "{net}" (at {x} {y} 0) (fields_autoplaced yes)')
         out.append('    (effects (font (size 1.27 1.27)) (justify left bottom))')
         out.append(f'    (uuid "{uid()}"))')
+
+    # Bağlantı telleri: her net için pinler L şeklinde tellerle birleştirilir.
+    pins_by_net = {}
+    for ref, lib_id, value, footprint, pinmap in comps:
+        sx, sy = pos[ref]
+        pp = pin_points(lib_id, sx, sy)
+        for num, net in pinmap.items():
+            pins_by_net.setdefault(net, []).append(pp[num])
+    segs, fails, juncs = route(pins_by_net)
+    if fails:
+        print("UYARI: tel çizilemeyen bağlantılar:", fails)
+    out.extend(wire_lines(segs, juncs, uid))
 
     out.append('  (sheet_instances (path "/" (page "1")))')
     out.append(")")
