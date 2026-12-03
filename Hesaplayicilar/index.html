@@ -35,6 +35,11 @@ th{background:var(--soft)}
 .color-card{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:#fff}
 .swatch-big{width:46px;height:46px;flex:0 0 46px;border-radius:10px;border:1px solid #0003}
 .color-card small{color:var(--muted)}
+.res-body{position:relative;display:flex;justify-content:space-around;align-items:stretch;height:44px;max-width:360px;margin:18px auto 10px;padding:0 56px;background:#e6cf9f;border-radius:22px;border:1px solid #0003;box-sizing:border-box}
+.res-body:before,.res-body:after{content:"";position:absolute;top:50%;height:3px;width:44px;background:#9aa4ae;transform:translateY(-50%)}
+.res-body:before{left:-44px}.res-body:after{right:-44px}
+.res-band{width:16px;margin:5px 0;border-radius:3px;border:1px solid #0002}
+.res-band.gap{width:24px;margin:0}
 footer{text-align:center;padding:20px;background:#0f477f;color:#fff}
 @media(max-width:760px){.wrap{grid-template-columns:1fr}.side{position:static}}
 </style>
@@ -165,6 +170,15 @@ footer{text-align:center;padding:20px;background:#0f477f;color:#fff}
 <section class="panel" id="tab-color">
 <h2>Direnç Renk Kodu (4 bant)</h2>
 <p class="muted">1. ve 2. bant rakamlar, 3. bant çarpan, 4. bant tolerans.</p>
+
+<div class="formula" style="margin-top:6px">Değerden renk bulma</div>
+<div class="row">
+<div><label>Direnç değeri<input id="rv" type="number" step="any" value="1500"></label></div>
+<div><label>Birim<select id="ru"><option value="1" selected>Ω</option><option value="1000">kΩ</option><option value="1000000">MΩ</option></select></label></div>
+<div><label>Tolerans<select id="rt"></select></label></div>
+</div>
+<button class="btn" id="rgo">Renkleri göster</button>
+<div id="rout"></div>
 <div class="row">
 <div><label>1. bant<select id="c-1"></select></label></div>
 <div><label>2. bant<select id="c-2"></select></label></div>
@@ -296,6 +310,34 @@ $("c-go").onclick = () => {
   const val = (a[2] * 10 + b[2]) * m[3];
   show("c-out", "Değer = <strong>" + fmt(val, " Ω") + "</strong> · Tolerans: " + (t[4] || "—"));
 };
+// Değerden renk bulma (4 bant): iki rakam + çarpan + tolerans
+{
+  const tolOpts = COLORS.map((c,i) => [c,i]).filter(x => x[0][4]);
+  $("rt").innerHTML = tolOpts.map(([c,i]) => '<option value="'+i+'"'+(i===10?' selected':'')+'>'+c[0]+' ('+c[4]+')</option>').join("");
+  const drawBands = (bands) => {
+    return '<div class="res-body">' + bands.map(c => '<span class="res-band" style="background:'+c[1]+'" title="'+c[0]+'"></span>').join("") + '</div>';
+  };
+  $("rgo").onclick = () => {
+    const raw = num("rv"), unit = Number($("ru").value);
+    if (!(raw > 0)) return show("rout", "Pozitif bir değer girin.", true);
+    const ohms = raw * unit;
+    // 2 rakam (10–99) x 10^e
+    let e = Math.floor(Math.log10(ohms)) - 1;
+    let m = Math.round(ohms / Math.pow(10, e));
+    if (m >= 100) { m = Math.round(m / 10); e += 1; }
+    let mult;
+    if (e >= 0 && e <= 7) mult = COLORS[e];
+    else if (e === -1) mult = COLORS[10];
+    else if (e === -2) mult = COLORS[11];
+    else return show("rout", "Bu değer 4 bant renk koduyla gösterilemez (0,1 Ω – 990 MΩ aralığı).", true);
+    const d1 = COLORS[Math.floor(m / 10)], d2 = COLORS[m % 10];
+    const tol = COLORS[+$("rt").value];
+    const real = m * Math.pow(10, e);
+    const bands = [d1, d2, mult, tol];
+    const note = Math.abs(real - ohms) / ohms > 1e-9 ? "<br><span class='muted'>4 bantla gösterilebilen en yakın değer: <strong>" + fmt(real, " Ω") + "</strong></span>" : "";
+    show("rout", "Girilen: <strong>" + fmt(ohms, " Ω") + "</strong><br>Bantlar: 1. " + d1[0] + " (" + d1[2] + ") · 2. " + d2[0] + " (" + d2[2] + ") · Çarpan " + mult[0] + " (" + (mult[3] >= 1 ? "×" + mult[3] : "×" + mult[3]) + ") · Tolerans " + tol[0] + " (" + tol[4] + ")" + note + drawBands(bands));
+  };
+}
 })();
 </script>
 </body>
