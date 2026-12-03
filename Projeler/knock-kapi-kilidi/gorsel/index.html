@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gizli Ritim Kapı Kilidi - Arduino Nano</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--txt:#e6edf3;--mut:#8b949e;
+      --red:#f85149;--green:#3fb950;--blue:#58a6ff;--yellow:#d29922}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.55 Segoe UI,Arial,sans-serif}
+header{padding:18px 24px;border-bottom:1px solid var(--line);background:#11161d}
+header a{color:var(--mut);text-decoration:none}
+h1{margin:6px 0 0;font-size:22px}
+h1 small{display:block;font-weight:400;color:var(--mut);font-size:13px;margin-top:4px}
+main{max-width:1180px;margin:auto;padding:18px 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+.card h2{margin:0 0 10px;font-size:15px;color:var(--blue)}
+.card h3{margin:16px 0 6px;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.kritik{border-color:#7d3b1f;background:#2b1a12}
+.kritik h2{color:#ffb37c}
+.ok{border-color:#265c38;background:#10241a}
+.ok h2{color:#8ee0a8}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+img{max-width:100%;height:auto;display:block;border-radius:6px;background:#fff}
+figure{margin:0}
+figcaption{color:var(--mut);font-size:12px;margin-top:6px}
+code{color:#79c0ff}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #262d36;vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:2px 7px;
+     font:12px Consolas,monospace;color:var(--mut);margin:2px 4px 2px 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-block;background:#21262d;border:1px solid var(--line);border-radius:8px;
+     padding:9px 12px;color:var(--txt);text-decoration:none;font-size:13px}
+.btn:hover{background:#2b313a}
+.btn.primary{background:#1f6feb;border-color:#388bfd}
+iframe{width:100%;height:1100px;border:1px solid var(--line);border-radius:8px;background:#0d1117}
+.note{color:var(--mut);font-size:12px;margin:8px 0 0}
+ul{margin:6px 0 0 18px;padding:0}
+li{margin:3px 0}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}iframe{height:1500px}}
+</style>
+</head>
+<body>
+<header>
+  <a href="../../../index.html#projeler">← Elektronik Akademi / Uygulama Projeleri</a>
+  <h1>Gizli Ritim Kapı Kilidi
+    <small>Arduino Nano · piezo ile ritim algılama · servo ölü kilit · KiCad şema/PCB · Wokwi ve çevrimdışı simülasyon</small>
+  </h1>
+</header>
+
+<main>
+  <div class="card kritik">
+    <h2>DENEYSEL EĞİTİM DEVRESİ — GÜVENLİK KİLİDİ DEĞİLDİR</h2>
+    <p>Ritmi duyan herkes tekrar edebilir; bu devre gerçek bir güvenlik kilidinin yerini tutmaz.
+    Gerçek kapıda mutlaka <b>yedek anahtar</b> bulundurun. Servo, kapı dili ve güç sistemi
+    yetişkin gözetiminde test edilmelidir. Arduino'nun <b>5V pinine harici 5 V vermeyin</b>.</p>
+  </div>
+
+  <div class="card ok">
+    <h2>Özet</h2>
+    <p><b>5 vuruşluk ritim</b> kapıyı açar: piezo disk → A0, servo → A1, yeşil LED → D6,
+    kırmızı LED → D4, PROGRAM butonu → D2. Aralıklar 0-100 ölçeğine normalize edilir;
+    ortalama sapma ≤ 25 ve en büyük sapma ≤ 45 ise servo 105° döner, 4 s sonra kapanır.
+    Varsayılan desen <code>100 40 60 100</code> ≈ 300/120/180/300 ms.</p>
+    <p class="note">Firmware: 6036 bayt (%19) flash · 328 bayt (%16) RAM · ERC 0 · DRC 0 · router 13/13.</p>
+    <p class="btns" style="margin-top:12px">
+      <a class="btn primary" href="https://wokwi.com/projects/482405696113001473" target="_blank" rel="noopener">Wokwi projesini aç</a>
+      <a class="btn" href="#simulasyon">Çevrimdışı simülasyon</a>
+      <a class="btn" href="varliklar/GERBER.zip">Gerber + Excellon ZIP</a>
+      <a class="btn" href="varliklar/sema.pdf">Şema PDF</a>
+    </p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>1 · Devre şeması</h2>
+      <figure>
+        <a href="varliklar/sema.pdf"><img src="varliklar/sema.png" alt="KiCad şeması"></a>
+        <figcaption>Tek A2 sayfa · ERC <b>0 ihlal</b> · <code>kicad/knock_kapi_kilidi.kicad_sch</code></figcaption>
+      </figure>
+    </div>
+    <div class="card">
+      <h2>2 · Baskı devre (PCB)</h2>
+      <figure>
+        <img src="varliklar/pcb.png" alt="PCB 2B görünüm">
+        <figcaption>100 × 70 mm · 2 katman · GND dolgu · 0.20 mm iz / 0.60-0.30 mm via ·
+        DRC <b>0 ihlal, 0 kopuk</b></figcaption>
+      </figure>
+    </div>
+    <div class="card">
+      <h2>3 · 3B görünüm (üstten)</h2>
+      <figure><img src="varliklar/3d_ust.png" alt="PCB 3B üst görünüm">
+      <figcaption>Gerçek kılıf ve 3B modellerle render.</figcaption></figure>
+    </div>
+    <div class="card">
+      <h2>4 · 3B görünüm (izometrik)</h2>
+      <figure><img src="varliklar/3d_izometrik.png" alt="PCB 3B izometrik görünüm">
+      <figcaption>Konnektörler, buton, LED'ler ve piezo bağlantı noktası.</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="card" id="simulasyon">
+    <h2>5 · Çalışan simülasyon (sketch gömülü)</h2>
+    <p class="note" style="margin-bottom:10px">Aşağıdaki sayfa tamamen çevrimdışıdır; ağ/CDN kullanmaz.
+    Vuruşları fareyle veya <b>boşluk</b> tuşuyla yapın. PROGRAM butonunu 0.8 s basılı tutarak yeni
+    ritim öğretin. Eşik, tolerans ve süreler gömülü <code>knock_kilit.ino</code> metninden okunur.</p>
+    <iframe src="varliklar/simulasyon.html" title="Gizli Ritim Kapı Kilidi çevrimdışı simülasyonu" loading="lazy"></iframe>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>6 · Bağlantı haritası (Arduino Nano)</h2>
+      <table>
+        <tr><th>Nano</th><th>Bağlantı</th><th>Not</th></tr>
+        <tr><td><code>A0</code></td><td>Piezo sinyal düğümü</td><td>1 MΩ GND, 5.1 V zener, 4.7 kΩ seri</td></tr>
+        <tr><td><code>A1</code></td><td>Servo sinyal</td><td>PWM; MG995/MG996R</td></tr>
+        <tr><td><code>D2</code></td><td>PROGRAM butonu</td><td>Diğer bacak GND, INPUT_PULLUP</td></tr>
+        <tr><td><code>D4</code></td><td>220 Ω → kırmızı LED</td><td>Yanlış ritim</td></tr>
+        <tr><td><code>D6</code></td><td>220 Ω → yeşil LED</td><td>Doğru ritim</td></tr>
+        <tr><td><code>GND</code></td><td>Ortak GND</td><td>Servo adaptörü GND dahil</td></tr>
+        <tr><td><code>5V</code></td><td>Kullanılmaz</td><td>Servo ayrı 5 V / 2 A + 1000 µF</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h2>7 · Malzeme listesi (öne çıkanlar)</h2>
+      <table>
+        <tr><th>Ref</th><th>Değer</th><th>Not</th></tr>
+        <tr><td>U1</td><td>Arduino Nano</td><td>USB besleme</td></tr>
+        <tr><td>PZ1</td><td>27 mm piezo disk</td><td>kapı iç yüzüne yapıştırılır</td></tr>
+        <tr><td>R1 / R2</td><td>1 MΩ / 4.7 kΩ</td><td>piezo yükü / A0 seri</td></tr>
+        <tr><td>D1</td><td>1N4733A 5.1 V</td><td>zener, katot sinyalde</td></tr>
+        <tr><td>R3 / R4</td><td>220 Ω</td><td>LED seri dirençleri</td></tr>
+        <tr><td>D2 / D3</td><td>5 mm LED</td><td>yeşil / kırmızı</td></tr>
+        <tr><td>SW1</td><td>6 mm buton</td><td>PROGRAM</td></tr>
+        <tr><td>C1</td><td>1000 µF / 25 V</td><td>servo tamponu</td></tr>
+        <tr><td>J1 / J2</td><td>2 / 3 pin</td><td>5 V girişi / servo</td></tr>
+        <tr><td>—</td><td>MG995 / MG996R</td><td>servo (kart dışı)</td></tr>
+      </table>
+      <p class="note">Tam liste: <a href="varliklar/malzeme_listesi.csv">malzeme_listesi.csv</a> ·
+      <a href="varliklar/bom.csv">bom.csv</a></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>8 · Wokwi senaryoları (doğrulandı)</h2>
+    <table>
+      <tr><th>Senaryo</th><th>Beklenen</th><th>Sonuç</th><th>Log</th></tr>
+      <tr><td><code>scenario_dogru.yaml</code></td><td><code>KAPI ACILDI</code></td>
+          <td>geçti · ortalama sapma 0</td><td><a href="varliklar/seri_dogru.log">log</a></td></tr>
+      <tr><td><code>scenario_yanlis.yaml</code></td><td><code>REDDEDILDI</code></td>
+          <td>geçti · ortalama sapma 36, en büyük 64</td><td><a href="varliklar/seri_yanlis.log">log</a></td></tr>
+      <tr><td><code>scenario_ogrenme.yaml</code></td><td>öğren + tekrar aç</td>
+          <td>geçti · desen <code>100 34 68 100</code></td><td><a href="varliklar/seri_ogrenme.log">log</a></td></tr>
+    </table>
+    <p class="note">Yayınlanan Wokwi projesi:
+      <a href="https://wokwi.com/projects/482405696113001473" target="_blank" rel="noopener">wokwi.com/projects/482405696113001473</a>.
+      Wokwi'de piezo yerine <b>VURUS</b> pushbutton + 4.7 kΩ + 1 MΩ kullanılır; bu yalnızca simülasyon uyarlamasıdır.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>9 · İndirmeler</h2>
+      <div class="btns">
+        <a class="btn" href="varliklar/GERBER.zip">Gerber + Excellon ZIP</a>
+        <a class="btn" href="varliklar/FAB.txt">Fabrikasyon notları</a>
+        <a class="btn" href="varliklar/sema.pdf">Şema PDF</a>
+        <a class="btn" href="varliklar/bom.csv">BOM (CSV)</a>
+        <a class="btn" href="varliklar/sketch.ino">Arduino kodu</a>
+        <a class="btn" href="varliklar/diagram.json">Wokwi diagram.json</a>
+        <a class="btn" href="varliklar/README.md">README</a>
+      </div>
+      <h3>Güç notu</h3>
+      <p class="note">Arduino USB'den; servo <b>ayrı 5 V / 2 A</b> adaptörden beslenir. Servo
+      kablosuna yakın <b>1000 µF</b> tampon ve <b>ortak GND</b> şarttır. USB takılıyken harici
+      5 V'u Nano'nun 5V pinine bağlamayın.</p>
+    </div>
+    <div class="card">
+      <h2>10 · Nasıl çalışır?</h2>
+      <ul>
+        <li>Piezo darbe üretir; A0 eşiği <b>60/1023</b>.</li>
+        <li>Aynı vuruşun çınlaması <b>80 ms</b> içinde yutulur.</li>
+        <li>Son vuruştan sonra <b>400 ms</b> sessizlik deseni bitirir.</li>
+        <li>Aralıklar en uzun aralık 100 olacak şekilde normalize edilir.</li>
+        <li>Ortalama sapma ≤ <b>25</b> ve en büyük sapma ≤ <b>45</b> ise kapı açılır.</li>
+        <li>Servo <b>105°</b>, yeşil LED; <b>4 s</b> sonra otomatik kilit.</li>
+        <li>PROGRAM butonuna <b>0.8 s</b> basılı tut → 10 s içinde 5 vuruş → EEPROM'a kaydet.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>11 · Yeniden üretim</h2>
+    <p class="note">Şema, PCB ve BOM tek kaynaktan (<code>kicad/design.py</code>) üretilir.
+    KiCad 10 Python'u <code>pcbnew</code> için gerekir.</p>
+<pre style="background:#070a0e;border:1px solid var(--line);border-radius:7px;padding:10px;overflow:auto;color:#79c0ff;font:12px/1.6 Consolas,monospace">
+cd kicad
+python gen_sch.py
+python gen_bom.py
+"C:\Program Files\KiCad\10.0\bin\python.exe" gen_pcb.py
+"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe" sch erc --severity-all -o erc.json --format json knock_kapi_kilidi.kicad_sch
+"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe" pcb drc --severity-all -o drc.json --format json knock_kapi_kilidi.kicad_pcb
+cd ..
+python gorsel/hazirla.py
+</pre>
+  </div>
+</main>
+</body>
+</html>

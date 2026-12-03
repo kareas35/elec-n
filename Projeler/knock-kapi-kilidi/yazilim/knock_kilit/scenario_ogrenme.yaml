@@ -1,0 +1,72 @@
+name: Yeni ritim ogrenme ve tekrar acma
+version: 1
+author: Elektronik Akademi
+# ONEMLI: Wokwi senaryosunda simülasyon saatini "wait-serial" ile
+# durdurmak mumkun degil; yazilim bekleme sirasinda saat hizla ilerler.
+# Bu yuzden ogrenme moduna girdikten sonra ara "wait-serial" KULLANILMAZ.
+# Tum araliklar PATTERN_GAP_MS = 400 ms'den kisa olmalidir; aksi halde
+# ilk vurus tek basina degerlendirilip yok sayilir.
+steps:
+  - wait-serial: "Aktif desen:"
+
+  # PROGRAM butonunu 1 s basili tut -> 800 ms'de ogrenme modu baslar
+  - set-control: { part-id: learn, name: pressed, value: 1 }
+  - delay: 1000ms
+  - set-control: { part-id: learn, name: pressed, value: 0 }
+  - delay: 100ms
+
+  # Yeni ritim: 350 / 120 / 240 / 350 ms
+  # (100 ms basili + 250/20/140/250 ms bekleme)
+  - set-control: { part-id: knock, name: pressed, value: 1 }
+  - delay: 100ms
+  - set-control: { part-id: knock, name: pressed, value: 0 }
+  - delay: 250ms
+
+  - set-control: { part-id: knock, name: pressed, value: 1 }
+  - delay: 100ms
+  - set-control: { part-id: knock, name: pressed, value: 0 }
+  - delay: 20ms
+
+  - set-control: { part-id: knock, name: pressed, value: 1 }
+  - delay: 100ms
+  - set-control: { part-id: knock, name: pressed, value: 0 }
+  - delay: 140ms
+
+  - set-control: { part-id: knock, name: pressed, value: 1 }
+  - delay: 100ms
+  - set-control: { part-id: knock, name: pressed, value: 0 }
+  - delay: 250ms
+
+  - set-control: { part-id: knock, name: pressed, value: 1 }
+  - delay: 100ms
+  - set-control: { part-id: knock, name: pressed, value: 0 }
+
+  - wait-serial: "YENI DESEN KAYDEDILDI"
+
+  # Ayni ritmi tekrar cal -> kapi acilmali
+  - delay: 500ms
+  - set-control: { part-id: knock, name: pressed, value: 1 }
+  - delay: 100ms
+  - set-control: { part-id: knock, name: pressed, value: 0 }
+  - delay: 250ms
+
+  - set-control: { part-id: knock, name: pressed, value: 1 }
+  - delay: 100ms
+  - set-control: { part-id: knock, name: pressed, value: 0 }
+  - delay: 20ms
+
+  - set-control: { part-id: knock, name: pressed, value: 1 }
+  - delay: 100ms
+  - set-control: { part-id: knock, name: pressed, value: 0 }
+  - delay: 140ms
+
+  - set-control: { part-id: knock, name: pressed, value: 1 }
+  - delay: 100ms
+  - set-control: { part-id: knock, name: pressed, value: 0 }
+  - delay: 250ms
+
+  - set-control: { part-id: knock, name: pressed, value: 1 }
+  - delay: 100ms
+  - set-control: { part-id: knock, name: pressed, value: 0 }
+
+  - wait-serial: "KAPI ACILDI"

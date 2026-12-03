@@ -1,0 +1,26 @@
+name: Yanlis ritim - kapi acilmaz
+version: 1
+author: Elektronik Akademi
+steps:
+  - wait-serial: "Aktif desen:"
+  # 110 / 310 / 110 / 310 ms araliklar -> desenle uyusmaz
+  - set-control: { part-id: knock, name: pressed, value: 1 }
+  - delay: 100ms
+  - set-control: { part-id: knock, name: pressed, value: 0 }
+  - delay: 10ms
+  - set-control: { part-id: knock, name: pressed, value: 1 }
+  - delay: 100ms
+  - set-control: { part-id: knock, name: pressed, value: 0 }
+  - delay: 200ms
+  - set-control: { part-id: knock, name: pressed, value: 1 }
+  - delay: 100ms
+  - set-control: { part-id: knock, name: pressed, value: 0 }
+  - delay: 10ms
+  - set-control: { part-id: knock, name: pressed, value: 1 }
+  - delay: 100ms
+  - set-control: { part-id: knock, name: pressed, value: 0 }
+  - delay: 200ms
+  - set-control: { part-id: knock, name: pressed, value: 1 }
+  - delay: 100ms
+  - set-control: { part-id: knock, name: pressed, value: 0 }
+  - wait-serial: "REDDEDILDI"

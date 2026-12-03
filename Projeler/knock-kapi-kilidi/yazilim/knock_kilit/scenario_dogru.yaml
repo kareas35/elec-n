@@ -1,0 +1,30 @@
+name: Dogru ritim - kapi acilir
+version: 1
+author: Elektronik Akademi
+steps:
+  - wait-serial: "Aktif desen:"
+  # 1. vurus
+  - set-control: { part-id: knock, name: pressed, value: 1 }
+  - delay: 100ms
+  - set-control: { part-id: knock, name: pressed, value: 0 }
+  - delay: 200ms
+  # 2. vurus (300 ms ara)
+  - set-control: { part-id: knock, name: pressed, value: 1 }
+  - delay: 100ms
+  - set-control: { part-id: knock, name: pressed, value: 0 }
+  - delay: 20ms
+  # 3. vurus (120 ms ara)
+  - set-control: { part-id: knock, name: pressed, value: 1 }
+  - delay: 100ms
+  - set-control: { part-id: knock, name: pressed, value: 0 }
+  - delay: 80ms
+  # 4. vurus (180 ms ara)
+  - set-control: { part-id: knock, name: pressed, value: 1 }
+  - delay: 100ms
+  - set-control: { part-id: knock, name: pressed, value: 0 }
+  - delay: 200ms
+  # 5. vurus (300 ms ara)
+  - set-control: { part-id: knock, name: pressed, value: 1 }
+  - delay: 100ms
+  - set-control: { part-id: knock, name: pressed, value: 0 }
+  - wait-serial: "KAPI ACILDI"

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arduino 4 Uçlu I2C LCD Animasyonu | Elektronik Akademi</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--txt:#e6edf3;--mut:#8b949e;--blue:#58a6ff;--red:#f85149;--green:#3fb950;--yellow:#d29922}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.55 Segoe UI,Arial,sans-serif}
+header{padding:20px 26px;border-bottom:1px solid var(--line);background:#11161d}
+h1{margin:0;font-size:21px}h1 small{display:block;color:var(--mut);font-size:13px;font-weight:400;margin-top:4px}
+main{max-width:1200px;margin:auto;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.card h2{margin:0 0 10px;font-size:15px;color:var(--blue)}
+.card p{margin:8px 0 0;color:var(--mut);font-size:12px}
+a{color:var(--blue)}table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}th{color:var(--blue)}
+.kritik{border-color:#7d3b1f;background:#2b1a12}.kritik h2{color:#ffb37c}
+.ok{border-color:#265c38;background:#10241a}.ok h2{color:#8ee0a8}
+a.btn{display:inline-block;margin:6px 6px 0 0;padding:6px 10px;border:1px solid var(--line);border-radius:6px;text-decoration:none}
+code{color:#79c0ff}
+pre{background:#0b0f14;border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;font-size:12px;color:#c9d1d9;line-height:1.45}
+.sep{height:1px;background:var(--line);margin:12px 0}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><a href="../../../index.html#projeler" style="color:var(--mut);text-decoration:none">← Elektronik Akademi / Uygulama Projeleri</a><h1>Arduino Uno — 4 Uçlu I2C LCD Animasyonu <small>standart 16×2 I2C LCD · LM2596 5 V besleme · Wokwi'de çalışan üç bölümlü animasyon</small></h1></header>
+<main>
+
+<div class="card kritik" style="margin-bottom:16px">
+<h2>ÖNEMLİ: LM2596 + LCD BAĞLANTI KURALLARI</h2>
+<table>
+<tr><th>Konu</th><th>Kural</th></tr>
+<tr><td>LCD besleme</td><td><b>LM2596 OUT+ → LCD VCC</b>; çıkış LCD bağlanmadan <b>5.00 V</b>'a ayarlanır</td></tr>
+<tr><td>Ortak toprak</td><td><b>LM2596 OUT− = LCD GND = Arduino GND</b> (zorunlu)</td></tr>
+<tr><td>Arduino besleme</td><td>Arduino <b>USB</b>'den beslenir; LCD VCC'yi Arduino 5V'a <b>aynı anda bağlamayın</b></td></tr>
+<tr><td>I2C hatları</td><td><b>SDA → A4</b>, <b>SCL → A5</b></td></tr>
+<tr><td>Ek parça</td><td>I2C backpack'te kontrast potu ve arka ışık direnci hazırdır; harici pot/direnç gerekmez</td></tr>
+<tr><td>Güvenlik</td><td>LM2596 <b>şarj cihazı değildir</b>; deneysel eğitim devresidir, fiziksel güvenlik onayı yoktur</td></tr>
+</table>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h2>1 - Bağlantı şeması</h2>
+<pre>12 V adaptör +  ──> LM2596 IN+
+12 V adaptör −  ──> LM2596 IN−
+
+LM2596 OUT+ ─────> LCD VCC
+LM2596 OUT− ─────> LCD GND ────> Arduino GND
+
+Arduino A4 ──────> LCD SDA
+Arduino A5 ──────> LCD SCL
+Arduino USB  ────> bilgisayar / 5 V adaptör</pre>
+    <p>LCD'nin 4 pini: <code>VCC</code>, <code>GND</code>, <code>SDA</code>, <code>SCL</code>. Wokwi simülasyonunda LCD, Arduino <code>5V</code> çıkışından beslenir; gerçek devrede besleme LM2596 çıkışındandır.</p>
+  </div>
+
+  <div class="card">
+    <h2>2 - LM2596 voltaj ayarı</h2>
+    <table>
+    <tr><th>Adım</th><th>Yapılacak</th></tr>
+    <tr><td>1</td><td>LM2596 girişine 12 V ver; <b>LCD'yi henüz bağlama</b>.</td></tr>
+    <tr><td>2</td><td>Multimetreyi <b>OUT+ / OUT−</b> arasına bağla.</td></tr>
+    <tr><td>3</td><td>Modüldeki potu çevirip çıkışı <b>5.00 V</b> yap.</td></tr>
+    <tr><td>4</td><td>Voltaj sabitlenince LCD'yi ve Arduino GND'yi bağla.</td></tr>
+    </table>
+    <p>LM2596 bir <b>düşürücü</b> regülatördür; çıkış, girişten en az ~1.5–2 V düşük olmalıdır. 12 V giriş → 5 V çıkış uygundur.</p>
+  </div>
+
+  <div class="card">
+    <h2>3 - Animasyon bölümleri</h2>
+    <table>
+    <tr><th>Bölüm</th><th>Üst satır</th><th>Alt satır</th></tr>
+    <tr><td>Kayan yazı</td><td><code>ELEKTRONIK AKADEMI * LCD ANIMASYON * ...</code></td><td>Spinner + <code>Arduino + LCD</code></td></tr>
+    <tr><td>Dolum çubuğu</td><td><code>YUKLENIYOR %NN</code></td><td><code>[####----------]</code></td></tr>
+    <tr><td>Zıplayan top</td><td><code>LCD ANIMASYON</code></td><td><code>O</code> sağa-sola, yanında <code>.</code> izleri</td></tr>
+    </table>
+    <p>Her bölüm <b>7 saniye</b> sürer ve otomatik geçer. Kayan yazı 280 ms'de bir, spinner 150 ms'de bir, dolum çubuğu 80 ms'de bir, top 120 ms'de bir güncellenir.</p>
+  </div>
+
+  <div class="card">
+    <h2>4 - Parça listesi</h2>
+    <table>
+    <tr><th>Parça</th><th>Adet</th></tr>
+    <tr><td>Arduino Uno R3</td><td>1</td></tr>
+    <tr><td>16×2 LCD + I2C backpack (PCF8574)</td><td>1</td></tr>
+    <tr><td>LM2596 ayarlı buck modülü</td><td>1</td></tr>
+    <tr><td>12 V DC adaptör (≥0.5 A)</td><td>1</td></tr>
+    <tr><td>Jumper / 4'lü DuPont kablo</td><td>yeterince</td></tr>
+    <tr><td>Multimetre</td><td>1</td></tr>
+    <tr><td>100 µF + 100 nF (isteğe bağlı filtre)</td><td>1 + 1</td></tr>
+    <tr><td>USB kablo</td><td>1</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="card ok" style="margin-top:16px">
+<h2>5 - Wokwi'de çalışan animasyon</h2>
+<p>Wokwi projesi herkese açıktır. <b>Start the simulation</b> düğmesine basın; LCD'de kayan yazı, dolum çubuğu ve zıplayan top sırasıyla görünür. Kütüphane <code>libraries.txt</code> içinde tanımlıdır.</p>
+<p><a class="btn" href="https://wokwi.com/projects/482232348744230913" target="_blank" rel="noopener"><b>Wokwi'de aç (yayınlanan proje)</b></a></p>
+<p>Simülasyonda gerçek LM2596 yoktur; LCD Arduino <code>5V</code> çıkışından beslenir. Gerçek devrede LCD VCC <b>LM2596 OUT+ (5.00 V)</b>, GND ise <b>ortak GND</b> olmalıdır.</p>
+</div>
+
+<div class="card" style="margin-top:16px">
+<h2>I2C adresi ve sorun giderme</h2>
+<table>
+<tr><th>Belirti</th><th>Kontrol</th></tr>
+<tr><td>Arka ışık yanıyor, yazı yok</td><td>Kontrast potunu yavaşça çevir; SDA/SCL yerini ve ortak GND'yi kontrol et</td></tr>
+<tr><td>Ekran tamamen karanlık</td><td>LM2596 çıkışının <b>5.00 V</b> olduğunu ve LCD VCC/GND yönünü kontrol et</td></tr>
+<tr><td>Yazı karışık / hiç yok</td><td>I2C adresini tara; kodda <code>0x27</code> yerine bulunan adresi yaz (bazı kartlar <code>0x3F</code>)</td></tr>
+</table>
+</div>
+
+<div class="card" style="margin-top:16px">
+<h2>İndirilebilir dosyalar</h2>
+<a class="btn" href="varliklar/sketch.ino"><b>Arduino kodu (sketch.ino)</b></a>
+<a class="btn" href="varliklar/diagram.json">Wokwi diagram.json</a>
+<a class="btn" href="varliklar/libraries.txt">libraries.txt</a>
+<a class="btn" href="varliklar/README.md">README</a>
+</div>
+
+<div class="card" style="margin-top:16px">
+<h2>Kapsam dışı: sökülen 7 pinli LCD</h2>
+<p>Orijinal cihazdan sökülen <b>7 pinli (5 + 2) özel segment LCD</b> bu projede kullanılmaz. O panel, kartındaki sürücü IC tarafından AC dalga biçimleriyle sürülür; LM2596 ile doğrudan beslenemez. Buradaki devre, standart <b>4 uçlu I2C backpack'li 16×2 LCD</b> içindir.</p>
+</div>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gizli Ritim Kapı Kilidi - Çevrimdışı Simülasyon</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--txt:#e6edf3;--mut:#8b949e;
+      --red:#f85149;--green:#3fb950;--blue:#58a6ff;--yellow:#d29922;--violet:#bc8cff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.5 Segoe UI,Arial,sans-serif}
+header{padding:18px 24px;border-bottom:1px solid var(--line);background:#11161d}
+h1{margin:0;font-size:19px}
+h1 small{font-weight:400;color:var(--mut);font-size:13px}
+.wrap{display:grid;grid-template-columns:330px 1fr 380px;gap:16px;padding:16px;max-width:1600px;margin:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+.card h2{margin:0 0 10px;font-size:14px;color:var(--blue);display:flex;align-items:center;justify-content:space-between}
+.badge{border:1px solid var(--line);border-radius:6px;padding:3px 8px;font:12px Consolas,monospace;color:var(--mut)}
+.badge.ok{color:#8ee0a8;border-color:#265c38;background:#10241a}
+.badge.bad{color:#ffb3ae;border-color:#6b2b28;background:#2b1514}
+button{font:inherit;color:var(--txt);background:#21262d;border:1px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer}
+button:hover{background:#2b313a}
+button:active{transform:translateY(1px)}
+button.primary{background:#1f6feb;border-color:#388bfd}
+button.primary:hover{background:#2f81f7}
+button:disabled{opacity:.45;cursor:not-allowed}
+#vur{width:100%;padding:26px 12px;font-size:22px;font-weight:700;letter-spacing:.04em;
+     background:radial-gradient(circle at 50% 0%,#23324a,#161b22);border-color:#3d5a80}
+#vur span{display:block;font-size:11px;font-weight:400;letter-spacing:0;color:var(--mut);margin-top:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row button{flex:1;min-width:120px}
+.not{color:var(--mut);font-size:12px;margin:8px 0 0}
+.not b{color:var(--yellow)}
+.pins{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:12px;color:var(--mut)}
+.pins b{color:var(--txt);font-family:Consolas,monospace;font-weight:600}
+
+.doorwrap{display:flex;align-items:center;gap:18px}
+.door{flex:0 0 210px}
+.door svg{width:100%;height:auto;display:block}
+.frame{fill:#0b0f14;stroke:#3a444f;stroke-width:3}
+.panel{fill:#1c2733;stroke:#2f3b47;stroke-width:2;transition:fill .3s}
+.handle{fill:#8b949e;stroke:#c9d1d9;stroke-width:1.5}
+.bolt{fill:var(--yellow);transition:transform .3s ease}
+.keeper{fill:#2f3b47;stroke:#4a5764;stroke-width:1.5}
+svg.open .bolt{transform:translateX(20px)}
+svg.open .panel{fill:#173224}
+.doorinfo{flex:1}
+.kv{display:flex;justify-content:space-between;border-bottom:1px dashed #2a313a;padding:5px 0;font-size:13px}
+.kv span{color:var(--mut)}
+.gauge{position:relative;margin:4px auto 0;max-width:260px}
+.gauge svg{width:100%;height:auto;display:block}
+.arc-bg{fill:none;stroke:#262d36;stroke-width:9;stroke-linecap:round}
+.arc-fg{fill:none;stroke:var(--blue);stroke-width:9;stroke-linecap:round;transition:stroke-dasharray .12s linear}
+.angle{position:absolute;left:0;right:0;bottom:6px;text-align:center}
+.angle b{font-size:30px;font-family:Consolas,monospace}
+.angle span{color:var(--mut);font-size:15px}
+.ledrow{display:flex;gap:16px;justify-content:center;padding:6px 0 2px}
+.led{width:44px;height:44px;border-radius:50%;background:#241c1c;border:2px solid #3a2c2c;transition:all .12s}
+.led.g.on{background:#54f07a;border-color:#b7ffcb;box-shadow:0 0 18px #3fb950}
+.led.r.on{background:#ff6b63;border-color:#ffc2be;box-shadow:0 0 18px #f85149}
+.ledcap{text-align:center;font-size:11px;color:var(--mut);margin-top:2px}
+.patbars{display:flex;gap:8px;align-items:flex-end;height:74px;margin:6px 0 2px}
+.seg{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.seg i{display:block;width:100%;max-width:38px;background:linear-gradient(180deg,#58a6ff,#1f6feb);
+       border-radius:4px 4px 0 0;min-height:3px;transition:height .18s}
+.seg b{font:11px Consolas,monospace;color:var(--mut);margin-top:4px}
+.patrow{font-size:11px;color:var(--mut);letter-spacing:.05em;text-transform:uppercase;margin-top:8px}
+#mon{width:100%;height:300px;resize:vertical;background:#070a0e;border:1px solid var(--line);
+     border-radius:7px;color:var(--txt);padding:9px;font:12px/1.45 Consolas,monospace}
+#kod{max-height:320px;overflow:auto;background:#070a0e;border:1px solid var(--line);border-radius:7px;
+     padding:10px;margin:0;color:#79c0ff;font:12px/1.5 Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+footer{max-width:1600px;margin:auto;padding:0 16px 24px;color:var(--mut);font-size:12px}
+code{color:#79c0ff}
+.hint{font-size:12px;color:var(--mut);margin-top:10px}
+.hint kbd{background:#21262d;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;
+          padding:1px 6px;font:11px Consolas,monospace;color:var(--txt)}
+@media(max-width:1250px){.wrap{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>Gizli Ritim Kapı Kilidi <small>· Arduino Nano · çevrimdışı simülasyon · knock_kilit.ino gömülü</small></h1></header>
+
+<div class="wrap">
+  <!-- ------------------------------------------------ sol: girişler -->
+  <div>
+    <div class="card">
+      <h2>VURUŞ <span class="badge">PIEZO → A0</span></h2>
+      <button id="vur">KAPIYA VUR<span>boşluk tuşu</span></button>
+      <div class="row">
+        <button id="demoDogru">Demo: doğru ritim</button>
+        <button id="demoYanlis">Demo: yanlış ritim</button>
+      </div>
+      <p class="not">5 vuruş yap. Aralıklar en uzun aralık <b>100</b> olacak şekilde
+      normalize edilir; ortalama sapma ≤ <b id="tolTxt">25</b> ve en büyük sapma
+      ≤ <b id="maxTxt">45</b> ise kapı açılır.</p>
+    </div>
+
+    <div class="card">
+      <h2>PROGRAM BUTONU <span class="badge">D2</span></h2>
+      <button id="prog">Basılı tut (0.8 s) → öğren</button>
+      <p class="not">Butonu <b>0.8 s</b> basılı tutunca öğrenme modu başlar. 10 s içinde
+      5 vuruş yapın; yeni desen EEPROM'a (tarayıcıda <code>localStorage</code>) yazılır.</p>
+      <div class="row"><button id="reset">EEPROM'u sil</button></div>
+    </div>
+
+    <div class="card">
+      <h2>DONANIM</h2>
+      <div class="pins">
+        <b>A0</b><span>piezo + 1 MΩ / 5.1 V zener / 4.7 kΩ</span>
+        <b>A1</b><span>servo sinyal</span>
+        <b>D2</b><span>PROGRAM butonu (INPUT_PULLUP)</span>
+        <b>D6</b><span>yeşil LED + 220 Ω</span>
+        <b>D4</b><span>kırmızı LED + 220 Ω</span>
+        <b>5V</b><span>kullanılmaz (servo ayrı 5 V / 2 A)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ------------------------------------------------ orta: kapı + servo -->
+  <div>
+    <div class="card">
+      <h2>KAPI <span class="badge" id="doorState">KİLİTLİ</span></h2>
+      <div class="doorwrap">
+        <div class="door">
+          <svg id="doorSvg" viewBox="0 0 220 240" aria-label="Kapı ve ölü kilit">
+            <rect class="frame" x="18" y="8" width="184" height="224" rx="6"/>
+            <rect class="panel" x="32" y="22" width="156" height="196" rx="4"/>
+            <rect class="keeper" x="12" y="106" width="14" height="20" rx="3"/>
+            <rect class="bolt" x="22" y="109" width="32" height="14" rx="3"/>
+            <circle class="handle" cx="166" cy="120" r="7"/>
+            <circle cx="166" cy="138" r="2.4" fill="#4a5764"/>
+          </svg>
+        </div>
+        <div class="doorinfo">
+          <div class="kv"><span>Servo açısı</span><b id="angleTxt">15°</b></div>
+          <div class="kv"><span>Kilit</span><b id="lockTxt">kapalı</b></div>
+          <div class="kv"><span>Desen</span><b id="patTxt">100 40 60 100</b></div>
+          <div class="kv"><span>Mod</span><b id="modeTxt">normal</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>SERVO <span class="badge">A1</span></h2>
+      <div class="gauge">
+        <svg viewBox="0 0 100 62" aria-hidden="true">
+          <path class="arc-bg" d="M 10 52 A 40 40 0 0 1 90 52" pathLength="180"></path>
+          <path class="arc-fg" id="arc" d="M 10 52 A 40 40 0 0 1 90 52" pathLength="180" stroke-dasharray="15 180"></path>
+        </svg>
+        <div class="angle"><b id="angleBig">15</b><span>°</span></div>
+      </div>
+      <p class="not" style="text-align:center">15° kilitli · 105° açık</p>
+    </div>
+
+    <div class="card">
+      <h2>GÖSTERGE LED'LERİ</h2>
+      <div class="ledrow">
+        <div><div class="led g" id="ledG"></div><div class="ledcap">YEŞİL · D6</div></div>
+        <div><div class="led r" id="ledR"></div><div class="ledcap">KIRMIZI · D4</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ------------------------------------------------ sağ: seri + desen -->
+  <div>
+    <div class="card">
+      <h2>SERİ MONİTÖR <span class="badge">115200</span></h2>
+      <textarea id="mon" readonly spellcheck="false"></textarea>
+      <div class="row"><button id="temizle">Monitörü temizle</button></div>
+    </div>
+
+    <div class="card">
+      <h2>DESEN <span class="badge" id="sonuc">bekliyor</span></h2>
+      <div class="patrow">Kayıtlı desen</div>
+      <div class="patbars" id="patKayitli"></div>
+      <div class="patrow">Son deneme (normalize)</div>
+      <div class="patbars" id="patSon"></div>
+      <p class="not" id="sapmaTxt">Henüz vuruş yok.</p>
+    </div>
+
+    <div class="card">
+      <h2>GÖMÜLÜ KOD</h2>
+      <pre id="kod"></pre>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Simülasyon <code>knock_kilit.ino</code> metnini değiştirmeden gömer; eşik, tolerans ve
+  süreleri bu metinden okur. Gerçek donanım ve Wokwi için <code>diagram.json</code> dosyasını kullanın.
+  <span class="hint">İpucu: <kbd>boşluk</kbd> = vuruş.</span>
+</footer>
+
+<script>
+const SKETCH = @SKETCH_JSON@;
+
+/* ---- ayarları gömülü sketch metninden oku ---- */
+function sayi(re, varsayilan){ const m = SKETCH.match(re); return m ? parseInt(m[1], 10) : varsayilan; }
+function dizi(re, varsayilan){
+  const m = SKETCH.match(re);
+  return m ? m[1].split(',').map(s => parseInt(s.trim(), 10)) : varsayilan;
+}
+const cfg = {
+  threshold:  sayi(/KNOCK_THRESHOLD\s*=\s*(\d+)/, 60),
+  minKnock:   sayi(/MIN_KNOCK_MS\s*=\s*(\d+)/, 80),
+  gap:        sayi(/PATTERN_GAP_MS\s*=\s*(\d+)/, 400),
+  count:      sayi(/KNOCK_COUNT\s*=\s*(\d+)/, 5),
+  tol:        sayi(/TOLERANCE\s*=\s*(\d+)/, 25),
+  maxDiff:    sayi(/MAX_ELEM_DIFF\s*=\s*(\d+)/, 45),
+  btnHold:    sayi(/BTN_HOLD_MS\s*=\s*(\d+)/, 800),
+  learnWin:   sayi(/LEARN_WINDOW_MS\s*=\s*(\d+)/, 10000),
+  unlockMs:   sayi(/UNLOCK_MS\s*=\s*(\d+)/, 4000),
+  closed:     sayi(/SERVO_CLOSED\s*=\s*(-?\d+)/, 15),
+  open:       sayi(/SERVO_OPEN\s*=\s*(-?\d+)/, 105),
+  blinkMs:    sayi(/lastBlink\s*>=\s*(\d+)/, 200)
+};
+const VARSAYILAN = dizi(/pattern\[KNOCK_COUNT\s*-\s*1\]\s*=\s*\{([^}]+)\}/, [100, 40, 60, 100]);
+const KEY = "gizli-ritim-kapi-kilidi-v1";
+
+const $ = id => document.getElementById(id);
+const mon = $("mon");
+const T0 = performance.now();
+const now = () => performance.now() - T0;
+
+/* ---- durum (firmware'in global degiskenleri) ---- */
+let pattern = yukle() || VARSAYILAN.slice();
+let knocks = [];
+let lastKnockAt = 0;
+let learnMode = false, learnUntil = 0, lastBlink = 0, blink = false;
+let doorOpen = false, doorOpenAt = 0;
+let greenUntil = 0, redUntil = 0;
+let busy = false, busyUntil = 0, busyStart = 0;
+let progDown = false, progDownAt = 0, progHandled = false;
+let lastNorm = null, lastResult = "bekliyor";
+
+/* ---- yardımcılar ---- */
+function yukle(){
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if (!Array.isArray(s) || s.length !== cfg.count - 1) return null;
+    if (s.some(v => !Number.isInteger(v) || v < 5 || v > 100)) return null;
+    return s;
+  } catch (e) { return null; }
+}
+function kaydet(){ try { localStorage.setItem(KEY, JSON.stringify(pattern)); } catch (e) {} }
+
+function serial(s){
+  mon.value += s + "\n";
+  if (mon.value.length > 24000) mon.value = mon.value.slice(-16000);
+  mon.scrollTop = mon.scrollHeight;
+}
+
+function normalize(times){
+  const raw = [];
+  let maxRaw = 1;
+  for (let i = 0; i < cfg.count - 1; i++){
+    raw[i] = times[i + 1] - times[i];
+    if (raw[i] > maxRaw) maxRaw = raw[i];
+    serial("  aralik " + (i + 1) + ": " + Math.round(raw[i]) + " ms");
+  }
+  const out = raw.map(r => {
+    let v = Math.floor((r * 100 + maxRaw / 2) / maxRaw);
+    if (v < 5) v = 5;
+    if (v > 100) v = 100;
+    return v;
+  });
+  return out;
+}
+
+function eslesiyor(norm){
+  let total = 0, worst = 0;
+  for (let i = 0; i < cfg.count - 1; i++){
+    const d = Math.abs(norm[i] - pattern[i]);
+    total += d;
+    if (d > worst) worst = d;
+    serial("  sapma " + (i + 1) + ": " + d);
+  }
+  const mean = Math.floor(total / (cfg.count - 1));
+  serial("  ortalama sapma: " + mean + "  en buyuk: " + worst);
+  $("sapmaTxt").textContent = "Ortalama sapma " + mean + " · en büyük " + worst +
+    " (sınır " + cfg.tol + " / " + cfg.maxDiff + ")";
+  return mean <= cfg.tol && worst <= cfg.maxDiff;
+}
+
+/* ---- eylemler ---- */
+function vur(){
+  const t = now();
+  if (busy || doorOpen || progDown){
+    if (!progDown) serial("Vurus yok sayildi (mesgul / kapi acik).");
+    return;
+  }
+  if (knocks.length && (t - lastKnockAt) < cfg.minKnock) return;   /* çınlama */
+  knocks.push(t);
+  lastKnockAt = t;
+  serial("Vurus " + knocks.length + "  (ADC " + (650 + Math.floor(Math.random() * 374)) + ")");
+  ciz();
+}
+
+function degerlendir(){
+  const n = knocks.length;
+  if (n === 1){
+    serial("Tek vurus yoksayildi.");
+    knocks = [];
+    return;
+  }
+  if (n !== cfg.count){
+    serial("Beklenen " + cfg.count + " vurus, gelen: " + n);
+    reddet();
+    knocks = [];
+    return;
+  }
+  const norm = normalize(knocks.slice(0, cfg.count));
+  lastNorm = norm;
+  serial("  normalize: " + norm.join(" "));
+  serial("  kayitli  : " + pattern.join(" "));
+
+  if (learnMode){
+    pattern = norm.slice();
+    kaydet();
+    lastResult = "kaydedildi";
+    durdurOgrenme("YENI DESEN KAYDEDILDI.");
+    greenUntil = now() + 1500;
+  } else if (eslesiyor(norm)){
+    lastResult = "açıldı";
+    kapiAc();
+  } else {
+    lastResult = "reddedildi";
+    reddet();
+  }
+  knocks = [];
+  ciz();
+}
+
+function kapiAc(){
+  doorOpen = true;
+  doorOpenAt = now();
+  greenUntil = now() + 2000;
+  redUntil = 0;
+  serial("KAPI ACILDI (servo " + cfg.open + " derece, 4 s)");
+}
+
+function reddet(){
+  serial("REDDEDILDI (ritim uyusmuyor)");
+  busy = true;
+  busyStart = now();
+  busyUntil = busyStart + 840;          /* 3 x (140 + 140) ms servo red hareketi */
+  redUntil = busyUntil + 1200;
+  greenUntil = 0;
+}
+
+function baslaOgrenme(){
+  learnMode = true;
+  learnUntil = now() + cfg.learnWin;
+  lastBlink = 0;
+  blink = false;
+  knocks = [];
+  busy = false;
+  doorOpen = false;
+  greenUntil = 0;
+  redUntil = 0;
+  lastResult = "öğrenme";
+  serial("OGRENME MODU: 10 s icinde 5 vurus yapin.");
+  ciz();
+}
+
+function durdurOgrenme(neden){
+  learnMode = false;
+  serial(neden);
+  ciz();
+}
+
+/* ---- çizim ---- */
+function chips(el, values){
+  if (!values){ el.innerHTML = ""; return; }
+  el.innerHTML = values.map(v =>
+    '<div class="seg"><i style="height:' + Math.max(4, v) + '%"></i><b>' + v + '</b></div>'
+  ).join("");
+}
+
+function ciz(){
+  const t = now();
+  const angle = busy
+    ? ((Math.floor((t - busyStart) / 140) % 2 === 0) ? Math.min(cfg.closed + 8, 180) : cfg.closed)
+    : (doorOpen ? cfg.open : cfg.closed);
+
+  $("doorSvg").classList.toggle("open", doorOpen);
+  $("doorState").textContent = doorOpen ? "AÇIK" : "KİLİTLİ";
+  $("doorState").className = "badge " + (doorOpen ? "ok" : "bad");
+  $("lockTxt").textContent = doorOpen ? "açık" : "kapalı";
+  $("modeTxt").textContent = learnMode ? "öğrenme" : (busy ? "red hareketi" : "normal");
+  $("patTxt").textContent = pattern.join(" ");
+  $("angleTxt").textContent = angle + "°";
+  $("angleBig").textContent = angle;
+  $("arc").setAttribute("stroke-dasharray", angle + " 180");
+  $("arc").style.stroke = doorOpen ? "var(--green)" : "var(--blue)";
+
+  const g = learnMode ? blink : (greenUntil > t);
+  const r = learnMode ? blink : (redUntil > t);
+  $("ledG").classList.toggle("on", !!g);
+  $("ledR").classList.toggle("on", !!r);
+
+  chips($("patKayitli"), pattern);
+  chips($("patSon"), lastNorm);
+
+  const b = $("sonuc");
+  b.textContent = lastResult;
+  b.className = "badge " + (lastResult === "açıldı" || lastResult === "kaydedildi" ? "ok"
+                 : (lastResult === "reddedildi" ? "bad" : ""));
+}
+
+/* ---- ana döngü (firmware loop) ---- */
+function tick(){
+  const t = now();
+
+  if (!learnMode){
+    if (greenUntil && t >= greenUntil) greenUntil = 0;
+    if (redUntil && t >= redUntil) redUntil = 0;
+  }
+
+  if (learnMode){
+    if (t >= learnUntil) durdurOgrenme("OGRENME ZAMANI DOLDU.");
+    else if (t - lastBlink >= cfg.blinkMs){
+      lastBlink = t;
+      blink = !blink;
+    }
+  }
+
+  if (progDown && !progHandled && t - progDownAt >= cfg.btnHold){
+    progHandled = true;
+    baslaOgrenme();
+  }
+
+  if (doorOpen && t - doorOpenAt >= cfg.unlockMs){
+    doorOpen = false;
+    serial("KAPI TEKRAR KILITLENDI.");
+  }
+
+  if (busy && t >= busyUntil){
+    busy = false;
+  }
+
+  if (!busy && !doorOpen && !progDown && knocks.length && t - lastKnockAt >= cfg.gap){
+    degerlendir();
+  }
+
+  ciz();
+}
+setInterval(tick, 20);
+
+/* ---- kullanıcı olayları ---- */
+$("vur").addEventListener("click", vur);
+$("prog").addEventListener("mousedown", e => { e.preventDefault(); progDown = true; progDownAt = now(); progHandled = false; });
+$("prog").addEventListener("touchstart", e => { e.preventDefault(); progDown = true; progDownAt = now(); progHandled = false; }, {passive:false});
+["mouseup", "mouseleave", "touchend", "touchcancel", "blur"].forEach(ev =>
+  window.addEventListener(ev, () => { progDown = false; progHandled = false; }));
+$("prog").addEventListener("click", () => { progDown = false; progHandled = false; });
+
+$("reset").addEventListener("click", () => {
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  pattern = VARSAYILAN.slice();
+  knocks = [];
+  lastNorm = null;
+  lastResult = "bekliyor";
+  serial("EEPROM silindi. Varsayilan desen yuklendi.");
+  serial("Aktif desen: " + pattern.join(" "));
+  $("sapmaTxt").textContent = "Henüz vuruş yok.";
+  ciz();
+});
+
+$("temizle").addEventListener("click", () => { mon.value = ""; });
+
+function demo(araliklar, ad){
+  serial("--- demo: " + ad + " ---");
+  let acc = 0;
+  araliklar.forEach(d => { setTimeout(vur, acc); acc += d; });
+}
+$("demoDogru").addEventListener("click", () => demo([300, 120, 180, 300], "doğru ritim"));
+$("demoYanlis").addEventListener("click", () => demo([150, 150, 150, 150], "yanlış ritim"));
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space"){ e.preventDefault(); if (!e.repeat) vur(); }
+});
+
+/* ---- açılış ---- */
+$("kod").textContent = SKETCH;
+$("tolTxt").textContent = cfg.tol;
+$("maxTxt").textContent = cfg.maxDiff;
+if (localStorage.getItem(KEY)) serial("EEPROM'dan kayitli desen yuklendi.");
+serial("");
+serial("=== Gizli Ritim Kapi Kilidi ===");
+serial("5 vurus yapin. Yeni desen: PROGRAM butonuna 0.8 s basin.");
+serial("Aktif desen: " + pattern.join(" "));
+ciz();
+</script>
+</body>
+</html>

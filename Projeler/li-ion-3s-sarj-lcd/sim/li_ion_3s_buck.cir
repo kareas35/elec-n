@@ -1,0 +1,53 @@
+* 3S Li-Ion sarj - senkron buck guc kati (ngspice)
+* BQ24610 guc katini temsil eden anahtarlamali model.
+* Calistirma:  ngspice -b li_ion_3s_buck.cir
+* Not: MOSFETler ideal anahtar + Rds_on ile modellenmistir.
+*      Gercek devrede AO3400A / SiS412DN kullanilabilir.
+
+.param Vin=19 Vout=12.6 Iload=2.0 Fsw=600k
+.param L=6.8u Co=120u ESR=5m Rds=12m Rsr=10m
+
+* --- giris kaynagi ve filtre ---
+Vin in 0 {Vin}
+Cin in 0 10u
+
+* --- ust anahtar (Q3) : SW dugumu ---
+S_hi in sw gate_hi 0 SWMOD
+.model SWMOD SW(Ron={Rds} Roff=1Meg Vt=2.5 Vh=0.2)
+
+* --- alt anahtar (Q4) : senkron dogrultma ---
+S_lo sw 0 gate_lo 0 SWMOD
+
+* --- surme sinyalleri (600 kHz, D = Vout/Vin) ---
+Vpwm pwm 0 PULSE(0 5 0 20n 20n {0.663*1/Fsw} {1/Fsw})
+Vgate_hi gate_hi pwm 0
+Vgate_lo gate_lo pwm 0
+
+* --- bobin ve akim sensoru ---
+L1 sw n1 {L} ic={Iload}
+Rsr n1 out {Rsr}
+
+* --- cikis kondansatoru (ESR ile) ---
+Rc out nc {ESR}
+Cout nc 0 {Co} ic={Vout}
+
+* --- yuk (2.0 A sarj akimi) ---
+Rload out 0 {Vout/Iload}
+
+* --- analiz ---
+.tran 20n 400u uic
+.options reltol=1e-4 abstol=1e-8
+.control
+run
+* kararli hal son 3 periyot
+meas tran il_max MAX i(L1) from=380u to=400u
+meas tran il_min MIN i(L1) from=380u to=400u
+meas tran vo_max MAX v(out) from=380u to=400u
+meas tran vo_min MIN v(out) from=380u to=400u
+meas tran vo_avg AVG v(out) from=380u to=400u
+let dil = il_max - il_min
+let dvo = vo_max - vo_min
+print vo_avg dil dvo
+plot v(out) v(sw)
+.endc
+.end

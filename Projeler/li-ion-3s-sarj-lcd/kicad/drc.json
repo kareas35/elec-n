@@ -1,0 +1,526 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-02T12:38:33",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "li_ion_3s_sarj_lcd.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Geçit [SW] F.Cu - B.Cu üzerinde",
+                    "pos": {
+                        "x": 64.75,
+                        "y": 40.0
+                    },
+                    "uuid": "c81756bc-f629-4701-8ea9-99ac10bd11ac"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Geçit [VREF33] F.Cu - B.Cu üzerinde",
+                    "pos": {
+                        "x": 64.25,
+                        "y": 48.0
+                    },
+                    "uuid": "c37dc9c9-7c91-4a88-9b4b-d1f800c60806"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Geçit [SRN] F.Cu - B.Cu üzerinde",
+                    "pos": {
+                        "x": 67.375,
+                        "y": 45.25
+                    },
+                    "uuid": "465cd4c6-f901-484a-8749-b474b2d22407"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Geçit [CE_NET] F.Cu - B.Cu üzerinde",
+                    "pos": {
+                        "x": 60.0,
+                        "y": 44.25
+                    },
+                    "uuid": "fb8f34a3-08d5-4504-a12c-4ac0d8b953ef"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Geçit [ACDRV_N] F.Cu - B.Cu üzerinde",
+                    "pos": {
+                        "x": 60.625,
+                        "y": 43.75
+                    },
+                    "uuid": "e62b2755-207a-4a3e-a3b1-dd6672d301ca"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Geçit [ISET2] F.Cu - B.Cu üzerinde",
+                    "pos": {
+                        "x": 67.375,
+                        "y": 44.25
+                    },
+                    "uuid": "2482f699-6806-492b-9bba-b4a179180bfa"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Geçit [LO_DRV] F.Cu - B.Cu üzerinde",
+                    "pos": {
+                        "x": 65.25,
+                        "y": 40.625
+                    },
+                    "uuid": "738bc4f6-578b-486d-bc09-81bffa327518"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Geçit [TTC] F.Cu - B.Cu üzerinde",
+                    "pos": {
+                        "x": 62.75,
+                        "y": 47.375
+                    },
+                    "uuid": "ab6114c9-5f79-413b-a497-4ceed362c41c"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Bölüm Edge.Cuts üzerinde",
+                    "pos": {
+                        "x": 0.0,
+                        "y": 0.0
+                    },
+                    "uuid": "7284c124-2341-4803-9e14-704b4d62455a"
+                },
+                {
+                    "description": "H1 referans alanı",
+                    "pos": {
+                        "x": 6.0,
+                        "y": -0.15
+                    },
+                    "uuid": "935990ee-8cbc-4c1a-b03a-13e9c9d1efd3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "3S LI-ION SARJ (BQ24610) + I2C LCD MONITOR üzerinde Baskı Devre metni 'F.Silkscreen'",
+                    "pos": {
+                        "x": 5.0,
+                        "y": 2.0
+                    },
+                    "uuid": "81a4b345-ae97-4d9e-88c9-53842da8f8e8"
+                },
+                {
+                    "description": "F1 referans alanı",
+                    "pos": {
+                        "x": 18.0,
+                        "y": 3.17
+                    },
+                    "uuid": "d5cad502-99a9-4e4f-906a-b5eb64a8c2ae"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Bölüm'si J3'in F.Silkscreen üzerinde",
+                    "pos": {
+                        "x": 15.38,
+                        "y": 81.27
+                    },
+                    "uuid": "bec2a9c8-c0b8-468f-b1e6-da4c78dca536"
+                },
+                {
+                    "description": "J1=19V  J2=PIL  J3=UNO  J4=LCD  J5=LM2596 üzerinde Baskı Devre metni 'F.Silkscreen'",
+                    "pos": {
+                        "x": 5.0,
+                        "y": 97.0
+                    },
+                    "uuid": "dd20b5e9-410d-43b1-aa1c-7350a5e5b60d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Bölüm'si J4'in F.Silkscreen üzerinde",
+                    "pos": {
+                        "x": 30.62,
+                        "y": 91.27
+                    },
+                    "uuid": "9fe165bf-c25a-4b96-8341-5b345eba2355"
+                },
+                {
+                    "description": "J1=19V  J2=PIL  J3=UNO  J4=LCD  J5=LM2596 üzerinde Baskı Devre metni 'F.Silkscreen'",
+                    "pos": {
+                        "x": 5.0,
+                        "y": 97.0
+                    },
+                    "uuid": "dd20b5e9-410d-43b1-aa1c-7350a5e5b60d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Bölüm'si J4'in F.Silkscreen üzerinde",
+                    "pos": {
+                        "x": 33.38,
+                        "y": 91.27
+                    },
+                    "uuid": "12a6db69-48f0-4453-89d1-9d9466ce0912"
+                },
+                {
+                    "description": "J1=19V  J2=PIL  J3=UNO  J4=LCD  J5=LM2596 üzerinde Baskı Devre metni 'F.Silkscreen'",
+                    "pos": {
+                        "x": 5.0,
+                        "y": 97.0
+                    },
+                    "uuid": "dd20b5e9-410d-43b1-aa1c-7350a5e5b60d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Bölüm'si J5'in F.Silkscreen üzerinde",
+                    "pos": {
+                        "x": 44.62,
+                        "y": 91.27
+                    },
+                    "uuid": "30644b77-3c9e-4993-86b9-01c2bf1f5d83"
+                },
+                {
+                    "description": "J1=19V  J2=PIL  J3=UNO  J4=LCD  J5=LM2596 üzerinde Baskı Devre metni 'F.Silkscreen'",
+                    "pos": {
+                        "x": 5.0,
+                        "y": 97.0
+                    },
+                    "uuid": "dd20b5e9-410d-43b1-aa1c-7350a5e5b60d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "D1 referans alanı",
+                    "pos": {
+                        "x": 25.0,
+                        "y": 2.0
+                    },
+                    "uuid": "2924b0a8-c26a-469f-a66f-c64a25c3bdf4"
+                },
+                {
+                    "description": "3S LI-ION SARJ (BQ24610) + I2C LCD MONITOR üzerinde Baskı Devre metni 'F.Silkscreen'",
+                    "pos": {
+                        "x": 5.0,
+                        "y": 2.0
+                    },
+                    "uuid": "81a4b345-ae97-4d9e-88c9-53842da8f8e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "3S LI-ION SARJ (BQ24610) + I2C LCD MONITOR üzerinde Baskı Devre metni 'F.Silkscreen'",
+                    "pos": {
+                        "x": 5.0,
+                        "y": 2.0
+                    },
+                    "uuid": "81a4b345-ae97-4d9e-88c9-53842da8f8e8"
+                },
+                {
+                    "description": "R1 referans alanı",
+                    "pos": {
+                        "x": 33.0,
+                        "y": 2.37
+                    },
+                    "uuid": "9506bcc5-4fc2-4647-82bf-d6533d644485"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "C15 referans alanı",
+                    "pos": {
+                        "x": 84.0,
+                        "y": 33.7
+                    },
+                    "uuid": "ba528877-f724-49fc-a4c6-14b2108ef64f"
+                },
+                {
+                    "description": "Bölüm'si L1'in F.Silkscreen üzerinde",
+                    "pos": {
+                        "x": 90.3,
+                        "y": 33.3
+                    },
+                    "uuid": "d3847ec3-703b-4906-b739-116e8fb9c443"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "C16 referans alanı",
+                    "pos": {
+                        "x": 90.0,
+                        "y": 33.7
+                    },
+                    "uuid": "87f2b2f7-faa4-4b5f-9f26-f7a5fc13baf9"
+                },
+                {
+                    "description": "Bölüm'si L1'in F.Silkscreen üzerinde",
+                    "pos": {
+                        "x": 90.3,
+                        "y": 33.3
+                    },
+                    "uuid": "d3847ec3-703b-4906-b739-116e8fb9c443"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "3S LI-ION SARJ (BQ24610) + I2C LCD MONITOR üzerinde Baskı Devre metni 'F.Silkscreen'",
+                    "pos": {
+                        "x": 5.0,
+                        "y": 2.0
+                    },
+                    "uuid": "81a4b345-ae97-4d9e-88c9-53842da8f8e8"
+                },
+                {
+                    "description": "H1'in Delik İçi Kaplamasız Geçit pedi",
+                    "pos": {
+                        "x": 6.0,
+                        "y": 4.0
+                    },
+                    "uuid": "00263162-da07-46a8-a48e-ef7fa2673dad"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "J1=19V  J2=PIL  J3=UNO  J4=LCD  J5=LM2596 üzerinde Baskı Devre metni 'F.Silkscreen'",
+                    "pos": {
+                        "x": 5.0,
+                        "y": 97.0
+                    },
+                    "uuid": "dd20b5e9-410d-43b1-aa1c-7350a5e5b60d"
+                },
+                {
+                    "description": "H3'in Delik İçi Kaplamasız Geçit pedi",
+                    "pos": {
+                        "x": 6.0,
+                        "y": 95.0
+                    },
+                    "uuid": "e00720d7-744b-4592-b05f-97a605dc7b23"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "J1=19V  J2=PIL  J3=UNO  J4=LCD  J5=LM2596 üzerinde Baskı Devre metni 'F.Silkscreen'",
+                    "pos": {
+                        "x": 5.0,
+                        "y": 97.0
+                    },
+                    "uuid": "dd20b5e9-410d-43b1-aa1c-7350a5e5b60d"
+                },
+                {
+                    "description": "8'in Delik İçi Kaplamalı Geçit pedi [SCL] J3",
+                    "pos": {
+                        "x": 14.0,
+                        "y": 97.78
+                    },
+                    "uuid": "beeba21b-cbd2-4e04-ac9e-e00fe549f5e7"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "J1=19V  J2=PIL  J3=UNO  J4=LCD  J5=LM2596 üzerinde Baskı Devre metni 'F.Silkscreen'",
+                    "pos": {
+                        "x": 5.0,
+                        "y": 97.0
+                    },
+                    "uuid": "dd20b5e9-410d-43b1-aa1c-7350a5e5b60d"
+                },
+                {
+                    "description": "4'in Delik İçi Kaplamalı Geçit pedi [SCL] J4",
+                    "pos": {
+                        "x": 32.0,
+                        "y": 97.62
+                    },
+                    "uuid": "1670ac30-c0a7-44a1-98d2-d5a2c8a8b7b5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "J1=19V  J2=PIL  J3=UNO  J4=LCD  J5=LM2596 üzerinde Baskı Devre metni 'F.Silkscreen'",
+                    "pos": {
+                        "x": 5.0,
+                        "y": 97.0
+                    },
+                    "uuid": "dd20b5e9-410d-43b1-aa1c-7350a5e5b60d"
+                },
+                {
+                    "description": "4'in Delik İçi Kaplamalı Geçit pedi [GND] J5",
+                    "pos": {
+                        "x": 46.0,
+                        "y": 97.62
+                    },
+                    "uuid": "32f46411-29bd-4f7c-9076-48868aeeaaca"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "deneysel egitim karti - 12.6V 2A üzerinde Baskı Devre metni 'F.Silkscreen'",
+                    "pos": {
+                        "x": 96.0,
+                        "y": 97.0
+                    },
+                    "uuid": "62d37a53-d504-4a57-a674-c489477d2a9a"
+                },
+                {
+                    "description": "H4'in Delik İçi Kaplamasız Geçit pedi",
+                    "pos": {
+                        "x": 124.0,
+                        "y": 95.0
+                    },
+                    "uuid": "3a86c219-26ba-497a-898a-e5f600fe9132"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        }
+    ]
+}

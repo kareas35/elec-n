@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "author": "Elektronik Akademi",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 120,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": 40,
+      "left": 320,
+      "attrs": {
+        "pins": "i2c"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "potBat",
+      "top": -60,
+      "left": 340,
+      "attrs": {
+        "value": "410"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "potVin",
+      "top": 40,
+      "left": 520,
+      "attrs": {
+        "value": "700"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sw1",
+      "top": 160,
+      "left": 520,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sw2",
+      "top": 230,
+      "left": 520,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [
+      "uno:5V",
+      "lcd:VCC",
+      "red",
+      []
+    ],
+    [
+      "uno:GND.1",
+      "lcd:GND",
+      "black",
+      []
+    ],
+    [
+      "uno:A4",
+      "lcd:SDA",
+      "blue",
+      []
+    ],
+    [
+      "uno:A5",
+      "lcd:SCL",
+      "green",
+      []
+    ],
+    [
+      "uno:5V",
+      "potBat:VCC",
+      "red",
+      []
+    ],
+    [
+      "uno:GND.2",
+      "potBat:GND",
+      "black",
+      []
+    ],
+    [
+      "potBat:SIG",
+      "uno:A0",
+      "orange",
+      []
+    ],
+    [
+      "uno:5V",
+      "potVin:VCC",
+      "red",
+      []
+    ],
+    [
+      "uno:GND.2",
+      "potVin:GND",
+      "black",
+      []
+    ],
+    [
+      "potVin:SIG",
+      "uno:A1",
+      "orange",
+      []
+    ],
+    [
+      "uno:2",
+      "sw1:2",
+      "purple",
+      []
+    ],
+    [
+      "sw1:1",
+      "uno:GND.2",
+      "black",
+      []
+    ],
+    [
+      "uno:3",
+      "sw2:2",
+      "purple",
+      []
+    ],
+    [
+      "sw2:3",
+      "uno:GND.2",
+      "black",
+      []
+    ]
+  ]
+}

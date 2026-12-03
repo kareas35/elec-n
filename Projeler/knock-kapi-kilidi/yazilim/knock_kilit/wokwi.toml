@@ -1,0 +1,4 @@
+[wokwi]
+version = 1
+firmware = "build/knock_kilit.ino.hex"
+elf = "build/knock_kilit.ino.elf"

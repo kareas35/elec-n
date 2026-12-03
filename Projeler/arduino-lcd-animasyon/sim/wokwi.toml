@@ -1,0 +1,9 @@
+[wokwi]
+version = 1
+
+# Istege bagli: yerel Wokwi CLI / VS Code extension icin derlenmis dosyalar.
+# Bu dosyalar derleme yapilmadiginda bulunmayabilir; sim/diagram.json ve
+# sim/sketch.ino yine de calisir. En kolay yol: sketch.ino + diagram.json +
+# libraries.txt iceriklerini https://wokwi.com adresine yapistirmaktir.
+firmware = "build/sketch.ino.hex"
+elf = "build/sketch.ino.elf"

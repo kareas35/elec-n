@@ -1,0 +1,35 @@
+* 3S Li-Ion sarj - TS / NTC sicaklik penceresi (ngspice)
+* 103AT NTC (10k @ 25 C, B=3435) + 9.31k / 430k TS agi.
+* VREF = 3.30 V, esikler: VLTF=%73.5, VHTF=%37, VTCO=%34.4
+* Calistirma:  ngspice -b li_ion_3s_ts.cir
+* Cikti: her sicaklik icin TS gerilimi ve KORUMA durumu.
+
+.param Vref=3.3
+Vref vref 0 {Vref}
+Rtop vref ts 9.31k
+Rbot ts 0 430k
+
+* NTC: ts ile gnd arasinda (J2 pin 3)
+* Sicaklik -> direnc: R = 10k * exp(3435*(1/T - 1/298.15))
+Rntc ts 0 10k
+
+.control
+* -10 C ... 70 C arasi 5 C adimlarla
+foreach t -10 -5 0 5 10 15 20 25 30 35 40 45 50 55 60 65 70
+  let tk = $t + 273.15
+  let rn = 10000 * exp(3435 * (1/tk - 1/298.15))
+  alter Rntc = $&rn
+  op
+  let tsr = v(ts) / 3.3 * 100
+  if v(ts) > 0.735*3.3
+    echo "$t C : TS=%f  -> SOGUK, sarj durdurulur" $&tsr
+  else
+    if v(ts) < 0.370*3.3
+      echo "$t C : TS=%f  -> SICAK, sarj durdurulur" $&tsr
+    else
+      echo "$t C : TS=%f  -> normal, sarj serbest" $&tsr
+    end
+  end
+end
+.endc
+.end

@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "author": "Elektronik Akademi",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-text",
+      "id": "not_baslik",
+      "top": -330,
+      "left": -230,
+      "attrs": {
+        "text": "STANDART 4 UCLU I2C LCD ANIMASYONU\nArduino Uno + 16x2 LCD (PCF8574 backpack)\nLCD VCC -> 5V | GND -> GND\nLCD SDA -> A4 | SCL -> A5\nGERCEK DEVRE: LM2596 cikisi 5.00V'a ayarlanir,\nLCD VCC buradan beslenir; GND Arduino ile ortaktir."
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "not_lcd",
+      "top": -120,
+      "left": 430,
+      "attrs": {
+        "text": "4 UCLU I2C LCD\nVCC, GND, SDA, SCL\nI2C adresi: 0x27\nKontrast ve backlight direnci\nbackpack uzerinde hazirdir."
+      }
+    },
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": -150,
+      "left": 360,
+      "attrs": {
+        "pins": "i2c",
+        "background": "blue",
+        "color": "white"
+      }
+    }
+  ],
+  "connections": [
+    { "from": "uno:5V", "to": "lcd:VCC" },
+    { "from": "uno:GND.1", "to": "lcd:GND" },
+    { "from": "uno:A4", "to": "lcd:SDA" },
+    { "from": "uno:A5", "to": "lcd:SCL" }
+  ],
+  "dependencies": {}
+}

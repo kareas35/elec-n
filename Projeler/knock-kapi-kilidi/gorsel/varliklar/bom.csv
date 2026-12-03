@@ -1,0 +1,13 @@
+﻿Ref,Value,Footprint,Qty
+J1,5V/2A ADAPTOR,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,1
+J2,SERVO MG995,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,1
+C1,1000uF/25V,Capacitor_THT:CP_Radial_D10.0mm_P5.00mm,1
+PZ1,27mm PIEZO,Buzzer_Beeper:Buzzer_12x9.5RM7.6,1
+R1,1M,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,1
+D1,1N4733A 5V1,Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal,1
+R2,4k7,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,1
+"R3,R4",220,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,2
+D2,YESIL,LED_THT:LED_D5.0mm,1
+D3,KIRMIZI,LED_THT:LED_D5.0mm,1
+SW1,PROGRAM,Button_Switch_THT:SW_PUSH_6mm,1
+U1,Arduino Nano,Module:Arduino_Nano,1

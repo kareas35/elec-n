@@ -1,0 +1,31 @@
+GIZLI RITIM KAPI KILIDI - FABRICATION PACKAGE
+=============================================
+Board: 100 x 70 mm, 2 layer, 1.6 mm FR-4 (default).
+Copper: 1 oz. Track width 0.20 mm. Clearance 0.20 mm (KiCad DRC 0 ihlal).
+Via 0.60 / 0.30 mm. Min drill 0.30 mm.
+Solder mask: green both sides. Silkscreen: white top. Finish: HASL or ENIG.
+
+Files:
+  knock_kapi_kilidi-F_Cu.gtl / -B_Cu.gbl .................. copper
+  knock_kapi_kilidi-F_Mask.gts / -B_Mask.gbs .............. solder mask
+  knock_kapi_kilidi-F_Silkscreen.gto / -B_Silkscreen.gbo .. silkscreen
+  knock_kapi_kilidi-F_Paste.gtp / -B_Paste.gbp ............ paste (THT kartta bos)
+  knock_kapi_kilidi-Edge_Cuts.gm1 ......................... board outline
+  knock_kapi_kilidi.drl (cikti/drill/) .................... Excellon drill (mm)
+  knock_kapi_kilidi-job.gbrjob ............................ Gerber job
+
+Connections:
+  U1 Arduino Nano (modul, USB besleme)
+    A0 (pin 19) = KNOCK_ADC   A1 (pin 20) = SERVO_SIG
+    D2 (pin 5)  = BTN_PROG    D4 (pin 7)  = LED_R_CTRL
+    D6 (pin 9)  = LED_G_CTRL  GND (4, 29) = GND
+  J1: 1 = +5V_SERVO (5 V / 2 A adaptor), 2 = GND
+  J2: 1 = GND (kahve), 2 = +5V_SERVO (kirmizi), 3 = SERVO_SIG (turuncu)
+  PZ1: piezo disk; R1 1M GND, D1 1N4733A 5.1 V zener (katot sinyalde), R2 4k7 seri -> A0
+  SW1: PROGRAM butonu (D2 - GND, dahili pull-up)
+  R3/D2: yesil LED + 220R (D6)   R4/D3: kirmizi LED + 220R (D4)
+  C1: 1000 uF / 25 V servo tamponu (J2 yaninda)
+
+UYARI: Arduino 5V pinine harici 5 V VERMEYIN. Servo ayri 5 V / 2 A
+adaptorden beslenir; GND ortaktir. Bu kart uretim/UL/CE onayli degildir;
+deneysel egitim devresidir.

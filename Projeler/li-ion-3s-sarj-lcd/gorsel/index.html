@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3S Li-Ion Şarj + I2C LCD Monitör | Elektronik Akademi</title>
+<meta name="description" content="BQ24610 ile 12,6 V / 2 A 3S Li-Ion şarj kartı; KiCad şema, 4 katman PCB, Gerber, simülasyon ve Wokwi I2C LCD monitörü.">
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--txt:#e6edf3;--mut:#8b949e;--blue:#58a6ff;--red:#f85149;--green:#3fb950;--yellow:#d29922}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.55 Segoe UI,Arial,sans-serif}
+header{padding:20px 26px;border-bottom:1px solid var(--line);background:#11161d}
+h1{margin:0;font-size:21px}h1 small{display:block;color:var(--mut);font-size:13px;font-weight:400;margin-top:4px}
+main{max-width:1240px;margin:auto;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.card h2{margin:0 0 10px;font-size:15px;color:var(--blue)}
+.card h3{margin:14px 0 6px;font-size:13px;color:var(--txt)}
+.card p{margin:8px 0 0;color:var(--mut);font-size:12px}
+a{color:var(--blue)}table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}th{color:var(--blue)}
+.kritik{border-color:#7d3b1f;background:#2b1a12}.kritik h2{color:#ffb37c}
+.ok{border-color:#265c38;background:#10241a}.ok h2{color:#8ee0a8}
+.warn{border-color:#6b551c;background:#241f10}.warn h2{color:#e3b341}
+a.btn{display:inline-block;margin:6px 6px 0 0;padding:6px 10px;border:1px solid var(--line);border-radius:6px;text-decoration:none}
+code{color:#79c0ff}
+pre{background:#0b0f14;border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;font-size:12px;color:#c9d1d9;line-height:1.45}
+img{width:100%;height:auto;border-radius:6px;background:#fff}
+.media{background:#fff;border-radius:6px;padding:6px}
+.sep{height:1px;background:var(--line);margin:12px 0}
+.lcd{background:#0b5d1e;border:8px solid #20262d;border-radius:8px;padding:14px 16px;font:700 21px/1.5 Consolas,monospace;color:#b6ffb0;letter-spacing:1px;text-shadow:0 0 8px #47ff5a;min-height:76px}
+.lcd small{display:block;color:#7fd47f;font:11px/1.4 Segoe UI,Arial;letter-spacing:0;text-shadow:none;margin-top:6px}
+.spec{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.spec span{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;color:var(--mut)}
+@media(max-width:900px){.grid,.grid3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<a href="../../../index.html#projeler" style="color:var(--mut);text-decoration:none">← Elektronik Akademi / Uygulama Projeleri</a>
+<h1>3S Li-Ion Şarj Kartı + 4 Uçlu I2C LCD Monitör
+<small>BQ24610 · 19 V giriş · 12,60 V / 2,0 A · 600 kHz senkron buck · KiCad 4 katman PCB · Wokwi monitörü</small></h1>
+<div class="spec">
+<span>3S Li-Ion (9,0–12,6 V)</span><span>2,0 A CC</span><span>12,60 V CV</span><span>NTC koruması</span><span>130 × 100 mm</span><span>4 katman</span><span>I2C LCD</span>
+</div>
+</header>
+<main>
+
+<div class="card kritik" style="margin-bottom:16px">
+<h2>ÖNEMLİ: DENEYSEL EĞİTİM KARTI</h2>
+<p>Bu tasarım üretim, UL/CE veya laboratuvar test onayına sahip değildir. Li-Ion hücreler yanlış gerilim/akımda <b>yangın ve patlama</b> riski taşır. Kart BMS değildir; hücre dengeleme ve aşırı deşarj koruması yoktur. Gerçek pil bağlamadan önce tüm gerilim/akım noktaları multimetre ve uygun yük ile doğrulanmalı, test gözetim altında yapılmalıdır.</p>
+<table>
+<tr><th>Konu</th><th>Kural</th></tr>
+<tr><td>Giriş</td><td>19 V / 4 A adaptör (17–24 V). İlk denemede akım sınırlı kaynak kullan.</td></tr>
+<tr><td>Pil</td><td><b>3S Li-Ion</b>, dengeli BMS/dengeleyici ile birlikte kullanılmalı.</td></tr>
+<tr><td>NTC</td><td>J2 pin 3'e 10 k 103AT NTC bağlanmalı. NTC yoksa şarj başlamaz (güvenli davranış).</td></tr>
+<tr><td>LCD</td><td>VCC <b>LM2596 OUT+ (5,00 V)</b>; Arduino 5V ile aynı anda bağlanmaz. GND ortak.</td></tr>
+</table>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h2>1 — Kartın 3B görünümü</h2>
+    <div class="media"><img src="varliklar/pcb_izometrik.png" alt="3S Li-Ion şarj kartı izometrik 3B render"></div>
+    <p>130 × 100 mm, 4 katman. Sol tarafta giriş/diode-or, ortada BQ24610 ve ayar ağları, sağda senkron buck ve pil terminali, altta monitör koludur.</p>
+  </div>
+
+  <div class="card">
+    <h2>2 — Üstten yerleşim</h2>
+    <div class="media"><img src="varliklar/pcb_ust.png" alt="PCB üstten 3B render"></div>
+    <p>U1 = BQ24610 (QFN-24). L1 6,8 µH, R1/R17 10 mΩ akım sensörleri, J1 19 V giriş, J2 3S pil + NTC, J3 Arduino, J4 I2C LCD, J5 LM2596.</p>
+  </div>
+</div>
+
+<div class="card" style="margin-top:16px">
+<h2>3 — Şema</h2>
+<div class="media"><img src="varliklar/sema.svg" alt="BQ24610 3S Li-Ion şarj şeması"></div>
+<p>Tek A1 sayfa. ERC: <b>0 hata, 0 uyarı</b>. Şema PDF olarak da indirilebilir. Güç yolu: J1 → F1 3 A → R1 10 mΩ → Q1/Q2 ACFET+RBFET → +VIN_SYS → Q3/Q4 + L1 → SRN → J2.</p>
+<a class="btn" href="varliklar/sema.pdf">Şema PDF</a>
+<a class="btn" href="varliklar/sema.svg">Şema SVG</a>
+</div>
+
+<div class="grid" style="margin-top:16px">
+  <div class="card">
+    <h2>4 — F.Cu + silkscreen</h2>
+    <div class="media"><img src="varliklar/pcb_f.svg" alt="PCB ön bakır ve silkscreen"></div>
+    <p>İz 0,15 mm, boşluk 0,10 mm. U1 çevresinde kademeli kaçış izleri ve via halkası; SMD GND pad'lerinin tamamı arka GND düzlemine via ile bağlı.</p>
+  </div>
+  <div class="card">
+    <h2>5 — B.Cu + silkscreen</h2>
+    <div class="media"><img src="varliklar/pcb_b.svg" alt="PCB arka bakır ve silkscreen"></div>
+    <p>In1.Cu tam GND düzlemi, B.Cu GND dolgusu. DRC: <b>0 clearance, 0 unconnected, 0 kısa</b>. Kalan 24 kayıt yalnızca silk/via kozmetik uyarısıdır.</p>
+  </div>
+</div>
+
+<div class="card ok" style="margin-top:16px">
+<h2>6 — Wokwi monitörü (yayında)</h2>
+<div class="grid" style="margin-top:8px">
+<div>
+<div class="lcd">PIL 12.02V  84%<small>SARJ OLUYOR</small></div>
+<p>Arduino Uno, A0/A1 gerilim bölücüleri, D2/D3 STAT pinleri ve 4 uçlu I2C LCD. Wokwi'de <code>potBat</code> pili, <code>potVin</code> girişi temsil eder; anahtarlarla STAT durumu değiştirilir.</p>
+<p><a class="btn" href="https://wokwi.com/projects/482287358725502977" target="_blank" rel="noopener"><b>Wokwi'de aç (public)</b></a></p>
+</div>
+<div class="media"><img src="varliklar/wokwi_simulasyon.jpg" alt="Wokwi simülasyonu ekran görüntüsü"></div>
+</div>
+<p>Simülasyonda LCD, Arduino <code>5V</code> çıkışından beslenir; gerçek kartta LCD VCC <b>LM2596 OUT+ (5,00 V)</b> üzerinden gelir. Wokwi, LM2596'ın yerini tutmaz.</p>
+</div>
+
+<div class="grid" style="margin-top:16px">
+  <div class="card">
+    <h2>7 — Şarj profili</h2>
+    <div class="media"><img src="varliklar/sarj_profili.png" alt="Şarj profili grafiği"></div>
+    <p>0,30 A ön şarj → 2,0 A CC → 12,60 V CV. Tam şarj ≈ <b>1,21 saat</b> (2,5 Ah model).</p>
+  </div>
+  <div class="card">
+    <h2>8 — Buck dalga biçimi</h2>
+    <div class="media"><img src="varliklar/buck_dalga.png" alt="Buck bobin akımı ve çıkış dalgası"></div>
+    <p>600 kHz, L1 6,8 µH. ΔIL ≈ <b>1,12 A</b>, ΔVo ≈ <b>26 mV</b> (ESR dahil).</p>
+  </div>
+  <div class="card">
+    <h2>9 — NTC sıcaklık penceresi</h2>
+    <div class="media"><img src="varliklar/ts_pencere.png" alt="NTC TS sıcaklık penceresi grafiği"></div>
+    <p>103AT + 9,31 k / 430 k ağı. Geçerli pencere <b>1,0–41,1 °C</b>; dışında şarj durur.</p>
+  </div>
+  <div class="card">
+    <h2>10 — Verim</h2>
+    <div class="media"><img src="varliklar/verim_egrisi.png" alt="Tahmini verim eğrisi"></div>
+    <p>Tahmini tepe verim <b>~%96,6</b>. Kayıplar: anahtarlama, iletim, L1 DCR, RSR/RAC ve kapasitör ESR.</p>
+  </div>
+</div>
+
+<div class="grid" style="margin-top:16px">
+  <div class="card">
+    <h2>11 — Temel değerler</h2>
+    <table>
+    <tr><th>Parametre</th><th>Değer</th><th>Formül / not</th></tr>
+    <tr><td>Şarj gerilimi</td><td>12,60 V</td><td>VFB 500 k / 100 k</td></tr>
+    <tr><td>Hızlı akım</td><td>1,99 A</td><td>ISET1 100 k / 13,7 k, RSR 10 mΩ</td></tr>
+    <tr><td>Ön şarj</td><td>0,30 A</td><td>ISET2 100 k / 10 k</td></tr>
+    <tr><td>Giriş limiti</td><td>~4,0 A</td><td>ACSET 100 k / 32,4 k</td></tr>
+    <tr><td>Sıcaklık</td><td>1–41 °C</td><td>103AT NTC</td></tr>
+    <tr><td>Zamanlayıcı</td><td>~5,2 saat</td><td>TTC 56 nF</td></tr>
+    <tr><td>Anahtarlama</td><td>600 kHz</td><td>L1 6,8 µH</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h2>12 — Monitör bağlantısı</h2>
+    <table>
+    <tr><th>LCD (4 pin)</th><th>Bağlantı</th></tr>
+    <tr><td>VCC</td><td>J4-1 → LM2596 OUT+ <b>5,00 V</b></td></tr>
+    <tr><td>GND</td><td>J4-2 → ortak GND</td></tr>
+    <tr><td>SDA</td><td>J4-3 → Arduino <b>A4</b></td></tr>
+    <tr><td>SCL</td><td>J4-4 → Arduino <b>A5</b></td></tr>
+    </table>
+    <p>Arduino tarafı: A0 pil (×6,00), A1 giriş (×5,545), D2 STAT1, D3 STAT2. I2C adresi <code>0x27</code> (bazı modüllerde <code>0x3F</code>).</p>
+  </div>
+</div>
+
+<div class="card" style="margin-top:16px">
+<h2>13 — Malzeme listesi (öne çıkanlar)</h2>
+<table>
+<tr><th>Parça</th><th>Değer</th><th>Kılıf</th><th>Not</th></tr>
+<tr><td>U1</td><td>BQ24610</td><td>QFN-24 4×4 mm</td><td>şarj kontrolcüsü</td></tr>
+<tr><td>Q1, Q2</td><td>AO3401A</td><td>SOT-23</td><td>ACFET / RBFET</td></tr>
+<tr><td>Q3, Q4</td><td>AO3400A</td><td>SOT-23</td><td>senkron buck</td></tr>
+<tr><td>L1</td><td>6,8 µH / 5 A</td><td>12×12 mm</td><td>güç indüktörü</td></tr>
+<tr><td>R1, R17</td><td>10 mΩ / 1 W</td><td>2512</td><td>akım sensörü</td></tr>
+<tr><td>D1</td><td>SMBJ24CA</td><td>SMB</td><td>giriş TVS</td></tr>
+<tr><td>R14</td><td>10 k</td><td>0603</td><td><b>DNP</b> – NTC bypass</td></tr>
+</table>
+<p>Tam liste 45 satır / 71 parça: <a href="varliklar/malzeme_listesi.csv">malzeme_listesi.csv</a>. Gerber + Excellon paketi: <a href="varliklar/gerber_paketi.zip">gerber_paketi.zip</a>.</p>
+</div>
+
+<div class="card warn" style="margin-top:16px">
+<h2>14 — İlk çalıştırma sırası (özet)</h2>
+<pre>1) Pil ve LCD bağlı değilken 19 V ver; D1/Q1/Q2 ısınmasını kontrol et.
+2) VREF ≈ 3,3 V, REGN ≈ 5 V, VCC ≈ 19 V ölç.
+3) NTC bağlıyken TS ≈ 1,6 V (25 °C) olmalı.
+4) LM2596 çıkışını yüksüz 5,00 V'a ayarla.
+5) J2'ye 3S pili bağla; ön şarj/CC akımını ve polariteyi doğrula.
+6) Hücre farkı > 50 mV ise şarj etme; önce dengele.
+7) 45 °C veya hücre başına 4,25 V üstünde hemen kes.
+8) Monitörü en son devreye al; A0/A1 kalibrasyonunu yap.</pre>
+<p>J6 (Arduino 5V jumper) ve J7 (monitör besleme jumper) ilk testlerde takılı olmamalıdır. Ayrıntılı liste README.md içindedir.</p>
+</div>
+
+<div class="card" style="margin-top:16px">
+<h2>İndirilebilir dosyalar</h2>
+<a class="btn" href="varliklar/gerber_paketi.zip"><b>Gerber + drill paketi (ZIP)</b></a>
+<a class="btn" href="varliklar/sema.pdf">Şema PDF</a>
+<a class="btn" href="varliklar/sema.svg">Şema SVG</a>
+<a class="btn" href="varliklar/malzeme_listesi.csv">Malzeme listesi (CSV)</a>
+<a class="btn" href="varliklar/monitor_lcd.ino">Arduino kodu</a>
+<a class="btn" href="varliklar/diagram.json">Wokwi diagram.json</a>
+<a class="btn" href="varliklar/libraries.txt">libraries.txt</a>
+<a class="btn" href="../README.md">README</a>
+<a class="btn" href="../KONU_NOTU.md">Konu notu</a>
+</div>
+
+</main>
+</body>
+</html>

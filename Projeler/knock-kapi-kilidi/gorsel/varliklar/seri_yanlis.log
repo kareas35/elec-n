@@ -1,0 +1,21 @@
+
+=== Gizli Ritim Kapi Kilidi ===
+5 vurus yapin. Yeni desen: PROGRAM butonuna 0.8 s basin.
+Aktif desen: 100 40 60 100
+Vurus 1  (ADC 1023)
+Vurus 2  (ADC 1023)
+Vurus 3  (ADC 1023)
+Vurus 4  (ADC 1023)
+Vurus 5  (ADC 1023)
+  aralik 1: 109 ms
+  aralik 2: 300 ms
+  aralik 3: 111 ms
+  aralik 4: 300 ms
+  normalize: 36 100 37 100
+  kayitli  : 100 40 60 100
+  sapma 1: 64
+  sapma 2: 60
+  sapma 3: 23
+  sapma 4: 0
+  ortalama sapma: 36  en buyuk: 64
+REDDEDILDI

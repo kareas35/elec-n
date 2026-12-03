@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "author": "Elektronik Akademi",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-nano",
+      "id": "nano",
+      "top": 40,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "knock",
+      "top": -20,
+      "left": 400,
+      "attrs": {
+        "label": "VURUS",
+        "color": "blue",
+        "key": "K",
+        "bounce": "0"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rSeries",
+      "top": 30,
+      "left": 340,
+      "attrs": {
+        "value": "4700"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rPull",
+      "top": 100,
+      "left": 340,
+      "attrs": {
+        "value": "1000000"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo",
+      "top": -80,
+      "left": 640,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledGreen",
+      "top": 300,
+      "left": 470,
+      "attrs": {
+        "color": "green",
+        "label": "DOGRU"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rGreen",
+      "top": 320,
+      "left": 300,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledRed",
+      "top": 380,
+      "left": 470,
+      "attrs": {
+        "color": "red",
+        "label": "YANLIS"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rRed",
+      "top": 400,
+      "left": 300,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "learn",
+      "top": 470,
+      "left": 330,
+      "attrs": {
+        "label": "PROGRAM",
+        "color": "green",
+        "key": "P",
+        "bounce": "0"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "nano:5V",
+      "knock:1.l",
+      "red",
+      []
+    ],
+    [
+      "knock:2.l",
+      "rSeries:1",
+      "green",
+      []
+    ],
+    [
+      "rSeries:2",
+      "nano:A0",
+      "purple",
+      []
+    ],
+    [
+      "nano:A0",
+      "rPull:1",
+      "purple",
+      []
+    ],
+    [
+      "rPull:2",
+      "nano:GND",
+      "black",
+      []
+    ],
+    [
+      "nano:A1",
+      "servo:PWM",
+      "orange",
+      []
+    ],
+    [
+      "nano:5V",
+      "servo:V+",
+      "red",
+      []
+    ],
+    [
+      "nano:GND",
+      "servo:GND",
+      "black",
+      []
+    ],
+    [
+      "nano:6",
+      "rGreen:2",
+      "green",
+      []
+    ],
+    [
+      "rGreen:1",
+      "ledGreen:A",
+      "green",
+      []
+    ],
+    [
+      "ledGreen:C",
+      "nano:GND",
+      "black",
+      []
+    ],
+    [
+      "nano:4",
+      "rRed:2",
+      "red",
+      []
+    ],
+    [
+      "rRed:1",
+      "ledRed:A",
+      "red",
+      []
+    ],
+    [
+      "ledRed:C",
+      "nano:GND",
+      "black",
+      []
+    ],
+    [
+      "nano:2",
+      "learn:1.l",
+      "blue",
+      []
+    ],
+    [
+      "learn:2.l",
+      "nano:GND",
+      "black",
+      []
+    ]
+  ]
+}
