@@ -31,6 +31,10 @@ table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.93rem}
 th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
 th{background:var(--soft)}
 .swatch{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #0003;vertical-align:-2px;margin-right:6px}
+.color-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:14px}
+.color-card{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:#fff}
+.swatch-big{width:46px;height:46px;flex:0 0 46px;border-radius:10px;border:1px solid #0003}
+.color-card small{color:var(--muted)}
 footer{text-align:center;padding:20px;background:#0f477f;color:#fff}
 @media(max-width:760px){.wrap{grid-template-columns:1fr}.side{position:static}}
 </style>
@@ -169,21 +173,20 @@ footer{text-align:center;padding:20px;background:#0f477f;color:#fff}
 </div>
 <button class="btn" id="c-go">Değeri hesapla</button>
 <div id="c-out"></div>
-<table>
-<tr><th>Renk</th><th>Rakam</th><th>Çarpan</th><th>Tolerans</th></tr>
-<tr><td>Siyah</td><td>0</td><td>×1</td><td>—</td></tr>
-<tr><td>Kahverengi</td><td>1</td><td>×10</td><td>±1%</td></tr>
-<tr><td>Kırmızı</td><td>2</td><td>×100</td><td>±2%</td></tr>
-<tr><td>Turuncu</td><td>3</td><td>×1k</td><td>—</td></tr>
-<tr><td>Sarı</td><td>4</td><td>×10k</td><td>—</td></tr>
-<tr><td>Yeşil</td><td>5</td><td>×100k</td><td>±0,5%</td></tr>
-<tr><td>Mavi</td><td>6</td><td>×1M</td><td>±0,25%</td></tr>
-<tr><td>Mor</td><td>7</td><td>×10M</td><td>±0,1%</td></tr>
-<tr><td>Gri</td><td>8</td><td>—</td><td>±0,05%</td></tr>
-<tr><td>Beyaz</td><td>9</td><td>—</td><td>—</td></tr>
-<tr><td>Altın</td><td>—</td><td>×0,1</td><td>±5%</td></tr>
-<tr><td>Gümüş</td><td>—</td><td>×0,01</td><td>±10%</td></tr>
-</table>
+<div class="color-grid">
+<div class="color-card"><span class="swatch-big" style="background:#000"></span><div><strong>Siyah</strong><br><small>Rakam 0 · Çarpan ×1<br>Tolerans —</small></div></div>
+<div class="color-card"><span class="swatch-big" style="background:#7b4a12"></span><div><strong>Kahverengi</strong><br><small>Rakam 1 · Çarpan ×10<br>Tolerans ±1%</small></div></div>
+<div class="color-card"><span class="swatch-big" style="background:#d32f2f"></span><div><strong>Kırmızı</strong><br><small>Rakam 2 · Çarpan ×100<br>Tolerans ±2%</small></div></div>
+<div class="color-card"><span class="swatch-big" style="background:#f57c00"></span><div><strong>Turuncu</strong><br><small>Rakam 3 · Çarpan ×1k<br>Tolerans —</small></div></div>
+<div class="color-card"><span class="swatch-big" style="background:#fbc02d"></span><div><strong>Sarı</strong><br><small>Rakam 4 · Çarpan ×10k<br>Tolerans —</small></div></div>
+<div class="color-card"><span class="swatch-big" style="background:#388e3c"></span><div><strong>Yeşil</strong><br><small>Rakam 5 · Çarpan ×100k<br>Tolerans ±0,5%</small></div></div>
+<div class="color-card"><span class="swatch-big" style="background:#1976d2"></span><div><strong>Mavi</strong><br><small>Rakam 6 · Çarpan ×1M<br>Tolerans ±0,25%</small></div></div>
+<div class="color-card"><span class="swatch-big" style="background:#7b1fa2"></span><div><strong>Mor</strong><br><small>Rakam 7 · Çarpan ×10M<br>Tolerans ±0,1%</small></div></div>
+<div class="color-card"><span class="swatch-big" style="background:#9e9e9e"></span><div><strong>Gri</strong><br><small>Rakam 8 · Çarpan —<br>Tolerans ±0,05%</small></div></div>
+<div class="color-card"><span class="swatch-big" style="background:#fafafa"></span><div><strong>Beyaz</strong><br><small>Rakam 9 · Çarpan —<br>Tolerans —</small></div></div>
+<div class="color-card"><span class="swatch-big" style="background:#d4af37"></span><div><strong>Altın</strong><br><small>Rakam — · Çarpan ×0,1<br>Tolerans ±5%</small></div></div>
+<div class="color-card"><span class="swatch-big" style="background:#c0c0c0"></span><div><strong>Gümüş</strong><br><small>Rakam — · Çarpan ×0,01<br>Tolerans ±10%</small></div></div>
+</div>
 </section>
 </div>
 </main>
