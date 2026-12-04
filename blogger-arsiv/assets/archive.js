@@ -1,9 +1,13 @@
 // Elektronik Akademi V3.2 - coklu arsiv filtreleri
-fetch('records.json')
-.then(response => {
-  if (!response.ok) throw new Error('HTTP ' + response.status);
-  return response.json();
-})
+// file:// ile açıldığında fetch engellenir; bu yüzden önce records.js (window.ARCHIVE_RECORDS) kullanılır.
+const archiveRecords = window.ARCHIVE_RECORDS
+  ? Promise.resolve(window.ARCHIVE_RECORDS)
+  : fetch('records.json').then(response => {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.json();
+    });
+
+archiveRecords
 .then(data => {
   const search = document.querySelector('#search');
   const category = document.querySelector('#category');

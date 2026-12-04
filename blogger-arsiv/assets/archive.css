@@ -28,3 +28,8 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* V3.3 - yayin sayfalarinda satir ve baslik boslugu */
+.panel { line-height: 1.5; }
+.panel h2 { font-size: 1.2rem; line-height: 1.3; margin: .8em 0 .3em; }
+.panel div, .panel p { margin: 0; }
