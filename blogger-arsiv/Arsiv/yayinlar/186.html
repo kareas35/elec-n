@@ -91,384 +91,62 @@ Arduino kod </div>
 <br/></div>
 <div>
 <br/></div>
-<div>
-#include &lt;IRremote.h&gt;</div>
-<div>
-<br/></div>
-<div>
-<br/></div>
-<div>
-<br/></div>
-<div>
-#define TK19_PIN 2</div>
-<div>
-<br/></div>
-<div>
-IRrecv irrecv(TK19_PIN);</div>
-<div>
-<br/></div>
-<div>
-decode_results results;</div>
-<div>
-<br/></div>
-<div>
-#define BUTON1 0xFF906F //buradaki kodların yerine sizin kumandanızda bastığınız tuşun                                                                  karşılığında okuduğunuz değer yazılacak</div>
-<div>
-<br/></div>
-<div>
-<br/></div>
-<div>
-<br/></div>
-<div>
-#define BUTON2 0xFFB847  //buradaki kodların yerine sizin kumandanızda bastığınız tuşun             </div>
-<div>
-<br/></div>
-<div>
-                                                    karşılığında okuduğunuz değer yazılacak</div>
-<div>
-<br/></div>
-<div>
-<br/></div>
-<div>
-<br/></div>
-<div>
-#define BUTON3 0xFFF807  // buradaki kodların yerine sizin kumandanızda bastığınız tuşun      </div>
-<div>
-                                                    karşılığında okuduğunuz değer yazılacak</div>
-<div>
-<br/></div>
-<div>
-<br/></div>
-<div>
-<br/></div>
-<div>
-<br/></div>
-<div>
-#define BUTON4 0xFFB04F  //buradaki kodların yerine sizin kumandanızda bastığınız tuşun </div>
-<div>
-                                                   karşılığında okuduğunuz değer yazılacak</div>
-<div>
-<br/></div>
-<div>
-  </div>
-<div>
-#define led1 7</div>
-<div>
-<br/></div>
-<div>
-#define led2 6</div>
-<div>
-<br/></div>
-<div>
-#define led3 5</div>
-<div>
-<br/></div>
-<div>
-#define led4 4</div>
-<div>
-<br/></div>
-<div>
-<br/></div>
-<div>
-<br/></div>
-<div>
-void setup()</div>
-<div>
-<br/></div>
-<div>
-{</div>
-<div>
-<br/></div>
-<div>
- pinMode(led1, OUTPUT);</div>
-<div>
-<br/></div>
-<div>
- pinMode(led2, OUTPUT);</div>
-<div>
-<br/></div>
-<div>
- pinMode(led3, OUTPUT);</div>
-<div>
-<br/></div>
-<div>
- pinMode(led4, OUTPUT);</div>
-<div>
-<br/></div>
-<div>
- Serial.begin(9600);</div>
-<div>
-<br/></div>
-<div>
- irrecv.enableIRIn();</div>
-<div>
-<br/></div>
-<div>
-}</div>
-<div>
-<br/></div>
-<div>
-<br/></div>
-<div>
-<br/></div>
-<div>
-void loop() {</div>
-<div>
-<br/></div>
-<div>
- if (irrecv.decode(&amp;results))</div>
-<div>
-<br/></div>
-<div>
- //Serial.print komutu seriport ekranda satırı yazar yan yana devam eder</div>
-<div>
-<br/></div>
-<div>
-    //Serial.println komutu seri port ekranda satırı yazar alt satıra geçer</div>
-<div>
-<br/></div>
-<div>
-     Serial.print("HEX&gt; "); </div>
-<div>
-<br/></div>
-<div>
-     Serial.println(results.value, HEX); // Gelen veri hexadecimal (16'lık) tabanda yazılır</div>
-<div>
-<br/></div>
-<div>
-     Serial.print("BIN&gt; "); </div>
-<div>
-<br/></div>
-<div>
-     Serial.println(results.value, BIN); // Gelen veri binary (2'lik) tabanda yazılır</div>
-<div>
-<br/></div>
-<div>
-     Serial.print("DEC&gt; "); </div>
-<div>
-<br/></div>
-<div>
-     Serial.println(results.value, DEC); // Gelen veri decimal (10'luk)tabanda yazılır</div>
-<div>
-<br/></div>
-<div>
-     Serial.println("---------------------------------------");</div>
-<div>
-<br/></div>
-<div>
-    </div>
-<div>
-<br/></div>
-<div>
- {</div>
-<div>
-<br/></div>
-<div>
- if (results.value == BUTON1)</div>
-<div>
-<br/></div>
-<div>
- {</div>
-<div>
-<br/></div>
-<div>
- digitalWrite(led1, !digitalRead(led1));</div>
-<div>
-<br/></div>
-<div>
- if (digitalRead(led1) == HIGH)</div>
-<div>
-<br/></div>
-<div>
- {</div>
-<div>
-<br/></div>
-<div>
- Serial.println("LED 1 yandi");</div>
-<div>
-<br/></div>
-<div>
- }</div>
-<div>
-<br/></div>
-<div>
- else</div>
-<div>
-<br/></div>
-<div>
- {</div>
-<div>
-<br/></div>
-<div>
- Serial.println("LED 1 sondu");</div>
-<div>
-<br/></div>
-<div>
- }</div>
-<div>
-<br/></div>
-<div>
- }</div>
-<div>
-<br/></div>
-<div>
- if (results.value == BUTON2)</div>
-<div>
-<br/></div>
-<div>
- {</div>
-<div>
-<br/></div>
-<div>
- digitalWrite(led2, !digitalRead(led2));</div>
-<div>
-<br/></div>
-<div>
- if (digitalRead(led2) == HIGH)</div>
-<div>
-<br/></div>
-<div>
- {</div>
-<div>
-<br/></div>
-<div>
- Serial.println("LED 2 yandi");</div>
-<div>
-<br/></div>
-<div>
- }</div>
-<div>
-<br/></div>
-<div>
- else</div>
-<div>
-<br/></div>
-<div>
-{</div>
-<div>
-<br/></div>
-<div>
- Serial.println("LED 2 sondu");</div>
-<div>
-<br/></div>
-<div>
- }</div>
-<div>
-<br/></div>
-<div>
- }</div>
-<div>
-<br/></div>
-<div>
-if (results.value == BUTON3)</div>
-<div>
-<br/></div>
-<div>
- {</div>
-<div>
-<br/></div>
-<div>
- digitalWrite(led3, !digitalRead(led3));</div>
-<div>
-<br/></div>
-<div>
- if (digitalRead(led3) == HIGH)</div>
-<div>
-<br/></div>
-<div>
- {</div>
-<div>
-<br/></div>
-<div>
- Serial.println("LED 3 yandi");</div>
-<div>
-<br/></div>
-<div>
-}</div>
-<div>
-<br/></div>
-<div>
- else</div>
-<div>
-<br/></div>
-<div>
- {</div>
-<div>
-<br/></div>
-<div>
-Serial.println("LED 3 sondu");</div>
-<div>
-<br/></div>
-<div>
-}</div>
-<div>
-<br/></div>
-<div>
- }</div>
-<div>
-<br/></div>
-<div>
- if (results.value == BUTON4)</div>
-<div>
-<br/></div>
-<div>
-{</div>
-<div>
-<br/></div>
-<div>
-digitalWrite(led4, !digitalRead(led4));</div>
-<div>
-<br/></div>
-<div>
- if (digitalRead(led4) == HIGH)</div>
-<div>
-<br/></div>
-<div>
- {</div>
-<div>
-<br/></div>
-<div>
- Serial.println("LED 4 yandi");</div>
-<div>
-<br/></div>
-<div>
- }</div>
-<div>
-<br/></div>
-<div>
- else</div>
-<div>
-<br/></div>
-<div>
- {</div>
-<div>
-<br/></div>
-<div>
-Serial.println("LED 4 sondu");</div>
-<div>
-<br/></div>
-<div>
- }</div>
-<div>
-<br/></div>
-<div>
- }</div>
-<div>
-<br/></div>
-<div>
-Serial.println(results.value, HEX); // gelen mesajı daha kolay anlayabilmek için hexadecimal formatta ekrana yazdırıyoruz.</div>
-<div>
-<br/></div>
-<div>
- irrecv.resume();</div>
-<div>
-<br/></div>
-<div>
- }</div>
-<div>
-<br/></div>
-<div>
- delay(200);</div>
+<pre class="code">// TK19 IR alici ile uzaktan kumanda ile 4 LED kontrolu (Wokwi simulasyonu).
+// Orijinal yazidaki kod, if blogu suslu parantez hatasi ve tekrar eden
+// cozumleme nedeniyle, sadece yeni bir IR kodu geldiginde calisacak sekilde duzeltildi.
+//
+// Baglanti:
+//   TK19 (IR alici) OUT -&gt; D2, VCC -&gt; 5V, GND -&gt; GND
+//   LED1..LED4 anot (uzun bacak) -&gt; D7, D6, D5, D4
+//   LED katot (kisa bacak) -&gt; 220 ohm direnc -&gt; GND
+
+#include &lt;IRremote.h&gt;
+
+#define TK19_PIN 2
+IRrecv irrecv(TK19_PIN);
+decode_results results;
+
+// Kendi kumandanizda bastiginiz tusun seri monitorde okunan degerini yazin.
+#define BUTON1 0xFF906F
+#define BUTON2 0xFFB847
+#define BUTON3 0xFFF807
+#define BUTON4 0xFFB04F
+
+const uint8_t LED_PINS[4] = {7, 6, 5, 4};
+
+void setup() {
+  for (uint8_t i = 0; i &lt; 4; i++) {
+    pinMode(LED_PINS[i], OUTPUT);
+    digitalWrite(LED_PINS[i], LOW);
+  }
+  Serial.begin(9600);
+  irrecv.enableIRIn();
+  Serial.println("TK19 hazir. Bir tusa basin.");
+}
+
+void toggleLed(uint8_t i) {
+  uint8_t yeni = digitalRead(LED_PINS[i]) == HIGH ? LOW : HIGH;
+  digitalWrite(LED_PINS[i], yeni);
+  Serial.print("LED ");
+  Serial.print(i + 1);
+  Serial.println(yeni == HIGH ? " yandi" : " sondu");
+}
+
+void loop() {
+  if (irrecv.decode(&amp;results)) {
+    Serial.print("HEX&gt; ");
+    Serial.println(results.value, HEX);
+
+    if (results.value == BUTON1) toggleLed(0);
+    else if (results.value == BUTON2) toggleLed(1);
+    else if (results.value == BUTON3) toggleLed(2);
+    else if (results.value == BUTON4) toggleLed(3);
+
+    irrecv.resume();  // bir sonraki kodu hazirla
+  }
+  delay(100);
+}
+</pre>
 <div>
 <br/></div>
 <div>
