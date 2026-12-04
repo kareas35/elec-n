@@ -1,0 +1,12 @@
+﻿Ref,Value,Footprint,Qty
+J1,TK19 IR ALICI,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,1
+J2,UNO GUC,Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical,1
+J3,UNO A0-A5,Connector_PinSocket_2.54mm:PinSocket_1x06_P2.54mm_Vertical,1
+J4,UNO D0-D7,Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical,1
+J5,UNO D8-D13,Connector_PinSocket_2.54mm:PinSocket_1x10_P2.54mm_Vertical,1
+D1,KIRMIZI 5mm,LED_THT:LED_D5.0mm,1
+D2,MAVI 5mm,LED_THT:LED_D5.0mm,1
+D3,YESIL 5mm,LED_THT:LED_D5.0mm,1
+D4,BEYAZ 5mm,LED_THT:LED_D5.0mm,1
+"R1,R2,R3,R4",220R,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,4
+"H1,H2,H3,H4",M3,MountingHole:MountingHole_3.2mm_M3,4

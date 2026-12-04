@@ -1,0 +1,12 @@
+﻿Referans;Deger;Kilic;Adet;Not
+J1;TK19 IR ALICI;Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical;1;TK19 IR alici modulu: 1=OUT, 2=GND, 3=+5V
+J2;UNO GUC;Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical;1;Arduino Uno guc basligi (5=+5V, 6/7=GND)
+J3;UNO A0-A5;Connector_PinSocket_2.54mm:PinSocket_1x06_P2.54mm_Vertical;1;Arduino Uno A0-A5 basligi (mekanik)
+J4;UNO D0-D7;Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical;1;Arduino Uno D0-D7 basligi (3=D2, 5..8=D4..D7)
+J5;UNO D8-D13;Connector_PinSocket_2.54mm:PinSocket_1x10_P2.54mm_Vertical;1;Arduino Uno D8-SCL basligi (7=GND)
+D1;KIRMIZI 5mm;LED_THT:LED_D5.0mm;1;Kirmizi 5 mm LED, anot D7
+D2;MAVI 5mm;LED_THT:LED_D5.0mm;1;Mavi 5 mm LED, anot D6
+D3;YESIL 5mm;LED_THT:LED_D5.0mm;1;Yesil 5 mm LED, anot D5
+D4;BEYAZ 5mm;LED_THT:LED_D5.0mm;1;Beyaz 5 mm LED, anot D4
+R1,R2,R3,R4;220R;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;4;Kirmizi LED katot direnci | Mavi LED katot direnci | Yesil LED katot direnci | Beyaz LED katot direnci
+H1,H2,H3,H4;M3;MountingHole:MountingHole_3.2mm_M3;4;M3 montaj deligi (Uno olcusu)

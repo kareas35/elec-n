@@ -81,88 +81,191 @@ Ledin eksi bacağını direnç ile GND ye bağlıyacağız</div>
 <br/></div>
 <div>
 <br/></div>
-<div>
-Arduino kod </div>
-<div>
-<br/></div>
-<div>
-<br/></div>
-<div>
-<br/></div>
-<div>
-<br/></div>
-<pre class="code">// TK19 IR alici ile uzaktan kumanda ile 4 LED kontrolu (Wokwi simulasyonu).
-// Orijinal yazidaki kod, if blogu suslu parantez hatasi ve tekrar eden
-// cozumleme nedeniyle, sadece yeni bir IR kodu geldiginde calisacak sekilde duzeltildi.
-//
-// Baglanti:
-//   TK19 (IR alici) OUT -&gt; D2, VCC -&gt; 5V, GND -&gt; GND
-//   LED1..LED4 anot (uzun bacak) -&gt; D7, D6, D5, D4
-//   LED katot (kisa bacak) -&gt; 220 ohm direnc -&gt; GND
+<h2>Güncel Arduino kodu (IRremote 4.x)</h2>
+<p>Arşivdeki ilk sürüm <code>IRremote.h</code> kitaplığına ve tekrar eden kodu
+çözen bir döngüye dayanıyordu. Aşağıdaki sürüm, aynı bağlantıları ve aynı TK19
+tuş kodlarını koruyarak IRremote 4.x API'sine taşınmıştır. Kod; gerçek TK19
+kumandasının yanında Wokwi'nin 20 tuşlu kumandasındaki <b>1-4</b> tuşlarıyla da
+çalışacak şekilde iki kod takımını birlikte tanır.</p>
+<pre class="code">/*
+  TK19 IR alıcı ile uzaktan kumanda ve 4 LED kontrolü
+  ---------------------------------------------------
+  Arduino Uno · IRremote 4.x · Wokwi uyumlu
 
-#include &lt;IRremote.h&gt;
+  Bağlantılar:
+    TK19 OUT  -&gt; D2
+    TK19 VCC  -&gt; 5V
+    TK19 GND  -&gt; GND
+    LED1 anot -&gt; D7  (kırmızı)
+    LED2 anot -&gt; D6  (mavi)
+    LED3 anot -&gt; D5  (yeşil)
+    LED4 anot -&gt; D4  (beyaz)
+    Her LED katodu -&gt; 220 ohm -&gt; GND
+
+  Not: LED'lerin anotları (uzun bacak) doğrudan Arduino pinlerine,
+  katotları (kısa bacak) 220 ohm üzerinden GND'ye bağlanır.
+
+  Kumanda kodları:
+    BUTON1 = 0xFF906F
+    BUTON2 = 0xFFB847
+    BUTON3 = 0xFFF807
+    BUTON4 = 0xFFB04F
+
+  Wokwi'nin 20 tuşlu IR kumandasında 1, 2, 3 ve 4 tuşları da aynı
+  LED'leri kontrol eder. Böylece hem gerçek TK19 kumandası hem de
+  Wokwi kumandası aynı sketch ile çalışır.
+*/
+
+#include &lt;IRremote.hpp&gt;
 
 #define TK19_PIN 2
-IRrecv irrecv(TK19_PIN);
-decode_results results;
 
-// Kendi kumandanizda bastiginiz tusun seri monitorde okunan degerini yazin.
+// Gerçek TK19 kumandasının kodları
 #define BUTON1 0xFF906F
 #define BUTON2 0xFFB847
 #define BUTON3 0xFFF807
 #define BUTON4 0xFFB04F
 
+// Wokwi IR kumandasındaki 1, 2, 3, 4 tuşları
+#define WOKWI_BUTON1 0xFF30CF
+#define WOKWI_BUTON2 0xFF18E7
+#define WOKWI_BUTON3 0xFF7A85
+#define WOKWI_BUTON4 0xFF10EF
+
 const uint8_t LED_PINS[4] = {7, 6, 5, 4};
+const char* LED_ADLARI[4] = {"kirmizi", "mavi", "yesil", "beyaz"};
 
 void setup() {
   for (uint8_t i = 0; i &lt; 4; i++) {
     pinMode(LED_PINS[i], OUTPUT);
     digitalWrite(LED_PINS[i], LOW);
   }
+
   Serial.begin(9600);
-  irrecv.enableIRIn();
-  Serial.println("TK19 hazir. Bir tusa basin.");
+  IrReceiver.begin(TK19_PIN, ENABLE_LED_FEEDBACK);
+  Serial.println(F("TK19 hazir. Kumandadan 1-4 tuslarina basin."));
 }
 
 void toggleLed(uint8_t i) {
   uint8_t yeni = digitalRead(LED_PINS[i]) == HIGH ? LOW : HIGH;
   digitalWrite(LED_PINS[i], yeni);
-  Serial.print("LED ");
+
+  Serial.print(F("LED "));
   Serial.print(i + 1);
-  Serial.println(yeni == HIGH ? " yandi" : " sondu");
+  Serial.print(F(" ("));
+  Serial.print(LED_ADLARI[i]);
+  Serial.print(F(") "));
+  Serial.println(yeni == HIGH ? F("yandi") : F("sondu"));
 }
 
 void loop() {
-  if (irrecv.decode(&amp;results)) {
-    Serial.print("HEX&gt; ");
-    Serial.println(results.value, HEX);
+  if (IrReceiver.decode()) {
+    uint32_t kod = IrReceiver.decodedIRData.decodedRawData;
 
-    if (results.value == BUTON1) toggleLed(0);
-    else if (results.value == BUTON2) toggleLed(1);
-    else if (results.value == BUTON3) toggleLed(2);
-    else if (results.value == BUTON4) toggleLed(3);
+    if (kod != 0 &amp;&amp; kod != 0xFFFFFFFF) {
+      Serial.print(F("HEX&gt; 0x"));
+      Serial.println(kod, HEX);
+    }
 
-    irrecv.resume();  // bir sonraki kodu hazirla
+    if (kod == BUTON1 || kod == WOKWI_BUTON1) {
+      toggleLed(0);
+    } else if (kod == BUTON2 || kod == WOKWI_BUTON2) {
+      toggleLed(1);
+    } else if (kod == BUTON3 || kod == WOKWI_BUTON3) {
+      toggleLed(2);
+    } else if (kod == BUTON4 || kod == WOKWI_BUTON4) {
+      toggleLed(3);
+    }
+
+    IrReceiver.resume();
   }
-  delay(100);
+
+  delay(50);
 }
 </pre>
-<div>
-<br/></div>
-<div>
-}</div>
-<div>
-<br/></div>
-<div>
-<br/></div>
-<div>
-<br/></div>
-<div>
-<br/></div>
-<div>
-<br/></div>
-<div>
-<br/></div>
- </div>
+
+<h2>Wokwi uyumlu çevrimdışı animasyon</h2>
+<p>Aşağıdaki animasyon devrenin çalışmasını doğrudan tarayıcıda gösterir.
+Kumanda üzerindeki <b>1, 2, 3, 4</b> tuşlarına veya klavyedeki aynı tuşlara
+basarak LED'leri yakıp söndürebilirsiniz. Sağ taraftaki seri monitör, gerçek
+Arduino'nun 9600 baud çıktısını taklit eder. Animasyon çevrimdışıdır; Wokwi
+hesabı veya internet bağlantısı gerektirmez.</p>
+<iframe src="../../assets/tk19/simulasyon.html" title="TK19 IR alıcı ve 4 LED çevrimdışı animasyonu" style="width:100%;height:1440px;border:0;border-radius:12px;background:#0d1117" loading="lazy"></iframe>
+<p class="sub">Wokwi'de aynı devreyi açmak için
+<a href="../../assets/tk19/diagram.json" download>diagram.json</a>,
+<a href="../../assets/tk19/sketch.ino" download>sketch.ino</a> ve
+<a href="../../assets/tk19/libraries.txt" download>libraries.txt</a> dosyalarını
+kullanabilirsiniz. Wokwi arayüzünde yeni bir Arduino Uno projesi oluşturup bu üç
+dosyayı yüklemek yeterlidir.</p>
+
+<h2>Devre şeması</h2>
+<figure>
+<img src="../../assets/tk19/sema.svg" alt="TK19 IR alıcı, Arduino Uno kalkanı ve dört LED devre şeması" loading="lazy">
+<figcaption>KiCad ile çizilen şema. TK19 OUT → D2, VCC → 5V, GND → GND;
+LED anotları D7/D6/D5/D4 pinlerine, katotlar 220 Ω üzerinden GND'ye gider.</figcaption>
+</figure>
+
+<h2>Baskı devre (PCB)</h2>
+<p>Devre, Arduino Uno R3 üzerine takılan 68,58 × 53,34 mm ölçülerinde iki
+katmanlı bir kalkan olarak tasarlandı. J2-J5 dişi başlıkları Uno'nun kendi
+başlık konumlarına oturur; J1 TK19 modülü için üç pinli erkek başlıktır.
+LED'ler ve 220 Ω dirençler dikey yerleştirilmiştir.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr))">
+<figure>
+<img src="../../assets/tk19/pcb_ust.svg" alt="TK19 LED kalkanı üst bakır ve ipek baskı çizimi" loading="lazy">
+<figcaption>Üst katman: bakır izler, pad'ler ve ipek baskı (ölçekli).</figcaption>
+</figure>
+<figure>
+<img src="../../assets/tk19/pcb_alt.svg" alt="TK19 LED kalkanı alt bakır çizimi" loading="lazy">
+<figcaption>Alt katman: GND dolgusu ve geçişler (aynalanmış).</figcaption>
+</figure>
+</div>
+<p>Üretim için hazır dosyalar:
+<a href="../../assets/tk19/tk19_4led_gerber.zip" download>Gerber + delik dosyaları (zip)</a> ·
+<a href="../../assets/tk19/bom.csv" download>BOM (CSV)</a> ·
+<a href="../../assets/tk19/malzeme_listesi.csv" download>Malzeme listesi (CSV)</a> ·
+<a href="../../assets/tk19/sema.svg" download>Şema (SVG)</a>.</p>
+
+<h2>3B görünüm</h2>
+<figure>
+<img src="../../assets/tk19/pcb_3d_iso.png" alt="TK19 LED kalkanının izometrik 3B görünümü" loading="lazy">
+<figcaption>Kalkanın izometrik görünümü: Uno başlıkları, TK19 girişi, dört LED
+ve dirençler.</figcaption>
+</figure>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+<figure>
+<img src="../../assets/tk19/pcb_3d_ust.png" alt="TK19 LED kalkanı üstten 3B görünüm" loading="lazy">
+<figcaption>Üstten görünüm.</figcaption>
+</figure>
+<figure>
+<img src="../../assets/tk19/pcb_3d_alt.png" alt="TK19 LED kalkanı alttan 3B görünüm" loading="lazy">
+<figcaption>Alttan görünüm: GND dolgusu ve lehim tarafı.</figcaption>
+</figure>
+</div>
+
+<h2>Malzeme listesi</h2>
+<table>
+<thead><tr><th>Referans</th><th>Değer</th><th>Adet</th><th>Not</th></tr></thead>
+<tbody>
+<tr><td>J1</td><td>3 pinli erkek başlık</td><td>1</td><td>TK19 IR alıcı: 1=OUT, 2=GND, 3=+5V</td></tr>
+<tr><td>J2, J4</td><td>8 pinli dişi başlık</td><td>2</td><td>Uno güç ve D0-D7 başlıkları</td></tr>
+<tr><td>J3</td><td>6 pinli dişi başlık</td><td>1</td><td>Uno A0-A5 başlığı</td></tr>
+<tr><td>J5</td><td>10 pinli dişi başlık</td><td>1</td><td>Uno D8-SCL başlığı</td></tr>
+<tr><td>D1-D4</td><td>5 mm LED</td><td>4</td><td>Kırmızı, mavi, yeşil, beyaz</td></tr>
+<tr><td>R1-R4</td><td>220 Ω</td><td>4</td><td>LED katot dirençleri</td></tr>
+<tr><td>H1-H4</td><td>M3 montaj deliği</td><td>4</td><td>Uno montaj ölçüsü</td></tr>
+</tbody>
+</table>
+
+<div style="background:#fff8e6;border:1px solid #f0d38a;border-left:6px solid #d29922;border-radius:10px;padding:14px 16px;margin:18px 0">
+<b>Deneysel / eğitim notu:</b> Bu devre eğitim amaçlıdır. TK19 alıcının ve
+kumandanın pin sırası ile tuş kodları üreticiye göre değişebilir; lehimlemeden
+önce modülünüzün pin sırasını ve seri monitörde okunan kodları doğrulayın.
+LED'lerin 220 Ω üzerinden sürülmesi, Arduino pininden çekilen akımı güvenli
+sınırda tutar. Gerçek bir kumanda yerine Wokwi kumandası kullanıyorsanız
+1-4 tuşlarının kodları farklıdır; sketch her iki takımı da tanır.
+</div>
+
+</div>
 </div>
 </article><p class="sub">Bu yazı, orijinal yayın tarihi korunarak eski Blogger arşivinden aktarılmıştır. Teknik bilgiler tarihsel olabilir ve güncel güvenlik standartlarına göre gözden geçirilmelidir.</p><p><a href="https://16f84pic.blogspot.com/2020/07/tk19-alc-kullanlarak-uzaktan-kumanda.html" target="_blank" rel="noopener noreferrer">Orijinal Blogger yayını</a> · <a href="../index.html">Arşive dön</a></p></main><footer>Elektronik Akademi · Dijital yayın arşivi</footer><script src="../../assets/lightbox.js" defer></script><script src="../../assets/archive-spacing.js" defer></script></body></html>

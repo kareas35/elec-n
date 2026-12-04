@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TK19 IR Alıcı + 4 LED - Çevrimdışı Animasyon</title>
+<style>
+:root{
+  --bg:#0d1117;--card:#161b22;--line:#30363d;--txt:#e6edf3;--mut:#8b949e;
+  --blue:#58a6ff;--green:#3fb950;--yellow:#d29922;--red:#f85149;
+  --led-red:#ff6258;--led-blue:#58a6ff;--led-green:#54e07a;--led-white:#f0f6ff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.5 Segoe UI,Arial,sans-serif}
+header{padding:18px 24px;border-bottom:1px solid var(--line);background:#11161d}
+h1{margin:0;font-size:19px}
+h1 small{display:block;font-weight:400;color:var(--mut);font-size:12px;margin-top:4px}
+.wrap{display:grid;grid-template-columns:300px minmax(0,1fr) 350px;gap:16px;padding:16px;max-width:1580px;margin:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+.card h2{margin:0 0 10px;font-size:14px;color:var(--blue);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.badge{border:1px solid var(--line);border-radius:6px;padding:3px 8px;font:12px Consolas,monospace;color:var(--mut);white-space:nowrap}
+.badge.ok{color:#8ee0a8;border-color:#265c38;background:#10241a}
+.not{color:var(--mut);font-size:12px;margin:8px 0 0}
+.not b{color:var(--yellow)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row button{flex:1;min-width:120px}
+button{font:inherit;color:var(--txt);background:#21262d;border:1px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer}
+button:hover{background:#2b313a}
+button:active{transform:translateY(1px)}
+button.primary{background:#1f6feb;border-color:#388bfd}
+
+/* uzaktan kumanda */
+.remote{width:220px;margin:4px auto 0;padding:18px 15px 16px;border:1px solid #3c4652;border-radius:27px;
+  background:linear-gradient(150deg,#303844,#171d25 55%,#10151b);box-shadow:0 16px 30px #0007, inset 0 1px 0 #ffffff14}
+.remote-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:#aab7c5}
+.remote-top b{font:700 14px/1 Consolas,monospace;letter-spacing:.12em;color:#e8eef6}
+.remote-top i{width:9px;height:9px;border-radius:50%;background:#ff5b52;box-shadow:0 0 10px #ff5b52}
+.remote-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.key{position:relative;display:flex;align-items:center;gap:9px;padding:10px 9px;border-radius:12px;
+  background:linear-gradient(#3a434e,#242c35);border:1px solid #4c5866;box-shadow:0 4px 0 #0a0e13, inset 0 1px 0 #ffffff1a;
+  text-align:left;transition:transform .08s, box-shadow .08s, border-color .15s}
+.key:hover{background:linear-gradient(#43505e,#2b3540);border-color:#6b7c8e}
+.key.pressed{transform:translateY(3px);box-shadow:0 1px 0 #0a0e13, inset 0 1px 0 #ffffff1a}
+.key .num{font:700 21px/1 Consolas,monospace;color:#fff;width:23px;text-align:center}
+.key .lbl{display:block;font-size:11px;letter-spacing:.04em;color:#d7e0ea}
+.key .hex{display:block;font:10px Consolas,monospace;color:#8d9aaa;margin-top:2px}
+.key .dot{position:absolute;right:8px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--c,#888);box-shadow:0 0 8px var(--c,#888)}
+.key.red{--c:var(--led-red)} .key.blue{--c:var(--led-blue)} .key.green{--c:var(--led-green)} .key.white{--c:var(--led-white)}
+.keyboard-hint{text-align:center;color:var(--mut);font-size:11px;margin-top:10px}
+kbd{background:#21262d;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 5px;font:11px Consolas,monospace;color:var(--txt)}
+
+/* devre çizimi */
+.circuit{width:100%;height:auto;display:block;background:#0b0f14;border:1px solid #28313b;border-radius:12px}
+.circuit text{font-family:Segoe UI,Arial,sans-serif}
+.uno-body{fill:#0c6b54;stroke:#064a3a;stroke-width:2.5}
+.uno-inner{fill:#0a5b47;stroke:#2f9b7d;stroke-width:1}
+.uno-silk{fill:#d7f5e9;font-size:13px;font-weight:700;letter-spacing:.06em}
+.uno-sub{fill:#a6ddcb;font-size:8px;letter-spacing:.08em}
+.pin{fill:#d9e2ec;font:10px Consolas,monospace}
+.pinbox{fill:#171d23;stroke:#4a5866;stroke-width:1}
+.wire{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.wire.red{stroke:#ff6258}.wire.blue{stroke:#58a6ff}.wire.green{stroke:#54e07a}.wire.white{stroke:#e9f1fb}
+.wire.gnd{stroke:#9aa7b4}.wire.sig{stroke:#f0b429}
+.ir-body{fill:#161b22;stroke:#526173;stroke-width:2}
+.ir-lens{fill:#070a0e;stroke:#44515f;stroke-width:2}
+.ir-led{fill:#7a2a2a;stroke:#c25b51;stroke-width:1;transition:fill .12s}
+.circuit.flash .ir-led{fill:#ff8a7f;filter:drop-shadow(0 0 7px #ff6258)}
+.ir-pulse{fill:none;stroke:#ff8a7f;stroke-width:2;opacity:0}
+.circuit.flash .ir-pulse{animation:irpulse .75s ease-out}
+@keyframes irpulse{0%{opacity:.9;r:17}100%{opacity:0;r:43}}
+.led-card{fill:#12181f;stroke:#303b47;stroke-width:1.5}
+.led-card.on{stroke:#5f7185;fill:#17202a}
+.led-label{fill:#c7d2de;font-size:10px;font-weight:700;letter-spacing:.04em}
+.led-pin{fill:#8795a6;font:10px Consolas,monospace}
+.led-lens{fill:#24282d;stroke:#59636f;stroke-width:2;transition:fill .15s,stroke .15s}
+.led-halo{fill:var(--c);opacity:0;transition:opacity .15s}
+.led.on .led-lens{fill:var(--c);stroke:#fff;filter:drop-shadow(0 0 14px var(--c))}
+.led.on .led-halo{opacity:.22}
+.led.red{--c:var(--led-red)}.led.blue{--c:var(--led-blue)}.led.green{--c:var(--led-green)}.led.white{--c:var(--led-white)}
+.resistor{fill:#c7ae82;stroke:#8c7653;stroke-width:1.2}
+.led-state{fill:#8b949e;font:10px Consolas,monospace}
+.led.on .led-state{fill:#d7f5e9}
+.ground{stroke:#9aa7b4;stroke-width:2.4;stroke-linecap:round}
+.beam{fill:none;stroke:#ff8a7f;stroke-width:2;stroke-dasharray:5 7;opacity:0}
+.circuit.flash .beam{animation:beam .7s ease-out}
+@keyframes beam{0%{opacity:.85;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:-70}}
+
+/* led özeti + seri */
+.led-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.led-line{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:7px 8px;background:#0f141a}
+.led-line i{width:16px;height:16px;border-radius:50%;background:#24282d;border:1px solid #59636f;flex:0 0 auto}
+.led-line.on i{background:var(--c);border-color:#fff;box-shadow:0 0 10px var(--c)}
+.led-line b{font-size:11px;color:var(--txt);display:block}
+.led-line small{font:10px Consolas,monospace;color:var(--mut);display:block}
+#mon{width:100%;height:270px;resize:vertical;background:#070a0e;border:1px solid var(--line);
+  border-radius:7px;color:var(--txt);padding:9px;font:12px/1.45 Consolas,monospace}
+#kod{max-height:360px;overflow:auto;background:#070a0e;border:1px solid var(--line);border-radius:7px;
+  padding:10px;margin:0;color:#79c0ff;font:12px/1.5 Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+details summary{cursor:pointer;color:var(--mut);font-size:12px;outline:none}
+details[open] summary{margin-bottom:8px}
+footer{max-width:1580px;margin:auto;padding:0 16px 24px;color:var(--mut);font-size:12px}
+code{color:#79c0ff}
+@media(max-width:1250px){.wrap{grid-template-columns:300px 1fr}.wrap>div:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px}.wrap>div:last-child .card{margin:0}}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}.wrap>div:last-child{grid-column:auto;display:block}.wrap>div:last-child .card{margin-bottom:14px}.remote{width:250px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>TK19 IR Alıcı + 4 LED <small>Arduino Uno · çevrimdışı animasyon · tk19_4led.ino gömülü</small></h1>
+</header>
+
+<div class="wrap">
+  <!-- sol: kumanda -->
+  <div>
+    <div class="card">
+      <h2>TK19 KUMANDA <span class="badge">NEC · 38 kHz</span></h2>
+      <div class="remote">
+        <div class="remote-top"><b>TK19</b><i></i></div>
+        <div class="remote-grid">
+          <button class="key red" data-key="0" type="button"><span class="num">1</span><span><span class="lbl">KIRMIZI</span><span class="hex">0xFF906F</span></span><span class="dot"></span></button>
+          <button class="key blue" data-key="1" type="button"><span class="num">2</span><span><span class="lbl">MAVİ</span><span class="hex">0xFFB847</span></span><span class="dot"></span></button>
+          <button class="key green" data-key="2" type="button"><span class="num">3</span><span><span class="lbl">YEŞİL</span><span class="hex">0xFFF807</span></span><span class="dot"></span></button>
+          <button class="key white" data-key="3" type="button"><span class="num">4</span><span><span class="lbl">BEYAZ</span><span class="hex">0xFFB04F</span></span><span class="dot"></span></button>
+        </div>
+      </div>
+      <p class="keyboard-hint">Klavye: <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></p>
+      <div class="row">
+        <button class="primary" id="demo" type="button">Demo: dördünü yak</button>
+        <button id="reset" type="button">Hepsini söndür</button>
+      </div>
+      <p class="not">Her tuş, ilgili LED'i <b>açar / kapatır</b>. Wokwi kumandasında
+      <b>1-4</b> tuşları aynı işi yapar; sketch iki kod ailesini de kabul eder.</p>
+    </div>
+
+    <div class="card">
+      <h2>BAĞLANTILAR</h2>
+      <div class="led-list" style="grid-template-columns:1fr">
+        <div class="led-line"><i style="--c:var(--led-red)"></i><span><b>TK19 OUT → D2</b><small>VCC → 5V · GND → GND</small></span></div>
+        <div class="led-line"><i style="--c:var(--led-red)"></i><span><b>D7 → kırmızı LED</b><small>anot doğrudan · katot → 220 Ω → GND</small></span></div>
+        <div class="led-line"><i style="--c:var(--led-blue)"></i><span><b>D6 → mavi LED</b><small>anot doğrudan · katot → 220 Ω → GND</small></span></div>
+        <div class="led-line"><i style="--c:var(--led-green)"></i><span><b>D5 → yeşil LED</b><small>anot doğrudan · katot → 220 Ω → GND</small></span></div>
+        <div class="led-line"><i style="--c:var(--led-white)"></i><span><b>D4 → beyaz LED</b><small>anot doğrudan · katot → 220 Ω → GND</small></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- orta: animasyonlu devre -->
+  <div>
+    <div class="card">
+      <h2>DEVRE ANİMASYONU <span class="badge" id="stateBadge">bekliyor</span></h2>
+      <svg class="circuit" id="circuit" viewBox="0 0 780 390" role="img" aria-label="TK19 alıcı ve dört LED devresi animasyonu">
+        <rect x="1" y="1" width="778" height="388" rx="12" fill="#0b0f14" stroke="#28313b"/>
+        <!-- Arduino Uno -->
+        <rect class="uno-body" x="22" y="82" width="218" height="246" rx="14"/>
+        <rect class="uno-inner" x="35" y="116" width="192" height="198" rx="8"/>
+        <text class="uno-silk" x="43" y="105">ARDUINO UNO</text>
+        <text class="uno-sub" x="43" y="307">USB · 5 V · ATmega328P</text>
+        <rect class="pinbox" x="236" y="131" width="34" height="166" rx="4"/>
+        <text class="pin" x="245" y="150">5V</text>
+        <text class="pin" x="245" y="180">GND</text>
+        <text class="pin" x="245" y="218">D2</text>
+        <text class="pin" x="245" y="248">D7</text>
+        <text class="pin" x="245" y="270">D6</text>
+        <text class="pin" x="245" y="292">D5</text>
+        <text class="pin" x="245" y="314">D4</text>
+        <!-- IR alıcı -->
+        <rect class="ir-body" x="310" y="34" width="116" height="63" rx="9"/>
+        <circle class="ir-lens" cx="338" cy="65" r="13"/>
+        <circle class="ir-led" cx="338" cy="65" r="5"/>
+        <text x="360" y="61" fill="#d7e0ea" font-size="12" font-weight="700">TK19</text>
+        <text x="360" y="77" fill="#8b949e" font-size="9">IR ALICI</text>
+        <circle class="ir-pulse" cx="338" cy="65" r="17"/>
+        <!-- IR kumanda ve ışın -->
+        <g>
+          <rect x="600" y="20" width="150" height="58" rx="14" fill="#1d242d" stroke="#4c5866"/>
+          <circle cx="620" cy="49" r="6" fill="#ff6258"/>
+          <text x="635" y="45" fill="#d7e0ea" font-size="11" font-weight="700">TK19 KUMANDA</text>
+          <text x="635" y="60" fill="#8b949e" font-size="9">1 · 2 · 3 · 4</text>
+        </g>
+        <path class="beam" d="M600 49 C540 49 490 66 426 66"/>
+        <!-- bağlantı telleri -->
+        <path class="wire red" d="M236 145 H280 V52 H310"/>
+        <path class="wire gnd" d="M236 175 H290 V88 H310"/>
+        <path class="wire sig" d="M236 213 H288 V110 H310"/>
+        <path class="wire red" d="M236 243 H330 V154 H350"/>
+        <path class="wire blue" d="M236 265 H455 V154"/>
+        <path class="wire green" d="M236 287 H560 V154"/>
+        <path class="wire white" d="M236 309 H665 V154"/>
+        <!-- LED kartları -->
+        <g class="led red" id="ledSvg0">
+          <rect class="led-card" x="348" y="146" width="96" height="132" rx="10"/>
+          <circle class="led-halo" cx="396" cy="181" r="31"/>
+          <circle class="led-lens" cx="396" cy="181" r="18"/>
+          <text class="led-label" x="396" y="221" text-anchor="middle">KIRMIZI</text>
+          <text class="led-pin" x="396" y="237" text-anchor="middle">D7</text>
+          <text class="led-state" x="396" y="253" text-anchor="middle">SÖNÜK</text>
+          <rect class="resistor" x="415" y="270" width="24" height="38" rx="4"/>
+          <path class="wire gnd" d="M396 199 V270 H427 M427 308 V352"/>
+        </g>
+        <g class="led blue" id="ledSvg1">
+          <rect class="led-card" x="453" y="146" width="96" height="132" rx="10"/>
+          <circle class="led-halo" cx="501" cy="181" r="31"/>
+          <circle class="led-lens" cx="501" cy="181" r="18"/>
+          <text class="led-label" x="501" y="221" text-anchor="middle">MAVİ</text>
+          <text class="led-pin" x="501" y="237" text-anchor="middle">D6</text>
+          <text class="led-state" x="501" y="253" text-anchor="middle">SÖNÜK</text>
+          <rect class="resistor" x="520" y="270" width="24" height="38" rx="4"/>
+          <path class="wire gnd" d="M501 199 V270 H532 M532 308 V352"/>
+        </g>
+        <g class="led green" id="ledSvg2">
+          <rect class="led-card" x="558" y="146" width="96" height="132" rx="10"/>
+          <circle class="led-halo" cx="606" cy="181" r="31"/>
+          <circle class="led-lens" cx="606" cy="181" r="18"/>
+          <text class="led-label" x="606" y="221" text-anchor="middle">YEŞİL</text>
+          <text class="led-pin" x="606" y="237" text-anchor="middle">D5</text>
+          <text class="led-state" x="606" y="253" text-anchor="middle">SÖNÜK</text>
+          <rect class="resistor" x="625" y="270" width="24" height="38" rx="4"/>
+          <path class="wire gnd" d="M606 199 V270 H637 M637 308 V352"/>
+        </g>
+        <g class="led white" id="ledSvg3">
+          <rect class="led-card" x="663" y="146" width="96" height="132" rx="10"/>
+          <circle class="led-halo" cx="711" cy="181" r="31"/>
+          <circle class="led-lens" cx="711" cy="181" r="18"/>
+          <text class="led-label" x="711" y="221" text-anchor="middle">BEYAZ</text>
+          <text class="led-pin" x="711" y="237" text-anchor="middle">D4</text>
+          <text class="led-state" x="711" y="253" text-anchor="middle">SÖNÜK</text>
+          <rect class="resistor" x="730" y="270" width="24" height="38" rx="4"/>
+          <path class="wire gnd" d="M711 199 V270 H742 M742 308 V352"/>
+        </g>
+        <!-- ortak GND hattı -->
+        <path class="ground" d="M330 352 H755"/>
+        <text x="330" y="371" fill="#8795a6" font-size="10">GND ortak hattı · 220 Ω dirençler LED katotlarında</text>
+      </svg>
+    </div>
+
+    <div class="card">
+      <h2>LED DURUMU <span class="badge" id="ledCount">0 / 4 yanıyor</span></h2>
+      <div class="led-list">
+        <div class="led-line" id="ledLine0"><i style="--c:var(--led-red)"></i><span><b>1 · KIRMIZI</b><small>D7</small></span></div>
+        <div class="led-line" id="ledLine1"><i style="--c:var(--led-blue)"></i><span><b>2 · MAVİ</b><small>D6</small></span></div>
+        <div class="led-line" id="ledLine2"><i style="--c:var(--led-green)"></i><span><b>3 · YEŞİL</b><small>D5</small></span></div>
+        <div class="led-line" id="ledLine3"><i style="--c:var(--led-white)"></i><span><b>4 · BEYAZ</b><small>D4</small></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- sağ: seri + kod -->
+  <div>
+    <div class="card">
+      <h2>SERİ MONİTÖR <span class="badge" id="baudBadge">9600</span></h2>
+      <textarea id="mon" readonly spellcheck="false" aria-label="Seri monitör"></textarea>
+      <div class="row"><button id="clear" type="button">Monitörü temizle</button></div>
+    </div>
+    <div class="card">
+      <h2>GÖMÜLÜ SKETCH</h2>
+      <details open>
+        <summary>tk19_4led.ino · kodu göster / gizle</summary>
+        <pre id="kod"></pre>
+      </details>
+      <p class="not">Animasyon, aşağıdaki sketch metninden tuş kodlarını, LED pinlerini
+      ve seri hızını okur. Cihazın kendisi çevrimdışıdır; ağ/CDN kullanmaz.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Bu sayfa eğitim amaçlı bir davranış animasyonudur; Wokwi veya gerçek donanım yerine geçmez.
+  Gerçek devrede TK19 çıkışı D2'ye, LED anotları D7-D6-D5-D4'e, katotlar 220 Ω üzerinden GND'ye bağlanır.
+</footer>
+
+<script>
+const SKETCH = "/*\n  TK19 IR alıcı ile uzaktan kumanda ve 4 LED kontrolü\n  ---------------------------------------------------\n  Arduino Uno · IRremote 4.x · Wokwi uyumlu\n\n  Bağlantılar:\n    TK19 OUT  -> D2\n    TK19 VCC  -> 5V\n    TK19 GND  -> GND\n    LED1 anot -> D7  (kırmızı)\n    LED2 anot -> D6  (mavi)\n    LED3 anot -> D5  (yeşil)\n    LED4 anot -> D4  (beyaz)\n    Her LED katodu -> 220 ohm -> GND\n\n  Not: LED'lerin anotları (uzun bacak) doğrudan Arduino pinlerine,\n  katotları (kısa bacak) 220 ohm üzerinden GND'ye bağlanır.\n\n  Kumanda kodları:\n    BUTON1 = 0xFF906F\n    BUTON2 = 0xFFB847\n    BUTON3 = 0xFFF807\n    BUTON4 = 0xFFB04F\n\n  Wokwi'nin 20 tuşlu IR kumandasında 1, 2, 3 ve 4 tuşları da aynı\n  LED'leri kontrol eder. Böylece hem gerçek TK19 kumandası hem de\n  Wokwi kumandası aynı sketch ile çalışır.\n*/\n\n#include <IRremote.hpp>\n\n#define TK19_PIN 2\n\n// Gerçek TK19 kumandasının kodları\n#define BUTON1 0xFF906F\n#define BUTON2 0xFFB847\n#define BUTON3 0xFFF807\n#define BUTON4 0xFFB04F\n\n// Wokwi IR kumandasındaki 1, 2, 3, 4 tuşları\n#define WOKWI_BUTON1 0xFF30CF\n#define WOKWI_BUTON2 0xFF18E7\n#define WOKWI_BUTON3 0xFF7A85\n#define WOKWI_BUTON4 0xFF10EF\n\nconst uint8_t LED_PINS[4] = {7, 6, 5, 4};\nconst char* LED_ADLARI[4] = {\"kirmizi\", \"mavi\", \"yesil\", \"beyaz\"};\n\nvoid setup() {\n  for (uint8_t i = 0; i < 4; i++) {\n    pinMode(LED_PINS[i], OUTPUT);\n    digitalWrite(LED_PINS[i], LOW);\n  }\n\n  Serial.begin(9600);\n  IrReceiver.begin(TK19_PIN, ENABLE_LED_FEEDBACK);\n  Serial.println(F(\"TK19 hazir. Kumandadan 1-4 tuslarina basin.\"));\n}\n\nvoid toggleLed(uint8_t i) {\n  uint8_t yeni = digitalRead(LED_PINS[i]) == HIGH ? LOW : HIGH;\n  digitalWrite(LED_PINS[i], yeni);\n\n  Serial.print(F(\"LED \"));\n  Serial.print(i + 1);\n  Serial.print(F(\" (\"));\n  Serial.print(LED_ADLARI[i]);\n  Serial.print(F(\") \"));\n  Serial.println(yeni == HIGH ? F(\"yandi\") : F(\"sondu\"));\n}\n\nvoid loop() {\n  if (IrReceiver.decode()) {\n    uint32_t kod = IrReceiver.decodedIRData.decodedRawData;\n\n    if (kod != 0 && kod != 0xFFFFFFFF) {\n      Serial.print(F(\"HEX> 0x\"));\n      Serial.println(kod, HEX);\n    }\n\n    if (kod == BUTON1 || kod == WOKWI_BUTON1) {\n      toggleLed(0);\n    } else if (kod == BUTON2 || kod == WOKWI_BUTON2) {\n      toggleLed(1);\n    } else if (kod == BUTON3 || kod == WOKWI_BUTON3) {\n      toggleLed(2);\n    } else if (kod == BUTON4 || kod == WOKWI_BUTON4) {\n      toggleLed(3);\n    }\n\n    IrReceiver.resume();\n  }\n\n  delay(50);\n}\n";
+
+/* ---- sketch metninden ayarları oku ---- */
+function sayi(re, varsayilan){
+  const m = SKETCH.match(re);
+  return m ? parseInt(m[1], 10) : varsayilan;
+}
+function dizi(re, varsayilan){
+  const m = SKETCH.match(re);
+  return m ? m[1].split(',').map(s => parseInt(s.trim(), 10)) : varsayilan;
+}
+function hex(ad){
+  const m = SKETCH.match(new RegExp('^#define\\s+' + ad + '\\s+0x([0-9A-Fa-f]+)', 'm'));
+  return m ? '0x' + m[1].toUpperCase() : null;
+}
+
+const kodlar = [hex('BUTON1'), hex('BUTON2'), hex('BUTON3'), hex('BUTON4')];
+const wokwi = [hex('WOKWI_BUTON1'), hex('WOKWI_BUTON2'), hex('WOKWI_BUTON3'), hex('WOKWI_BUTON4')];
+const ledPins = dizi(/const\s+uint8_t\s+LED_PINS\[4\]\s*=\s*\{([^}]+)\}/, [7,6,5,4]);
+const baud = sayi(/Serial\.begin\(\s*(\d+)/, 9600);
+const adlar = ['KIRMIZI', 'MAVİ', 'YEŞİL', 'BEYAZ'];
+const kucukAdlar = ['kirmizi', 'mavi', 'yesil', 'beyaz'];
+
+const $ = id => document.getElementById(id);
+const mon = $("mon");
+const circuit = $("circuit");
+let durum = [false, false, false, false];
+let mesgul = false;
+let demoTimer = 0;
+
+$("kod").textContent = SKETCH;
+$("baudBadge").textContent = baud;
+if (ledPins.length !== 4) {
+  document.querySelector(".card h2").insertAdjacentText("beforeend", " (pin dizisi okunamadı)");
+}
+
+function seri(s){
+  mon.value += s + "\n";
+  if (mon.value.length > 24000) mon.value = mon.value.slice(-16000);
+  mon.scrollTop = mon.scrollHeight;
+}
+
+function guncelle(){
+  let yanan = 0;
+  for (let i = 0; i < 4; i++) {
+    const svg = $("ledSvg" + i);
+    const line = $("ledLine" + i);
+    if (!svg || !line) continue;
+    svg.classList.toggle("on", durum[i]);
+    line.classList.toggle("on", durum[i]);
+    const state = svg.querySelector(".led-state");
+    if (state) state.textContent = durum[i] ? "YANIYOR" : "SÖNÜK";
+    if (durum[i]) yanan++;
+  }
+  $("ledCount").textContent = yanan + " / 4 yanıyor";
+  $("stateBadge").textContent = yanan ? yanan + " LED açık" : "bekliyor";
+  $("stateBadge").classList.toggle("ok", yanan > 0);
+}
+
+function irPulse(){
+  circuit.classList.remove("flash");
+  void circuit.getBoundingClientRect();
+  circuit.classList.add("flash");
+  clearTimeout(irPulse.timer);
+  irPulse.timer = setTimeout(() => circuit.classList.remove("flash"), 780);
+}
+
+function ledDegistir(i){
+  durum[i] = !durum[i];
+  seri("LED " + (i + 1) + " (" + kucukAdlar[i] + ") " + (durum[i] ? "yandi" : "sondu"));
+  guncelle();
+}
+
+function tus(i, kaynak){
+  if (mesgul) return;
+  const kod = kodlar[i];
+  if (!kod) {
+    seri("HATA: BUTON" + (i + 1) + " kodu sketch içinde bulunamadı.");
+    return;
+  }
+  mesgul = true;
+  const btn = document.querySelector('.key[data-key="' + i + '"]');
+  if (btn) {
+    btn.classList.add("pressed");
+    setTimeout(() => btn.classList.remove("pressed"), 140);
+  }
+  irPulse();
+  seri("KUMANDA> " + adlar[i] + " · " + kod + " (" + kaynak + ")");
+  setTimeout(() => {
+    seri("HEX> " + kod);
+    ledDegistir(i);
+    mesgul = false;
+    if (demoTimer) {
+      const sonraki = demoTimer;
+      demoTimer = 0;
+      setTimeout(sonraki, 300);
+    }
+  }, 240);
+}
+
+function demo(){
+  if (mesgul) return;
+  durum = [false, false, false, false];
+  guncelle();
+  seri("--- DEMO: sirayla 1, 2, 3, 4 ---");
+  let i = 0;
+  const adim = () => {
+    if (i > 3) return;
+    if (i === 3) demoTimer = () => seri("--- DEMO tamamlandi ---");
+    tus(i, "demo");
+    i++;
+    if (i <= 3) setTimeout(adim, 520);
+  };
+  setTimeout(adim, 180);
+}
+
+document.querySelectorAll(".key").forEach(btn => {
+  btn.addEventListener("click", () => tus(parseInt(btn.dataset.key, 10), "fare"));
+});
+
+$("reset").onclick = () => {
+  durum = [false, false, false, false];
+  demoTimer = 0;
+  guncelle();
+  seri("LED'ler arayuzden sonduruldu.");
+};
+$("demo").onclick = demo;
+$("clear").onclick = () => { mon.value = ""; };
+
+document.addEventListener("keydown", ev => {
+  if (ev.target && /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(ev.target.tagName)) return;
+  const i = parseInt(ev.key, 10) - 1;
+  if (i >= 0 && i <= 3) {
+    ev.preventDefault();
+    tus(i, "klavye");
+  }
+});
+
+seri("tk19_4led.ino yuklendi (" + SKETCH.length + " karakter, " + baud + " baud)");
+seri("TK19 hazir. Kumandadan 1-4 tuslarina basin.");
+seri("Wokwi esdegeri: " + wokwi.join(" · "));
+guncelle();
+</script>
+</body>
+</html>
