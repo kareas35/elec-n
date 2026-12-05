@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arduino UNO + CNC Shield + GRBL ile Ev Yapımı CNC | Elektronik Akademi</title>
+<style>
+  body { margin: 0; background: #f4f6f9; color: #1d2939; font: 16px/1.6 "Segoe UI", Arial, sans-serif; }
+  header { background: linear-gradient(115deg, #0e4480, #227acb); color: #fff; padding: 28px max(20px, calc((100% - 1000px) / 2)); }
+  header a { color: #fff; }
+  h1 { margin: 12px 0 6px; font-size: 1.8rem; line-height: 1.25; }
+  main { max-width: 1000px; margin: 24px auto; padding: 0 18px 48px; }
+  section { background: #fff; border: 1px solid #dce4ec; border-radius: 14px; padding: 22px 26px; margin: 18px 0; }
+  h2 { margin: 0 0 12px; font-size: 1.3rem; color: #0e4480; }
+  h3 { margin: 18px 0 8px; font-size: 1.05rem; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.95rem; }
+  th, td { border: 1px solid #dce4ec; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #edf5ff; }
+  code, pre { font-family: Consolas, "Courier New", monospace; font-size: 0.92rem; }
+  pre { background: #0f1b2d; color: #e6edf6; padding: 12px 14px; border-radius: 10px; overflow-x: auto; white-space: pre; }
+  .warn { background: #fff7e6; border: 1px solid #f5c26b; border-radius: 10px; padding: 12px 14px; }
+  .note { color: #536174; font-size: 0.92rem; }
+  .sim-wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .sim-svg { width: 100%; background: #fff; border: 1px solid #dce4ec; border-radius: 10px; }
+  .sim-panel { background: #f8fafc; border: 1px solid #dce4ec; border-radius: 10px; padding: 12px; }
+  .sim-readout div { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px dashed #dce4ec; }
+  .sim-readout span { color: #536174; }
+  .sim-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .sim-buttons button { padding: 8px 12px; border: 1px solid #1565c0; border-radius: 8px; background: #edf5ff; color: #124d90; font: inherit; cursor: pointer; }
+  .sim-gcode { min-height: 140px; font-size: 0.85rem; background: #0f1b2d; color: #e6edf6; border-radius: 8px; padding: 10px; }
+  .sim-flow { width: 100%; height: auto; }
+  .flow { stroke: #94a3b8; stroke-width: 3; fill: none; }
+  .flow.active { stroke: #16a34a; stroke-dasharray: 6 4; animation: flowAnim 0.6s linear infinite; }
+  @keyframes flowAnim { to { stroke-dashoffset: -10; } }
+  @media (max-width: 720px) { .sim-wrap { grid-template-columns: 1fr; } }
+  footer { padding: 20px; text-align: center; background: #0f477f; color: #fff; }
+  footer a { color: #fff; }
+</style>
+</head>
+<body>
+<header>
+  <a href="../../../index.html">← Elektronik Akademi ana sayfa</a>
+  <h1>Arduino UNO + CNC Shield + GRBL ile Ev Yapımı CNC</h1>
+  <div>3 eksenli, düşük maliyetli bir CNC tezgâhının elektronik, yazılım ve mekanik kurulumu</div>
+</header>
+
+<main>
+
+<section>
+  <h2>1. Genel bakış</h2>
+  <p>Bu yazıda üç eksenli (X, Y, Z) bir CNC tezgâhının denetim sistemini anlatıyoruz. Denetim, bir Arduino UNO üzerine yüklenen <strong>GRBL</strong> yazılımı ile yapılır; bu yazılım G-code komutlarını adım motoru sürücülerine adım (STEP) ve yön (DIR) sinyallerine çevirir. Bilgisayarda çalışan <strong>Universal G-Code Sender (UGS)</strong> ise G-code dosyasını GRBL'e gönderir ve tezgâhı elle kontrol etmenizi sağlar.</p>
+  <p>Kaynak olarak, sürecin yazılım tarafının nasıl kurulduğunu gösteren Portekizce bir kısa video referans alındı: <a href="https://www.youtube.com/shorts/nM_cJo85C9g" target="_blank" rel="noopener noreferrer">engmed kanalı, "CNC baixo custo"</a>. Bu yazı videonun çevirisi değildir; genel GRBL ve CNC Shield kurulum uygulamalarına dayanır.</p>
+  <div class="warn">
+    <strong>Güvenlik:</strong> Bu yazı deneysel bir eğitim uygulamasıdır. Motorlar hareket ederken keski, matkap veya kesici takılı olabilir; hareketli parçalara ve kesim alanına el sürmeyin. 12 V DC besleme dışında şebeke gerilimi bu kılavuzda yoktur; şebeke bağlantılı bir güç kaynağı kullanacaksanız uygun yalıtım ve topraklamayı kendiniz sağlayın. Fiziksel güvenlik onayı yoktur.
+  </div>
+</section>
+
+<section>
+  <h2>2. Malzeme listesi</h2>
+  <table>
+    <tr><th>Parça</th><th>Açıklama</th><th>Adet</th></tr>
+    <tr><td>Arduino UNO (R3)</td><td>GRBL firmware'i için denetleyici</td><td>1</td></tr>
+    <tr><td>CNC Shield V3 (veya V4)</td><td>Arduino'ya takılan, sürücü ve uç soketleri içeren kart</td><td>1</td></tr>
+    <tr><td>A4988 veya DRV8825 sürücü</td><td>Adım motoru sürücüsü, kartın X/Y/Z soketine takılır</td><td>3</td></tr>
+    <tr><td>NEMA 17 adım motoru</td><td>Hobi CNC için tipik 1,5–1,7 A/faz</td><td>3</td></tr>
+    <tr><td>12 V DC güç kaynağı</td><td>Motorlar için en az 5 A önerilir</td><td>1</td></tr>
+    <tr><td>Limit anahtarları (mikro switch)</td><td>X, Y, Z için; ev (home) konumu ve taşma koruması</td><td>3</td></tr>
+    <tr><td>Trapez/T8 milli veya M8 dişli mil</td><td>Hareket iletimi (ör. 8 mm adım)</td><td>3</td></tr>
+    <tr><td>GT2 kayış ve dişli (opsiyonel)</td><td>Kayış tahrikli eksenler için</td><td>—</td></tr>
+    <tr><td>USB kablosu (A-B)</td><td>Arduino ile bilgisayar arasında haberleşme</td><td>1</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>3. Elektronik bağlantılar</h2>
+  <h3>3.1 Güç</h3>
+  <ul>
+    <li>12 V güç kaynağının <strong>+</strong> ucu CNC Shield'ın <code>VMOT</code> girişine, <strong>−</strong> ucu <code>GND</code> girişine bağlanır.</li>
+    <li>Arduino USB üzerinden beslenir (5 V). Motor gücü ile Arduino gücü ortak GND'de buluşur; bu nedenle GND bağlantısı kesilmemelidir.</li>
+    <li>Sürücüler takılmadan ve motorlar bağlı değilken enerji verilmez. Motor kablolarını sürücü <strong>takılıyken</strong> bağlamayın (motor bobinleri kırılabilir).</li>
+  </ul>
+
+  <h3>3.2 Sürücü pinleri ve motor bağlantısı</h3>
+  <p>Kart üzerindeki X, Y, Z soketlerine A4988 veya DRV8825 sürücüler takılır. Sürücünün yön ve pin işaretlerine dikkat edin. Her adım motorunun dört kablosu (iki bobin) sürücünün <code>1A/1B/2A/2B</code> çıkışlarına bağlanır; bobin çiftlerinin doğru eşleşmesi için motor datasheet'ini kontrol edin. Ters dönüş olursa iki bobin ucunu yer değiştirin.</p>
+
+  <h3>3.3 Arduino ↔ CNC Shield pin eşlemesi (GRBL varsayılanı)</h3>
+  <table>
+    <tr><th>İşlev</th><th>Arduino pin</th><th>Not</th></tr>
+    <tr><td>X STEP</td><td>D2</td><td></td></tr>
+    <tr><td>X DIR</td><td>D5</td><td></td></tr>
+    <tr><td>Y STEP</td><td>D3</td><td></td></tr>
+    <tr><td>Y DIR</td><td>D6</td><td></td></tr>
+    <tr><td>Z STEP</td><td>D4</td><td></td></tr>
+    <tr><td>Z DIR</td><td>D7</td><td></td></tr>
+    <tr><td>Sürücü EN (ortak)</td><td>D8</td><td>LOW = sürücü aktif</td></tr>
+    <tr><td>X limit</td><td>D9</td><td>Limit anahtarı</td></tr>
+    <tr><td>Y limit</td><td>D10</td><td>Limit anahtarı</td></tr>
+    <tr><td>Z limit</td><td>D11</td><td>Kart üzerinde çakışma olabilir; kartın şemasını kontrol edin</td></tr>
+  </table>
+  <p class="note">Bu tablo GRBL 1.1 varsayılan atamalarıdır. Kullandığınız kartın ve GRBL sürümünün pin tanımı farklıysa, GRBL kaynak kodundaki <code>cpu_map</code> ve kartın şemasına göre değerleri doğrulayın.</p>
+
+  <h3>3.4 Limit anahtarları</h3>
+  <ul>
+    <li>Her limit anahtarı, ilgili limit pinini ve GND'yi bağlayacak şekilde kablolanır (anahtar basıldığında/kapandığında pin GND'ye çekilir).</li>
+    <li>Kart üzerinde dahili pull-up etkinse pin normalde HIGH'tır; anahtar tetiklenince LOW olur. Tetiklenme seviyesi yanlış çıkarsa GRBL ayarı <code>$5</code> (limit pin invert) ile ters çevrilir.</li>
+  </ul>
+
+  <h3>3.5 Sürücü akım ayarı (A4988)</h3>
+  <p>Motor akımı, sürücü üzerindeki potansiyometre ile ayarlanan referans gerilimi (Vref) ile belirlenir. Kart üzerindeki sensör direnci <code>R<sub>s</sub></code> tipik olarak 0,1 Ω ise:</p>
+  <pre>Vref = I_motor × 8 × R_s     (A4988, R_s = 0,1 Ω için Vref ≈ 0,8 × I_motor)</pre>
+  <p>Örnek: 1,5 A'lik bir motor için Vref ≈ 1,2 V. Ayarı multimetre ile sürücünün potansiyometresi üzerinde ölçün. Sürücü DRV8825 ise formül farklıdır; sürücünün datasheet'ini kullanın. Yüksek akım motoru ısındırır; ilk denemelerde motor gövdesini elle kontrol edin.</p>
+
+  <h3>3.6 Mikro adımlama</h3>
+  <p>A4988'de MS1, MS2, MS3 jumper'ları ile adım bölme seçilir. 1/16 mikro adım için üçü de HIGH (bağlı) olmalıdır. Mikro adım arttıkça hareket pürüzsüzleşir ama maksimum hız düşer; hobi CNC için 1/16 yaygın bir seçimdir.</p>
+</section>
+
+<section>
+  <h2>4. Yazılım kurulumu</h2>
+  <h3>4.1 GRBL firmware</h3>
+  <ol>
+    <li>Arduino IDE'yi kurun ve GRBL'in son kararlı sürümünü (GitHub: <code>gnea/grbl</code>) indirin.</li>
+    <li>Kartı USB ile bağlayın, doğru kart (Arduino UNO) ve port (COM) seçin ve GRBL kodunu yükleyin.</li>
+    <li>Seri monitörü 115200 baud olarak açıp GRBL'in açılış mesajını (<code>Grbl 1.1h ...</code>) doğrulayın.</li>
+  </ol>
+
+  <h3>4.2 Universal G-Code Sender (UGS)</h3>
+  <ol>
+    <li>UGS'yi resmi sitesinden (winder.github.io/ugs_website) indirin ve kurun. Java gerektirir.</li>
+    <li>Port olarak Arduino'nun COM portunu, hız olarak <strong>115200</strong> seçin ve bağlanın.</li>
+    <li>Konsolda <code>$$</code> komutu ile mevcut GRBL ayarlarını listeleyin.</li>
+  </ol>
+
+  <h3>4.3 Adım/mm hesabı</h3>
+  <pre>steps/mm = (motor adım/tur × mikro adım) / (eksen başına mm/tur)
+
+Örnek 1 — 8 mm adımlı T8 mil (motor doğrudan milde):
+  steps/mm = (200 × 16) / 8 = 400
+
+Örnek 2 — GT2 kayış, 20 dişli kasnak (2 mm/diş → 40 mm/tur):
+  steps/mm = (200 × 16) / 40 = 80</pre>
+  <p>Hesaplanan değeri <code>$100</code> (X), <code>$101</code> (Y), <code>$102</code> (Z) olarak yazın.</p>
+
+  <h3>4.4 Temel GRBL ayarları (örnek başlangıç değerleri)</h3>
+  <table>
+    <tr><th>Ayar</th><th>Anlamı</th><th>Başlangıç önerisi</th></tr>
+    <tr><td><code>$22</code></td><td>Ev (homing) döngüsü</td><td>1 (etkin)</td></tr>
+    <tr><td><code>$23</code></td><td>Ev yönü maskesi</td><td>Kablolamanıza göre (test ile belirleyin)</td></tr>
+    <tr><td><code>$100–$102</code></td><td>X/Y/Z steps/mm</td><td>Hesaplanan değer</td></tr>
+    <tr><td><code>$110–$112</code></td><td>Maksimum hız (mm/dk)</td><td>1000 ile başlayın</td></tr>
+    <tr><td><code>$120–$122</code></td><td>İvme (mm/sn²)</td><td>100–200 ile başlayın</td></tr>
+    <tr><td><code>$130–$132</code></td><td>Maksimum yol (mm)</td><td>Tezgâhın gerçek ölçüsü</td></tr>
+  </table>
+  <p class="note">Değerler başlangıç içindir. Motor adım kaçırıyorsa hızı veya ivmeyi düşürün, ya da akım ayarını kontrol edin.</p>
+</section>
+
+<section>
+  <h2>5. Mekanik montaj ve ilk test</h2>
+  <ol>
+    <li><strong>Çerçeve:</strong> Eksenlerin paralelliğini ve düzlemselliğini kontrol edin. Kılavuz raylar ve rulmanlar gevşek veya eğik olmamalıdır.</li>
+    <li><strong>Limit anahtarları:</strong> Her eksenin uç noktasına yerleştirin; anahtarlar yolu tamamen kapatmadan önce tetiklenmelidir.</li>
+    <li><strong>Güç testi (motorsuz):</strong> 12 V verin, sürücü LED'lerini ve Arduino'nun GRBL yanıtını kontrol edin. Limit anahtarlarını elle basarak UGS'de durum değişimini izleyin.</li>
+    <li><strong>Yön testi:</strong> UGS'de küçük jog hareketleri (ör. 5 mm) yapın. Yön ters ise ilgili motorun bobin ucunu çevirin veya GRBL yön maskesini (<code>$3</code>) düzeltin.</li>
+    <li><strong>Ev (homing):</strong> <code>$H</code> komutu ile eksenleri ev konumuna alın. Hareketi izleyin; ters yöne giden eksen varsa 4.4'teki ayarları gözden geçirin.</li>
+    <li><strong>Kuru çalışma:</strong> Takım takmadan, küçük bir G-code dosyası ile tüm eksenleri çalıştırın.</li>
+    <li><strong>Kesim:</strong> Düşük hız ve sürekli gözetim altında ilk kesimi yapın. Acil durdurma için UGS'de <kbd>Ctrl+X</kbd> (yumuşak reset) ve güç kaynağının kapatılması yolunu hazır tutun.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>5.1 Çalışan CNC simülasyonu</h2>
+  <p>Aşağıdaki animasyon, GRBL'in gönderdiği hareket komutlarını taklit eder: G0 (boşta hareket, Z yukarıda) ve G1 (kesim, Z aşağıda, belirli besleme hızıyla). Eksen konumları ve bir sürücü adım sayacı anlık gösterilir. Bu bir görselleştirmedir; gerçek makinede hız ve ölçüler farklı olabilir.</p>
+  <div class="sim-wrap">
+    <div>
+      <svg id="cncSvg" viewBox="0 0 400 300" class="sim-svg" aria-label="CNC tezgah animasyonu">
+        <rect x="0" y="0" width="400" height="300" fill="#f8fafc"/>
+        <rect x="20" y="20" width="360" height="260" fill="none" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+        <rect x="10" y="10" width="380" height="280" fill="none" stroke="#0e4480" stroke-width="2"/>
+        <text x="200" y="298" font-size="10" fill="#536174" text-anchor="middle">200 x 150 mm çalışma alanı (Y ekseni yukarı)</text>
+        <polyline id="cncTrail" fill="none" stroke="#227acb" stroke-width="2" points=""/>
+        <rect x="0" y="0" width="400" height="6" fill="#94a3b8"/>
+        <g id="gantryX">
+          <rect x="0" y="0" width="400" height="10" fill="#64748b"/>
+          <g id="headG">
+            <rect x="-8" y="-40" width="16" height="40" fill="#334155" rx="2"/>
+            <rect x="-14" y="-6" width="28" height="12" fill="#0e4480" rx="2"/>
+            <line id="toolLine" x1="0" y1="6" x2="0" y2="6" stroke="#ef4444" stroke-width="3"/>
+            <circle id="toolDot" cx="0" cy="8" r="2" fill="#ef4444"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="sim-panel">
+      <div class="sim-readout">
+        <div><span>X</span> <b id="rx">0.0</b> mm</div>
+        <div><span>Y</span> <b id="ry">0.0</b> mm</div>
+        <div><span>Z</span> <b id="rz">5.0</b> mm</div>
+        <div><span>Durum</span> <b id="rs">Hazır</b></div>
+        <div><span>X adım sayacı</span> <b id="sx">0</b></div>
+        <div><span>Y adım sayacı</span> <b id="sy">0</b></div>
+      </div>
+      <div class="sim-buttons">
+        <button id="btnSquare">Kare kes</button>
+        <button id="btnTri">Üçgen kes</button>
+        <button id="btnHome">Ev (home)</button>
+        <button id="btnStop">Durdur</button>
+      </div>
+      <pre id="gcode" class="sim-gcode"></pre>
+    </div>
+  </div>
+
+  <h3>Bağlantı akışı</h3>
+  <svg viewBox="0 0 680 120" class="sim-flow" aria-label="Sinyal akış diyagramı">
+    <g font-size="12" font-family="Segoe UI, Arial" text-anchor="middle">
+      <rect x="5" y="40" width="110" height="40" rx="6" fill="#edf5ff" stroke="#0e4480"/><text x="60" y="64">Bilgisayar (UGS)</text>
+      <rect x="150" y="40" width="100" height="40" rx="6" fill="#edf5ff" stroke="#0e4480"/><text x="200" y="64">USB / G-code</text>
+      <rect x="285" y="40" width="110" height="40" rx="6" fill="#edf5ff" stroke="#0e4480"/><text x="340" y="58">Arduino UNO</text><text x="340" y="72" font-size="10">GRBL</text>
+      <rect x="430" y="40" width="110" height="40" rx="6" fill="#edf5ff" stroke="#0e4480"/><text x="485" y="58">CNC Shield</text><text x="485" y="72" font-size="10">STEP / DIR</text>
+      <rect x="565" y="40" width="110" height="40" rx="6" fill="#edf5ff" stroke="#0e4480"/><text x="620" y="58">Sürücüler</text><text x="620" y="72" font-size="10">+ Motorlar</text>
+    </g>
+    <path class="flow" d="M115 60 H150" /><path class="flow" d="M250 60 H285" /><path class="flow" d="M395 60 H430" /><path class="flow" d="M540 60 H565" />
+  </svg>
+  <p class="note">Yeşil hat, canlı adım/yön sinyalinin aktığı yolu gösterir; durdurulduğunda sinyal durur.</p>
+</section>
+
+<section>
+  <h2>6. Sorun giderme</h2>
+  <table>
+    <tr><th>Belirti</th><th>Olası neden</th><th>Öneri</th></tr>
+    <tr><td>Motor titriyor, dönmüyor</td><td>Akım düşük, bobin bağlantısı yanlış veya sürücü takılı değil</td><td>Vref'i kontrol edin, bobin eşleşmesini doğrulayın</td></tr>
+    <tr><td>Eksen ters yönde gidiyor</td><td>DIR bağlantısı veya bobin sırası</td><td>Motor bobin ucunu çevirin veya $3 maskesini değiştirin</td></tr>
+    <tr><td>Adım kaçırma</td><td>Hız/ivme çok yüksek, akım düşük</td><td>$110–$122 değerlerini düşürün, Vref'i artırın (motor sıcaklığına dikkat)</td></tr>
+    <tr><td>Limit tetiklenmiyor</td><td>Kablolama veya seviye ayarı</td><td>Anahtar bağlantısını ve $5 ayarını kontrol edin</td></tr>
+    <tr><td>UGS bağlanamıyor</td><td>Yanlış port veya hız</td><td>Port 115200 ile seçin, Arduino'yu yeniden takın</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>7. Kaynaklar</h2>
+  <ul>
+    <li>GRBL: github.com/gnea/grbl (wiki ve ayar listesi)</li>
+    <li>Universal G-Code Sender: winder.github.io/ugs_website</li>
+    <li>A4988 ve DRV8825 sürücü datasheet'leri (akım formülleri için)</li>
+    <li>Referans video: engmed kanalı, "CNC baixo custo" (Portekizce): <a href="https://www.youtube.com/shorts/nM_cJo85C9g" target="_blank" rel="noopener noreferrer">youtube.com/shorts/nM_cJo85C9g</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer>Elektronik Akademi · Deneysel eğitim içeriği · Fiziksel güvenlik onayı yoktur</footer>
+<script>
+(function () {
+  const SCALE = 2;           // 1 mm = 2 px (viewBox 400x300 -> 200x150 mm)
+  const STEPS_MM = 400;      // ornek: $100-$102 = 400 (T8 mil, 1/16 mikro adim)
+  const SPEED = 4;           // gorsel hiz carpani (gercek zamana gore hizlandirilmis)
+  const svg = document.getElementById('cncSvg');
+  const gantry = document.getElementById('gantryX');
+  const trail = document.getElementById('cncTrail');
+  const toolLine = document.getElementById('toolLine');
+  const toolDot = document.getElementById('toolDot');
+  const $ = id => document.getElementById(id);
+  const toPx = (x, y) => [20 + x * SCALE, 280 - y * SCALE];
+
+  const PROGRAMS = {
+    square: [
+      'G21 G90', 'G0 Z5', 'G0 X20 Y20',
+      'G1 Z-2 F300',
+      'G1 X120 Y20 F800', 'G1 X120 Y90 F800', 'G1 X20 Y90 F800', 'G1 X20 Y20 F800',
+      'G0 Z5', 'G0 X0 Y0'
+    ],
+    tri: [
+      'G21 G90', 'G0 Z5', 'G0 X40 Y30',
+      'G1 Z-2 F300',
+      'G1 X160 Y30 F800', 'G1 X100 Y110 F800', 'G1 X40 Y30 F800',
+      'G0 Z5', 'G0 X0 Y0'
+    ]
+  };
+
+  let state = { x: 0, y: 0, z: 5 };
+  let queue = [];
+  let running = false;
+  let current = null;
+  let raf = null;
+  let stepsX = 0, stepsY = 0;
+  let lastX = 0, lastY = 0;
+
+  function parse(lines) {
+    const out = [];
+    let feed = 1000;
+    let mode = 'G0';
+    for (const raw of lines) {
+      const l = raw.trim();
+      if (!l || l.startsWith('G21') || l.startsWith('G90')) continue;
+      const g = l.match(/^G([01])/);
+      if (g) mode = 'G' + g[1];
+      const f = l.match(/F([\d.]+)/);
+      if (f) feed = parseFloat(f[1]);
+      const x = l.match(/X(-?[\d.]+)/), y = l.match(/Y(-?[\d.]+)/), z = l.match(/Z(-?[\d.]+)/);
+      out.push({
+        text: l, mode,
+        x: x ? parseFloat(x[1]) : null,
+        y: y ? parseFloat(y[1]) : null,
+        z: z ? parseFloat(z[1]) : null,
+        feed
+      });
+    }
+    return out;
+  }
+
+  function render() {
+    const [px, py] = toPx(state.x, state.y);
+    gantry.setAttribute('transform', `translate(${px - 10} ${py - 40 - 0})`);
+    // Tek parca gorunum: Z = uc uzunlugu
+    const drop = Math.max(0, Math.min(10, (5 - state.z) * 2));
+    toolLine.setAttribute('y2', 6 + drop);
+    toolDot.setAttribute('cy', 8 + drop);
+    $('rx').textContent = state.x.toFixed(1);
+    $('ry').textContent = state.y.toFixed(1);
+    $('rz').textContent = state.z.toFixed(1);
+    $('sx').textContent = stepsX;
+    $('sy').textContent = stepsY;
+  }
+
+  function setStatus(t) { $('rs').textContent = t; }
+
+  function setFlow(on) {
+    document.querySelectorAll('.flow').forEach(p => p.classList.toggle('active', on));
+  }
+
+  function next() {
+    if (!queue.length) {
+      running = false; setFlow(false); setStatus('Tamamlandı');
+      return;
+    }
+    const m = queue.shift();
+    const target = {
+      x: m.x !== null ? m.x : state.x,
+      y: m.y !== null ? m.y : state.y,
+      z: m.z !== null ? m.z : state.z
+    };
+    const dx = target.x - state.x, dy = target.y - state.y, dz = target.z - state.z;
+    const dist = Math.hypot(dx, dy) || Math.abs(dz) || 0.001;
+    const feedMmS = (m.mode === 'G0' ? 3000 : m.feed) / 60;
+    const duration = Math.max(120, (dist / feedMmS) * 1000 / SPEED);
+    current = { from: { ...state }, to: target, start: performance.now(), duration, mode: m.mode, text: m.text };
+    $('gcode').textContent = queue.length + ' satır kaldı\n> ' + m.text;
+    setStatus(m.mode === 'G0' ? 'Hızlı hareket (G0)' : 'Kesim (G1)');
+    setFlow(true);
+    raf = requestAnimationFrame(tick);
+  }
+
+  function tick(now) {
+    if (!current) return;
+    let t = Math.min(1, (now - current.start) / current.duration);
+    const from = current.from, to = current.to;
+    state.x = from.x + (to.x - from.x) * t;
+    state.y = from.y + (to.y - from.y) * t;
+    state.z = from.z + (to.z - from.z) * t;
+    const sx = Math.round(Math.abs(state.x - lastX) * STEPS_MM);
+    const sy = Math.round(Math.abs(state.y - lastY) * STEPS_MM);
+    stepsX += sx; stepsY += sy; lastX = state.x; lastY = state.y;
+    if (current.mode === 'G1' && state.z < 0) {
+      const [px, py] = toPx(state.x, state.y);
+      trail.setAttribute('points', (trail.getAttribute('points') || '') + `${px},${py} `);
+    }
+    render();
+    if (t < 1 && running) {
+      raf = requestAnimationFrame(tick);
+    } else if (t >= 1) {
+      current = null;
+      if (running) next();
+    }
+  }
+
+  function start(name) {
+    stop(false);
+    trail.setAttribute('points', '');
+    queue = parse(PROGRAMS[name]);
+    $('gcode').textContent = PROGRAMS[name].join('\n');
+    running = true;
+    next();
+  }
+
+  function stop(msg = true) {
+    running = false;
+    if (raf) cancelAnimationFrame(raf);
+    current = null; queue = [];
+    setFlow(false);
+    if (msg) setStatus('Durduruldu');
+  }
+
+  function home() {
+    stop(false);
+    trail.setAttribute('points', '');
+    state = { x: 0, y: 0, z: 5 };
+    lastX = 0; lastY = 0; stepsX = 0; stepsY = 0;
+    render();
+    setStatus('Ev konumunda (limit)');
+  }
+
+  $('btnSquare').addEventListener('click', () => start('square'));
+  $('btnTri').addEventListener('click', () => start('tri'));
+  $('btnStop').addEventListener('click', () => stop(true));
+  $('btnHome').addEventListener('click', home);
+
+  $('gcode').textContent = PROGRAMS.square.join('\n');
+  render();
+})();
+</script>
+</body>
+</html>
