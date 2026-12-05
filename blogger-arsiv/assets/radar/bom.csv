@@ -1,0 +1,9 @@
+﻿Ref,Value,Footprint,Qty
+J1,UNO GUC,Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical,1
+J2,UNO A0-A5,Connector_PinSocket_2.54mm:PinSocket_1x06_P2.54mm_Vertical,1
+J3,UNO D0-D7,Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical,1
+J4,UNO D8-SCL,Connector_PinSocket_2.54mm:PinSocket_1x10_P2.54mm_Vertical,1
+J5,HC-SR04,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,1
+J6,SERVO,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,1
+C1,100uF,Capacitor_THT:CP_Radial_D6.3mm_P2.50mm,1
+"H1,H2,H3,H4",M3,MountingHole:MountingHole_3.2mm_M3,4

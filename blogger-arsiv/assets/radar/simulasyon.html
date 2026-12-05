@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arduino HC-SR04 + Servo Radar - Çevrimdışı Animasyon</title>
+<style>
+:root{
+  --bg:#0b1016;--card:#151c25;--card2:#101720;--line:#2b3644;--txt:#e6edf3;--mut:#8b99a8;
+  --blue:#58a6ff;--green:#3fb950;--yellow:#d29922;--red:#f85149;--cyan:#39d3c3;
+  --radar:#39ff9e;--radar2:#0f6b46;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1100px 600px at 50% -180px,#15304a 0%,#0b1016 60%);color:var(--txt);font:14px/1.55 Segoe UI,Arial,sans-serif}
+header{padding:18px 24px;border-bottom:1px solid var(--line);background:#0e141b}
+h1{margin:0;font-size:20px}
+h1 small{display:block;font-weight:400;color:var(--mut);font-size:12px;margin-top:4px}
+.sim{container-type:inline-size}
+.wrap{display:grid;grid-template-columns:280px minmax(0,1fr) 350px;gap:16px;padding:16px;max-width:1580px;margin:auto}
+.card{background:linear-gradient(180deg,#161e28,#131a22);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px;box-shadow:0 8px 24px #0004}
+.card h2{margin:0 0 10px;font-size:13px;letter-spacing:.09em;color:var(--blue);display:flex;align-items:center;justify-content:space-between;gap:8px;text-transform:uppercase}
+.badge{border:1px solid var(--line);border-radius:6px;padding:3px 8px;font:11px Consolas,monospace;color:var(--mut);white-space:nowrap;text-transform:none;letter-spacing:0}
+.badge.ok{color:#8ee0a8;border-color:#265c38;background:#10241a}
+.badge.warn{color:#f2cc6b;border-color:#5c4a1e;background:#241d10}
+button{font:inherit;color:var(--txt);background:#212a35;border:1px solid #384657;border-radius:8px;padding:9px 12px;cursor:pointer;transition:background .12s,transform .08s}
+button:hover{background:#2a3542}
+button:active{transform:translateY(1px)}
+button.primary{background:#1f6feb;border-color:#3e86f5}
+button.primary:hover{background:#2b7bf5}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row button{flex:1;min-width:110px}
+label.ctl{display:block;margin-top:14px;font-size:12px;color:var(--mut)}
+label.ctl b{color:var(--txt);font:700 12px Consolas,monospace;float:right}
+input[type=range]{width:100%;margin:8px 0 2px;accent-color:#39d3c3}
+.not{color:var(--mut);font-size:11.5px;margin:9px 0 0}
+.not b{color:var(--yellow)}
+kbd{background:#212a35;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 5px;font:11px Consolas,monospace}
+
+/* radar */
+.radar-card{position:relative;overflow:hidden}
+.radar-stage{position:relative;width:100%;max-width:560px;margin:0 auto;aspect-ratio:1/1}
+#radar{width:100%;height:100%;display:block;border-radius:12px;background:#050b09}
+.readout{position:absolute;left:14px;top:12px;display:flex;gap:18px;pointer-events:none}
+.readout div{background:#07110ccc;border:1px solid #1c3b2e;border-radius:8px;padding:6px 10px;backdrop-filter:blur(3px)}
+.readout span{display:block;font:9.5px Consolas,monospace;color:#6f8f80;letter-spacing:.12em}
+.readout b{font:700 20px Consolas,monospace;color:var(--radar);text-shadow:0 0 12px #39ff9e66}
+.readout small{font:10px Consolas,monospace;color:#7fa392}
+.legend{position:absolute;right:12px;bottom:10px;font:10px Consolas,monospace;color:#729183;text-align:right;pointer-events:none}
+
+/* devre */
+.hardware{width:100%;height:auto;display:block;background:#080d12;border:1px solid #22303c;border-radius:12px}
+.hardware text{font-family:Segoe UI,Arial,sans-serif;user-select:none}
+.uno{fill:#0b7a5f;stroke:#075c47;stroke-width:2.5}
+.uno-in{fill:#0a5b47;stroke:#2f9b7d;stroke-width:1}
+.uno-t{fill:#dcfff3;font-size:13px;font-weight:800;letter-spacing:.08em}
+.uno-s{fill:#9fd8c6;font-size:8px;letter-spacing:.06em}
+.servo{fill:#2f6fb5;stroke:#1d4e86;stroke-width:2}
+.servo-t{fill:#dbe9fb;font-size:9px;font-weight:700}
+.sensor{fill:#1f2937;stroke:#54657a;stroke-width:1.6}
+.eye{fill:#aebac7;stroke:#e7eef6;stroke-width:1.5}
+.eye-in{fill:#7d8a98}
+.wire{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
+.wire.red{stroke:#ff6258}.wire.black{stroke:#8e9aa7}.wire.orange{stroke:#f0a429}
+.wire.green{stroke:#54e07a}.wire.blue{stroke:#58a6ff}
+.beam{fill:url(#beamGrad);opacity:.55}
+.beam-line{stroke:#54e07a;stroke-width:1.4;stroke-dasharray:4 6;opacity:.7;fill:none}
+.pulse{fill:none;stroke:#7dffb3;stroke-width:1.6;opacity:0}
+.hw-label{fill:#7f93a6;font:10px Consolas,monospace}
+.hw-big{fill:#dbe9fb;font-size:11px;font-weight:700}
+
+/* seri + kod */
+#mon{width:100%;height:322px;resize:vertical;background:#050a0e;border:1px solid var(--line);border-radius:8px;color:#9ff0c4;padding:9px;font:12px/1.5 Consolas,monospace}
+#kod{max-height:340px;overflow:auto;background:#050a0e;border:1px solid var(--line);border-radius:8px;padding:10px;margin:0;color:#79c0ff;font:11.5px/1.55 Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+details summary{cursor:pointer;color:var(--mut);font-size:12px;outline:none}
+details[open] summary{margin-bottom:8px}
+.lines{display:grid;gap:7px}
+.line{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:#0e141b;font-size:11.5px}
+.line i{width:10px;height:10px;border-radius:3px;background:var(--c);box-shadow:0 0 9px var(--c);flex:0 0 auto}
+.line b{font:700 11px Consolas,monospace;color:var(--txt)}
+.line small{display:block;color:var(--mut);font-size:10px}
+footer{max-width:1580px;margin:auto;padding:0 16px 26px;color:var(--mut);font-size:11.5px}
+@container (max-width:1120px){
+  .wrap{grid-template-columns:220px minmax(0,1fr) 300px;gap:12px;padding:12px}
+  .card{padding:12px}
+}
+@container (max-width:900px){
+  .wrap{grid-template-columns:1fr;gap:12px}
+  .wrap>div:last-child{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .wrap>div:last-child .card{margin:0}
+  .radar-stage{max-width:520px}
+}
+@container (max-width:640px){
+  .wrap>div:last-child{display:block}
+  .wrap>div:last-child .card{margin-bottom:12px}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>HC-SR04 + Servo Motor Radar <small>Arduino Uno · çevrimdışı animasyon · radar.ino gömülü · 9600 baud</small></h1>
+</header>
+
+<div class="sim">
+<div class="wrap">
+  <!-- SOL -->
+  <div>
+    <div class="card">
+      <h2>Radar Kontrol <span class="badge ok" id="durumRozet">çalışıyor</span></h2>
+      <div class="row">
+        <button class="primary" id="oynat" type="button">Duraklat</button>
+        <button id="sifirla" type="button">Baştan başlat</button>
+      </div>
+      <label class="ctl" for="mesafe">Ana engel mesafesi <b id="mesafeYazi">32 cm</b></label>
+      <input id="mesafe" type="range" min="2" max="400" step="1" value="32">
+      <p class="not">Sketch <b>MAX_DISTANCE = 100 cm</b> kullanır. 100 cm üzerindeki
+      engeller <b>0</b> (yankı yok) olarak raporlanır; Wokwi'deki sensör mesafesi gibi
+      düşünülebilir.</p>
+      <div class="row">
+        <button id="engelEkle" type="button">Rastgele engel ekle</button>
+        <button id="temizle" type="button">Ek engelleri sil</button>
+      </div>
+      <p class="not"><kbd>Boşluk</kbd> duraklatır/devam ettirir.</p>
+    </div>
+
+    <div class="card">
+      <h2>Bağlantılar</h2>
+      <div class="lines">
+        <div class="line"><i style="--c:#ff6258"></i><span><b>HC-SR04 VCC → 5V</b><small>kırmızı</small></span></div>
+        <div class="line"><i style="--c:#8e9aa7"></i><span><b>HC-SR04 GND → GND</b><small>siyah</small></span></div>
+        <div class="line"><i style="--c:#54e07a"></i><span><b>TRIG → D12</b><small>yeşil</small></span></div>
+        <div class="line"><i style="--c:#58a6ff"></i><span><b>ECHO → D11</b><small>mavi</small></span></div>
+        <div class="line"><i style="--c:#f0a429"></i><span><b>Servo PWM → D5</b><small>turuncu</small></span></div>
+        <div class="line"><i style="--c:#ff6258"></i><span><b>Servo + → 5V</b><small>kırmızı</small></span></div>
+        <div class="line"><i style="--c:#8e9aa7"></i><span><b>Servo − → GND</b><small>kahverengi / siyah</small></span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Ölçüm</h2>
+      <div class="lines">
+        <div class="line"><i style="--c:#39ff9e"></i><span><b id="olsAci">90°</b><small>servo açısı</small></span></div>
+        <div class="line"><i style="--c:#f0a429"></i><span><b id="olsMesafe">32 cm</b><small>ölçülen mesafe</small></span></div>
+        <div class="line"><i style="--c:#58a6ff"></i><span><b id="olsDurum">yankı alındı</b><small>sensör durumu</small></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORTA -->
+  <div>
+    <div class="card radar-card">
+      <h2>Radar Ekranı <span class="badge" id="olcekRozet">0–100 cm</span></h2>
+      <div class="radar-stage">
+        <canvas id="radar" aria-label="Radar plan konum ekranı"></canvas>
+        <div class="readout">
+          <div><span>AÇI</span><b id="buyukAci">90°</b></div>
+          <div><span>MESAFE</span><b id="buyukMesafe">32</b><small>cm</small></div>
+        </div>
+        <div class="legend">30° ← tarama → 150°<br>menzil 100 cm · 2 cm/px</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Devre Animasyonu <span class="badge" id="servoRozet">servo 90°</span></h2>
+      <svg class="hardware" id="hardware" viewBox="0 0 760 560" role="img" aria-label="Arduino, HC-SR04 ve servo motor devre animasyonu">
+        <defs>
+          <linearGradient id="beamGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#54e07a" stop-opacity="0"/>
+            <stop offset="1" stop-color="#54e07a" stop-opacity=".65"/>
+          </linearGradient>
+          <linearGradient id="unoGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#0c8b6b"/><stop offset="1" stop-color="#08624c"/>
+          </linearGradient>
+          <linearGradient id="servoGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3f7fc4"/><stop offset="1" stop-color="#235a94"/>
+          </linearGradient>
+          <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000" flood-opacity=".45"/>
+          </filter>
+        </defs>
+        <rect width="760" height="560" fill="#080d12"/>
+        <g opacity=".35" stroke="#16232e" stroke-width="1">
+          <path d="M0 140H760M0 280H760M0 420H760M190 0V560M380 0V560M570 0V560"/>
+        </g>
+
+        <!-- Arduino Uno -->
+        <g filter="url(#soft)">
+          <rect class="uno" x="26" y="126" width="220" height="352" rx="14"/>
+        </g>
+        <rect class="uno-in" x="38" y="138" width="196" height="328" rx="8"/>
+        <text class="uno-t" x="50" y="168">ARDUINO UNO</text>
+        <text class="uno-s" x="50" y="184">ÜSTTEN GÖRÜNÜM · 5 V</text>
+        <rect x="50" y="198" width="46" height="58" rx="4" fill="#c7d2de" stroke="#8a97a6" stroke-width="2"/>
+        <text x="73" y="274" text-anchor="middle" class="uno-s">USB</text>
+        <rect x="50" y="300" width="46" height="50" rx="4" fill="#20262d" stroke="#4a5768" stroke-width="2"/>
+        <text x="73" y="364" text-anchor="middle" class="uno-s">GÜÇ</text>
+        <rect x="132" y="300" width="74" height="98" rx="4" fill="#20262d" stroke="#556372" stroke-width="2"/>
+        <text x="169" y="355" text-anchor="middle" class="uno-s" transform="rotate(-90 169 355)">ATmega328P</text>
+        <rect x="140" y="418" width="58" height="18" rx="5" fill="#b9c4d0"/>
+        <text x="169" y="431" text-anchor="middle" font-size="7" fill="#3a4552" font-family="Consolas,monospace">16 MHz</text>
+        <!-- uno pin basligi -->
+        <rect x="226" y="166" width="18" height="262" rx="5" fill="#1b232c" stroke="#46525f"/>
+        <g font-family="Consolas,monospace" font-size="8.5" fill="#e9fff8" text-anchor="end">
+          <text x="218" y="222">5V</text><text x="218" y="260">GND</text>
+          <text x="218" y="330">D5</text><text x="218" y="368">D11</text><text x="218" y="406">D12</text>
+        </g>
+        <g fill="#f7d774" stroke="#9a7415" stroke-width="1.5">
+          <circle cx="235" cy="218" r="5"/><circle cx="235" cy="256" r="5"/>
+          <circle cx="235" cy="326" r="5"/><circle cx="235" cy="364" r="5"/><circle cx="235" cy="402" r="5"/>
+        </g>
+
+        <!-- servo govdesi -->
+        <g filter="url(#soft)">
+          <rect class="servo" x="428" y="352" width="96" height="104" rx="10"/>
+          <rect x="416" y="374" width="16" height="34" rx="4" fill="#235a94" stroke="#1d4e86"/>
+          <rect x="520" y="374" width="16" height="34" rx="4" fill="#235a94" stroke="#1d4e86"/>
+        </g>
+        <text x="476" y="444" text-anchor="middle" class="servo-t">SG90 SERVO</text>
+        <circle cx="476" cy="382" r="27" fill="#c7d2de" stroke="#8a97a6" stroke-width="2"/>
+        <circle cx="476" cy="382" r="9" fill="#6b7785"/>
+
+        <!-- donen grup: boynuz + sensor + isin -->
+        <g id="sensorGroup">
+          <rect x="468" y="330" width="16" height="46" rx="5" fill="#eef3f8" stroke="#9aa7b4" stroke-width="1.5"/>
+          <!-- isin -->
+          <path id="beam" class="beam" d="M462 236 L490 236 L512 86 L440 86 Z"/>
+          <path id="beamLine" class="beam-line" d="M476 236 V86"/>
+          <circle class="pulse" id="pulse1" cx="476" cy="210" r="8"/>
+          <circle class="pulse" id="pulse2" cx="476" cy="210" r="14"/>
+          <!-- HC-SR04 -->
+          <rect class="sensor" x="430" y="236" width="92" height="66" rx="8"/>
+          <circle class="eye" cx="452" cy="266" r="17"/><circle class="eye-in" cx="452" cy="266" r="10"/>
+          <circle class="eye" cx="500" cy="266" r="17"/><circle class="eye-in" cx="500" cy="266" r="10"/>
+          <text x="476" y="296" text-anchor="middle" font-size="7.5" fill="#9fb0c2" font-family="Consolas,monospace">HC-SR04</text>
+        </g>
+
+        <!-- kablolar -->
+        <path class="wire red" d="M235 218 C300 218 320 340 428 372"/>
+        <path class="wire black" d="M235 256 C310 256 330 410 428 410"/>
+        <path class="wire orange" d="M235 326 C300 326 330 392 428 392"/>
+        <path class="wire green" d="M235 364 C290 364 340 310 430 288"/>
+        <path class="wire blue" d="M235 402 C300 402 350 316 430 278"/>
+        <path class="wire red" d="M235 218 C320 236 380 250 430 258"/>
+        <path class="wire black" d="M235 256 C320 274 380 286 430 274"/>
+
+        <text x="300" y="250" class="hw-label" transform="rotate(8 300 250)">5V · GND · D5</text>
+        <text x="300" y="340" class="hw-label" transform="rotate(-6 300 340)">D12 TRIG · D11 ECHO</text>
+        <text x="590" y="190" class="hw-label" text-anchor="middle">sensör servo boynuzuna</text>
+        <text x="590" y="204" class="hw-label" text-anchor="middle">monte edilmiştir</text>
+        <line x1="560" y1="214" x2="516" y2="250" stroke="#3a4b5c" stroke-width="1.2" stroke-dasharray="3 4"/>
+        <text x="590" y="486" class="hw-label" text-anchor="middle">servo 30°–150° arasında tarar</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- SAĞ -->
+  <div>
+    <div class="card">
+      <h2>Seri Monitör <span class="badge" id="baudRozet">9600 baud</span></h2>
+      <textarea id="mon" readonly spellcheck="false" aria-label="Seri monitör"></textarea>
+      <div class="row"><button id="monTemizle" type="button">Monitörü temizle</button></div>
+      <p class="not">Her satır <b>açı,mesafe_cm</b> biçimindedir. <b>0</b> = yankı yok
+      veya 100 cm dışı.</p>
+    </div>
+    <div class="card">
+      <h2>Gömülü Sketch</h2>
+      <details open>
+        <summary>radar.ino · kodu göster / gizle</summary>
+        <pre id="kod"></pre>
+      </details>
+      <p class="not">Animasyon pinleri, açı sınırlarını, adım gecikmesini ve seri hızını
+      sketch metninden okur. Sayfa ağ/CDN kullanmaz.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<footer>
+  Bu sayfa eğitim amaçlı bir davranış animasyonudur; Wokwi veya gerçek donanım yerine geçmez.
+  Gerçek devrede HC-SR04 TRIG D12'ye, ECHO D11'e, servo PWM D5'e bağlanır; 5 V ve GND ortaktır.
+</footer>
+
+<script>
+const SKETCH = "/*\n  Arduino Uno ile HC-SR04 ultrasonik sensör ve servo motorlu radar\n  -----------------------------------------------------------------\n  Bağlantılar:\n    HC-SR04 VCC   -> Arduino 5V\n    HC-SR04 TRIG  -> Arduino D12\n    HC-SR04 ECHO  -> Arduino D11\n    HC-SR04 GND   -> Arduino GND\n    Servo + (kırmızı)   -> Arduino 5V\n    Servo - (kahverengi) -> Arduino GND\n    Servo PWM (turuncu)  -> Arduino D5\n\n  Seri çıktı (9600 baud), her satırda:\n    <aci>,<mesafe_cm>\n\n  Mesafe 0 ise sensör menzil dışında veya yankı alınamadı demektir.\n  Açı 30..150 derece arasında ileri-geri tarama yapar.\n\n  Not: SG90 gibi küçük servolar Arduino 5V hattından beslenebilir.\n  Daha büyük servolarda ayrı 5V besleme ve ortak GND kullanılmalıdır.\n*/\n\n#include <NewPing.h>\n#include <Servo.h>\n\n#define TRIGGER_PIN 12\n#define ECHO_PIN 11\n#define MAX_DISTANCE 100\n#define SERVO_PWM_PIN 5\n\n#define ANGLE_MIN 30\n#define ANGLE_MAX 150\n#define ANGLE_STEP 1\n#define STEP_DELAY_MS 40\n\nServo myservo;\nNewPing sonar(TRIGGER_PIN, ECHO_PIN, MAX_DISTANCE);\n\nint angle = ANGLE_MIN;\nint dir = 1;\n\nvoid setup() {\n  Serial.begin(9600);\n\n  myservo.attach(SERVO_PWM_PIN);\n  pinMode(TRIGGER_PIN, OUTPUT);\n  pinMode(ECHO_PIN, INPUT);\n\n  myservo.write(90);\n  delay(500);\n  Serial.println(F(\"# aci,mesafe_cm\"));\n}\n\nvoid loop() {\n  unsigned int cm = sonar.ping_cm();\n\n  // 0 = yankı yok / menzil dışı; ölçümü geçerli kabul etmiyoruz.\n  if (cm == 0 || cm > MAX_DISTANCE) {\n    cm = 0;\n  }\n\n  Serial.print(angle);\n  Serial.print(',');\n  Serial.println(cm);\n\n  myservo.write(angle);\n  delay(STEP_DELAY_MS);\n\n  angle += dir * ANGLE_STEP;\n  if (angle >= ANGLE_MAX) {\n    angle = ANGLE_MAX;\n    dir = -1;\n  } else if (angle <= ANGLE_MIN) {\n    angle = ANGLE_MIN;\n    dir = 1;\n  }\n}\n";
+
+/* ---- sketch metninden ayarları oku ---- */
+function sayi(re, varsayilan){
+  const m = SKETCH.match(re);
+  return m ? parseInt(m[1], 10) : varsayilan;
+}
+const ACI_MIN = sayi(/ANGLE_MIN\s+(\d+)/, 30);
+const ACI_MAX = sayi(/ANGLE_MAX\s+(\d+)/, 150);
+const ADIM_MS = sayi(/STEP_DELAY_MS\s+(\d+)/, 40);
+const MAX_CM = sayi(/MAX_DISTANCE\s+(\d+)/, 100);
+const BAUD = sayi(/Serial\.begin\(\s*(\d+)/, 9600);
+
+const $ = id => document.getElementById(id);
+const mon = $("mon");
+const canvas = $("radar");
+const ctx = canvas.getContext("2d");
+const sensorGroup = $("sensorGroup");
+const beam = $("beam");
+const beamLine = $("beamLine");
+
+let aci = ACI_MIN;
+let yon = 1;
+let calisiyor = true;
+let anaMesafe = 32;
+let ekEngeller = [{ a0: 40, a1: 52, d: 58 }, { a0: 112, a1: 126, d: 74 }];
+let bliplar = [];
+let zamanlayici = 0;
+let sonOlcum = { aci: ACI_MIN, cm: 32 };
+let aciGecmisi = [];
+
+$("kod").textContent = SKETCH;
+$("baudRozet").textContent = BAUD + " baud";
+$("olcekRozet").textContent = "0–" + MAX_CM + " cm";
+
+function seri(s){
+  mon.value += s + "\n";
+  if (mon.value.length > 26000) mon.value = mon.value.slice(-18000);
+  mon.scrollTop = mon.scrollHeight;
+}
+
+/* ---- engel modeli ---- */
+function engelMesafesi(angle){
+  let enYakin = 0;
+  const list = [{ a0: 82, a1: 98, d: anaMesafe }].concat(ekEngeller);
+  for (const e of list){
+    if (angle >= e.a0 && angle <= e.a1){
+      if (!enYakin || e.d < enYakin) enYakin = e.d;
+    }
+  }
+  if (!enYakin) return 0;
+  // küçük ölçüm gürültüsü
+  const gurultu = Math.round((Math.random() - 0.5) * 2);
+  const cm = Math.max(1, enYakin + gurultu);
+  return cm > MAX_CM ? 0 : cm;
+}
+
+/* ---- radar çizimi ---- */
+function boyutlandir(){
+  const rect = canvas.getBoundingClientRect();
+  const dpr = Math.max(1, window.devicePixelRatio || 1);
+  const s = Math.round(rect.width);
+  if (!s) return;
+  canvas.width = Math.round(s * dpr);
+  canvas.height = Math.round(s * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function aciKonum(cx, cy, r, angle){
+  const bearing = (angle - 90) * Math.PI / 180;
+  return [cx + r * Math.sin(bearing), cy - r * Math.cos(bearing)];
+}
+
+function radarCiz(){
+  const w = canvas.clientWidth || 520;
+  const h = canvas.clientHeight || w;
+  const cx = w / 2, cy = h / 2 + 6;
+  const R = Math.min(w, h) * 0.43;
+
+  ctx.clearRect(0, 0, w, h);
+  // arka plan
+  const bg = ctx.createRadialGradient(cx, cy, 10, cx, cy, R * 1.35);
+  bg.addColorStop(0, "#08130e");
+  bg.addColorStop(1, "#030806");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  // tarama dilimi
+  ctx.beginPath();
+  const [sx, sy] = aciKonum(cx, cy, R, ACI_MIN);
+  const [ex, ey] = aciKonum(cx, cy, R, ACI_MAX);
+  ctx.moveTo(cx, cy);
+  ctx.lineTo(sx, sy);
+  ctx.arc(cx, cy, R, (ACI_MIN - 90) * Math.PI / 180 - Math.PI / 2,
+          (ACI_MAX - 90) * Math.PI / 180 - Math.PI / 2, false);
+  ctx.closePath();
+  ctx.fillStyle = "rgba(57,255,158,.045)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(57,255,158,.28)";
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+
+  // menzil halkaları
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  for (let cm = 25; cm <= MAX_CM; cm += 25){
+    const r = R * cm / MAX_CM;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.strokeStyle = cm === MAX_CM ? "rgba(57,255,158,.55)" : "rgba(57,255,158,.19)";
+    ctx.lineWidth = cm === MAX_CM ? 1.6 : 1;
+    ctx.stroke();
+    if (cm < MAX_CM){
+      const [lx, ly] = aciKonum(cx, cy, r, 90);
+      ctx.fillStyle = "rgba(126,164,146,.85)";
+      ctx.font = "10px Consolas,monospace";
+      ctx.fillText(cm + "", lx + 4, ly);
+    }
+  }
+
+  // açı çizgileri ve etiketleri
+  for (let a = ACI_MIN; a <= ACI_MAX; a += 15){
+    const [x1, y1] = aciKonum(cx, cy, R - 7, a);
+    const [x2, y2] = aciKonum(cx, cy, R, a);
+    ctx.beginPath();
+    ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
+    ctx.strokeStyle = "rgba(57,255,158,.45)";
+    ctx.lineWidth = 1.3;
+    ctx.stroke();
+    const [tx, ty] = aciKonum(cx, cy, R + 15, a);
+    ctx.fillStyle = "rgba(126,190,160,.8)";
+    ctx.font = "9.5px Consolas,monospace";
+    ctx.textAlign = "center";
+    ctx.fillText(a + "°", tx, ty);
+  }
+
+  // iz (sweep trail)
+  const trail = 26;
+  for (let i = trail; i >= 0; i--){
+    const a = aci - yon * i;
+    if (a < ACI_MIN - 2 || a > ACI_MAX + 2) continue;
+    const [x, y] = aciKonum(cx, cy, R, a);
+    ctx.beginPath();
+    ctx.moveTo(cx, cy); ctx.lineTo(x, y);
+    ctx.strokeStyle = "rgba(57,255,158," + (0.30 * (1 - i / trail)) + ")";
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+  }
+  const [mx, my] = aciKonum(cx, cy, R, aci);
+  ctx.beginPath();
+  ctx.moveTo(cx, cy); ctx.lineTo(mx, my);
+  ctx.strokeStyle = "#7dffb3";
+  ctx.lineWidth = 2.4;
+  ctx.shadowColor = "#39ff9e";
+  ctx.shadowBlur = 9;
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+
+  // bliplar
+  const simdi = performance.now();
+  bliplar = bliplar.filter(b => simdi - b.t < 9000);
+  for (const b of bliplar){
+    const yas = (simdi - b.t) / 9000;
+    const alfa = Math.max(0, 1 - yas);
+    const r = R * b.cm / MAX_CM;
+    const [x, y] = aciKonum(cx, cy, r, b.a);
+    const renk = b.cm < 40 ? "255,196,84" : (b.cm < 75 ? "125,255,179" : "88,166,255");
+    ctx.beginPath();
+    ctx.arc(x, y, 3.2 + 2.2 * alfa, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(" + renk + "," + (0.85 * alfa) + ")";
+    ctx.shadowColor = "rgba(" + renk + ",.9)";
+    ctx.shadowBlur = 11;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+
+  // merkez
+  ctx.beginPath();
+  ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+  ctx.fillStyle = "#7dffb3";
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(cx, cy, 9, 0, Math.PI * 2);
+  ctx.strokeStyle = "rgba(125,255,179,.4)";
+  ctx.stroke();
+
+  // kuzey etiketi
+  ctx.fillStyle = "rgba(126,190,160,.85)";
+  ctx.font = "10px Consolas,monospace";
+  ctx.textAlign = "center";
+  ctx.fillText("90°", cx, cy - R - 24);
+  ctx.fillText("30°", ...aciKonum(cx, cy, R + 26, 30));
+  ctx.fillText("150°", ...aciKonum(cx, cy, R + 26, 150));
+}
+
+/* ---- devre animasyonu ---- */
+function devreGuncelle(){
+  sensorGroup.setAttribute("transform", "rotate(" + (aci - 90) + " 476 382)");
+  const L = 40 + (sonOlcum.cm > 0 ? Math.min(sonOlcum.cm, MAX_CM) / MAX_CM * 150 : 190);
+  const y = 236 - L;
+  beam.setAttribute("d", "M462 236 L490 236 L512 " + y + " L440 " + y + " Z");
+  beamLine.setAttribute("d", "M476 236 V" + y);
+  beam.style.opacity = sonOlcum.cm > 0 ? "0.55" : "0.16";
+  beamLine.style.opacity = sonOlcum.cm > 0 ? "0.75" : "0.3";
+  $("servoRozet").textContent = "servo " + aci + "°";
+}
+
+function arayuzGuncelle(){
+  $("buyukAci").textContent = aci + "°";
+  $("buyukMesafe").textContent = sonOlcum.cm > 0 ? sonOlcum.cm : 0;
+  $("olsAci").textContent = aci + "°";
+  $("olsMesafe").textContent = sonOlcum.cm > 0 ? sonOlcum.cm + " cm" : "menzil dışı";
+  $("olsDurum").textContent = sonOlcum.cm > 0 ? "yankı alındı" : "yankı yok";
+  $("durumRozet").textContent = calisiyor ? "çalışıyor" : "duraklatıldı";
+  $("durumRozet").classList.toggle("ok", calisiyor);
+  $("durumRozet").classList.toggle("warn", !calisiyor);
+  $("oynat").textContent = calisiyor ? "Duraklat" : "Devam et";
+  devreGuncelle();
+}
+
+/* ---- simülasyon döngüsü ---- */
+function olc(){
+  const cm = engelMesafesi(aci);
+  sonOlcum = { aci, cm };
+  if (cm > 0) bliplar.push({ a: aci, cm, t: performance.now() });
+  seri(aci + "," + cm);
+  arayuzGuncelle();
+
+  aci += yon;
+  if (aci >= ACI_MAX){ aci = ACI_MAX; yon = -1; }
+  else if (aci <= ACI_MIN){ aci = ACI_MIN; yon = 1; }
+}
+
+function dongu(){
+  if (!calisiyor) return;
+  olc();
+  zamanlayici = setTimeout(dongu, ADIM_MS + 12);
+}
+
+function baslat(){
+  clearTimeout(zamanlayici);
+  calisiyor = true;
+  arayuzGuncelle();
+  dongu();
+}
+
+function duraklat(){
+  calisiyor = false;
+  clearTimeout(zamanlayici);
+  arayuzGuncelle();
+}
+
+/* ---- kontroller ---- */
+$("oynat").onclick = () => calisiyor ? duraklat() : baslat();
+$("sifirla").onclick = () => {
+  clearTimeout(zamanlayici);
+  aci = ACI_MIN; yon = 1; bliplar = []; sonOlcum = { aci: ACI_MIN, cm: 0 };
+  mon.value = "";
+  seri("radar.ino yeniden baslatildi (" + SKETCH.length + " karakter, " + BAUD + " baud)");
+  seri("# aci,mesafe_cm");
+  baslat();
+};
+$("mesafe").oninput = ev => {
+  anaMesafe = parseInt(ev.target.value, 10);
+  $("mesafeYazi").textContent = anaMesafe + " cm";
+};
+$("engelEkle").onclick = () => {
+  const a0 = ACI_MIN + Math.floor(Math.random() * 100);
+  const gen = 5 + Math.floor(Math.random() * 9);
+  const d = 12 + Math.floor(Math.random() * 78);
+  ekEngeller.push({ a0, a1: Math.min(ACI_MAX, a0 + gen), d });
+  if (ekEngeller.length > 6) ekEngeller.shift();
+  seri("# engel eklendi: " + a0 + "-" + Math.min(ACI_MAX, a0 + gen) + "°, " + d + " cm");
+};
+$("temizle").onclick = () => {
+  ekEngeller = [];
+  seri("# ek engeller temizlendi");
+};
+$("monTemizle").onclick = () => { mon.value = ""; };
+
+document.addEventListener("keydown", ev => {
+  if (ev.target && /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(ev.target.tagName)) return;
+  if (ev.code === "Space"){ ev.preventDefault(); calisiyor ? duraklat() : baslat(); }
+});
+
+window.addEventListener("resize", boyutlandir);
+
+/* ---- gömülü kullanımda yüksekliği ana sayfaya bildir ---- */
+let sonBildirilen = 0;
+function yukseklikBildir(){
+  const h = Math.ceil(document.documentElement.scrollHeight);
+  if (h === sonBildirilen) return;
+  sonBildirilen = h;
+  try { parent.postMessage({ radarYukseklik: h }, "*"); } catch (e) {}
+}
+if (window.ResizeObserver){
+  new ResizeObserver(yukseklikBildir).observe(document.body);
+}
+window.addEventListener("load", yukseklikBildir);
+setTimeout(yukseklikBildir, 400);
+
+/* ---- açılış ---- */
+boyutlandir();
+arayuzGuncelle();
+seri("radar.ino yuklendi (" + SKETCH.length + " karakter, " + BAUD + " baud)");
+seri("# aci,mesafe_cm");
+seri("# servo " + ACI_MIN + ".." + ACI_MAX + " derece, adim " + ADIM_MS + " ms");
+baslat();
+
+(function cizDongusu(){
+  radarCiz();
+  requestAnimationFrame(cizDongusu);
+})();
+</script>
+</body>
+</html>

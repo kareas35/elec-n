@@ -1,0 +1,9 @@
+﻿Referans;Deger;Kilic;Adet;Not
+J1;UNO GUC;Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical;1;Arduino Uno guc basligi (5=+5V, 6/7=GND)
+J2;UNO A0-A5;Connector_PinSocket_2.54mm:PinSocket_1x06_P2.54mm_Vertical;1;Arduino Uno A0-A5 basligi (mekanik)
+J3;UNO D0-D7;Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical;1;Arduino Uno D0-D7 basligi (6=D5 servo PWM)
+J4;UNO D8-SCL;Connector_PinSocket_2.54mm:PinSocket_1x10_P2.54mm_Vertical;1;Arduino Uno D8-SCL basligi (4=D11 ECHO, 5=D12 TRIG, 7=GND)
+J5;HC-SR04;Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical;1;HC-SR04 modulu: 1=VCC, 2=TRIG, 3=ECHO, 4=GND
+J6;SERVO;Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical;1;Servo motor: 1=PWM/turuncu, 2=+5V/kirmizi, 3=GND/kahverengi
+C1;100uF;Capacitor_THT:CP_Radial_D6.3mm_P2.50mm;1;100 uF elektrolitik, servo akim darbesi icin 5V-GND
+H1,H2,H3,H4;M3;MountingHole:MountingHole_3.2mm_M3;4;M3 montaj deligi (Uno olcusu)

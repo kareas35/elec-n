@@ -1,0 +1,5 @@
+$schema = "https://wokwi.com/schema/wokwi.toml"
+[wokwi]
+version = 1
+firmware = "build/radar.ino.hex"
+elf = "build/radar.ino.elf"

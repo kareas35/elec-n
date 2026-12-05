@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "author": "Elektronik Akademi - Arduino Radar",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-text", "id": "not_baslik", "top": -390, "left": -300, "attrs": { "text": "ARDUINO UNO + HC-SR04 + SERVO MOTOR\nRADAR DEVREsi\n\nHC-SR04: VCC->5V, TRIG->D12, ECHO->D11, GND->GND\nServo: PWM->D5, +5V->5V, GND->GND\nSeri: 9600 baud | cikti: aci,mesafe_cm" } },
+    { "type": "wokwi-text", "id": "not_sensor", "top": -300, "left": 430, "attrs": { "text": "HC-SR04\nWokwi'de sensore tiklayip\nmesafeyi 2..400 cm arasinda\ndegistirebilirsiniz.\nBaslangic: 35 cm" } },
+    { "type": "wokwi-text", "id": "not_servo", "top": 300, "left": 430, "attrs": { "text": "SERVO\nPWM -> D5\nV+  -> 5V\nGND -> GND\n\nWokwi servo 0..180 derece\narasinda doner. Sketch 30..150\nderece arasinda tarama yapar." } },
+
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "sensor", "top": -170, "left": 420, "attrs": { "distance": "35" } },
+    { "type": "wokwi-servo", "id": "servo", "top": 120, "left": 420, "attrs": { "horn": "single", "hornColor": "#58a6ff" } }
+  ],
+  "connections": [
+    { "from": "uno:5V", "to": "sensor:VCC", "color": "#e74c3c" },
+    { "from": "uno:GND.1", "to": "sensor:GND", "color": "#222222" },
+    { "from": "uno:12", "to": "sensor:TRIG", "color": "#2ecc71" },
+    { "from": "uno:11", "to": "sensor:ECHO", "color": "#3498db" },
+
+    { "from": "uno:5V", "to": "servo:V+", "color": "#e74c3c" },
+    { "from": "uno:GND.2", "to": "servo:GND", "color": "#222222" },
+    { "from": "uno:5", "to": "servo:PWM", "color": "#f39c12" }
+  ],
+  "dependencies": {}
+}
