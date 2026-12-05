@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Elektronik Akademi devre simülatörü: CircuitJS ile tarayıcıda direnç, kondansatör, transistör, 555 ve op-amp devreleri kurun; akım ve gerilimi gerçek zamanlı izleyin.">
+<title>Devre Simülatörü (CircuitJS) | Elektronik Akademi</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1d2939;--muted:#536174;--primary:#1565c0;--line:#dce4ec;--soft:#edf5ff;--good:#116b39;--warn:#8a5a00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Segoe UI',Arial,sans-serif}
+a{color:var(--primary)}
+header{background:linear-gradient(115deg,#0e4480,#227acb);color:#fff;padding:22px max(20px,calc((100% - 1120px)/2))}
+header a{color:#fff}
+h1{font-size:clamp(1.6rem,4vw,2.2rem);margin:8px 0;line-height:1.2}
+header p{margin:0;color:#d9ebff;max-width:820px}
+main{max-width:1120px;margin:auto;padding:22px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 4px 18px #12294908;margin-bottom:16px}
+h2{font-size:1.2rem;margin:0 0 8px}
+.muted{color:var(--muted);font-size:.93rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:14px 0}
+.toolbar .buyu{flex:1 1 220px;max-width:320px}
+label.secim{display:block;font-weight:600;font-size:.9rem;color:var(--muted)}
+select{display:block;width:100%;margin-top:6px;padding:9px 10px;border:1px solid #a9bdd0;border-radius:9px;background:#fff;color:var(--ink);font:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--primary);color:#fff;border:1px solid var(--primary);border-radius:9px;padding:9px 15px;font:700 .93rem 'Segoe UI',Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:#fff;color:var(--primary);border-color:#b9d3ee}
+.sim-wrap{position:relative;height:78vh;min-height:560px;border:1px solid #22303c;border-radius:12px;overflow:hidden;background:#050a0e}
+.sim-wrap iframe{display:block;width:100%;height:100%;border:0}
+.sim-wrap:fullscreen{height:100vh;min-height:0;border:0;border-radius:0;background:#000}
+.not{font-size:.9rem;color:var(--muted)}
+.not b{color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:start}
+.grid2 .card{margin-bottom:16px}
+.grid2 ol{margin:8px 0 0;padding-left:22px}
+.grid2 li{margin:6px 0}
+.kutu{background:var(--soft);border:1px solid #cfe3fb;border-radius:11px;padding:12px 14px;font-size:.93rem;margin-top:12px}
+.kutu a{font-weight:600}
+.uyari{background:#fff8e6;border:1px solid #f0d38a;border-left:6px solid #d29922;border-radius:10px;padding:14px 16px;margin:0}
+.uyari b{color:var(--warn)}
+footer{text-align:center;padding:20px;background:#0f477f;color:#fff}
+footer a{color:#fff}
+@media(max-width:820px){
+  .grid2{grid-template-columns:1fr}
+  .sim-wrap{height:72vh;min-height:460px}
+  .toolbar .buyu{max-width:none;flex-basis:100%}
+}
+</style>
+</head>
+<body>
+<header>
+<a href="../index.html">← Elektronik Akademi</a>
+<h1>Devre Simülatörü</h1>
+<p>Dirençten transistöre, 555'ten op-amp'a: tarayıcıda devre kurun, akımı ve gerilimi gerçek zamanlı izleyin.</p>
+</header>
+
+<main>
+<section class="card">
+<p>Aşağıdaki laboratuvar, Paul Falstad'ın geliştirdiği <b>CircuitJS1</b> devre
+simülatörünü sayfaya gömer. Direnç, kondansatör, bobin, diyot, LED, transistör,
+555, op-amp ve mantık kapılarıyla devre kurabilir; osiloskop ve ölçü aletleriyle
+akım–gerilim davranışını canlı izleyebilirsiniz. Kurulum veya üyelik gerekmez.</p>
+
+<div class="toolbar">
+  <div class="buyu">
+    <label class="secim" for="ornek">Hazır devre yükle
+      <select id="ornek">
+        <option value="blank.txt">Boş devre</option>
+        <option value="ohms.txt">Ohm kanunu</option>
+        <option value="voltdivide.txt">Gerilim bölücü</option>
+        <option value="ledflasher.txt">LED flaşör</option>
+        <option value="555square.txt">555 kare dalga</option>
+        <option value="npn.txt">NPN transistör</option>
+      </select>
+    </label>
+  </div>
+  <button class="btn" id="bos" type="button">Boş devre</button>
+  <button class="btn ghost" id="tam" type="button">Tam ekran</button>
+  <a class="btn ghost" id="yeniSekme" href="https://www.falstad.com/circuit/circuitjs.html?startCircuit=blank.txt&amp;lang=en" target="_blank" rel="noopener">Yeni sekmede aç ↗</a>
+</div>
+
+<div class="sim-wrap" id="simWrap">
+  <iframe id="sim" src="https://www.falstad.com/circuit/circuitjs.html?startCircuit=blank.txt&amp;lang=en" title="CircuitJS devre simülatörü" allow="fullscreen"></iframe>
+</div>
+<p class="not" id="durum">Simülatör hazır. Bileşen eklemek için sağ paneli veya
+<b>Draw</b> menüsünü kullanın.</p>
+</section>
+
+<div class="grid2">
+  <section class="card">
+    <h2>Nasıl kullanılır?</h2>
+    <ol>
+      <li><b>Bileşen ekleyin:</b> Sağdaki panelden veya <b>Draw</b> menüsünden
+      direnç, kondansatör, kaynak vb. seçin; çalışma alanına tıklayın.</li>
+      <li><b>Kablo çekin:</b> <b>Draw → Add Wire</b> ile iki ucu birleştirin.
+      Yeşil renk pozitif gerilimi, gri toprağı, kırmızı negatif gerilimi gösterir.</li>
+      <li><b>Değer değiştirin:</b> Bileşenin üzerine sağ tıklayıp <b>Edit</b>
+      seçin; direnç, kapasite veya kaynak değerini girin.</li>
+      <li><b>Ölçün:</b> <b>Scopes</b> menüsünden osiloskop, <b>Draw</b> menüsünden
+      voltmetre/ampermetre ekleyin.</li>
+      <li><b>Kaydedin:</b> <b>File → Save As…</b> ile devreyi <code>.txt</code>
+      dosyası olarak indirin; <b>File → Open File…</b> ile geri açın.</li>
+    </ol>
+    <div class="kutu">
+      Arayüz İngilizcedir. <a href="https://www.falstad.com/circuit/doc" target="_blank" rel="noopener">Resmî kullanım kılavuzu</a>
+      ve <a href="https://www.falstad.com/circuit/e-index.html" target="_blank" rel="noopener">örnek devre dizini</a>
+      adımları görsellerle anlatır.
+    </div>
+  </section>
+
+  <aside>
+    <section class="card">
+      <h2>Çevrimdışı sürüm</h2>
+      <p class="muted">İnternet olmadan çalışmak veya programı bilgisayarınıza
+      kurmak için resmî masaüstü sürümlerini indirebilirsiniz. Windows, Linux ve
+      macOS paketleri Falstad'ın sitesinde yayınlanır.</p>
+      <p><a class="btn" href="https://www.falstad.com/circuit/offline" target="_blank" rel="noopener">İndirme sayfasını aç ↗</a></p>
+    </section>
+
+    <section class="card">
+      <h2>Kaynak ve lisans</h2>
+      <p class="muted">CircuitJS1, Paul Falstad ve Iain Sharp tarafından
+      geliştirilir; <b>GPL-2.0</b> lisansıyla dağıtılır. Bu sayfa uygulamayı
+      falstad.com üzerinden gömer, ayrı bir kopya barındırmaz.</p>
+      <p class="muted">
+        <a href="https://www.falstad.com/circuit/" target="_blank" rel="noopener">Resmî web sürümü</a> ·
+        <a href="https://github.com/sharpie7/circuitjs1" target="_blank" rel="noopener">Kaynak kodu</a> ·
+        <a href="https://www.falstad.com/circuit/doc" target="_blank" rel="noopener">Kılavuz</a>
+      </p>
+    </section>
+  </aside>
+</div>
+
+<p class="uyari"><b>Deneysel / eğitim notu:</b> Simülasyon sonuçları ideal
+bileşenlere göre hesaplanır; gerçek devrelerde tolerans, ısınma ve besleme
+sınırları farklıdır. 220 V şebeke gerilimiyle çalışan devreleri simülatörde
+denemek gerçek hayatta tehlikelidir. Bu sayfa yalnızca eğitim amaçlıdır; gerçek
+uygulamalarda ölçüm yaparak ve güvenlik kurallarına uyarak ilerleyin.</p>
+</main>
+
+<footer>
+<p>© 2026 Elektronik Akademi · Devre simülatörü CircuitJS1 (GPL-2.0) üzerine kuruludur.</p>
+</footer>
+
+<script>
+(function () {
+  var TABAN = "https://www.falstad.com/circuit/circuitjs.html";
+  var sim = document.getElementById("sim");
+  var secim = document.getElementById("ornek");
+  var yeniSekme = document.getElementById("yeniSekme");
+  var durum = document.getElementById("durum");
+  var simWrap = document.getElementById("simWrap");
+
+  function adres(dosya) {
+    return TABAN + "?startCircuit=" + encodeURIComponent(dosya) + "&lang=en";
+  }
+
+  function yukle(dosya) {
+    sim.src = adres(dosya);
+    yeniSekme.href = adres(dosya);
+    durum.innerHTML = "Yükleniyor: <b>" + secim.options[secim.selectedIndex].text + "</b>";
+    sim.addEventListener("load", function () {
+      durum.innerHTML = "Hazır: <b>" + secim.options[secim.selectedIndex].text + "</b>";
+    }, { once: true });
+  }
+
+  secim.addEventListener("change", function () {
+    yukle(secim.value);
+  });
+
+  document.getElementById("bos").addEventListener("click", function () {
+    secim.value = "blank.txt";
+    yukle("blank.txt");
+  });
+
+  document.getElementById("tam").addEventListener("click", function () {
+    if (document.fullscreenElement) {
+      document.exitFullscreen();
+      return;
+    }
+    if (simWrap.requestFullscreen) {
+      simWrap.requestFullscreen().catch(function () {
+        window.open(sim.src, "_blank", "noopener");
+      });
+    } else {
+      window.open(sim.src, "_blank", "noopener");
+    }
+  });
+})();
+</script>
+</body>
+</html>
