@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Arduino Ders 1: LED yakıp söndürme, ilk devre ve ilk program">
+<title>Ders 1: LED yakıp söndürme | Arduino Dersleri</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1d2939;--muted:#536174;--primary:#1565c0;--line:#dce4ec;--soft:#edf5ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Segoe UI',Arial,sans-serif}a{color:var(--primary)}
+header{background:linear-gradient(115deg,#0e4480,#227acb);color:#fff;padding:25px max(20px,calc((100% - 1050px)/2))}header a{color:#fff}
+h1{font-size:clamp(1.8rem,4.5vw,2.4rem);margin:12px 0;line-height:1.2}.eyebrow{opacity:.85;letter-spacing:.08em;font-size:.85rem;text-transform:uppercase}
+.wrap{max-width:1050px;margin:auto;padding:24px 18px 80px}.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:23px;box-shadow:0 4px 20px #1229490a;margin-bottom:22px}
+pre{background:#0f1b2d;color:#e6edf6;padding:16px;border-radius:12px;overflow:auto;font-size:.9rem}code{font-family:Consolas,monospace}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+.muted{color:var(--muted)}.small{font-size:.9rem}.note{background:var(--soft);border-left:4px solid var(--primary);padding:12px 16px;border-radius:8px}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Arduino Dersleri · Ders 1</div>
+  <h1>LED yakıp söndürme</h1>
+  <a href="index.html">← Arduino dersleri</a>
+</header>
+<main class="wrap">
+  <section class="panel">
+    <h2>Hedef</h2>
+    <p>Bu derste bir LED'i Arduino'nun dijital bir pininden yakıp söndürmeyi öğreneceksin. Ders sonunda <code>pinMode</code>, <code>digitalWrite</code> ve <code>delay</code> fonksiyonlarını kendi cümlelerinle açıklayabilmelisin.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Malzemeler</h2>
+    <table>
+      <tr><th>Malzeme</th><th>Adet</th><th>Not</th></tr>
+      <tr><td>Arduino UNO (veya uyumlu kart)</td><td>1</td><td>USB kablosuyla bilgisayara bağlanacak</td></tr>
+      <tr><td>LED (5 mm, kırmızı)</td><td>1</td><td>Uzun bacak (anot) + tarafa bağlanır</td></tr>
+      <tr><td>Direnç 220 Ω</td><td>1</td><td>LED'i korur, akımı sınırlar</td></tr>
+      <tr><td>Breadboard</td><td>1</td><td></td></tr>
+      <tr><td>Jumper kablo (erkek-erkek)</td><td>2–3</td><td></td></tr>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>Devre</h2>
+    <p>Dijital <strong>pin 13</strong> → 220 Ω direnç → LED'in uzun bacağı (anot). LED'in kısa bacağı (katot) → <strong>GND</strong>.</p>
+    <p class="note small">Neden direnç? LED doğrudan pine bağlanırsa fazla akım çeker. Direnç akımı güvenli seviyeye indirir.</p>
+    <p class="muted small">Şema görseli ve Wokwi simülasyonu bu bölüme eklenecek (taslak).</p>
+  </section>
+
+  <section class="panel">
+    <h2>Kod</h2>
+<pre><code>void setup() {
+  pinMode(13, OUTPUT);       // 13 numaralı pini çıkış yap
+}
+
+void loop() {
+  digitalWrite(13, HIGH);    // LED yanar
+  delay(500);                // 500 ms bekle
+  digitalWrite(13, LOW);     // LED söner
+  delay(500);                // 500 ms bekle
+}</code></pre>
+    <p class="small muted">Arduino IDE'de <strong>Araçlar → Kart</strong> ve <strong>Port</strong> ayarlarını seçip <strong>Yükle</strong> düğmesine bas.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Deneyin</h2>
+    <ol>
+      <li><code>delay</code> değerlerini 100 ve 1000 yap. Ne değişti?</li>
+      <li>LED'i pin 8'e taşı. Kodda hangi satırı değiştirmen gerekir?</li>
+      <li>Üç LED'i farklı pinlere bağla ve sırayla yakan bir kod yaz.</li>
+    </ol>
+  </section>
+
+  <section class="panel">
+    <h2>Kontrol soruları</h2>
+    <ol>
+      <li><code>pinMode(13, OUTPUT)</code> ne işe yarar? Neden <code>setup</code> içinde yazılır?</li>
+      <li><code>digitalWrite(13, HIGH)</code> pinde hangi gerilimi oluşturur?</li>
+      <li>Direnç olmadan LED'i bağlarsan ne olabilir?</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>

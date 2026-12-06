@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ESP32 Ders 1: Arduino IDE kurulumu ve ilk LED programı">
+<title>Ders 1: Kurulum ve ilk LED | ESP32 Dersleri</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1d2939;--muted:#536174;--primary:#1565c0;--line:#dce4ec;--soft:#edf5ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Segoe UI',Arial,sans-serif}a{color:var(--primary)}
+header{background:linear-gradient(115deg,#0e4480,#227acb);color:#fff;padding:25px max(20px,calc((100% - 1050px)/2))}header a{color:#fff}
+h1{font-size:clamp(1.8rem,4.5vw,2.4rem);margin:12px 0;line-height:1.2}.eyebrow{opacity:.85;letter-spacing:.08em;font-size:.85rem;text-transform:uppercase}
+.wrap{max-width:1050px;margin:auto;padding:24px 18px 80px}.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:23px;box-shadow:0 4px 20px #1229490a;margin-bottom:22px}
+pre{background:#0f1b2d;color:#e6edf6;padding:16px;border-radius:12px;overflow:auto;font-size:.9rem}code{font-family:Consolas,monospace}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+.muted{color:var(--muted)}.small{font-size:.9rem}.note{background:var(--soft);border-left:4px solid var(--primary);padding:12px 16px;border-radius:8px}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">ESP32 Dersleri · Ders 1</div>
+  <h1>Kurulum ve ilk LED programı</h1>
+  <a href="index.html">← ESP32 dersleri</a>
+</header>
+<main class="wrap">
+  <section class="panel">
+    <h2>Hedef</h2>
+    <p>Arduino IDE'yi ESP32 için hazırlayıp kartına ilk programını yüklemek. Ders sonunda bir LED'i ESP32'nin bir GPIO pininden yakıp söndürebilmelisin.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Malzemeler</h2>
+    <table>
+      <tr><th>Malzeme</th><th>Adet</th><th>Not</th></tr>
+      <tr><td>ESP32 geliştirme kartı (DevKit v1 veya benzeri)</td><td>1</td><td>USB-C veya micro-USB, kartın modeline göre</td></tr>
+      <tr><td>USB veri kablosu</td><td>1</td><td>Sadece şarj değil, veri de taşıyan kablo olmalı</td></tr>
+      <tr><td>Harici LED ve 220 Ω direnç (isteğe bağlı)</td><td>1</td><td>Kartta yerleşik LED yoksa kullanılır</td></tr>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>Kurulum</h2>
+    <ol>
+      <li>Arduino IDE'yi kur (arduino.cc).</li>
+      <li><strong>Dosya → Tercihler → Ek Kart Yöneticisi URL'leri</strong> alanına ESP32 kart paketi adresini ekle (Espressif'in resmi adresi, kurulum sayfasında yazılı).</li>
+      <li><strong>Araçlar → Kart → Kart Yöneticisi</strong> bölümünde <em>esp32 by Espressif Systems</em> paketini yükle.</li>
+      <li>Kartını <strong>Araçlar → Kart</strong> menüsünden seç (örneğin <em>ESP32 Dev Module</em>).</li>
+      <li>Kartını USB ile bağla, <strong>Araçlar → Port</strong> menüsünden COM portunu seç.</li>
+    </ol>
+    <p class="note small">Port görünmüyorsa USB sürücüsü eksik olabilir. Kartındaki çipe göre CP2102 ya da CH340 sürücüsünü kur.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Kod</h2>
+<pre><code>// Çoğu ESP32 kartında yerleşik LED GPIO 2'ye bağlıdır.
+// Kartında farklı bir pin varsa bu değeri değiştir.
+const int LED_PIN = 2;
+
+void setup() {
+  pinMode(LED_PIN, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(LED_PIN, HIGH);
+  delay(500);
+  digitalWrite(LED_PIN, LOW);
+  delay(500);
+}</code></pre>
+    <p class="small muted">Yükle düğmesine bas. Yükleme sırasında kart "Connecting..." yazarsa BOOT düğmesine basılı tutman gerekebilir.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Deneyin</h2>
+    <ol>
+      <li>LED_PIN değerini değiştirip harici bir LED'i farklı bir GPIO'ya bağla.</li>
+      <li>Seri Monitör'ü (115200 baud) aç ve <code>Serial.println("LED yandı")</code> ekle.</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>
