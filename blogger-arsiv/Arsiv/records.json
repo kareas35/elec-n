@@ -1,32 +1,5 @@
 [
   {
-    "title": "12 V ZVS İndüksiyon Isıtıcı — IRFZ44N ile Deneysel İndüksiyon Devresi",
-    "date": "2026-12-06",
-    "category": "Güç ve Besleme",
-    "labels": [
-      "İndüksiyon Isıtıcı",
-      "ZVS",
-      "Mazilli",
-      "IRFZ44N",
-      "UF4007",
-      "KiCad",
-      "PCB",
-      "Gerber",
-      "Rezonans"
-    ],
-    "url": "yayinlar/408.html",
-    "source": "https://github.com/kareas35/elec-n",
-    "summary": "12 V DC / 10 A sınıfı ZVS indüksiyon ısıtıcı: iki IRFZ44N, 5+5 tur merkez uçlu iş bobini, 0,47 µF tank kondansatörleri, gerçek kablo bağlantılı şema, fiziksel kablolama, KiCad/PCB, 3B görünüm, Gerber ve çevrimdışı animasyon.",
-    "content_type": "project",
-    "technical_tags": [
-      "İndüksiyon",
-      "ZVS",
-      "IRFZ44N",
-      "Rezonans",
-      "PCB"
-    ]
-  },
-  {
     "title": "Anolog olarak yapılmış Müzik kutusu elektronik devresi",
     "date": "2020-08-18",
     "category": "Güç ve Besleme",
@@ -880,17 +853,6 @@
     "technical_tags": [
       "L298"
     ]
-  },
-  {
-    "title": "Başlıksız yayın",
-    "date": "2010-11-05",
-    "category": "Diğer Elektronik Projeleri",
-    "labels": [],
-    "url": "yayinlar/306.html",
-    "source": "https://16f84pic.blogspot.com/2010/11/unipolar-step-motor-surucu.html",
-    "summary": "",
-    "content_type": "unclassified",
-    "technical_tags": []
   },
   {
     "title": "DC Step Motor Kontrolü",
@@ -4217,17 +4179,6 @@
     "source": "https://16f84pic.blogspot.com/2010/02/irs21571d-elektronik-balast-kontrol.html",
     "summary": "İki Adet 14 wattlık Florasant ampul  ve IRS21571D Elektronik B alast  Kontrol Entegresi ile birlikte PFC IC,L6562,,,IC PFC Entegresi kullanılarak yapılmış bir  Elektronik Balast Devresi Şema…",
     "content_type": "project",
-    "technical_tags": []
-  },
-  {
-    "title": "Siteyi  Ziyaret",
-    "date": "2010-02-20",
-    "category": "Diğer Elektronik Projeleri",
-    "labels": [],
-    "url": "yayinlar/042.html",
-    "source": "https://16f84pic.blogspot.com/2010/02/siteyi-ziyaret.html",
-    "summary": "",
-    "content_type": "unclassified",
     "technical_tags": []
   },
   {
