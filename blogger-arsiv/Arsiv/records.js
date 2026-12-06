@@ -1,6 +1,33 @@
 // Otomatik üretildi: records.json ile aynı veri (file:// üzerinde fetch çalışmadığı için).
 window.ARCHIVE_RECORDS = [
  {
+  "title": "12 V ZVS İndüksiyon Isıtıcı — IRFZ44N ile Deneysel İndüksiyon Devresi",
+  "date": "2026-12-06",
+  "category": "Güç ve Besleme",
+  "labels": [
+   "İndüksiyon Isıtıcı",
+   "ZVS",
+   "Mazilli",
+   "IRFZ44N",
+   "UF4007",
+   "KiCad",
+   "PCB",
+   "Gerber",
+   "Rezonans"
+  ],
+  "url": "yayinlar/408.html",
+  "source": "https://github.com/kareas35/elec-n",
+  "summary": "12 V DC / 10 A sınıfı ZVS indüksiyon ısıtıcı: iki IRFZ44N, 5+5 tur merkez uçlu iş bobini, 0,47 µF tank kondansatörleri, gerçek kablo bağlantılı şema, fiziksel kablolama, KiCad/PCB, 3B görünüm, Gerber ve çevrimdışı animasyon.",
+  "content_type": "project",
+  "technical_tags": [
+   "İndüksiyon",
+   "ZVS",
+   "IRFZ44N",
+   "Rezonans",
+   "PCB"
+  ]
+ },
+ {
   "title": "Anolog olarak yapılmış Müzik kutusu elektronik devresi",
   "date": "2020-08-18",
   "category": "Güç ve Besleme",

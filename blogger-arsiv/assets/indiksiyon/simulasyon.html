@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12 V ZVS İndüksiyon Isıtıcı — Çevrimdışı Animasyon</title>
+<style>
+:root{
+  --bg:#0b1016;--card:#151c25;--card2:#101720;--line:#2b3644;--txt:#e6edf3;--mut:#8b99a8;
+  --blue:#58a6ff;--green:#3fb950;--yellow:#d29922;--red:#f85149;--cyan:#39d3c3;
+  --copper:#e0a66a;--hot:#ff7a2f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1100px 620px at 50% -200px,#1a2b3d 0%,#0b1016 62%);color:var(--txt);font:14px/1.55 Segoe UI,Arial,sans-serif}
+header{padding:18px 24px;border-bottom:1px solid var(--line);background:#0e141b}
+h1{margin:0;font-size:20px}
+h1 small{display:block;font-weight:400;color:var(--mut);font-size:12px;margin-top:4px}
+.sim{container-type:inline-size}
+.wrap{display:grid;grid-template-columns:286px minmax(0,1fr) 320px;gap:16px;padding:16px;max-width:1560px;margin:auto}
+.card{background:linear-gradient(180deg,#161e28,#131a22);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px;box-shadow:0 8px 24px #0004}
+.card h2{margin:0 0 10px;font-size:13px;letter-spacing:.09em;color:var(--blue);display:flex;align-items:center;justify-content:space-between;gap:8px;text-transform:uppercase}
+.badge{border:1px solid var(--line);border-radius:6px;padding:3px 8px;font:11px Consolas,monospace;color:var(--mut);white-space:nowrap;text-transform:none;letter-spacing:0}
+.badge.ok{color:#8ee0a8;border-color:#265c38;background:#10241a}
+.badge.warn{color:#f2cc6b;border-color:#5c4a1e;background:#241d10}
+.badge.hot{color:#ffb08a;border-color:#5c2b1e;background:#241410}
+button{font:inherit;color:var(--txt);background:#212a35;border:1px solid #384657;border-radius:8px;padding:9px 12px;cursor:pointer;transition:background .12s,transform .08s}
+button:hover{background:#2a3542}
+button:active{transform:translateY(1px)}
+button.primary{background:#1f6feb;border-color:#3e86f5}
+button.primary:hover{background:#2b7bf5}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row button{flex:1;min-width:108px}
+label.ctl{display:block;margin-top:14px;font-size:12px;color:var(--mut)}
+label.ctl b{color:var(--txt);font:700 12px Consolas,monospace;float:right}
+input[type=range]{width:100%;margin:8px 0 2px;accent-color:#39d3c3}
+select{width:100%;padding:9px 10px;margin-top:7px;border-radius:8px;background:#0e141b;color:var(--txt);border:1px solid #384657;font:13px Segoe UI,Arial,sans-serif}
+.not{color:var(--mut);font-size:11.5px;margin:9px 0 0}
+.not b{color:var(--yellow)}
+kbd{background:#212a35;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 5px;font:11px Consolas,monospace}
+
+.stage-card{position:relative;overflow:hidden}
+.stage{position:relative;width:100%;margin:0 auto}
+#scene{width:100%;height:auto;display:block;border-radius:12px;background:#05090d}
+.overlay{position:absolute;left:14px;top:12px;display:flex;gap:10px;flex-wrap:wrap;pointer-events:none}
+.overlay div{background:#07100bcc;border:1px solid #1e3a2f;border-radius:8px;padding:6px 10px;backdrop-filter:blur(3px)}
+.overlay span{display:block;font:9.5px Consolas,monospace;color:#7f9b90;letter-spacing:.12em}
+.overlay b{font:700 18px Consolas,monospace;color:#ffb26b}
+.overlay small{font:10px Consolas,monospace;color:#9bb4a9}
+#wave{width:100%;height:auto;display:block;border-radius:10px;background:#060b10;border:1px solid #22303c}
+.wave-note{display:flex;justify-content:space-between;gap:10px;color:var(--mut);font:10.5px Consolas,monospace;margin-top:7px;flex-wrap:wrap}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font:11px Consolas,monospace;color:var(--mut)}
+.legend i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+
+.lines{display:grid;gap:7px}
+.line{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:#0e141b;font-size:11.5px}
+.line i{width:10px;height:10px;border-radius:3px;background:var(--c);box-shadow:0 0 9px var(--c);flex:0 0 auto}
+.line b{font:700 11px Consolas,monospace;color:var(--txt)}
+.line small{display:block;color:var(--mut);font-size:10px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.metric{border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:#0e141b}
+.metric span{display:block;font:9.5px Consolas,monospace;color:var(--mut);letter-spacing:.1em;text-transform:uppercase}
+.metric b{font:700 19px Consolas,monospace;color:var(--txt)}
+.metric small{font:10px Consolas,monospace;color:var(--mut)}
+.metric.wide{grid-column:1/-1}
+.metric.wide b{font-size:26px}
+.bar{height:7px;border-radius:5px;background:#1e2833;margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;width:0%;border-radius:5px;background:linear-gradient(90deg,#3fb950,#d29922,#f85149);transition:width .1s linear}
+.info{max-width:1560px;margin:0 auto;padding:0 16px 8px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.info .card{margin:0}
+.info h3{margin:0 0 6px;font-size:12.5px;color:var(--cyan);letter-spacing:.04em}
+.info p{margin:0;color:var(--mut);font-size:11.8px}
+.info b{color:var(--txt)}
+footer{max-width:1560px;margin:auto;padding:4px 16px 28px;color:var(--mut);font-size:11.5px}
+@container (max-width:1120px){
+  .wrap{grid-template-columns:230px minmax(0,1fr) 280px;gap:12px;padding:12px}
+  .card{padding:12px}
+}
+@container (max-width:920px){
+  .wrap{grid-template-columns:1fr;gap:12px}
+  .wrap>div:last-child{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .wrap>div:last-child .card{margin:0}
+  .info{grid-template-columns:1fr}
+}
+@container (max-width:620px){
+  .wrap>div:last-child{display:block}
+  .wrap>div:last-child .card{margin-bottom:12px}
+  .readout{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>12 V ZVS İndüksiyon Isıtıcı <small>IRFZ44N çift MOSFET · 5 + 5 tur iş bobini · ~100 kHz · çevrimdışı animasyon</small></h1>
+</header>
+
+<div class="sim">
+<div class="wrap">
+  <!-- SOL -->
+  <div>
+    <div class="card">
+      <h2>Deney Kontrolü <span class="badge ok" id="durumRozet">çalışıyor</span></h2>
+      <div class="row">
+        <button class="primary" id="oynat" type="button">Duraklat</button>
+        <button id="sifirla" type="button">Baştan başlat</button>
+      </div>
+      <label class="ctl" for="gerilim">Besleme gerilimi <b id="gerilimYazi">12,0 V</b></label>
+      <input id="gerilim" type="range" min="9" max="14" step="0.1" value="12">
+      <label class="ctl" for="kuplaj">İş parçasının bobine girişi <b id="kuplajYazi">%75</b></label>
+      <input id="kuplaj" type="range" min="0" max="100" step="1" value="75">
+      <label class="ctl" for="malzeme">İş parçası malzemesi</label>
+      <select id="malzeme">
+        <option value="celik" selected>Çelik (ferromanyetik)</option>
+        <option value="paslanmaz">Paslanmaz çelik</option>
+        <option value="aluminyum">Alüminyum</option>
+        <option value="bakir">Bakır</option>
+      </select>
+      <div class="row">
+        <button id="sogut" type="button">Isıtmayı kes</button>
+        <button id="tamguc" type="button">Tam güç</button>
+      </div>
+      <p class="not">Animasyon zamanı <b>×30</b> hızlandırılmıştır. <kbd>Boşluk</kbd> duraklatır/devam ettirir.</p>
+    </div>
+
+    <div class="card">
+      <h2>Klemens Bağlantıları</h2>
+      <div class="lines">
+        <div class="line"><i style="--c:#d62828"></i><span><b>J1 · 1 → +12 V</b><small>güç kaynağı (+), F1 üzerinden</small></span></div>
+        <div class="line"><i style="--c:#222831"></i><span><b>J1 · 2 → GND</b><small>güç kaynağı (−)</small></span></div>
+        <div class="line"><i style="--c:#e07a00"></i><span><b>J2 · 1 → bobin A</b><small>DRAIN_A</small></span></div>
+        <div class="line"><i style="--c:#d62828"></i><span><b>J2 · 2 → merkez uç</b><small>+12 V</small></span></div>
+        <div class="line"><i style="--c:#1d6fd1"></i><span><b>J2 · 3 → bobin B</b><small>DRAIN_B</small></span></div>
+      </div>
+      <p class="not">Bobin <b>5 + 5 tur</b>, merkez ucu <b>+12 V</b>. Uçlar MOSFET drain'lerine gider.</p>
+    </div>
+  </div>
+
+  <!-- ORTA -->
+  <div>
+    <div class="card stage-card">
+      <h2>Bobin ve İş Parçası <span class="badge" id="malzemeRozet">çelik</span></h2>
+      <div class="stage">
+        <canvas id="scene" width="720" height="520" aria-label="İş bobini, iş parçası ve girdap akımları animasyonu"></canvas>
+        <div class="overlay">
+          <div><span>İŞ PARÇASI</span><b id="buyukSicaklik">25 °C</b></div>
+          <div><span>GÜÇ</span><b id="buyukGuc">0 W</b><small>iş parçasına</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>ZVS Dalga Biçimleri <span class="badge" id="frekansRozet">100 kHz</span></h2>
+      <canvas id="wave" width="720" height="260" aria-label="Drain gerilimleri, bobin akımı ve gate darbeleri"></canvas>
+      <div class="wave-note"><span>2 µs / kare · 50 V / kare</span><span>mavi: V<sub>DS_A</sub> · turuncu: V<sub>DS_B</sub></span><span>yeşil: I<sub>bobin</sub> · kesikli: V<sub>GS</sub></span></div>
+      <div class="legend">
+        <span><i style="background:#58a6ff"></i>Drain A</span>
+        <span><i style="background:#f0883e"></i>Drain B</span>
+        <span><i style="background:#3fb950"></i>Bobin akımı</span>
+        <span><i style="background:#bc8cff"></i>Gate darbeleri</span>
+      </div>
+      <p class="not">MOSFET'ler sırayla iletime girer; tank devresi drain gerilimini sıfıra yakın noktada çevirir. Bu yüzden anahtarlama kaybı düşüktür.</p>
+    </div>
+  </div>
+
+  <!-- SAĞ -->
+  <div>
+    <div class="card">
+      <h2>Ölçümler <span class="badge" id="gucRozet">beklemede</span></h2>
+      <div class="readout">
+        <div class="metric wide"><span>iş parçası sıcaklığı</span><b id="sicaklik">25 °C</b><small id="sicaklikNot">ortam sıcaklığı</small><div class="bar"><i id="sicaklikBar"></i></div></div>
+        <div class="metric"><span>giriş gücü</span><b id="girisGuc">0</b><small>W</small></div>
+        <div class="metric"><span>bobin akımı</span><b id="bobinAkim">0</b><small>A (tepe)</small></div>
+        <div class="metric"><span>çalışma frekansı</span><b id="frekans">98</b><small>kHz</small></div>
+        <div class="metric"><span>verim</span><b id="verim">0</b><small>%</small></div>
+        <div class="metric"><span>cilt derinliği</span><b id="cilt">—</b><small>mm</small></div>
+        <div class="metric"><span>MOSFET sıcaklığı</span><b id="mosfet">25</b><small>°C</small></div>
+      </div>
+      <p class="not" id="malzemeNot">Çelik, yüksek geçirgenliği sayesinde bobine iyi kuplaj yapar ve yüzeyde güçlü girdap akımları oluşturur.</p>
+    </div>
+
+    <div class="card">
+      <h2>Neler Oluyor?</h2>
+      <div class="lines">
+        <div class="line"><i style="--c:#d62828"></i><span><b>+12 V → merkez uç</b><small>enerji bobine ve tank devresine girer</small></span></div>
+        <div class="line"><i style="--c:#39d3c3"></i><span><b>Rezonans salınımı</b><small>L ve C enerjiyi sırayla depolar</small></span></div>
+        <div class="line"><i style="--c:#f0883e"></i><span><b>Girdap akımları</b><small>değişen manyetik alan metalde akım indükler</small></span></div>
+        <div class="line"><i style="--c:#3fb950"></i><span><b>I²R ısınması</b><small>akım, malzemenin direncinde ısıya dönüşür</small></span></div>
+      </div>
+      <p class="not">İş parçası bobine girdikçe kuplaj ve ısıtma gücü artar. Malzeme değişince cilt derinliği ve verim değişir.</p>
+    </div>
+  </div>
+</div>
+
+<div class="info">
+  <div class="card"><h3>ZVS neden verimli?</h3><p>Drain gerilimi sıfıra yakınken MOSFET iletime girer. Böylece anahtarlama anında gerilim ve akım aynı anda büyük değerde olmaz; kayıp azalır.</p></div>
+  <div class="card"><h3>Neden 12 V sınırı?</h3><p>Bu kart <b>12 V DC / 10 A</b> sınıfı için tasarlandı. Daha yüksek gerilim MOSFETleri, kondansatörleri ve yalıtımı zorlar; 220 V şebekeye bağlanmaz.</p></div>
+  <div class="card"><h3>Güvenlik</h3><p>Bobin ve iş parçası çok ısınır. Yalıtkan eldiven ve koruyucu gözlük kullanın; iş parçasını bobine değdirmeyin. Deneysel eğitim devresidir.</p></div>
+</div>
+</div>
+
+<footer>
+  Bu sayfa çevrimdışı bir davranış animasyonudur; gerçek güç ölçümü veya güvenlik onayı yerine geçmez.
+  Grafikler ölçekli temsildir, osiloskop ölçümü değildir.
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+  const scene = $("scene");
+  const sctx = scene.getContext("2d");
+  const wave = $("wave");
+  const wctx = wave.getContext("2d");
+
+  const MALZEME = {
+    celik:      { ad: "çelik",           faktor: 1.00, rho: 1.6e-7, mur: 120, not: "Çelik, yüksek geçirgenliği sayesinde bobine iyi kuplaj yapar ve yüzeyde güçlü girdap akımları oluşturur." },
+    paslanmaz:  { ad: "paslanmaz çelik", faktor: 0.55, rho: 7.0e-7, mur: 1.5, not: "Paslanmaz çelikte geçirgenlik düşüktür; aynı güçte ısınma çelikten yavaştır." },
+    aluminyum:  { ad: "alüminyum",       faktor: 0.32, rho: 2.8e-8, mur: 1.0, not: "Alüminyum iyi iletkendir; girdap akımları daha düşük dirençle kapanır ve ısınma sınırlı kalır." },
+    bakir:      { ad: "bakır",           faktor: 0.14, rho: 1.7e-8, mur: 1.0, not: "Bakırın direnci çok düşüktür; indüksiyonla ısıtmak zordur. Bu animasyon bunu düşük verimle gösterir." }
+  };
+
+  let calisiyor = true;
+  let gerilim = 12;
+  let kuplaj = 0.75;
+  let malzeme = "celik";
+  let sicaklik = 25;
+  let mosfetSicaklik = 25;
+  let faz = 0;
+  let gostergeFaz = 0;
+  let sonZaman = 0;
+  let sonBildirilen = 0;
+  let isitmaAcik = true;
+
+  function sinirla(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  function ciltDerinligi() {
+    const m = MALZEME[malzeme];
+    const f = frekansHz();
+    const w = 2 * Math.PI * f;
+    const d = Math.sqrt(2 * m.rho / (w * 4 * Math.PI * 1e-7 * m.mur));
+    return d * 1000; // mm
+  }
+
+  function frekansHz() {
+    const m = MALZEME[malzeme];
+    const taban = { celik: 98, paslanmaz: 103, aluminyum: 95, bakir: 92 }[malzeme];
+    return (taban + kuplaj * 6 + (gerilim - 12) * 0.6) * 1000;
+  }
+
+  function gucHesap() {
+    if (!isitmaAcik) return { giris: 0, isi: 0, akim: 0, verim: 0, mf: 0 };
+    const m = MALZEME[malzeme];
+    const k = 0.18 + 0.82 * kuplaj;
+    const akim = (3.2 + 9.0 * k) * (gerilim / 12) * (0.6 + 0.4 * m.faktor);
+    const giris = gerilim * Math.min(10, akim * 0.62);
+    const verim = Math.round((0.16 + 0.56 * m.faktor * k) * 100);
+    const isi = giris * verim / 100;
+    return { giris, isi, akim, verim, mf: m.faktor };
+  }
+
+  function sicaklikRengi(t) {
+    const noktalar = [
+      [25, 139, 153, 168],
+      [180, 176, 124, 74],
+      [360, 214, 92, 42],
+      [560, 238, 74, 32],
+      [760, 255, 166, 58],
+      [900, 255, 238, 170]
+    ];
+    for (let i = 0; i < noktalar.length - 1; i++) {
+      const a = noktalar[i], b = noktalar[i + 1];
+      if (t <= b[0]) {
+        const u = sinirla((t - a[0]) / (b[0] - a[0]), 0, 1);
+        return `rgb(${Math.round(lerp(a[1], b[1], u))},${Math.round(lerp(a[2], b[2], u))},${Math.round(lerp(a[3], b[3], u))})`;
+      }
+    }
+    return "rgb(255,238,170)";
+  }
+
+  /* ------------------------------------------------------------ sahne */
+  function sahneCiz() {
+    const W = 720, H = 520;
+    sctx.clearRect(0, 0, W, H);
+    const bg = sctx.createRadialGradient(360, 250, 40, 360, 260, 430);
+    bg.addColorStop(0, "#0b151d");
+    bg.addColorStop(1, "#04080b");
+    sctx.fillStyle = bg;
+    sctx.fillRect(0, 0, W, H);
+
+    sctx.strokeStyle = "#12202b";
+    sctx.lineWidth = 1;
+    for (let x = 0; x <= W; x += 45) {
+      sctx.beginPath(); sctx.moveTo(x, 0); sctx.lineTo(x, H); sctx.stroke();
+    }
+    for (let y = 0; y <= H; y += 45) {
+      sctx.beginPath(); sctx.moveTo(0, y); sctx.lineTo(W, y); sctx.stroke();
+    }
+
+    const cx = 350, ust = 108, alt = 424, tur = 10;
+    const rx = 96, ry = 17;
+    const g = gucHesap();
+    const isi = g.isi;
+    const akimOran = sinirla(g.akim / 13, 0, 1);
+    const renk = sicaklikRengi(sicaklik);
+
+    // isi halesi
+    if (isi > 0 || sicaklik > 60) {
+      const glow = sctx.createRadialGradient(cx, 266, 20, cx, 266, 230);
+      const a = sinirla((sicaklik - 40) / 700, 0, 0.52);
+      glow.addColorStop(0, `rgba(255,104,42,${a})`);
+      glow.addColorStop(0.45, `rgba(255,72,24,${a * 0.35})`);
+      glow.addColorStop(1, "rgba(255,60,20,0)");
+      sctx.fillStyle = glow;
+      sctx.fillRect(60, 30, 580, 470);
+    }
+
+    // manyetik alan yaylari
+    if (calisiyor && g.isi > 0) {
+      sctx.save();
+      sctx.lineWidth = 1.4;
+      for (let k = 1; k <= 4; k++) {
+        const rr = 118 + k * 26;
+        sctx.strokeStyle = `rgba(57,211,195,${0.16 - k * 0.025})`;
+        sctx.setLineDash([8, 12]);
+        sctx.lineDashOffset = -faz * 26 - k * 8;
+        sctx.beginPath();
+        sctx.ellipse(cx, 266, rr, 188 + k * 12, 0, 0, Math.PI * 2);
+        sctx.stroke();
+      }
+      sctx.restore();
+    }
+
+    // is parcasi (arka)
+    const rodW = 44;
+    const rodTop = 64;
+    const rodBot = 466;
+    const rg = sctx.createLinearGradient(cx - rodW / 2, 0, cx + rodW / 2, 0);
+    rg.addColorStop(0, "#3f4a55");
+    rg.addColorStop(0.35, renk);
+    rg.addColorStop(0.55, "#f2f6fa");
+    rg.addColorStop(1, "#3f4a55");
+    sctx.fillStyle = rg;
+    sctx.beginPath();
+    sctx.roundRect(cx - rodW / 2, rodTop, rodW, rodBot - rodTop, 16);
+    sctx.fill();
+    sctx.strokeStyle = "rgba(255,255,255,.25)";
+    sctx.lineWidth = 1.4;
+    sctx.stroke();
+
+    // sicaklik gradyani (alt kisim daha sicak)
+    if (sicaklik > 80) {
+      const hg = sctx.createLinearGradient(0, rodBot, 0, rodTop);
+      const a = sinirla((sicaklik - 80) / 700, 0, 0.85);
+      hg.addColorStop(0, `rgba(255,120,40,${a})`);
+      hg.addColorStop(0.7, `rgba(255,80,24,${a * 0.35})`);
+      hg.addColorStop(1, "rgba(255,60,20,0)");
+      sctx.fillStyle = hg;
+      sctx.beginPath();
+      sctx.roundRect(cx - rodW / 2 + 2, rodTop, rodW - 4, rodBot - rodTop, 14);
+      sctx.fill();
+    }
+
+    // girdap akimlari
+    if (g.isi > 0) {
+      sctx.save();
+      sctx.lineWidth = 2.2;
+      const say = 7;
+      for (let i = 0; i < say; i++) {
+        const y = 140 + i * 42;
+        const ph = faz * 2.4 + i * 0.8;
+        const al = 0.35 + 0.45 * Math.abs(Math.sin(ph));
+        sctx.strokeStyle = i % 2 ? `rgba(255,196,92,${al})` : `rgba(255,124,48,${al})`;
+        sctx.setLineDash([6, 7]);
+        sctx.lineDashOffset = -ph * 18;
+        sctx.beginPath();
+        sctx.ellipse(cx, y, 15 + 3 * Math.sin(ph), 6.5, 0, 0, Math.PI * 2);
+        sctx.stroke();
+      }
+      sctx.restore();
+    }
+
+    // bobin sarimlari
+    for (let i = 0; i < tur; i++) {
+      const y = ust + i * ((alt - ust) / (tur - 1));
+      sctx.save();
+      if (g.isi > 0) {
+        sctx.shadowColor = `rgba(255,140,60,${0.25 + 0.4 * akimOran})`;
+        sctx.shadowBlur = 14;
+      }
+      sctx.strokeStyle = "#7a4a22";
+      sctx.lineWidth = 12;
+      sctx.beginPath(); sctx.ellipse(cx, y, rx, ry, 0, 0, Math.PI * 2); sctx.stroke();
+      sctx.strokeStyle = "#c98a46";
+      sctx.lineWidth = 7;
+      sctx.beginPath(); sctx.ellipse(cx, y, rx, ry, 0, 0, Math.PI * 2); sctx.stroke();
+      sctx.strokeStyle = "rgba(255,214,160,.75)";
+      sctx.lineWidth = 2.2;
+      sctx.beginPath(); sctx.ellipse(cx, y - 4, rx - 8, ry - 4, 0, Math.PI * 0.95, Math.PI * 1.95); sctx.stroke();
+      sctx.restore();
+    }
+
+    // merkez uc
+    sctx.strokeStyle = "#d62828";
+    sctx.lineWidth = 7;
+    sctx.lineCap = "round";
+    sctx.beginPath();
+    sctx.moveTo(cx - rx, 266);
+    sctx.lineTo(cx - rx - 46, 266);
+    sctx.stroke();
+    sctx.fillStyle = "#d62828";
+    sctx.beginPath(); sctx.arc(cx - rx - 46, 266, 6, 0, Math.PI * 2); sctx.fill();
+    sctx.lineCap = "butt";
+
+    // etiketler
+    sctx.textAlign = "left";
+    sctx.fillStyle = "#9fb4c4";
+    sctx.font = "11px Consolas,monospace";
+    sctx.fillText("J2 · merkez uç +12 V", 96, 254);
+    sctx.fillText("5 + 5 tur · 2 mm bakır boru", 96, 270);
+    sctx.fillStyle = "#e0a66a";
+    sctx.fillText("iş bobini", 96, 300);
+    sctx.strokeStyle = "#3a4b5c";
+    sctx.setLineDash([4, 4]);
+    sctx.beginPath(); sctx.moveTo(188, 296); sctx.lineTo(cx - rx - 6, 296); sctx.stroke();
+    sctx.setLineDash([]);
+
+    sctx.fillStyle = "#cfe0ee";
+    sctx.font = "700 12px Segoe UI,Arial,sans-serif";
+    sctx.fillText("iş parçası", cx + 42, 84);
+    sctx.fillStyle = "#8b99a8";
+    sctx.font = "10px Consolas,monospace";
+    sctx.fillText(MALZEME[malzeme].ad, cx + 42, 100);
+
+    // termometre
+    const tx = 646, ty = 96, th = 340;
+    sctx.fillStyle = "#0b141c";
+    sctx.strokeStyle = "#26384a";
+    sctx.lineWidth = 1.2;
+    sctx.beginPath(); sctx.roundRect(tx - 8, ty - 10, 42, th + 44, 9); sctx.fill(); sctx.stroke();
+    sctx.fillStyle = "#152230";
+    sctx.beginPath(); sctx.roundRect(tx, ty, 12, th, 6); sctx.fill();
+    const oran = sinirla((sicaklik - 25) / 875, 0, 1);
+    const tg = sctx.createLinearGradient(0, ty + th, 0, ty);
+    tg.addColorStop(0, "#3fb950");
+    tg.addColorStop(0.45, "#d29922");
+    tg.addColorStop(0.75, "#f0883e");
+    tg.addColorStop(1, "#ff5a36");
+    sctx.fillStyle = tg;
+    sctx.beginPath(); sctx.roundRect(tx + 1, ty + th * (1 - oran), 10, th * oran, 5); sctx.fill();
+    sctx.font = "9px Consolas,monospace";
+    sctx.fillStyle = "#7f93a6";
+    sctx.textAlign = "left";
+    [900, 600, 300, 25].forEach((t, i) => {
+      const y = ty + th * (1 - (t - 25) / 875);
+      sctx.fillText(t + "°", tx + 20, y + 3);
+      sctx.strokeStyle = "#26384a";
+      sctx.beginPath(); sctx.moveTo(tx + 13, y); sctx.lineTo(tx + 18, y); sctx.stroke();
+    });
+
+    // durum
+    sctx.textAlign = "right";
+    sctx.font = "10px Consolas,monospace";
+    sctx.fillStyle = g.isi > 0 ? "#7de2b0" : "#8b99a8";
+    sctx.fillText(g.isi > 0 ? "ZVS çalışıyor" : "ısıtma kapalı", 702, 500);
+  }
+
+  /* ------------------------------------------------------------ dalgalar */
+  function dalgaCiz() {
+    const W = 720, H = 260;
+    wctx.clearRect(0, 0, W, H);
+    wctx.fillStyle = "#060b10";
+    wctx.fillRect(0, 0, W, H);
+
+    const sol = 58, sag = 700, ust = 24, alt = 214;
+    wctx.strokeStyle = "#16242f";
+    wctx.lineWidth = 1;
+    for (let i = 0; i <= 5; i++) {
+      const x = sol + (sag - sol) * i / 5;
+      wctx.beginPath(); wctx.moveTo(x, ust); wctx.lineTo(x, alt); wctx.stroke();
+    }
+    for (let i = 0; i <= 4; i++) {
+      const y = ust + (alt - ust) * i / 4;
+      wctx.beginPath(); wctx.moveTo(sol, y); wctx.lineTo(sag, y); wctx.stroke();
+    }
+    wctx.strokeStyle = "#2b3b4a";
+    wctx.beginPath(); wctx.moveTo(sol, alt); wctx.lineTo(sag, alt); wctx.stroke();
+
+    const mid = (ust + alt) / 2;
+    const span = sag - sol;
+    const g = gucHesap();
+    const amp = 0.22 + 0.55 * sinirla(g.akim / 14, 0, 1);
+    const aktif = g.isi > 0;
+
+    function ciz(fn, renk, kal, dash) {
+      wctx.save();
+      wctx.strokeStyle = renk;
+      wctx.lineWidth = kal;
+      wctx.setLineDash(dash || []);
+      wctx.beginPath();
+      for (let i = 0; i <= span; i += 2) {
+        const th = (i / span) * Math.PI * 4 + faz;
+        const v = fn(th);
+        const x = sol + i;
+        const y = mid - v * (alt - ust) * 0.46;
+        if (i === 0) wctx.moveTo(x, y); else wctx.lineTo(x, y);
+      }
+      wctx.stroke();
+      wctx.restore();
+    }
+
+    const s = Math.sin;
+    if (aktif) {
+      ciz((th) => 0.10 + amp * 0.90 * (0.5 + 0.5 * Math.cos(th)), "#58a6ff", 2.1);
+      ciz((th) => 0.10 + amp * 0.90 * (0.5 - 0.5 * Math.cos(th)), "#f0883e", 2.1);
+      ciz((th) => amp * 0.85 * s(th - Math.PI / 2), "#3fb950", 2.4);
+      ciz((th) => s(th) > 0.72 ? 0.30 : -0.02, "#bc8cff", 1.5, [5, 4]);
+      ciz((th) => s(th) < -0.72 ? 0.20 : -0.12, "#f85149", 1.5, [5, 4]);
+    } else {
+      ciz(() => 0.02, "#33414f", 1.6);
+    }
+
+    // zaman imleci
+    const gx = sol + ((gostergeFaz % (Math.PI * 4)) / (Math.PI * 4)) * span;
+    wctx.strokeStyle = "rgba(255,255,255,.22)";
+    wctx.lineWidth = 1;
+    wctx.beginPath(); wctx.moveTo(gx, ust); wctx.lineTo(gx, alt); wctx.stroke();
+    wctx.fillStyle = "rgba(255,255,255,.5)";
+    wctx.beginPath(); wctx.arc(gx, ust, 2.2, 0, Math.PI * 2); wctx.fill();
+
+    wctx.fillStyle = "#6f8496";
+    wctx.font = "9.5px Consolas,monospace";
+    wctx.textAlign = "right";
+    wctx.fillText("+50 V", sol - 8, ust + 8);
+    wctx.fillText("0", sol - 8, mid + 3);
+    wctx.fillText("−50 V", sol - 8, alt - 2);
+    wctx.textAlign = "center";
+    wctx.fillText("0 µs", sol, alt + 18);
+    wctx.fillText("4 µs", sol + span / 2, alt + 18);
+    wctx.fillText("8 µs", sag, alt + 18);
+  }
+
+  /* ------------------------------------------------------------ arayuz */
+  function arayuzGuncelle() {
+    const g = gucHesap();
+    const m = MALZEME[malzeme];
+    const f = frekansHz();
+    $("gerilimYazi").textContent = gerilim.toFixed(1).replace(".", ",") + " V";
+    $("kuplajYazi").textContent = "%" + Math.round(kuplaj * 100);
+    $("malzemeRozet").textContent = m.ad;
+    $("malzemeNot").textContent = m.not;
+    $("sicaklik").textContent = Math.round(sicaklik) + " °C";
+    $("buyukSicaklik").textContent = Math.round(sicaklik) + " °C";
+    $("buyukGuc").textContent = Math.round(g.isi) + " W";
+    $("girisGuc").textContent = Math.round(g.giris);
+    $("bobinAkim").textContent = g.akim.toFixed(1).replace(".", ",");
+    $("frekans").textContent = Math.round(f / 1000);
+    $("frekansRozet").textContent = Math.round(f / 1000) + " kHz";
+    $("verim").textContent = g.verim;
+    $("cilt").textContent = ciltDerinligi().toFixed(3).replace(".", ",");
+    $("mosfet").textContent = Math.round(mosfetSicaklik);
+    $("sicaklikBar").style.width = sinirla((sicaklik - 25) / 875 * 100, 0, 100) + "%";
+    $("gucRozet").textContent = g.isi > 0 ? Math.round(g.isi) + " W ısıtma" : "beklemede";
+    $("gucRozet").className = "badge " + (g.isi > 0 ? "warn" : "");
+    $("durumRozet").textContent = calisiyor ? "çalışıyor" : "duraklatıldı";
+    $("durumRozet").className = "badge " + (calisiyor ? "ok" : "warn");
+    $("sicaklikNot").textContent = sicaklik < 60 ? "ortam sıcaklığı" :
+      (sicaklik < 250 ? "ılık" : (sicaklik < 520 ? "ısınıyor" : (sicaklik < 780 ? "sıcak" : "kırmızı sıcak")));
+  }
+
+  /* ------------------------------------------------------------ dongu */
+  function adim(now) {
+    if (!sonZaman) sonZaman = now;
+    let dt = (now - sonZaman) / 1000;
+    sonZaman = now;
+    dt = sinirla(dt, 0, 0.06);
+
+    if (calisiyor) {
+      faz += dt * 2 * Math.PI * 2.2;
+      gostergeFaz += dt * 2 * Math.PI * 2.2;
+      const g = gucHesap();
+      const hiz = 30;
+      const kitleIsi = 175; // J/K (temsili is parcasi)
+      if (g.isi > 0) {
+        const isiArtis = (g.isi / kitleIsi) * dt * hiz;
+        const kayip = 0.0016 * (sicaklik - 25) * dt * hiz;
+        sicaklik += isiArtis - kayip;
+        mosfetSicaklik += (g.giris / 120 * 0.55 - (mosfetSicaklik - 25) * 0.012) * dt * hiz;
+      } else {
+        sicaklik -= (sicaklik - 25) * 0.0022 * dt * hiz;
+        mosfetSicaklik -= (mosfetSicaklik - 25) * 0.010 * dt * hiz;
+      }
+      sicaklik = sinirla(sicaklik, 25, 900);
+      mosfetSicaklik = sinirla(mosfetSicaklik, 25, 140);
+    }
+
+    sahneCiz();
+    dalgaCiz();
+    arayuzGuncelle();
+    requestAnimationFrame(adim);
+  }
+
+  /* ------------------------------------------------------------ olaylar */
+  $("oynat").addEventListener("click", () => {
+    calisiyor = !calisiyor;
+    $("oynat").textContent = calisiyor ? "Duraklat" : "Devam et";
+    arayuzGuncelle();
+  });
+  $("sifirla").addEventListener("click", () => {
+    sicaklik = 25; mosfetSicaklik = 25; faz = 0; gostergeFaz = 0; isitmaAcik = true;
+    gerilim = 12; kuplaj = 0.75; malzeme = "celik";
+    $("gerilim").value = 12; $("kuplaj").value = 75; $("malzeme").value = "celik";
+    calisiyor = true; $("oynat").textContent = "Duraklat";
+    arayuzGuncelle();
+  });
+  $("sogut").addEventListener("click", () => { isitmaAcik = false; arayuzGuncelle(); });
+  $("tamguc").addEventListener("click", () => {
+    isitmaAcik = true; gerilim = 12; kuplaj = 1; malzeme = "celik";
+    $("gerilim").value = 12; $("kuplaj").value = 100; $("malzeme").value = "celik";
+    calisiyor = true; $("oynat").textContent = "Duraklat";
+    arayuzGuncelle();
+  });
+  $("gerilim").addEventListener("input", (e) => { gerilim = parseFloat(e.target.value); arayuzGuncelle(); });
+  $("kuplaj").addEventListener("input", (e) => { kuplaj = parseFloat(e.target.value) / 100; arayuzGuncelle(); });
+  $("malzeme").addEventListener("change", (e) => { malzeme = e.target.value; arayuzGuncelle(); });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.code === "Space" && e.target === document.body) {
+      e.preventDefault();
+      $("oynat").click();
+    }
+  });
+
+  /* ------------------------------------------------------------ yukseklik */
+  function yukseklikBildir() {
+    const h = Math.ceil(document.documentElement.scrollHeight);
+    if (h === sonBildirilen) return;
+    sonBildirilen = h;
+    try { parent.postMessage({ indiksiyonYukseklik: h }, "*"); } catch (err) {}
+  }
+  if (window.ResizeObserver) {
+    new ResizeObserver(yukseklikBildir).observe(document.body);
+  }
+  window.addEventListener("load", yukseklikBildir);
+  setTimeout(yukseklikBildir, 400);
+  setTimeout(yukseklikBildir, 1200);
+
+  arayuzGuncelle();
+  requestAnimationFrame(adim);
+})();
+</script>
+</body>
+</html>

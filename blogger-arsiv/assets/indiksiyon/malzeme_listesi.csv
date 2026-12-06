@@ -1,0 +1,18 @@
+﻿Referans;Deger;Kilic;Adet;Not
+J1;12V GIRIS;TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm;1;12 V DC guc girisi: 1=+12V, 2=GND (5,08 mm vida terminal)
+F1;15A;Fuse:Fuse_Blade_ATO_directSolder;1;"15 A blade sigorta (ATO) + tutucu; besleme ile kart arasina"
+D5;SMBJ24CA;Diode_SMD:D_SMB;1;"SMBJ24CA iki yonlu TVS; +12V-GND arasi gecici gerilim korumasi"
+C3;2200uF/25V;Capacitor_THT:CP_Radial_D10.0mm_P5.00mm;1;"2200 uF / 25 V elektrolitik; anahtar acilirken akim darbesini tutar"
+R5;1k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal;1;1 kohm LED seri direnci
+D6;KIRMIZI;LED_THT:LED_D5.0mm;1;"Kirmizi 5 mm LED; kart besleniyor gostergesi"
+L2,L3;100uH/8A;Inductor_THT:L_Toroid_Vertical_L16.0mm_W8.0mm_P7.62mm;2;100 uH / 8 A toroid choke (T68-26 veya benzeri, kalin tel) | 100 uH / 8 A toroid choke (L2 ile ayni)
+Q1,Q2;IRFZ44N;Package_TO_SOT_THT:TO-220-3_Vertical;2;IRFZ44N N-kanal MOSFET, TO-220, yalitkan pul + heatsink
+L1A;5T (is bobini A);Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical;1;Is bobini A yarisi: 5 tur 2 mm bakir boru/tel (harici)
+L1B;5T (is bobini B);Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical;1;Is bobini B yarisi: 5 tur 2 mm bakir boru/tel (harici)
+C1,C2;0.47uF/630V;Capacitor_THT:C_Rect_L18.0mm_W6.0mm_P15.00mm_FKS3_FKP3;2;0,47 uF / 630 V MKP (polypropylene) rezonans kondansatoru | 0,47 uF / 630 V MKP (C1 ile ayni)
+R1,R2;470R 1W;Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P15.24mm_Horizontal;2;"470 ohm 1 W; +12V'tan Q1 gate'e | 470 ohm 1 W; +12V'tan Q2 gate'e"
+R3,R4;10k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal;2;"10 kohm 0,25 W; Q1 gate-GND | 10 kohm 0,25 W; Q2 gate-GND"
+D1,D2;15V 1W;Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal;2;"15 V / 1 W zener; Q1 gate-source sinirlama | 15 V / 1 W zener; Q2 gate-source sinirlama"
+D3,D4;UF4007;Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal;2;"UF4007 hizli diyot; Q1 gate ile Q2 drain arasi | UF4007 hizli diyot; Q2 gate ile Q1 drain arasi"
+J2;BOBIN;TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-03P_1x03_P5.00mm;1;Is bobini terminali: 1=DRAIN_A, 2=+12V (merkez), 3=DRAIN_B
+H1,H2,H3,H4;M3;MountingHole:MountingHole_3.2mm_M3;4;M3 montaj deligi

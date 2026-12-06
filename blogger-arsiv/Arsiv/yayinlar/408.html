@@ -1,0 +1,157 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>12 V ZVS İndüksiyon Isıtıcı — IRFZ44N ile Deneysel İndüksiyon Devresi | Elektronik Akademi</title><meta name="description" content="12 V DC / 10 A sınıfı ZVS indüksiyon ısıtıcı: IRFZ44N çift MOSFET, 5+5 tur iş bobini, gerçek kablo bağlantılı şema, KiCad/PCB, 3B görünüm, Gerber ve çevrimdışı animasyon."><link rel="stylesheet" href="../../assets/archive.css"></head><body><header><a href="../index.html">← Tüm yayınlara dön</a><h1>12 V ZVS İndüksiyon Isıtıcı — IRFZ44N ile Deneysel İndüksiyon Devresi</h1><div>2026-12-06 · Güç ve Besleme</div></header><main><article class="panel"><div>
+
+<p>Bu proje, <b>12 V DC / 10 A</b> sınıfı bir beslemeyle çalışan, klasik <b>Mazilli / ZVS push-pull</b> topolojisinde deneysel bir indüksiyon ısıtıcıdır. İki <b>IRFZ44N</b> MOSFET, iki <b>100 µH</b> toroid choke, <b>0,47 µF / 630 V MKP</b> tank kondansatörleri ve <b>5 + 5 turluk</b> merkez uçlu iş bobini kullanır. Çalışma frekansı yaklaşık <b>100 kHz</b> sınıfındadır.</p>
+
+<p>Sayfada devrenin <b>gerçek kablo bağlantılı şeması</b>, kart + güç kaynağı + iş bobini arasındaki <b>fiziksel kablolama</b>, KiCad şeması, iki katmanlı PCB, 3B görünümler, üretim dosyaları ve tarayıcıda çalışan <b>çevrimdışı animasyon</b> birlikte yer alır. Animasyon; bobini, iş parçasını, girdap akımlarını, ısınmayı ve ZVS dalga biçimlerini gösterir.</p>
+
+<div style="background:#fff8e6;border:1px solid #f0d38a;border-left:6px solid #d29922;border-radius:10px;padding:14px 16px;margin:18px 0">
+<b>Önemli sınır:</b> Bu devre <b>yalnızca 12 V DC</b> ile beslenir. <b>220 V şebekeye doğrudan bağlanmaz.</b> Deneysel eğitim devresidir; ürün, tıbbi cihaz veya güvenlik onayı taşımaz. Bobin ve MOSFETler çalışırken çok ısınır.
+</div>
+
+<h2>Kullanılan malzemeler</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr))">
+<div>
+<ul>
+<li><b>2 × IRFZ44N</b> N-kanal MOSFET (TO-220, yalıtkan pul + soğutucu)</li>
+<li><b>2 × UF4007</b> hızlı diyot (gate–drain çapraz bağlantı)</li>
+<li><b>2 × 15 V / 1 W zener</b> (gate koruma)</li>
+<li><b>2 × 470 Ω / 1 W</b> (+12 V → gate)</li>
+<li><b>2 × 10 kΩ</b> (gate → GND)</li>
+<li><b>2 × 0,47 µF / 630 V MKP</b> tank kondansatörü</li>
+</ul>
+</div>
+<div>
+<ul>
+<li><b>2 × 100 µH / 8 A</b> toroid choke (L2, L3)</li>
+<li><b>5 + 5 tur</b> merkez uçlu iş bobini, 2 mm bakır boru/tel</li>
+<li><b>15 A blade sigorta</b> + tutucu (F1)</li>
+<li><b>SMBJ24CA</b> iki yönlü TVS (D5)</li>
+<li><b>2200 µF / 25 V</b> elektrolitik (C3)</li>
+<li><b>1 kΩ + kırmızı LED</b> besleme göstergesi</li>
+</ul>
+</div>
+</div>
+<p class="sub">Kart üzerinde ayrıca 2 pinli 12 V giriş klemensi (J1), 3 pinli bobin klemensi (J2) ve dört M3 montaj deliği bulunur. Tam liste ve kılıf bilgileri sayfanın sonundaki tabloda ve CSV dosyalarında yer alır.</p>
+
+<h2>Devre nasıl çalışıyor?</h2>
+<p>Besleme gerilimi F1 sigortasından geçtikten sonra D5 TVS ve C3 tampon kondansatörüne, oradan da iki choke üzerinden MOSFET'lerin drain'lerine ulaşır. İş bobininin <b>merkez ucu +12 V</b>'a, uçları ise <b>DRAIN_A</b> ve <b>DRAIN_B</b> noktalarına bağlıdır. Tank kondansatörleri C1 ve C2 her drain ile GND arasında yer alır.</p>
+<p>Devre ilk anda R1/R2 üzerinden gate'lere ön gerilim alır. MOSFETlerden biri diğerinden biraz daha hızlı iletime girince bobin ve tank kondansatörleri arasında rezonans başlar. Salınım, drain gerilimi sıfıra yakınken karşı MOSFET'in gate'ini sürer; böylece anahtarlama kaybı düşer. D3 ve D4, gate'i karşı drain'e bağlayarak MOSFET'in zamanında ve hızlı kapanmasına yardımcı olur.</p>
+<p><b>D3:</b> gate A → drain B, <b>D4:</b> gate B → drain A. D1/D2 zenerleri gate–source gerilimini 15 V civarında sınırlar. R3/R4 ise gate'te kalan yükü boşaltır. Bu yapı, iki MOSFET'in sırayla ve kısa bir ölü zamanla anahtarlanmasını sağlar.</p>
+
+<h2>Gerçek kablo bağlantılı devre şeması</h2>
+<p>Aşağıdaki çizim yalnızca net etiketi kullanmaz; her kablo rengiyle ve gerçek güzergâhıyla gösterilir. <b>Dolu daireler</b> gerçek bağlantı noktalarıdır; düğüm olmayan kesişmelerde kablolar birbirine bağlanmaz.</p>
+<figure>
+<img src="../../assets/indiksiyon/sema.svg" alt="12 V ZVS indüksiyon ısıtıcının gerçek kablo bağlantılı devre şeması" loading="lazy">
+<figcaption>Gerçek kablo bağlantılı şema: +12 V, GND, DRAIN_A, DRAIN_B, GATE_A ve GATE_B hatları ayrı renklerde. D3 gate A → drain B, D4 gate B → drain A yönündedir. <b>Büyütmek için görsele tıklayın.</b></figcaption>
+</figure>
+
+<h2>Fiziksel kablolama</h2>
+<p>Kart üzerindeki bileşenler PCB'ye lehimlenir; dışarıya yalnızca güç girişi ve iş bobini çıkar. Aşağıdaki çizim, <b>12 V güç kaynağı → J1</b> ve <b>J2 → iş bobini</b> bağlantılarını, kart üzerindeki koruma ve güç bloklarını gösterir.</p>
+<figure>
+<img src="../../assets/indiksiyon/kablo_sema.svg" alt="İndüksiyon ısıtıcı kartı, 12 V güç kaynağı ve iş bobini arasındaki fiziksel kablolama şeması" loading="lazy">
+<figcaption>Fiziksel kablolama: J1·1 → +12 V, J1·2 → GND; J2·1 → bobin A, J2·2 → merkez uç (+12 V), J2·3 → bobin B. <b>Büyütmek için görsele tıklayın.</b></figcaption>
+</figure>
+<table>
+<thead><tr><th>Klemens</th><th>Net</th><th>Bağlantı</th><th>Şemadaki renk</th></tr></thead>
+<tbody>
+<tr><td>J1 · 1</td><td>+12 V</td><td>Güç kaynağı (+) · F1 üzerinden</td><td>Kırmızı</td></tr>
+<tr><td>J1 · 2</td><td>GND</td><td>Güç kaynağı (−)</td><td>Siyah</td></tr>
+<tr><td>J2 · 1</td><td>DRAIN_A</td><td>İş bobini ucu A</td><td>Turuncu</td></tr>
+<tr><td>J2 · 2</td><td>+12 V</td><td>İş bobini merkez ucu</td><td>Kırmızı</td></tr>
+<tr><td>J2 · 3</td><td>DRAIN_B</td><td>İş bobini ucu B</td><td>Mavi</td></tr>
+</tbody>
+</table>
+<p class="sub">Renkler çizimi okumayı kolaylaştırmak içindir. Güç hattı için en az 1,5 mm² (10 A için 2,5 mm² önerilir) kablo kullanın; bobin uçları 2 mm bakır boru/tel olabilir. Gerçek Dupont kablo renkleri farklı olabilir; önemli olan pin adlarının doğru eşleşmesidir.</p>
+
+<h2>Çevrimdışı animasyon</h2>
+<p>Aşağıdaki animasyon gerçek devrenin davranışını tarayıcıda gösterir: iş bobini, içindeki çelik parça, parçada oluşan girdap akımları, sıcaklık artışı ve iki drain'in ZVS dalga biçimleri. Besleme gerilimini, iş parçasının bobine girişini ve malzemeyi değiştirebilirsiniz. Animasyon tamamen çevrimdışıdır; hesap, internet veya eklenti gerektirmez.</p>
+<iframe id="indiksiyonSim" src="../../assets/indiksiyon/simulasyon.html" title="12 V ZVS indüksiyon ısıtıcı çevrimdışı animasyonu" style="width:100%;height:1260px;border:0;border-radius:12px;background:#0d1117" loading="lazy"></iframe>
+<script>
+(function () {
+  var f = document.getElementById("indiksiyonSim");
+  if (!f) return;
+  window.addEventListener("message", function (e) {
+    if (e.source !== f.contentWindow) return;
+    var h = e.data && e.data.indiksiyonYukseklik;
+    if (typeof h === "number" && h > 500) {
+      f.style.height = Math.min(4400, Math.ceil(h)) + "px";
+    }
+  });
+})();
+</script>
+<p class="sub">Animasyon zamanı ×30 hızlandırılmıştır; sıcaklık, güç ve frekans değerleri ölçekli temsildir, osiloskop veya güç analizörü ölçümü değildir.</p>
+
+<h2>KiCad devre şeması</h2>
+<p>KiCad şemasında bağlantılar net etiketleriyle kurulur; J1 güç girişi, J2 bobin terminalidir. L1A/L1B iş bobininin iki yarısını temsil eder ve merkez uçları +12 V'a gider. ERC sonucu: <b>0 ihlal</b>.</p>
+<figure>
+<img src="../../assets/indiksiyon/indiksiyon_isitici.svg" alt="12 V ZVS indüksiyon ısıtıcının KiCad devre şeması" loading="lazy">
+<figcaption>KiCad şeması: iki IRFZ44N, 100 µH choke'lar, 0,47 µF tank kondansatörleri, gate sürücü ağları ve koruma elemanları. <b>Büyütmek için görsele tıklayın.</b></figcaption>
+</figure>
+
+<h2>Baskı devre (PCB)</h2>
+<p>Kart <b>120 × 90 mm</b> ölçülerinde, iki katmanlı ve çift taraflı GND dolgusudur. MOSFETler kartın alt kenarında soğutucuya yakın, choke'lar üstte, tank kondansatörleri ortada, gate ağları iki yanda yer alır. DRC sonucu: <b>0 ihlal</b>; 26/26 net yönlendirilmiştir.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr))">
+<figure>
+<img src="../../assets/indiksiyon/pcb_ust.svg" alt="İndüksiyon ısıtıcı kartının üst bakır ve ipek baskı çizimi" loading="lazy">
+<figcaption>Üst katman: bakır izler, pad'ler ve ipek baskı (ölçekli).</figcaption>
+</figure>
+<figure>
+<img src="../../assets/indiksiyon/pcb_alt.svg" alt="İndüksiyon ısıtıcı kartının alt bakır çizimi" loading="lazy">
+<figcaption>Alt katman: GND dolgusu ve geçişler (aynalanmış).</figcaption>
+</figure>
+</div>
+<p>Üretim için hazır dosyalar:
+<a href="../../assets/indiksiyon/indiksiyon_isitici_gerber.zip" download>Gerber + delik dosyaları (zip)</a> ·
+<a href="../../assets/indiksiyon/bom.csv" download>BOM (CSV)</a> ·
+<a href="../../assets/indiksiyon/malzeme_listesi.csv" download>Malzeme listesi (CSV)</a> ·
+<a href="../../assets/indiksiyon/indiksiyon_isitici.svg" download>KiCad şeması (SVG)</a> ·
+<a href="../../assets/indiksiyon/sema.svg" download>Kablo şeması (SVG)</a> ·
+<a href="../../assets/indiksiyon/kablo_sema.svg" download>Fiziksel kablolama (SVG)</a>.</p>
+
+<h2>3B görünüm</h2>
+<figure>
+<img src="../../assets/indiksiyon/pcb_3d_iso.png" alt="İndüksiyon ısıtıcı kartının izometrik 3B görünümü" loading="lazy">
+<figcaption>Kartın izometrik görünümü: terminal klemensleri, toroid choke'lar, tank kondansatörleri, MOSFETler ve montaj delikleri.</figcaption>
+</figure>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+<figure>
+<img src="../../assets/indiksiyon/pcb_3d_ust.png" alt="İndüksiyon ısıtıcı kartının üstten 3B görünümü" loading="lazy">
+<figcaption>Üstten görünüm.</figcaption>
+</figure>
+<figure>
+<img src="../../assets/indiksiyon/pcb_3d_alt.png" alt="İndüksiyon ısıtıcı kartının alttan 3B görünümü" loading="lazy">
+<figcaption>Alttan görünüm: lehim tarafı ve bakır izler.</figcaption>
+</figure>
+</div>
+
+<h2>Malzeme listesi</h2>
+<table>
+<thead><tr><th>Referans</th><th>Değer</th><th>Adet</th><th>Not</th></tr></thead>
+<tbody>
+<tr><td>J1</td><td>2 pinli vida klemens</td><td>1</td><td>12 V DC giriş: 1 = +12 V, 2 = GND</td></tr>
+<tr><td>F1</td><td>15 A blade sigorta + tutucu</td><td>1</td><td>Besleme ile kart arasında</td></tr>
+<tr><td>D5</td><td>SMBJ24CA TVS</td><td>1</td><td>+12 V–GND arası geçici gerilim koruması</td></tr>
+<tr><td>C3</td><td>2200 µF / 25 V</td><td>1</td><td>Anahtar açılırken akım darbesini tutar</td></tr>
+<tr><td>R5</td><td>1 kΩ</td><td>1</td><td>LED seri direnci</td></tr>
+<tr><td>D6</td><td>Kırmızı 5 mm LED</td><td>1</td><td>Besleme göstergesi</td></tr>
+<tr><td>L2, L3</td><td>100 µH / 8 A toroid</td><td>2</td><td>Drain akımını sınırlar; kalın tel</td></tr>
+<tr><td>Q1, Q2</td><td>IRFZ44N</td><td>2</td><td>TO-220, yalıtkan pul + soğutucu</td></tr>
+<tr><td>C1, C2</td><td>0,47 µF / 630 V MKP</td><td>2</td><td>Rezonans tank kondansatörü; her drain → GND</td></tr>
+<tr><td>R1, R2</td><td>470 Ω / 1 W</td><td>2</td><td>+12 V → gate ön gerilimi</td></tr>
+<tr><td>R3, R4</td><td>10 kΩ</td><td>2</td><td>Gate → GND boşaltma</td></tr>
+<tr><td>D1, D2</td><td>15 V / 1 W zener</td><td>2</td><td>Gate–source sınırlama</td></tr>
+<tr><td>D3, D4</td><td>UF4007</td><td>2</td><td>Gate–drain çapraz hızlı diyot</td></tr>
+<tr><td>J2</td><td>3 pinli vida klemens</td><td>1</td><td>Bobin: 1 = DRAIN_A, 2 = +12 V, 3 = DRAIN_B</td></tr>
+<tr><td>L1</td><td>5 + 5 tur iş bobini</td><td>1</td><td>2 mm bakır boru/tel, merkez uçlu (harici)</td></tr>
+<tr><td>H1–H4</td><td>M3 montaj deliği</td><td>4</td><td>3,2 mm delik, 10 mm dişi/distans</td></tr>
+</tbody>
+</table>
+
+<h2>İlk çalıştırma ve güvenlik</h2>
+<div style="background:#fff8e6;border:1px solid #f0d38a;border-left:6px solid #d29922;border-radius:10px;padding:14px 16px;margin:18px 0">
+<b>Deneysel / eğitim notu:</b> Bu devre yalnızca <b>12 V DC / 10 A</b> sınıfı besleme ile denenmelidir. 220 V şebekeye bağlanmaz. İlk denemede akımı <b>3 A</b> ile sınırlayın, besleme gerilimini ve MOSFET sıcaklığını izleyin. Bobin ve iş parçası çalışırken çok ısınır; yalıtkan eldiven ve koruyucu gözlük kullanın, iş parçasını bobine değdirmeyin. Kartı yanıcı yüzeylerden uzak tutun. Gerilim ve akım ölçümü yapmadan uzun süre çalıştırmayın. Bu devre ürün veya güvenlik onayı taşımaz.
+</div>
+<p class="sub">Not: IRFZ44N'in gate eşik gerilimi ve 100 kHz sınıfındaki anahtarlama davranışı; kullanılan choke, bobin ve kondansatör toleranslarına göre değişir. Gerçek devrede osiloskopla drain ve gate dalga biçimlerini doğrulamadan güç artırmayın.</p>
+
+</div>
+</article><p class="sub">Bu yayın Elektronik Akademi için hazırlanmış özgün bir projedir. Şema, PCB, BOM ve animasyon dosyaları depo içinde birlikte yer alır.</p><p><a href="https://github.com/kareas35/elec-n" target="_blank" rel="noopener noreferrer">Kaynak deposu</a> · <a href="../index.html">Arşive dön</a></p></main><footer>Elektronik Akademi · Dijital yayın arşivi</footer><script src="../../assets/lightbox.js" defer></script><script src="../../assets/archive-spacing.js" defer></script></body></html>
