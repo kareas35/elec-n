@@ -727,21 +727,6 @@
     ]
   },
   {
-    "title": "1.2 -30 volt arası değişebilen gün kaynağı",
-    "date": "2010-12-09",
-    "category": "Güç ve Besleme",
-    "labels": [],
-    "url": "yayinlar/018.html",
-    "source": "https://16f84pic.blogspot.com/2010/12/12-30-volt-aras-degisebilen-gun-kaynag.html",
-    "summary": "Bu konuda 1.2 – 30 V arası değişebilen 1.5 Amper çeken kısa devre korumalı bir güç kaynağı göreceksiniz… Devrenin orjinali budur. Devre Elemanları 1000uF/63V C1 1uF C2 1,8 K R1 LED 5K POT ( …",
-    "content_type": "project",
-    "technical_tags": [
-      "LED",
-      "Güç Kaynağı",
-      "LM317"
-    ]
-  },
-  {
     "title": "60 saniye LED ekran zamanlayıcı",
     "date": "2010-12-09",
     "category": "LED ve Göstergeler",
@@ -788,21 +773,6 @@
     "technical_tags": [
       "PWM",
       "Motor"
-    ]
-  },
-  {
-    "title": "Başlıksız yayın",
-    "date": "2010-12-02",
-    "category": "Diğer Elektronik Projeleri",
-    "labels": [],
-    "url": "yayinlar/361.html",
-    "source": "https://16f84pic.blogspot.com/2010/12/servo-pulse-to-pwm-converter-parts.html",
-    "summary": "Servo pulse to PWM converter parts list:\nC1,7,8,9 - 0.1 uF capacitor\nC2,3,5,6 - 0.01 uF capacitor\nC10 - 47 uF capacitor\nC4 - not used\nD1 - generic diode(1N4148, 1N914)\nJ1,2 - 3 pin header or…",
-    "content_type": "project",
-    "technical_tags": [
-      "PWM",
-      "Motor",
-      "Diyot"
     ]
   },
   {
@@ -1564,19 +1534,6 @@
     "technical_tags": []
   },
   {
-    "title": "Foto Dirençler",
-    "date": "2010-09-28",
-    "category": "Temel Elektronik",
-    "labels": [],
-    "url": "yayinlar/171.html",
-    "source": "https://16f84pic.blogspot.com/2010/09/foto-direncler.html",
-    "summary": "Foto Dirençler Yapısı : Foto dirençler optik devre tasarımlarında kullanılan en popüler devre elemanlarında biridir. Çalışma mantığı itibari ile normal bir ayarlı dirençten farklı değildir a…",
-    "content_type": "lesson",
-    "technical_tags": [
-      "Direnç"
-    ]
-  },
-  {
     "title": "Triyak ve Ölçümleri",
     "date": "2010-09-28",
     "category": "Diğer Elektronik Projeleri",
@@ -1758,19 +1715,6 @@
     "technical_tags": []
   },
   {
-    "title": "Bilinen PIC ler ve Özellikleri",
-    "date": "2010-09-17",
-    "category": "PIC ve Mikrodenetleyiciler",
-    "labels": [],
-    "url": "yayinlar/201.html",
-    "source": "https://16f84pic.blogspot.com/2010/09/bilinen-pic-ler-ve-ozellikleri.html",
-    "summary": "PIC ler ve Özellikleri 16F84A  : FLASH2;  14 bit; 4000 us; tries=1; reburn=0; Device ID=002b; 16F84   : FLASH ;  14 bit; 20000 us; tries=1; reburn=0; Device ID=01ff; 16F83   : FLASH ;  14 bi…",
-    "content_type": "component_catalog",
-    "technical_tags": [
-      "PIC"
-    ]
-  },
-  {
     "title": "(Gerekli) configrasyon Tanımları",
     "date": "2010-09-17",
     "category": "Diğer Elektronik Projeleri",
@@ -1871,19 +1815,6 @@
     "labels": [],
     "url": "yayinlar/061.html",
     "source": "https://16f84pic.blogspot.com/2010/09/rogramlar.html",
-    "summary": "PIC PROGRAMLAMA (programlar) bu bölümde program yazmak derlemek ve bunu Mikrokontrolöre yüklemek için gerekli programların açıklamalarını ve programların linklerini bulabilirsiniz. 1) Text e…",
-    "content_type": "lesson",
-    "technical_tags": [
-      "PIC"
-    ]
-  },
-  {
-    "title": "Programlar",
-    "date": "2010-09-13",
-    "category": "Diğer Elektronik Projeleri",
-    "labels": [],
-    "url": "yayinlar/082.html",
-    "source": "https://16f84pic.blogspot.com/2010/09/programlar.html",
     "summary": "PIC PROGRAMLAMA (programlar) bu bölümde program yazmak derlemek ve bunu Mikrokontrolöre yüklemek için gerekli programların açıklamalarını ve programların linklerini bulabilirsiniz. 1) Text e…",
     "content_type": "lesson",
     "technical_tags": [
@@ -1997,19 +1928,6 @@
     "technical_tags": [
       "LED",
       "Diyot"
-    ]
-  },
-  {
-    "title": "PİC KOMUTLARI NELER VE NE İŞE YARIYORLAR",
-    "date": "2010-09-13",
-    "category": "PIC ve Mikrodenetleyiciler",
-    "labels": [],
-    "url": "yayinlar/315.html",
-    "source": "https://16f84pic.blogspot.com/2010/09/pic-komutlari-neler-ve-ne-ise.html",
-    "summary": "PIC Komut Seti Komut Açılım Tanım BCF f , b Bit Clear File f nin b inci bitini sıfırla BSF f , b Bit set File f nin b inci bitini 1 yap BTFSC f , b Bit test file, skip if clear f nin b inci …",
-    "content_type": "technical_reference",
-    "technical_tags": [
-      "PIC"
     ]
   },
   {
@@ -2252,20 +2170,6 @@
     "technical_tags": []
   },
   {
-    "title": "Araç park etme sensörü",
-    "date": "2010-08-01",
-    "category": "Sensörler ve Ölçüm",
-    "labels": [],
-    "url": "yayinlar/356.html",
-    "source": "https://16f84pic.blogspot.com/2010/08/arac-park-etme-sensoru.html",
-    "summary": "Circuit operation: IC1 forms an oscillator driving the infra-red LED by means of 0.8mSec. pulses at 120Hz frequency and about 300mA peak current. D1 amp; D2 are placed facing the car on the …",
-    "content_type": "project",
-    "technical_tags": [
-      "LED",
-      "Sensör"
-    ]
-  },
-  {
     "title": "Ücretsiz PCB Çizim Programları",
     "date": "2010-08-01",
     "category": "Diğer Elektronik Projeleri",
@@ -2408,19 +2312,6 @@
     "summary": "Simple Low Voltage Warning Modern ESCs usually have a Low Voltage Cutoff (LVC) circuit to preven over-discharge of the flight battery. However, it may be useful to have warning that voltage …",
     "content_type": "project",
     "technical_tags": []
-  },
-  {
-    "title": "STEP MOTOR KONTROL VE SÜRÜCÜ DEVRESİ",
-    "date": "2010-05-10",
-    "category": "Motor ve Sürücüler",
-    "labels": [],
-    "url": "yayinlar/297.html",
-    "source": "https://16f84pic.blogspot.com/2010/05/step-motor-kontrol-ve-surucu-devresi.html",
-    "summary": "STEP MOTOR KONTROL VE SÜRÜCÜ DEVRESİ MOTOR KONTROL VE SÜRÜCÜ DEVRESİ Step motor, 4 fazlı sinyal ile çalışan ve herbir giriş darbesinde bir adım ilerleyen motorlardır. Bu adımlar, motor çeşit…",
-    "content_type": "project",
-    "technical_tags": [
-      "Motor"
-    ]
   },
   {
     "title": "Ekvatorçizgisi denilen çizginin  üzerinde . Dünya'nın döndüğünü fark edemeyiz.",
@@ -4977,17 +4868,6 @@
     "source": "https://16f84pic.blogspot.com/2010/01/cinde-okutulan-tarih-kitabnn-kapag.html",
     "summary": "http://antrak.org.tr/images/stories/pic_2007/Ocak/ta2ee/kitap.jpg Mail ile bir tanıdık yollamış. Bu resimdeki, halen Çin'de okutulan bir ders kitabının üzerindeki tarihte en önem verilen kiş…",
     "content_type": "unclassified",
-    "technical_tags": []
-  },
-  {
-    "title": "220 volt flaşör devresi",
-    "date": "2010-01-09",
-    "category": "Güç ve Besleme",
-    "labels": [],
-    "url": "yayinlar/081.html",
-    "source": "https://16f84pic.blogspot.com/2010/01/220-volt-flasor-devresi-yazar-gevv.html",
-    "summary": "http://video.yahoo.com/watch/3833539 220 Volt Flaşör Devresi Yazar gevv Perşembe, 20 Kasım 2008 Artık işe yaramayan ya da hurda haline gelmiş fotoğraf makinenizin flaşı yeniden çaksın isteme…",
-    "content_type": "project",
     "technical_tags": []
   },
   {
