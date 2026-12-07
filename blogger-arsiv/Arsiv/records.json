@@ -255,7 +255,7 @@
     ]
   },
   {
-    "title": "GRBL v0.9 ile Arduino CNC (shield) kalkanı sürüm 3.0",
+    "title": "GRBL v0.9 ile Arduino CNC Shield v3.0 — Bağlantı ve G-code Arayüzleri",
     "date": "2020-05-05",
     "category": "Arduino ve Robotik",
     "labels": [
@@ -270,17 +270,26 @@
       "CNC",
       "Buton",
       "sensor",
-      "programlama"
+      "programlama",
+      "GRBL",
+      "CNC Shield v3.0",
+      "A4988",
+      "G-code"
     ],
     "url": "yayinlar/123.html",
     "source": "https://16f84pic.blogspot.com/2020/05/grbl-v09-ile-arduino-cnc-shield-kalkan.html",
-    "summary": "Arduino uno Arduino UNO Arduino Uno kartı, Arduino 2009'un güncellenmiş sürümüdür, ATmega8U2 mikrodenetleyici tarafından uygulanan özel bir USB / seri dönüştürücünün varlığı için bundan fark…",
+    "summary": "Arduino UNO + CNC Shield v3.0 + GRBL v0.9 ile küçük CNC/plotter kurulumu; A4988 step sürücüler, servo ve takım bağlama motoru bağlantısı, G-code gönderen yazılımların (Mum, UGS, CNCjs, OpenBuilds CONTROL, bCNC) karşılaştırma tablosu ve animasyonlu sinyal akışı.",
     "content_type": "lesson",
     "technical_tags": [
       "Arduino",
       "Robotik",
-      "Arduino Uno"
-    ]
+      "Arduino Uno",
+      "CNC Shield",
+      "GRBL",
+      "A4988",
+      "Step Motor"
+    ],
+    "title_tr": "GRBL v0.9 ile Arduino CNC Shield v3.0 — Bağlantı ve G-code Arayüzleri"
   },
   {
     "title": "Arduino uno ",
