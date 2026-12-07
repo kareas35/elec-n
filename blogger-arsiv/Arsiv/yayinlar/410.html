@@ -1,4 +1,41 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nokta Kaynak Kontrol Kartı — 555 Darbe ve 7812 ile JLCPCB Baskı Paketi | Elektronik Akademi</title><meta name="description" content="Nokta kaynak makinesinin kontrol kartı: 7812 regülatör, NE555 monostable darbe devresi ve 100 Ω kapı direnci. 60 × 40 mm, iki katman, JLCPCB için Gerber + delik dosyaları, malzeme listesi ve üst/alt bakır görselleri."><link rel="stylesheet" href="../../assets/archive.css"></head><body><header><a href="../index.html">← Tüm yayınlara dön</a><h1>Nokta Kaynak Kontrol Kartı — 555 Darbe ve 7812 ile JLCPCB Baskı Paketi</h1><div>2026-12-07 · Güç ve Besleme</div></header><main><article class="panel"><div>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nokta Kaynak Kontrol Kartı — 555 Darbe ve 7812 ile JLCPCB Baskı Paketi | Elektronik Akademi</title><meta name="description" content="Nokta kaynak makinesinin kontrol kartı: 7812 regülatör, NE555 monostable darbe devresi ve 100 Ω kapı direnci. 60 × 40 mm, iki katman, JLCPCB için Gerber + delik dosyaları, malzeme listesi ve üst/alt bakır görselleri."><link rel="stylesheet" href="../../assets/archive.css"><style>
+/* Yalnızca 410 numaralı yayında PCB çizimlerinin gerçek büyütmesi. */
+body .ea-lightbox:not([hidden]) {
+  display: block !important;
+  overflow: auto !important;
+  overscroll-behavior: contain;
+}
+body .ea-lightbox img {
+  width: max(calc(100vw - 48px), var(--ea-pcb-zoom-width, 0px)) !important;
+  height: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 auto !important;
+}
+body .ea-lightbox .ea-lightbox-close {
+  position: fixed !important;
+  z-index: 1;
+}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const article = document.querySelector('article.panel');
+  if (!article) return;
+  function setZoom(event) {
+    const img = event.target.closest('img');
+    if (!img) return;
+    if (event.type === 'keydown' && event.key !== 'Enter' && event.key !== ' ') return;
+    const overlay = document.querySelector('.ea-lightbox');
+    if (!overlay) return;
+    overlay.style.setProperty('--ea-pcb-zoom-width', Math.ceil(img.getBoundingClientRect().width * 1.25) + 'px');
+    overlay.scrollTop = 0;
+    overlay.scrollLeft = 0;
+  }
+  article.addEventListener('click', setZoom, true);
+  article.addEventListener('keydown', setZoom, true);
+});
+</script>
+</head><body><header><a href="../index.html">← Tüm yayınlara dön</a><h1>Nokta Kaynak Kontrol Kartı — 555 Darbe ve 7812 ile JLCPCB Baskı Paketi</h1><div>2026-12-07 · Güç ve Besleme</div></header><main><article class="panel"><div>
 
 <p>Bu yazı, <a href="409.html">nokta kaynak makinesi</a> yazısındaki kondansatörlü darbe devresinin <b>kontrol kartını</b> anlatır. Kart; 24 V girişi 12 V'a indiren bir <b>7812</b> regülatör, butona basınca yaklaşık <b>24 ms</b> darbe üreten bir <b>NE555</b> monostable devresi ve darbeyi dış MOSFET'lere <b>100 Ω</b> kapı direnci üzerinden gönderen bir çıkıştan oluşur.</p>
 
