@@ -15,4 +15,55 @@
 <b>10 Adet 80 Ohm direnç 0.6W</b><br/>
 <b>10 Adet LED Yeşil</b><br/>
 <b><br/>
-</b></div></article><p class="sub">Bu yazı, orijinal yayın tarihi korunarak eski Blogger arşivinden aktarılmıştır. Teknik bilgiler tarihsel olabilir ve güncel güvenlik standartlarına göre gözden geçirilmelidir.</p><p><a href="https://16f84pic.blogspot.com/2011/01/555-entegresi-ile-4017-entegresi.html" target="_blank" rel="noopener noreferrer">Orijinal Blogger yayını</a> · <a href="../index.html">Arşive dön</a></p></main><footer>Elektronik Akademi · Dijital yayın arşivi</footer><script src="../../assets/lightbox.js" defer></script><script src="../../assets/archive-spacing.js" defer></script></body></html>
+</b></div></article>
+<section class="panel" style="margin-top:14px">
+  <h2>Devre bilgileri (yeni)</h2>
+  <p>Bu sayfadaki 555 + 4017 yürüyen ışık devresi 9 V DC ile çalışır. 555 kararsız (astable) modda bir saat darbesi üretir; 4017 her darbede çıkışları Q0'dan Q9'a sırayla bir adım ilerletir ve sadece aktif çıkıştaki LED yanar.</p>
+  <ul>
+    <li><strong>Zamanlama:</strong> f = 1,44 / ((R1 + 2·R2)·C). RV12 = 1,5 MΩ pot (R1), R2 = 100 Ω, C = 1,5 µF; en yavaş ayarda yaklaşık 0,64 Hz.</li>
+    <li><strong>LED dirençleri:</strong> Sayfadaki 80 Ω değeri 9 V'ta çıkış akımını ~80 mA'ya çıkarır; 4017 çıkışı bunu kaldıramaz. Öneri: <strong>470 Ω</strong> (~14 mA).</li>
+  </ul>
+</section>
+
+<section class="panel">
+  <h2>Devre şeması</h2>
+  <img src="../../assets/555-4017/schema.svg" alt="555 ve 4017 devre şeması" style="width:100%;height:auto;background:#fff">
+</section>
+
+<section class="panel">
+  <h2>Kablolama yolları</h2>
+  <table style="width:100%;border-collapse:collapse">
+    <tr><th align="left">Parça (pin)</th><th align="left">Bağlantı</th></tr>
+    <tr><td>555 (1) GND</td><td>GND hattı</td></tr>
+    <tr><td>555 (2) TRIG + (6) THR</td><td>R2 alt ucu ve C1 (+) ile birlikte</td></tr>
+    <tr><td>555 (3) OUT</td><td>4017 (14) CLK</td></tr>
+    <tr><td>555 (4) RESET</td><td>+9 V</td></tr>
+    <tr><td>555 (5) CTRL</td><td>Boş bırakılır</td></tr>
+    <tr><td>555 (7) DIS</td><td>R1 alt ucu ve R2 üst ucu</td></tr>
+    <tr><td>555 (8) VCC</td><td>+9 V</td></tr>
+    <tr><td>4017 (16) VDD</td><td>+9 V</td></tr>
+    <tr><td>4017 (8) VSS, (13) INH, (15) RST</td><td>GND</td></tr>
+    <tr><td>4017 (12) COUT</td><td>Boş</td></tr>
+    <tr><td>4017 Q0(3), Q1(2), Q2(4), Q3(7), Q5(1), Q6(5), Q7(6), Q8(9), Q9(11), Q4(10)</td><td>Her biri 470 Ω → LED anodu; LED katodu → GND</td></tr>
+    <tr><td>RV12 (1,5 MΩ pot)</td><td>Bir ucu +9 V, diğer ucu 555 (7)</td></tr>
+    <tr><td>C2 (100 µF / 16 V)</td><td>+ ucu +9 V, − ucu GND (555 ve 4017'nin yakınına)</td></tr>
+  </table>
+</section>
+
+<section class="panel">
+  <h2>PCB baskı devresi (taslak)</h2>
+  <p>Kart 120 × 80 mm, çift yüzlü. Aşağıdaki görselde kırmızı izler üst yüzde, mavi izler alt yüzde çizilmiştir; altın noktalar pad'leri, koyu noktalı altın halkalar via'ları gösterir. Yönlendirme otomatiktir; üretim öncesi bir PCB programıyla kontrol edilmelidir.</p>
+  <img src="../../assets/555-4017/pcb_ratsnest.svg" alt="PCB yerleşimi ve ratsnest" style="width:100%;height:auto;background:#fff">
+</section>
+
+<section class="panel">
+  <h2>3B görünüm (taslak)</h2>
+  <img src="../../assets/555-4017/board_3d.svg" alt="Kartın izometrik 3B görünümü" style="width:100%;height:auto;background:#fff">
+</section>
+
+<section class="panel">
+  <h2>Çalışan simülasyon</h2>
+  <p>R1 potunu kaydırarak hızı değiştir; LED'ler 4017 çıkışlarını sırayla yakar.</p>
+  <iframe src="../../assets/555-4017/simulasyon.html" title="555 + 4017 simülasyonu" style="width:100%;height:520px;border:1px solid #dce4ec;border-radius:12px"></iframe>
+</section>
+<p class="sub">Bu yazı, orijinal yayın tarihi korunarak eski Blogger arşivinden aktarılmıştır. Teknik bilgiler tarihsel olabilir ve güncel güvenlik standartlarına göre gözden geçirilmelidir.</p><p><a href="https://16f84pic.blogspot.com/2011/01/555-entegresi-ile-4017-entegresi.html" target="_blank" rel="noopener noreferrer">Orijinal Blogger yayını</a> · <a href="../index.html">Arşive dön</a></p></main><footer>Elektronik Akademi · Dijital yayın arşivi</footer><script src="../../assets/lightbox.js" defer></script><script src="../../assets/archive-spacing.js" defer></script></body></html>

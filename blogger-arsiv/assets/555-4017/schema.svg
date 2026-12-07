@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 780" width="1000" height="780">
+<style>
+.w{stroke:#1d2939;stroke-width:1.8;fill:none;stroke-linecap:round}
+.ic{fill:#f8fafc;stroke:#1d2939;stroke-width:2.2}
+.r{fill:#fff;stroke:#1d2939;stroke-width:1.8}
+.led{fill:#fde68a;stroke:#1d2939;stroke-width:1.8}
+.dot{fill:#1d2939}
+.t{font:bold 20px Arial,sans-serif;fill:#0e4480}
+.ict{font:bold 15px Arial,sans-serif;fill:#0e4480}
+.p{font:12px Arial,sans-serif;fill:#1d2939}
+.s{font:11px Arial,sans-serif;fill:#475467}
+.rail{font:bold 13px Arial,sans-serif;fill:#b42318}
+</style>
+<rect width="1000" height="780" fill="#ffffff"/>
+<text x="500" y="34" class="t" text-anchor="middle">555 + 4017 Yürüyen Işık: Devre Şeması</text>
+<text x="500" y="54" class="s" text-anchor="middle">Besleme 9 V DC varsayıldı. LED dirençleri 470 Ω önerilmiştir (sayfa notuna bakın).</text>
+<line x1="60" y1="90" x2="940" y2="90" class="w"/>
+<text x="52" y="94" class="rail" text-anchor="end">+9 V</text>
+<line x1="60" y1="700" x2="940" y2="700" class="w"/>
+<text x="52" y="704" class="rail" text-anchor="end">GND</text>
+<rect x="330" y="150" width="120" height="150" class="ic"/>
+<text x="390.0" y="136" class="ict" text-anchor="middle">NE555 (U1)</text>
+<line x1="316" y1="180" x2="330" y2="180" class="w"/>
+<text x="336" y="184" class="p" text-anchor="start">DIS (7)</text>
+<line x1="316" y1="240" x2="330" y2="240" class="w"/>
+<text x="336" y="244" class="p" text-anchor="start">THR (6)</text>
+<line x1="316" y1="270" x2="330" y2="270" class="w"/>
+<text x="336" y="274" class="p" text-anchor="start">TRIG (2)</text>
+<line x1="450" y1="180" x2="464" y2="180" class="w"/>
+<text x="444" y="184" class="p" text-anchor="end">RESET (4)</text>
+<line x1="450" y1="210" x2="464" y2="210" class="w"/>
+<text x="444" y="214" class="p" text-anchor="end">CTRL (5)</text>
+<line x1="450" y1="270" x2="464" y2="270" class="w"/>
+<text x="444" y="274" class="p" text-anchor="end">OUT (3)</text>
+<line x1="390" y1="150" x2="390" y2="90" class="w"/>
+<text x="398" y="110" class="p" text-anchor="start">8 (VCC)</text>
+<line x1="390" y1="300" x2="390" y2="700" class="w"/>
+<text x="396" y="322" class="p" text-anchor="start">1 (GND)</text>
+<line x1="450" y1="180" x2="480" y2="180" class="w"/>
+<line x1="480" y1="180" x2="480" y2="90" class="w"/>
+<circle cx="480" cy="90" r="3.2" class="dot"/>
+<line x1="450" y1="210" x2="470" y2="210" class="w"/>
+<text x="474" y="214" class="s" text-anchor="start">NC</text>
+<line x1="450" y1="270" x2="510" y2="270" class="w"/>
+<line x1="510" y1="270" x2="510" y2="180" class="w"/>
+<line x1="510" y1="180" x2="560" y2="180" class="w"/>
+<line x1="270" y1="90" x2="270" y2="112" class="w"/>
+<rect x="263" y="112" width="14" height="46" class="r"/>
+<line x1="270" y1="158" x2="270" y2="180" class="w"/>
+<line x1="270" y1="180" x2="330" y2="180" class="w"/>
+<line x1="263" y1="135" x2="246" y2="135" class="w"/>
+<line x1="246" y1="135" x2="246" y2="180" class="w"/>
+<line x1="246" y1="180" x2="270" y2="180" class="w"/>
+<polygon points="263,131 263,139 254,135" fill="#1d2939"/>
+<text x="240" y="126" class="p" text-anchor="end">RV12 pot 1,5 MΩ</text>
+<circle cx="270" cy="90" r="3.2" class="dot"/>
+<circle cx="300" cy="180" r="3.2" class="dot"/>
+<line x1="300" y1="180" x2="300" y2="198" class="w"/>
+<rect x="293" y="198" width="14" height="24" class="r"/>
+<line x1="300" y1="222" x2="300" y2="240" class="w"/>
+<text x="254" y="212" class="p" text-anchor="end">R2 100 Ω</text>
+<circle cx="300" cy="240" r="3.2" class="dot"/>
+<line x1="300" y1="240" x2="330" y2="240" class="w"/>
+<line x1="300" y1="240" x2="300" y2="270" class="w"/>
+<line x1="300" y1="270" x2="330" y2="270" class="w"/>
+<circle cx="300" cy="270" r="3.2" class="dot"/>
+<circle cx="300" cy="255" r="3.2" class="dot"/>
+<line x1="300" y1="255" x2="220" y2="255" class="w"/>
+<line x1="220" y1="255" x2="220" y2="258" class="w"/>
+<line x1="208" y1="258" x2="232" y2="258" class="w"/>
+<line x1="208" y1="264" x2="232" y2="264" class="w"/>
+<line x1="220" y1="264" x2="220" y2="700" class="w"/>
+<circle cx="220" cy="700" r="3.2" class="dot"/>
+<text x="232" y="281" class="p" text-anchor="start">C1 1,5 µF</text>
+<line x1="120" y1="90" x2="120" y2="128" class="w"/>
+<line x1="108" y1="128" x2="132" y2="128" class="w"/>
+<line x1="108" y1="136" x2="132" y2="136" class="w"/>
+<line x1="120" y1="136" x2="120" y2="700" class="w"/>
+<circle cx="120" cy="90" r="3.2" class="dot"/>
+<circle cx="120" cy="700" r="3.2" class="dot"/>
+<text x="140" y="150" class="p" text-anchor="start">C2 100 µF / 16 V</text>
+<circle cx="390" cy="700" r="3.2" class="dot"/>
+<rect x="560" y="150" width="120" height="320" class="ic"/>
+<text x="620.0" y="136" class="ict" text-anchor="middle">CD4017 (U2)</text>
+<line x1="546" y1="180" x2="560" y2="180" class="w"/>
+<text x="566" y="184" class="p" text-anchor="start">CLK (14)</text>
+<line x1="546" y1="210" x2="560" y2="210" class="w"/>
+<text x="566" y="214" class="p" text-anchor="start">RST (15)</text>
+<line x1="546" y1="240" x2="560" y2="240" class="w"/>
+<text x="566" y="244" class="p" text-anchor="start">INH (13)</text>
+<line x1="546" y1="270" x2="560" y2="270" class="w"/>
+<text x="566" y="274" class="p" text-anchor="start">COUT (12)</text>
+<line x1="680" y1="180" x2="694" y2="180" class="w"/>
+<text x="674" y="184" class="p" text-anchor="end">Q0 (3)</text>
+<line x1="680" y1="210" x2="694" y2="210" class="w"/>
+<text x="674" y="214" class="p" text-anchor="end">Q1 (2)</text>
+<line x1="680" y1="240" x2="694" y2="240" class="w"/>
+<text x="674" y="244" class="p" text-anchor="end">Q2 (4)</text>
+<line x1="680" y1="270" x2="694" y2="270" class="w"/>
+<text x="674" y="274" class="p" text-anchor="end">Q3 (7)</text>
+<line x1="680" y1="300" x2="694" y2="300" class="w"/>
+<text x="674" y="304" class="p" text-anchor="end">Q4 (10)</text>
+<line x1="680" y1="330" x2="694" y2="330" class="w"/>
+<text x="674" y="334" class="p" text-anchor="end">Q5 (1)</text>
+<line x1="680" y1="360" x2="694" y2="360" class="w"/>
+<text x="674" y="364" class="p" text-anchor="end">Q6 (5)</text>
+<line x1="680" y1="390" x2="694" y2="390" class="w"/>
+<text x="674" y="394" class="p" text-anchor="end">Q7 (6)</text>
+<line x1="680" y1="420" x2="694" y2="420" class="w"/>
+<text x="674" y="424" class="p" text-anchor="end">Q8 (9)</text>
+<line x1="680" y1="450" x2="694" y2="450" class="w"/>
+<text x="674" y="454" class="p" text-anchor="end">Q9 (11)</text>
+<line x1="620" y1="150" x2="620" y2="90" class="w"/>
+<circle cx="620" cy="90" r="3.2" class="dot"/>
+<text x="628" y="110" class="p" text-anchor="start">16 (VDD)</text>
+<line x1="620" y1="470" x2="620" y2="700" class="w"/>
+<circle cx="620" cy="700" r="3.2" class="dot"/>
+<text x="626" y="492" class="p" text-anchor="start">8 (VSS)</text>
+<line x1="560" y1="210" x2="540" y2="210" class="w"/>
+<line x1="540" y1="210" x2="540" y2="700" class="w"/>
+<circle cx="540" cy="210" r="3.2" class="dot"/>
+<line x1="560" y1="240" x2="540" y2="240" class="w"/>
+<circle cx="540" cy="240" r="3.2" class="dot"/>
+<circle cx="540" cy="700" r="3.2" class="dot"/>
+<line x1="546" y1="270" x2="560" y2="270" class="w"/>
+<text x="540" y="274" class="s" text-anchor="end">NC</text>
+<circle cx="560" cy="180" r="3.2" class="dot"/>
+<circle cx="510" cy="180" r="3.2" class="dot"/>
+<circle cx="510" cy="270" r="3.2" class="dot"/>
+<line x1="694" y1="180" x2="700" y2="180" class="w"/>
+<rect x="708" y="174" width="24" height="12" class="r"/>
+<text x="720" y="171" class="s" text-anchor="middle">470 Ω</text>
+<line x1="732" y1="180" x2="758" y2="180" class="w"/>
+<polygon points="758,172 758,188 776,180" class="led"/>
+<line x1="776" y1="172" x2="776" y2="188" class="w"/>
+<line x1="776" y1="180" x2="870" y2="180" class="w"/>
+<circle cx="870" cy="180" r="3.2" class="dot"/>
+<text x="780" y="171" class="p" text-anchor="start">Q0</text>
+<text x="750" y="171" class="p" text-anchor="middle">+</text>
+<text x="776" y="199" class="p" text-anchor="middle">−</text>
+<line x1="694" y1="210" x2="700" y2="210" class="w"/>
+<rect x="708" y="204" width="24" height="12" class="r"/>
+<text x="720" y="201" class="s" text-anchor="middle">470 Ω</text>
+<line x1="732" y1="210" x2="758" y2="210" class="w"/>
+<polygon points="758,202 758,218 776,210" class="led"/>
+<line x1="776" y1="202" x2="776" y2="218" class="w"/>
+<line x1="776" y1="210" x2="870" y2="210" class="w"/>
+<circle cx="870" cy="210" r="3.2" class="dot"/>
+<text x="780" y="201" class="p" text-anchor="start">Q1</text>
+<text x="750" y="201" class="p" text-anchor="middle">+</text>
+<text x="776" y="229" class="p" text-anchor="middle">−</text>
+<line x1="694" y1="240" x2="700" y2="240" class="w"/>
+<rect x="708" y="234" width="24" height="12" class="r"/>
+<text x="720" y="231" class="s" text-anchor="middle">470 Ω</text>
+<line x1="732" y1="240" x2="758" y2="240" class="w"/>
+<polygon points="758,232 758,248 776,240" class="led"/>
+<line x1="776" y1="232" x2="776" y2="248" class="w"/>
+<line x1="776" y1="240" x2="870" y2="240" class="w"/>
+<circle cx="870" cy="240" r="3.2" class="dot"/>
+<text x="780" y="231" class="p" text-anchor="start">Q2</text>
+<text x="750" y="231" class="p" text-anchor="middle">+</text>
+<text x="776" y="259" class="p" text-anchor="middle">−</text>
+<line x1="694" y1="270" x2="700" y2="270" class="w"/>
+<rect x="708" y="264" width="24" height="12" class="r"/>
+<text x="720" y="261" class="s" text-anchor="middle">470 Ω</text>
+<line x1="732" y1="270" x2="758" y2="270" class="w"/>
+<polygon points="758,262 758,278 776,270" class="led"/>
+<line x1="776" y1="262" x2="776" y2="278" class="w"/>
+<line x1="776" y1="270" x2="870" y2="270" class="w"/>
+<circle cx="870" cy="270" r="3.2" class="dot"/>
+<text x="780" y="261" class="p" text-anchor="start">Q3</text>
+<text x="750" y="261" class="p" text-anchor="middle">+</text>
+<text x="776" y="289" class="p" text-anchor="middle">−</text>
+<line x1="694" y1="300" x2="700" y2="300" class="w"/>
+<rect x="708" y="294" width="24" height="12" class="r"/>
+<text x="720" y="291" class="s" text-anchor="middle">470 Ω</text>
+<line x1="732" y1="300" x2="758" y2="300" class="w"/>
+<polygon points="758,292 758,308 776,300" class="led"/>
+<line x1="776" y1="292" x2="776" y2="308" class="w"/>
+<line x1="776" y1="300" x2="870" y2="300" class="w"/>
+<circle cx="870" cy="300" r="3.2" class="dot"/>
+<text x="780" y="291" class="p" text-anchor="start">Q4</text>
+<text x="750" y="291" class="p" text-anchor="middle">+</text>
+<text x="776" y="319" class="p" text-anchor="middle">−</text>
+<line x1="694" y1="330" x2="700" y2="330" class="w"/>
+<rect x="708" y="324" width="24" height="12" class="r"/>
+<text x="720" y="321" class="s" text-anchor="middle">470 Ω</text>
+<line x1="732" y1="330" x2="758" y2="330" class="w"/>
+<polygon points="758,322 758,338 776,330" class="led"/>
+<line x1="776" y1="322" x2="776" y2="338" class="w"/>
+<line x1="776" y1="330" x2="870" y2="330" class="w"/>
+<circle cx="870" cy="330" r="3.2" class="dot"/>
+<text x="780" y="321" class="p" text-anchor="start">Q5</text>
+<text x="750" y="321" class="p" text-anchor="middle">+</text>
+<text x="776" y="349" class="p" text-anchor="middle">−</text>
+<line x1="694" y1="360" x2="700" y2="360" class="w"/>
+<rect x="708" y="354" width="24" height="12" class="r"/>
+<text x="720" y="351" class="s" text-anchor="middle">470 Ω</text>
+<line x1="732" y1="360" x2="758" y2="360" class="w"/>
+<polygon points="758,352 758,368 776,360" class="led"/>
+<line x1="776" y1="352" x2="776" y2="368" class="w"/>
+<line x1="776" y1="360" x2="870" y2="360" class="w"/>
+<circle cx="870" cy="360" r="3.2" class="dot"/>
+<text x="780" y="351" class="p" text-anchor="start">Q6</text>
+<text x="750" y="351" class="p" text-anchor="middle">+</text>
+<text x="776" y="379" class="p" text-anchor="middle">−</text>
+<line x1="694" y1="390" x2="700" y2="390" class="w"/>
+<rect x="708" y="384" width="24" height="12" class="r"/>
+<text x="720" y="381" class="s" text-anchor="middle">470 Ω</text>
+<line x1="732" y1="390" x2="758" y2="390" class="w"/>
+<polygon points="758,382 758,398 776,390" class="led"/>
+<line x1="776" y1="382" x2="776" y2="398" class="w"/>
+<line x1="776" y1="390" x2="870" y2="390" class="w"/>
+<circle cx="870" cy="390" r="3.2" class="dot"/>
+<text x="780" y="381" class="p" text-anchor="start">Q7</text>
+<text x="750" y="381" class="p" text-anchor="middle">+</text>
+<text x="776" y="409" class="p" text-anchor="middle">−</text>
+<line x1="694" y1="420" x2="700" y2="420" class="w"/>
+<rect x="708" y="414" width="24" height="12" class="r"/>
+<text x="720" y="411" class="s" text-anchor="middle">470 Ω</text>
+<line x1="732" y1="420" x2="758" y2="420" class="w"/>
+<polygon points="758,412 758,428 776,420" class="led"/>
+<line x1="776" y1="412" x2="776" y2="428" class="w"/>
+<line x1="776" y1="420" x2="870" y2="420" class="w"/>
+<circle cx="870" cy="420" r="3.2" class="dot"/>
+<text x="780" y="411" class="p" text-anchor="start">Q8</text>
+<text x="750" y="411" class="p" text-anchor="middle">+</text>
+<text x="776" y="439" class="p" text-anchor="middle">−</text>
+<line x1="694" y1="450" x2="700" y2="450" class="w"/>
+<rect x="708" y="444" width="24" height="12" class="r"/>
+<text x="720" y="441" class="s" text-anchor="middle">470 Ω</text>
+<line x1="732" y1="450" x2="758" y2="450" class="w"/>
+<polygon points="758,442 758,458 776,450" class="led"/>
+<line x1="776" y1="442" x2="776" y2="458" class="w"/>
+<line x1="776" y1="450" x2="870" y2="450" class="w"/>
+<circle cx="870" cy="450" r="3.2" class="dot"/>
+<text x="780" y="441" class="p" text-anchor="start">Q9</text>
+<text x="750" y="441" class="p" text-anchor="middle">+</text>
+<text x="776" y="469" class="p" text-anchor="middle">−</text>
+<line x1="870" y1="180" x2="870" y2="700" class="w"/>
+<circle cx="870" cy="700" r="3.2" class="dot"/>
+<text x="500" y="740" class="s" text-anchor="middle">Not: Sayfadaki 80 Ω değeri 9 V'ta ~80 mA çeker; 4017 çıkışına zarar verir. 470 Ω önerilir (~14 mA).</text>
+</svg>

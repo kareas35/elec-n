@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>555 + 4017 yürüyen ışık simülasyonu</title>
+<style>
+body{margin:0;font:15px/1.5 'Segoe UI',Arial,sans-serif;color:#1d2939;background:#f8fafc}
+.wrap{max-width:980px;margin:auto;padding:14px}
+.panel{background:#fff;border:1px solid #dce4ec;border-radius:12px;padding:14px;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+label{font-size:14px}
+input[type=range]{width:260px}
+.val{font-weight:bold;color:#0e4480}
+svg{width:100%;height:auto}
+.muted{color:#536174;font-size:13px}
+button{font:inherit;padding:6px 12px;border:1px solid #1565c0;background:#fff;color:#1565c0;border-radius:8px;cursor:pointer}
+button.on{background:#1565c0;color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="panel">
+    <div class="row">
+      <button id="run" class="on">Çalışıyor</button>
+      <label>R1 (pot): <input id="pot" type="range" min="2" max="1500" value="1500"> <span class="val" id="potv">1,5 MΩ</span></label>
+      <label>Hız çarpanı:
+        <select id="speed">
+          <option value="1" selected>1×</option>
+          <option value="10">10×</option>
+          <option value="100">100×</option>
+          <option value="1000">1000×</option>
+        </select>
+      </label>
+    </div>
+    <p class="muted" id="info"></p>
+  </div>
+
+  <div class="panel">
+    <svg viewBox="0 0 900 300" role="img" aria-label="Yürüyen ışık LED dizisi">
+      <defs>
+        <radialGradient id="glow"><stop offset="0%" stop-color="#ffd54a"/><stop offset="100%" stop-color="#ffd54a00"/></radialGradient>
+      </defs>
+      <!-- 555 çıkışı (CLK) zaman çizgisi -->
+      <text x="20" y="28" font-size="14" fill="#1d2939">555 çıkışı (OUT) — dalga</text>
+      <polyline id="wave" fill="none" stroke="#1565c0" stroke-width="2" points=""/>
+      <line x1="20" y1="60" x2="880" y2="60" stroke="#dce4ec"/>
+      <!-- 10 LED: 4017 Q0..Q9 -->
+      <g id="leds"></g>
+      <text x="20" y="290" font-size="13" fill="#536174">LED'ler sırayla yanar: 4017 her CLK darbesinde bir sonraki çıkışı (Q0→Q9) seçer.</text>
+    </svg>
+  </div>
+</div>
+<script>
+(function(){
+  const C = 1.5e-6;          // 1,5 µF
+  const R2 = 100;            // 100 Ω
+  const ledNames = ["Q0","Q1","Q2","Q3","Q5","Q6","Q7","Q8","Q9","Q4"];
+  const NS = "http://www.w3.org/2000/svg";
+  const gl = document.getElementById("leds");
+  const leds = [];
+  for (let k = 0; k < 10; k++) {
+    const x = 60 + k * 85, y = 150;
+    const g = document.createElementNS(NS, "g");
+    const c = document.createElementNS(NS, "circle");
+    c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", 26);
+    c.setAttribute("fill", "#e5e7eb"); c.setAttribute("stroke", "#475467"); c.setAttribute("stroke-width", 2);
+    const halo = document.createElementNS(NS, "circle");
+    halo.setAttribute("cx", x); halo.setAttribute("cy", y); halo.setAttribute("r", 46);
+    halo.setAttribute("fill", "url(#glow)"); halo.setAttribute("opacity", 0);
+    const t = document.createElementNS(NS, "text");
+    t.setAttribute("x", x); t.setAttribute("y", y + 50); t.setAttribute("text-anchor", "middle");
+    t.setAttribute("font-size", 14); t.setAttribute("fill", "#1d2939"); t.textContent = ledNames[k];
+    g.appendChild(halo); g.appendChild(c); g.appendChild(t); gl.appendChild(g);
+    leds.push({c, halo});
+  }
+
+  const pot = document.getElementById("pot"), potv = document.getElementById("potv");
+  const speed = document.getElementById("speed"), info = document.getElementById("info");
+  const runBtn = document.getElementById("run");
+  let running = true, t = 0, last = performance.now();
+  let level = 0, nextEdge = 0, counter = 0, samples = [];
+
+  function freq(R1kOhm) {
+    const R1 = R1kOhm * 1000;
+    return 1.44 / ((R1 + 2 * R2) * C);   // 555 astable: f = 1,44 / ((R1 + 2·R2)·C)
+  }
+  function fmtR() {
+    const k = +pot.value;
+    potv.textContent = k >= 1000 ? (k / 1000).toString().replace(".", ",") + " MΩ" : k + " kΩ";
+  }
+  runBtn.onclick = () => {
+    running = !running;
+    runBtn.textContent = running ? "Çalışıyor" : "Durdu";
+    runBtn.classList.toggle("on", running);
+  };
+
+  function halfPeriod() { return 1 / (2 * freq(+pot.value)); }
+
+  function frame(now) {
+    const dt = (now - last) / 1000; last = now;
+    if (running) {
+      const f = freq(+pot.value);
+      const mult = +speed.value;
+      t += dt * mult;
+      // 555 çıkışı: her yarı periyotta bir kenar; her yükselen kenarda 4017 sayar
+      const hp = 1 / (2 * f);
+      while (t >= nextEdge) {
+        level = 1 - level;
+        if (level === 1) counter = (counter + 1) % 10;   // yükselen kenar: CLK
+        nextEdge += hp;
+      }
+    }
+    // LED'leri güncelle (sayaç = aktif çıkış)
+    leds.forEach((L, k) => {
+      const on = k === counter;
+      L.c.setAttribute("fill", on ? "#ffd54a" : "#e5e7eb");
+      L.c.setAttribute("stroke", on ? "#b45309" : "#475467");
+      L.halo.setAttribute("opacity", on ? 0.9 : 0);
+    });
+    // dalga: son ~500 örnek
+    samples.push(level);
+    if (samples.length > 440) samples.shift();
+    const pts = samples.map((v, i) => `${20 + i * 2},${v ? 90 : 120}`).join(" ");
+    document.getElementById("wave").setAttribute("points", pts);
+    const f = freq(+pot.value);
+    info.textContent = `Tahmini frekans: ${f.toFixed(3).replace(".", ",")} Hz (1/f = ${(1/f).toFixed(2).replace(".", ",")} s). Aktif LED: ${ledNames[counter]}.`;
+    requestAnimationFrame(frame);
+  }
+  pot.addEventListener("input", fmtR);
+  fmtR();
+  nextEdge = 0;
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
