@@ -1,51 +1,209 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GRBL v0.9 ile Arduino CNC (shield) kalkanı sürüm 3.0 | Elektronik Akademi</title><link rel="stylesheet" href="../../assets/archive.css"></head><body><header><a href="../index.html">← Tüm yayınlara dön</a><h1>GRBL v0.9 ile Arduino CNC (shield) kalkanı sürüm 3.0</h1><div>2020-05-05 · Arduino ve Robotik</div></header><main><article class="panel"><div dir="ltr" trbidi="on">
-Arduino uno<br/>
-<br/>
-<br/>
-Arduino UNO<br/>
-Arduino Uno kartı, Arduino 2009'un güncellenmiş sürümüdür, ATmega8U2 mikrodenetleyici tarafından uygulanan özel bir USB / seri dönüştürücünün varlığı için bundan farklıdır.<br/>
-<div>
-<br/></div>
-<br/>
-<br/>
-<div>
-<a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjynH1xDeBKrP_jxGW4t2AoDQfhdgrsrR5DVG6c4LLkkaY9KdM-Q4a6eqMEB4rSyoFWOvsinG1bI9uSop3BHNtoFQ63eKrkeW2o2sftjwgDUNA6ppWEwpi1j1SiOWQ2pAf5GM4ryz0NyeDO/s1600/Ashampoo_Snap_2020.05.04_23h42m04s_002_.png" imageanchor="1" rel="noopener noreferrer"><img border="0" data-original-height="274" data-original-width="304" height="180" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjynH1xDeBKrP_jxGW4t2AoDQfhdgrsrR5DVG6c4LLkkaY9KdM-Q4a6eqMEB4rSyoFWOvsinG1bI9uSop3BHNtoFQ63eKrkeW2o2sftjwgDUNA6ppWEwpi1j1SiOWQ2pAf5GM4ryz0NyeDO/s200/Ashampoo_Snap_2020.05.04_23h42m04s_002_.png" width="200"/></a></div>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-Arduino CNC Shield ile yaşadığım deneyim başlangıçta biraz sinir bozucuydu. Bu makale v3.0 CNC kalkanı hakkındadır. Bu shield, GRBL yazılımı ve G kodunun CNC makinesine nasıl gönderildiği hakkında hiçbir şey bilmiyordum.<br/>
-<br/>
-Aşağıdaki Adresten GRLB programını indirebilirsiniz<br/>
-<br/>
-<a href="https://github.com/grbl/grbl" rel="noopener noreferrer">https://github.com/grbl/grbl</a><br/>
-<br/>
-<br/>
-Motor Shield (Motor Sürücü Resmi (Aşağıda gösterilmiştir)<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj6WFaqBeaOTfpzYgT8rRf8ijjxZ0Z8SW2n6Pi18yryFRRU2lJOWVEvB5ktogyCv5b-x_drsL3VJrR7ZRvV0XHlEvXDlNP5AQP82tzf-9CbhidaXg_DpDOl6aFhCvEJ7jg_JIcUjkjPDHpS/s1600/Ashampoo_Snap_2020.05.04_23h43m56s_003_.png" imageanchor="1" rel="noopener noreferrer"><img border="0" data-original-height="1047" data-original-width="1600" height="209" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj6WFaqBeaOTfpzYgT8rRf8ijjxZ0Z8SW2n6Pi18yryFRRU2lJOWVEvB5ktogyCv5b-x_drsL3VJrR7ZRvV0XHlEvXDlNP5AQP82tzf-9CbhidaXg_DpDOl6aFhCvEJ7jg_JIcUjkjPDHpS/s320/Ashampoo_Snap_2020.05.04_23h43m56s_003_.png" width="320"/></a><br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-Bu yüzden yaptığım her<br/>
-şeyden oldukça emin değildim. GRBL yazılımını sadece CNC kalkanı + Arduino, motorlar ve sürücülerle test ettim. Küçük masaüstü CNC için gerekli olan her şeyin dahil olduğu tüm kiti (elektronik olarak) satın almak iyi bir başlangıç ​​olacaktır.</div>
-</article><p class="sub">Bu yazı, orijinal yayın tarihi korunarak eski Blogger arşivinden aktarılmıştır. Teknik bilgiler tarihsel olabilir ve güncel güvenlik standartlarına göre gözden geçirilmelidir.</p><p><a href="https://16f84pic.blogspot.com/2020/05/grbl-v09-ile-arduino-cnc-shield-kalkan.html" target="_blank" rel="noopener noreferrer">Orijinal Blogger yayını</a> · <a href="../index.html">Arşive dön</a></p></main><footer>Elektronik Akademi · Dijital yayın arşivi</footer><script src="../../assets/lightbox.js" defer></script></body></html>
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GRBL v0.9 ile Arduino CNC Shield v3.0 — Bağlantı ve G-code Arayüzleri | Elektronik Akademi</title>
+<link rel="stylesheet" href="../../assets/archive.css">
+<style>
+.grbl-table-wrap{overflow-x:auto;margin:16px 0}
+.grbl-table{width:100%;min-width:920px;border-collapse:collapse;font-size:.92rem}
+.grbl-table th,.grbl-table td{border:1px solid #dce4ec;padding:10px 12px;text-align:left;vertical-align:top}
+.grbl-table th{background:#edf5ff;color:#124d90;font-weight:700}
+.grbl-table tr:nth-child(even) td{background:#fafcff}
+.cnc-anim-card{background:#0f1419;border:1px solid #2b3644;border-radius:14px;padding:18px;margin:20px 0;color:#e6edf3}
+.cnc-anim-title{font:700 1.05rem/1.3 "Segoe UI",Arial,sans-serif;color:#58a6ff;letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px}
+.cnc-anim-sub{color:#8b99a8;font-size:.82rem;margin:0 0 14px}
+.cnc-anim-stage{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+@media(max-width:800px){.cnc-anim-stage{grid-template-columns:1fr}}
+.cnc-anim-svg{width:100%;height:auto;max-width:560px;display:block;margin:0 auto}
+.cnc-step-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.cnc-step{display:flex;align-items:flex-start;gap:10px;border:1px solid #2b3644;border-radius:10px;padding:10px 12px;background:#151c25}
+.cnc-step-num{flex:0 0 28px;height:28px;border-radius:8px;background:#1f6feb;color:#fff;font:700 .85rem/28px Consolas,monospace;text-align:center}
+.cnc-step b{color:#e6edf3;display:block;margin-bottom:2px}
+.cnc-step span{color:#9fb0c2;font-size:.88rem}
+.cnc-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;font:.82rem/1.4 Consolas,monospace;color:#9fb0c2}
+.cnc-legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:middle;margin-right:5px}
+.prog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0}
+.prog-card{border:1px solid #dce4ec;border-radius:12px;padding:16px;background:#fff}
+.prog-card h3{margin:0 0 8px;font-size:1.05rem;color:#124d90}
+.prog-card .tag{display:inline-block;font:.78rem/1.4 Consolas,monospace;color:#536174;background:#edf5ff;border-radius:6px;padding:2px 8px;margin-bottom:8px}
+.prog-card p{margin:0;color:#1d2939;font-size:.92rem;line-height:1.55}
+.note-box{border-left:4px solid #1565c0;background:#f0f6ff;padding:12px 14px;border-radius:0 10px 10px 0;margin:16px 0;font-size:.92rem}
+</style>
+</head>
+<body>
+<header>
+  <a href="../index.html">← Tüm yayınlara dön</a>
+  <h1>GRBL v0.9 ile Arduino CNC Shield v3.0 — Bağlantı ve G-code Arayüzleri</h1>
+  <div>2020-05-05 · Arduino ve Robotik</div>
+</header>
+<main>
+  <article class="panel">
+    <div dir="ltr" trbidi="on">
+
+      <h2>Donanım özeti (bu yazıdaki kurulum)</h2>
+      <p>Bu sayfa, <b>Arduino UNO</b> üzerine takılan <b>CNC Shield v3.0</b> ile <b>GRBL v0.9</b> tabanlı küçük bir CNC/plotter düzeni ve bilgisayardan gönderilen <b>G-code</b> arayüzleri hakkında notları toplar. Motor sürücüleri olarak yaygın kullanılan <b>A4988 / benzeri step sürücüler</b> ve isteğe bağlı <b>servo</b> bağlantısı bu kalkan üzerinden yapılabilir (pin atamaları shield revizyonuna göre kontrol edilmelidir).</p>
+      <p>GRBL kaynağı: <a href="https://github.com/grbl/grbl" rel="noopener noreferrer">github.com/grbl/grbl</a></p>
+
+      <div class="note-box">
+        <b>Not:</b> GRBL sürümü, shield pin eşlemesi ve sürücü ayarları (mikrostep, akım) birlikte düşünülmelidir. İlk çalıştırmada eksen yönleri ve limit/endstop kabloları dikkatle test edilmelidir.
+      </div>
+
+      <h2>Referans görseller</h2>
+      <p>Arduino UNO ve CNC Shield v3.0 ile ilgili referans görseller aşağıdadır.</p>
+      <figure class="devre-figure">
+        <a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjynH1xDeBKrP_jxGW4t2AoDQfhdgrsrR5DVG6c4LLkkaY9KdM-Q4a6eqMEB4rSyoFWOvsinG1bI9uSop3BHNtoFQ63eKrkeW2o2sftjwgDUNA6ppWEwpi1j1SiOWQ2pAf5GM4ryz0NyeDO/s1600/Ashampoo_Snap_2020.05.04_23h42m04s_002_.png" rel="noopener noreferrer">
+          <img class="devre-img" style="max-width:320px;width:100%;height:auto;" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjynH1xDeBKrP_jxGW4t2AoDQfhdgrsrR5DVG6c4LLkkaY9KdM-Q4a6eqMEB4rSyoFWOvsinG1bI9uSop3BHNtoFQ63eKrkeW2o2sftjwgDUNA6ppWEwpi1j1SiOWQ2pAf5GM4ryz0NyeDO/s320/Ashampoo_Snap_2020.05.04_23h42m04s_002_.png" alt="Arduino UNO referans görseli" loading="lazy">
+        </a>
+        <figcaption>Arduino UNO (referans).</figcaption>
+      </figure>
+      <figure class="devre-figure">
+        <a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj6WFaqBeaOTfpzYgT8rRf8ijjxZ0Z8SW2n6Pi18yryFRRU2lJOWVEvB5ktogyCv5b-x_drsL3VJrR7ZRvV0XHlEvXDlNP5AQP82tzf-9CbhidaXg_DpDOl6aFhCvEJ7jg_JIcUjkjPDHpS/s1600/Ashampoo_Snap_2020.05.04_23h43m56s_003_.png" rel="noopener noreferrer">
+          <img class="devre-img" style="max-width:520px;width:100%;height:auto;" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj6WFaqBeaOTfpzYgT8rRf8ijjxZ0Z8SW2n6Pi18yryFRRU2lJOWVEvB5ktogyCv5b-x_drsL3VJrR7ZRvV0XHlEvXDlNP5AQP82tzf-9CbhidaXg_DpDOl6aFhCvEJ7jg_JIcUjkjPDHpS/s640/Ashampoo_Snap_2020.05.04_23h43m56s_003_.png" alt="CNC Shield v3.0 ve motor sürücü yerleşimi referans görseli" loading="lazy">
+        </a>
+        <figcaption>CNC Shield v3.0 / motor sürücü düzeni (referans).</figcaption>
+      </figure>
+      <figure class="devre-figure">
+        <a href="../../assets/cnc-grbl-screenshots/ekran_293.png" rel="noopener noreferrer">
+          <img class="devre-img" style="max-width:720px;width:100%;height:auto;" src="../../assets/cnc-grbl-screenshots/ekran_293.png" alt="GRBL v0.9 ile Arduino CNC Shield bağlantı/ekran referansı (Ekran Görüntüsü 293)" loading="lazy">
+        </a>
+        <figcaption>Ek referans ekran görüntüsü (Ekran Görüntüsü 293). Bağlantı ve yazılım ekranı bu görsele göre değerlendirilebilir.</figcaption>
+      </figure>
+
+      <h2>Animasyon: GRBL v0.9 + CNC Shield v3.0 ile sinyal akışı (özet)</h2>
+      <div class="cnc-anim-card">
+        <p class="cnc-anim-title">Veri ve güç akışı</p>
+        <p class="cnc-anim-sub">Bilgisayar → USB/seri → Arduino (GRBL) → CNC Shield → Step sürücüler (A4988 vb.) → Step motorlar. Servo kullanımı shield bağlantılarına bağlıdır.</p>
+        <div class="cnc-anim-stage">
+          <svg class="cnc-anim-svg" viewBox="0 0 520 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CNC akış diyagramı animasyonu">
+            <defs>
+              <linearGradient id="cgrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#1f6feb"/>
+                <stop offset="100%" stop-color="#58a6ff"/>
+              </linearGradient>
+              <marker id="carrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+                <path d="M0,0 L0,6 L9,3 z" fill="#58a6ff"/>
+              </marker>
+              <style>
+                .blk{fill:#1a2230;stroke:#3d4f63;stroke-width:1.5;rx:8}
+                .lbl{fill:#e6edf3;font:600 11px "Segoe UI",Arial,sans-serif}
+                .sml{fill:#9fb0c2;font:10px "Consolas",monospace}
+                .flow{fill:none;stroke:#58a6ff;stroke-width:2.5;stroke-dasharray:8 6;marker-end:url(#carrow)}
+                .flow-a{animation:cflow 1.2s linear infinite}
+                .flow-b{animation:cflow 1.2s linear infinite .4s}
+                .flow-c{animation:cflow 1.2s linear infinite .8s}
+                @keyframes cflow{to{stroke-dashoffset:-28}}
+                .pulse{animation:cpulse 2s ease-in-out infinite;transform-origin:260px 170px}
+                @keyframes cpulse{0%,100%{transform:scale(1);opacity:.95}50%{transform:scale(1.04);opacity:1}}
+              </style>
+            </defs>
+            <rect class="blk pulse" x="190" y="120" width="140" height="100" rx="8"/>
+            <text class="lbl" x="260" y="158" text-anchor="middle">Arduino UNO</text>
+            <text class="sml" x="260" y="178" text-anchor="middle">GRBL v0.9 (firmware)</text>
+            <text class="sml" x="260" y="196" text-anchor="middle">USB / Seri</text>
+
+            <rect class="blk" x="30" y="145" width="120" height="50" rx="8"/>
+            <text class="lbl" x="90" y="175" text-anchor="middle">PC / Laptop</text>
+            <text class="sml" x="90" y="190" text-anchor="middle">G-code gönderici</text>
+
+            <rect class="blk" x="370" y="70" width="120" height="55" rx="8"/>
+            <text class="lbl" x="430" y="98" text-anchor="middle">CNC Shield v3.0</text>
+            <text class="sml" x="430" y="114" text-anchor="middle">X/Y/Z + A</text>
+
+            <rect class="blk" x="370" y="150" width="120" height="45" rx="8"/>
+            <text class="lbl" x="430" y="177" text-anchor="middle">A4988 (vb.)</text>
+
+            <rect class="blk" x="370" y="215" width="120" height="45" rx="8"/>
+            <text class="lbl" x="430" y="242" text-anchor="middle">Step Motorlar</text>
+
+            <rect class="blk" x="370" y="275" width="120" height="40" rx="8"/>
+            <text class="lbl" x="430" y="299" text-anchor="middle">Servo (opsiyonel)</text>
+
+            <path class="flow flow-a" d="M150,170 L188,170"/>
+            <path class="flow flow-b" d="M330,150 L368,98"/>
+            <path class="flow flow-b" d="M330,170 L368,172"/>
+            <path class="flow flow-c" d="M430,125 L430,148"/>
+            <path class="flow flow-c" d="M430,195 L430,213"/>
+            <path class="flow flow-c" d="M430,260 L430,273"/>
+          </svg>
+          <div>
+            <ul class="cnc-step-list">
+              <li class="cnc-step"><span class="cnc-step-num">1</span><div><b>Bilgisayarda arayüz</b><span>Mum / UGS / CNCjs / OpenBuilds CONTROL / bCNC ile portu seç, GRBL’e bağlan, homing ve limit ayarlarını doğrula.</span></div></li>
+              <li class="cnc-step"><span class="cnc-step-num">2</span><div><b>GRBL (v0.9)</b><span>G-code satırlarını yorumlar; adım/direksiyon sinyallerini CNC Shield pinlerine yönlendirir.</span></div></li>
+              <li class="cnc-step"><span class="cnc-step-num">3</span><div><b>Shield + sürücüler</b><span>A4988 gibi modüller motor akımını ve mikrostep’i ayarlar; güç kaynağı motor gerilimine uygun olmalıdır.</span></div></li>
+              <li class="cnc-step"><span class="cnc-step-num">4</span><div><b>Servo (varsa)</b><span>Kalıf/kalem kaldırma gibi görevler için shield üzerindeki servo pini ve GRBL yapılandırması eşleşmelidir.</span></div></li>
+            </ul>
+          </div>
+        </div>
+        <div class="cnc-legend"><span><i style="background:#58a6ff"></i>Animasyonlu oklar: yönlendirilen komut / sinyal akışı (şematik)</span></div>
+      </div>
+
+      <h2>Hızlı Karşılaştırma Tablosu</h2>
+      <div class="grbl-table-wrap">
+        <table class="grbl-table">
+          <thead>
+            <tr>
+              <th>Yazılım</th>
+              <th>Platformlar</th>
+              <th>Kullanım Kolaylığı</th>
+              <th>Görselleştirme</th>
+              <th>Özel Özellikler</th>
+              <th>En İyi Kullanım Alanı</th>
+              <th>İndirme / Resmi sayfa</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><b>Mum</b> (Candle)</td><td>Win / macOS / Linux</td><td>Kolay</td><td>Temel</td><td>Yönlendirme, araştırma odaklı basit arayüz</td><td>Yeni başlayanlar</td><td><a href="https://github.com/Denvi/Candle/releases" rel="noopener noreferrer" target="_blank">GitHub (Candle)</a></td></tr>
+            <tr><td><b>UGS</b> (Universal Gcode Sender)</td><td>Çapraz platform</td><td>Orta</td><td>İyi</td><td>Makrolar, yol/görselleştirme desteği</td><td>Orta seviye kullanıcılar</td><td><a href="https://winder.github.io/ugs_website/download/" rel="noopener noreferrer" target="_blank">UGS indirme</a></td></tr>
+            <tr><td><b>CNCjs</b></td><td>PC / Raspberry Pi</td><td>Orta</td><td>Gelişmiş</td><td>Web denetimi, makrolar, mobil erişim imkânı</td><td>Ağ bağlantılı atölyeler</td><td><a href="https://cnc.js.org/docs/installation/" rel="noopener noreferrer" target="_blank">CNCjs kurulum</a></td></tr>
+            <tr><td><b>OpenBuilds CONTROL</b></td><td>Win / macOS / Linux</td><td>Kolay</td><td>İyi</td><td>Entegre CAM akışına yakın kullanım, kullanıcı dostu</td><td>OpenBuilds ve hobi kullanıcıları</td><td><a href="https://openbuilds.com/pages/downloads" rel="noopener noreferrer" target="_blank">OpenBuilds Downloads</a></td></tr>
+            <tr><td><b>bCNC</b></td><td>Çapraz platform</td><td>Daha zor</td><td>Gelişmiş</td><td>Otomatik seviyeleme, yoklama (probing) gibi ileri araçlar</td><td>İleri düzey hobi kullanıcıları</td><td><a href="https://github.com/vlachoudis/bCNC/releases" rel="noopener noreferrer" target="_blank">GitHub (bCNC)</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Programların kısa kullanılış açıklamaları</h2>
+      <div class="prog-grid">
+        <div class="prog-card">
+          <span class="tag">Başlangıç</span>
+          <h3>Mum (Candle)</h3>
+          <p>GRBL bağlantısını kurmak ve temel eksen hareketlerini denemek için hızlı bir seçenektir. Arayüz sade olduğu için “port aç, bağlan, jog yap, dosya gönder” akışı yeni başlayanlar için uygundur. Karmaşık makro ihtiyaçlarında sınırlı kalabilir.</p>
+        </div>
+        <div class="prog-card">
+          <span class="tag">Günlük kullanım</span>
+          <h3>UGS (Universal Gcode Sender)</h3>
+          <p>Bağlantı, kontrol ve dosya gönderiminde sık tercih edilir. Makro ve görselleştirme özellikleri ile orta seviyede işlerde denge sunar. GRBL ayarları (örn. <code>$$</code>) ve kalibrasyon adımlarını buradan yönetmek yaygındır.</p>
+        </div>
+        <div class="prog-card">
+          <span class="tag">Ağ / uzaktan</span>
+          <h3>CNCjs</h3>
+          <p>Web arayüzü sayesinde aynı ağa bağlı cihazdan kontrol kolaylaşabilir; Raspberry Pi üzerinde çalıştırmak popülerdir. Makro ve eklenti yaklaşımı ile genişler. Kurulum Mum/UGS’e göre biraz daha fazla uğraş ister.</p>
+        </div>
+        <div class="prog-card">
+          <span class="tag">Hızlı kurulum</span>
+          <h3>OpenBuilds CONTROL</h3>
+          <p>OpenBuilds ekosistemiyle uyumlu, sezgisel arayüz sunar. Hızlıca bağlantı kurup test etmek ve temel iş akışlarını yürütmek isteyen hobi kullanıcıları için pratiktir.</p>
+        </div>
+        <div class="prog-card">
+          <span class="tag">İleri seviye</span>
+          <h3>bCNC</h3>
+          <p>Prob tabanlı seviyeleme ve daha gelişmiş CAM/işleme yardımcıları içerir. Öğrenme eğrisi daha diktir; yüzey taraması, probing ve ayrıntılı iş akışlarında avantaj sağlar.</p>
+        </div>
+      </div>
+
+      <h2>Sonuç ve sonraki adımlar</h2>
+      <p>Arduino UNO + CNC Shield v3.0 + GRBL v0.9 kombinasyonunda ilk hedef, <b>güvenli bağlantı</b> ve <b>doğru eksen yönleri</b> doğrulamaktır. Ardından sürücü akım/mikrostep ayarları, besleme gerilimi ve iş mil/servo davranışı test edilmelidir. Arayüz olarak yeni başlayanlar Mum veya OpenBuilds CONTROL ile başlayabilir; ağdan yönetim için CNCjs, probing ve otomasyon ihtiyaçlarında bCNC değerlendirilebilir.</p>
+
+      <p style="margin-top:20px;color:#536174;font-size:.9rem;">Not: Bu sayfadaki içerik tarihsel bir deneme notudur; elinizdeki shield revizyonu ve GRBL sürümüne göre pin/komut farklılıkları olabilir.</p>
+
+    </div>
+  </article>
+  <p class="sub">Bu yazı, orijinal yayın tarihi korunarak eski Blogger arşivinden aktarılmıştır. Teknik bilgiler tarihsel olabilir ve güncel güvenlik standartlarına göre gözden geçirilmelidir.</p>
+  <p><a href="https://16f84pic.blogspot.com/2020/05/grbl-v09-ile-arduino-cnc-shield-kalkan.html" target="_blank" rel="noopener noreferrer">Orijinal Blogger yayını</a> · <a href="../index.html">Arşive dön</a></p>
+</main>
+<footer>Elektronik Akademi · Dijital yayın arşivi</footer>
+<script src="../../assets/lightbox.js" defer></script>
+<script src="../../assets/archive-spacing.js" defer></script>
+</body>
+</html>
