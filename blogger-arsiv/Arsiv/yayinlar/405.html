@@ -8,7 +8,16 @@
 <style>
 .devre-animasyon{margin:16px 0}
 .devre-animasyon iframe{width:100%;height:900px;border:1px solid #dce4ec;border-radius:12px;background:#0d1117;display:block}
-.devre-animasyon-ac{display:inline-block;padding:10px 16px;border:1px solid #1565c0;border-radius:9px;background:#edf5ff;color:#124d90;text-decoration:none;font-weight:600}
+.devre-animasyon-ac{display:inline-block;padding:10px 16px;border:1px solid #1565c0;border-radius:9px;background:#edf5ff;color:#124d90;text-decoration:none;font:inherit;font-weight:600;cursor:pointer}
+.devre-animasyon-ac:hover{background:#dcecff}
+.animasyon-tam-ekran{position:fixed;inset:0;z-index:1200;background:#0b1016;display:flex;flex-direction:column;padding:10px;gap:8px}
+.animasyon-tam-ekran[hidden]{display:none}
+.animasyon-tam-ekran-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#e6edf3;font:600 14px 'Segoe UI',Arial,sans-serif;padding:2px 4px}
+.animasyon-tam-ekran-bar strong{font-weight:700;line-height:1.3}
+.animasyon-kapat{background:#1f6feb;border:1px solid #3e86f5;color:#fff;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer;white-space:nowrap}
+.animasyon-kapat:hover{background:#2b7bf5}
+.animasyon-kapat span{opacity:.8;font-size:12px;margin-left:4px}
+.animasyon-tam-ekran iframe{flex:1;width:100%;min-height:0;border:0;border-radius:10px;background:#0b1016;display:block}
 .devre-figure{margin:16px 0}
 .devre-figure figcaption,.media-grid figcaption{color:#536174;font-size:.88rem;margin-top:6px}
 .devre-img{display:block;margin:0 auto;background:#fff;border:1px solid #dce4ec;border-radius:10px;padding:6px}
@@ -36,10 +45,18 @@
 
       <h2>Çevrimdışı animasyon (hız kontrolü)</h2>
       <p>Aşağıdaki simülasyon tamamen yereldir (CDN yoktur). <b>RV1</b> ile hızı, <b>Motor yükü</b> ile temsilî yükü ayarlayın; PWM dalga biçimleri, motor dönüşü ve ölçümler animasyonla gösterilir.</p>
-      <p><a class="devre-animasyon-ac" href="../../assets/motor555/gorsel/simulasyon.html">Animasyonu tam ekranda aç</a></p>
+      <p><button type="button" class="devre-animasyon-ac" id="animasyonTamEkranAc" aria-haspopup="dialog">Animasyonu tam ekranda aç</button></p>
       <figure class="devre-animasyon">
         <iframe title="555 PWM DC Motor Hız Kontrolü çevrimdışı animasyonu" src="../../assets/motor555/gorsel/simulasyon.html" loading="lazy" scrolling="no"></iframe>
       </figure>
+
+      <div class="animasyon-tam-ekran" id="animasyonTamEkran" role="dialog" aria-modal="true" aria-label="555 PWM DC motor hız kontrolü animasyonu, tam ekran" hidden>
+        <div class="animasyon-tam-ekran-bar">
+          <strong>555 PWM DC Motor Hız Kontrolü — animasyon</strong>
+          <button type="button" class="animasyon-kapat" id="animasyonTamEkranKapat">Kapat ✕ <span>Esc</span></button>
+        </div>
+        <iframe id="animasyonTamEkranCerceve" title="555 PWM DC Motor Hız Kontrolü çevrimdışı animasyonu (tam ekran)"></iframe>
+      </div>
 
       <h2>Orijinal Proteus (ISIS) görüntüleri</h2>
       <p>Sayfanın orijinal yayınından alınan devre ekran görüntüsü ve eklenen Proteus ekran görüntüsü (Ekran Görüntüsü 292) aşağıdadır. Aşağıdaki şemalar ve PCB çalışmaları bu devrelere dayanarak güncellenmiştir.</p>
@@ -140,13 +157,49 @@
     var iframe = document.querySelector('.devre-animasyon iframe[src*="motor555/gorsel/simulasyon.html"]');
     if (!iframe) return;
     window.addEventListener('message', function (event) {
+      if (event.source !== iframe.contentWindow) return;
       if (!event.data || typeof event.data.motorYukseklik !== 'number') return;
       var height = Math.max(720, Math.ceil(event.data.motorYukseklik));
       iframe.style.height = height + 'px';
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindMotorIframe);
-  else bindMotorIframe();
+
+  function bindTamEkran() {
+    var ac = document.getElementById('animasyonTamEkranAc');
+    var katman = document.getElementById('animasyonTamEkran');
+    var cerceve = document.getElementById('animasyonTamEkranCerceve');
+    var kapat = document.getElementById('animasyonTamEkranKapat');
+    if (!ac || !katman || !cerceve || !kapat) return;
+
+    var kaynak = '../../assets/motor555/gorsel/simulasyon.html';
+
+    function acFn() {
+      if (!cerceve.getAttribute('src')) cerceve.setAttribute('src', kaynak);
+      katman.hidden = false;
+      document.body.style.overflow = 'hidden';
+      kapat.focus();
+    }
+
+    function kapatFn() {
+      if (katman.hidden) return;
+      katman.hidden = true;
+      document.body.style.overflow = '';
+      ac.focus();
+    }
+
+    ac.addEventListener('click', acFn);
+    kapat.addEventListener('click', kapatFn);
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !katman.hidden) kapatFn();
+    });
+  }
+
+  function baslat() {
+    bindMotorIframe();
+    bindTamEkran();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', baslat);
+  else baslat();
 })();
 </script>
 </body>

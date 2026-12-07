@@ -15,6 +15,9 @@ body{margin:0;background:radial-gradient(1100px 620px at 50% -200px,#1a2b3d 0%,#
 header{padding:18px 24px;border-bottom:1px solid var(--line);background:#0e141b}
 h1{margin:0;font-size:20px}
 h1 small{display:block;font-weight:400;color:var(--mut);font-size:12px;margin-top:4px}
+.geri{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:7px 12px;border:1px solid #384657;border-radius:8px;background:#1a232e;color:#cfe3ff;text-decoration:none;font:600 12.5px Segoe UI,Arial,sans-serif}
+.geri:hover{background:#243140;border-color:#4b5f76}
+.geri[hidden]{display:none}
 .sim{container-type:inline-size}
 .wrap{display:grid;grid-template-columns:286px minmax(0,1fr) 320px;gap:16px;padding:16px;max-width:1560px;margin:auto}
 .card{background:linear-gradient(180deg,#161e28,#131a22);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px;box-shadow:0 8px 24px #0004}
@@ -90,6 +93,7 @@ footer{max-width:1560px;margin:auto;padding:4px 16px 28px;color:var(--mut);font-
 </head>
 <body>
 <header>
+  <a class="geri" id="yayinaDon" href="../../../Arsiv/yayinlar/405.html" hidden>← 405 yayınına dön</a>
   <h1>555 PWM DC Motor Hız Kontrolü <small>NE555P + IRFZ44N · 12 V DC · pot ile doluluk (duty) ayarı · çevrimdışı animasyon</small></h1>
 </header>
 
@@ -199,6 +203,10 @@ footer{max-width:1560px;margin:auto;padding:4px 16px 28px;color:var(--mut);font-
   "use strict";
 
   const $ = (id) => document.getElementById(id);
+  if (window.self === window.top) {
+    const geri = $("yayinaDon");
+    if (geri) geri.hidden = false;
+  }
   const scene = $("scene");
   const sctx = scene.getContext("2d");
   const wave = $("wave");
