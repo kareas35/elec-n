@@ -28,6 +28,9 @@ svg.sch{width:100%;height:auto;background:#fff;border-radius:10px;cursor:zoom-in
 canvas#graph{width:100%;height:170px;display:block;background:#0f172a;border-radius:8px}
 .flow{display:none}
 .flow.on{display:inline}
+/* Sadece sayfa içindeki şema; büyütülmüş SVG aynı kalır. */
+#wrap svg.sch { display:block; width:75%; max-width:760px; margin:0 auto; }
+@media (max-width:700px) { #wrap svg.sch { width:100%; } }
 </style>
 <script type="importmap">
 {"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
