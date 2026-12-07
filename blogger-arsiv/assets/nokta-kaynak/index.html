@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nokta kaynak makinesi: devre, 3B görünüm ve animasyon</title>
+<style>
+body{margin:0;font:15px/1.5 'Segoe UI',Arial,sans-serif;background:#0b1220;color:#e5e7eb}
+#wrap{max-width:1000px;margin:auto;padding:10px}
+h1{font-size:22px;margin:8px 4px 10px}
+.panel{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:10px 14px;margin-bottom:10px}
+#view{width:100%;height:520px;border-radius:10px;overflow:hidden;background:#0f172a;position:relative}
+#view canvas{display:block}
+.tag{position:absolute;left:12px;top:10px;background:rgba(15,23,42,.85);padding:4px 10px;border-radius:8px;font-size:13px;color:#e2e8f0;pointer-events:none}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+button{font:inherit;padding:6px 14px;border:1px solid #38bdf8;background:#0c4a6e;color:#e0f2fe;border-radius:8px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button.warn{border-color:#f59e0b;background:#78350f;color:#fef3c7}
+input[type=range]{width:220px}
+.val{font-weight:bold;color:#fbbf24}
+.muted{color:#94a3b8;font-size:13px}
+svg.sch{width:100%;height:auto;background:#fff;border-radius:10px}
+canvas#graph{width:100%;height:170px;display:block;background:#0f172a;border-radius:8px}
+.flow{display:none}
+.flow.on{display:inline}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div id="wrap">
+<h1>Nokta kaynak makinesi (kondansatörlü darbe)</h1>
+
+<div class="panel">
+  <div class="muted" style="margin-bottom:6px">Devre şeması: kırmızı = şarj, mavi noktalar = kaynak akımı</div>
+  <svg class="sch" viewBox="0 0 1000 560" role="img" aria-label="Nokta kaynak devre şeması">
+    <style>
+      .w{stroke:#1d2939;stroke-width:2.2;fill:none;stroke-linecap:round}
+      .ic{fill:#f8fafc;stroke:#1d2939;stroke-width:2.2}
+      .r{fill:#fff;stroke:#1d2939;stroke-width:2}
+      .t{font:bold 16px Arial;fill:#0e4480}
+      .p{font:13px Arial;fill:#1d2939}
+      .s{font:11px Arial;fill:#475467}
+      .rail{font:bold 14px Arial;fill:#b42318}
+      .railg{font:bold 14px Arial;fill:#1d2939}
+      .chg{stroke:#dc2626;stroke-width:2.6;fill:none}
+      .on{stroke:#dc2626;stroke-width:2.6}
+      .dot{fill:#1d4ed8}
+      .led{fill:#e5e7eb;stroke:#1d2939;stroke-width:2}
+      .ledon{fill:#fde047;stroke:#b45309;stroke-width:2}
+    </style>
+    <!-- Raylar -->
+    <line class="w" x1="60" y1="40" x2="940" y2="40"/>
+    <text class="rail" x="48" y="44" text-anchor="end">+24 V</text>
+    <line class="w" x1="60" y1="520" x2="940" y2="520"/>
+    <text class="rail" x="48" y="524" text-anchor="end">GND</text>
+
+    <!-- Sigorta ve ARM anahtarı -->
+    <line class="w" x1="60" y1="40" x2="110" y2="40"/>
+    <rect class="r" x="110" y="32" width="60" height="16"/>
+    <text class="s" x="140" y="26" text-anchor="middle">10 A sigorta</text>
+    <line class="w" x1="170" y1="40" x2="222" y2="40"/>
+    <line class="w" x1="222" y1="40" x2="250" y2="22"/>
+    <circle cx="222" cy="40" r="3" fill="#1d2939"/>
+    <line class="w" x1="250" y1="40" x2="300" y2="40"/>
+    <text class="s" x="236" y="16" text-anchor="middle">ARM</text>
+
+    <!-- Şarj direnci -->
+    <line class="w" x1="300" y1="40" x2="330" y2="40"/>
+    <rect class="r" x="330" y="32" width="60" height="16"/>
+    <text class="s" x="360" y="26" text-anchor="middle">10 Ω / 25 W</text>
+    <line class="w" x1="390" y1="40" x2="430" y2="40"/>
+    <circle cx="430" cy="40" r="3.2" fill="#1d2939"/>
+
+    <!-- Kondansatör bankası -->
+    <line class="w" x1="430" y1="40" x2="430" y2="150"/>
+    <line class="w" x1="410" y1="150" x2="450" y2="150"/>
+    <line class="w" x1="410" y1="170" x2="450" y2="170"/>
+    <line class="w" x1="430" y1="170" x2="430" y2="520"/>
+    <text class="p" x="418" y="190" text-anchor="end">4 × 4700 µF / 35 V</text>
+    <text class="s" x="418" y="204" text-anchor="end">(toplam 18 800 µF)</text>
+
+    <!-- Elektrot A ve kaynak noktası -->
+    <line class="w" x1="430" y1="40" x2="560" y2="40"/>
+    <circle cx="560" cy="40" r="3.2" fill="#1d2939"/>
+    <line class="w" x1="560" y1="40" x2="560" y2="110"/>
+    <rect class="r" x="520" y="110" width="80" height="60"/>
+    <text class="s" x="560" y="140" text-anchor="middle">nikel şerit</text>
+    <text class="s" x="560" y="155" text-anchor="middle">+ hücre</text>
+    <line class="w" x1="560" y1="170" x2="550" y2="170"/>
+    <line class="w" x1="550" y1="170" x2="550" y2="260"/>
+    <text class="s" x="610" y="136">Elektrot A</text>
+    <text class="s" x="612" y="200">Elektrot B</text>
+
+    <!-- MOSFET (paralel) -->
+    <rect class="ic" x="530" y="260" width="40" height="80"/>
+    <text class="s" x="580" y="378">Q1: 3-4 MOSFET paralel</text>
+    <text class="s" x="580" y="392">(IRFB3207, soğutucuda)</text>
+    <line class="w" x1="550" y1="340" x2="550" y2="520"/>
+    <circle cx="550" cy="520" r="3.2" fill="#1d2939"/>
+
+    <!-- 555 tetik devresi -->
+    <rect class="ic" x="700" y="250" width="120" height="110"/>
+    <text class="t" x="760" y="240" text-anchor="middle">NE555 (monostable)</text>
+    <text class="s" x="710" y="282">~24 ms darbe</text>
+    <line class="w" x1="750" y1="250" x2="750" y2="40"/>
+    <text class="s" x="760" y="150">12 V (7812)</text>
+    <circle cx="750" cy="40" r="3.2" fill="#1d2939"/>
+    <line class="w" x1="700" y1="300" x2="640" y2="300"/>
+    <rect class="r" x="600" y="292" width="40" height="16"/>
+    <text class="s" x="620" y="284" text-anchor="middle">100 Ω</text>
+    <line class="w" x1="600" y1="300" x2="570" y2="300"/>
+    <text class="s" x="706" y="304">OUT (3)</text>
+    <line class="w" x1="700" y1="340" x2="660" y2="340"/>
+    <line class="w" x1="660" y1="340" x2="660" y2="380"/>
+    <line class="w" x1="660" y1="380" x2="660" y2="400"/>
+    <text class="s" x="706" y="346">TRIG (2)</text>
+    <!-- Buton -->
+    <line class="w" x1="660" y1="400" x2="660" y2="420"/>
+    <line class="w" x1="640" y1="420" x2="680" y2="420"/>
+    <line class="w" x1="660" y1="420" x2="660" y2="460"/>
+    <line class="w" x1="660" y1="460" x2="660" y2="520"/>
+    <circle cx="660" cy="520" r="3.2" fill="#1d2939"/>
+    <text class="s" x="672" y="440">BUTON (NO)</text>
+
+    <!-- Gösterge LED -->
+    <line class="w" x1="430" y1="110" x2="300" y2="110"/>
+    <line class="w" x1="300" y1="110" x2="300" y2="150"/>
+    <circle cx="300" cy="110" r="3" fill="#1d2939"/>
+    <polygon id="ledT" class="led" points="292,150 308,150 300,166"/>
+    <line class="w" x1="292" y1="168" x2="308" y2="168"/>
+    <line class="w" x1="300" y1="168" x2="300" y2="200"/>
+    <rect class="r" x="292" y="200" width="16" height="30"/>
+    <text class="s" x="318" y="220">1 kΩ</text>
+    <line class="w" x1="300" y1="230" x2="300" y2="520"/>
+    <text class="s" x="318" y="146">DOLU LED</text>
+
+    <!-- Kaynak akımı yolu (animasyonlu noktalar) -->
+    <g class="flow" id="flowG">
+      <circle r="5" class="dot">
+        <animateMotion dur="0.5s" repeatCount="indefinite" path="M430,40 L560,40 L560,110 L560,170 L550,170 L550,260 L550,340 L550,520 L430,520 L430,170"/>
+      </circle>
+      <circle r="5" class="dot">
+        <animateMotion dur="0.5s" begin="0.25s" repeatCount="indefinite" path="M430,40 L560,40 L560,110 L560,170 L550,170 L550,260 L550,340 L550,520 L430,520 L430,170"/>
+      </circle>
+    </g>
+    <!-- Şarj yolu (kırmızı, şarj sırasında) -->
+    <path id="chgPath" class="chg" d="M300,40 L430,40" style="display:none"/>
+    <text class="s" x="60" y="550">Not: 555 ve kapı sürücü 7812 (12 V) ile beslenir. Değerler başlangıç noktasıdır; hurda şeritte deneyin.</text>
+  </svg>
+</div>
+
+<div class="panel">
+  <div id="view"><div class="tag">Sürükle: döndür · tekerlek: yakınlaştır · kaynak anında kıvılcım görünür</div></div>
+</div>
+
+<div class="panel">
+  <div class="row">
+    <button id="chg">Şarj et</button>
+    <button id="fire" class="warn">Kaynak yap (butona bas)</button>
+    <button id="dis">Boşalt</button>
+    <label>Besleme: <input id="vs" type="range" min="12" max="35" value="24"> <span class="val" id="vsv">24 V</span></label>
+  </div>
+  <p class="muted" id="stat"></p>
+  <canvas id="graph" width="940" height="170"></canvas>
+  <p class="muted">Grafik: kondansatör gerilimi (son 8 sn). Kaynak anında ani düşüş ve enerji çekimi görülür.</p>
+</div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+// ---------- fizik ----------
+const C = 0.0188;        // 18 800 µF
+const RCH = 10;          // şarj direnci (Ω)
+const RPATH = 0.05;      // kaynak devresi toplam direnci (Ω, tahmini)
+const RDIS = 1000;       // boşaltma direnci (Ω)
+const PULSE = 0.024;     // darbe süresi (s)
+let Vs = 24, V = 0, mode = 'idle', tFire = 0, Vfire = 0, Efire = 0, lastFire = null;
+const hist = [];         // {t, v}
+let tNow = 0;
+
+const $ = id => document.getElementById(id);
+const chgBtn = $('chg'), fireBtn = $('fire'), disBtn = $('dis'), vsIn = $('vs'), vsv = $('vsv'), stat = $('stat'), flowG = $('flowG'), chgPath = $('chgPath'), ledT = $('ledT');
+vsIn.addEventListener('input', () => { Vs = +vsIn.value; vsv.textContent = Vs + ' V'; });
+
+chgBtn.onclick = () => { if (mode === 'idle' || mode === 'discharging') { mode = 'charging'; } };
+disBtn.onclick = () => { if (mode !== 'firing') mode = 'discharging'; };
+fireBtn.onclick = () => {
+  if (mode === 'firing' || V < 1) return;
+  mode = 'firing'; tFire = tNow; Vfire = V;
+  Efire = 0.5 * C * (V * V);       // ateşleme öncesi enerji (J)
+  lastFire = { t: tNow, v: V };
+  burst();
+};
+
+// ---------- kıvılcım parçacıkları ----------
+const SPARKS = 220;
+let sparkVel = [], sparkAge = 0, sparkGeo, sparkPts;
+
+// ---------- 3B sahne ----------
+const container = $('view');
+const H = 520;
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(container.clientWidth, H);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+container.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0f172a);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(36, container.clientWidth / H, 0.1, 500);
+camera.position.set(26, 22, 30);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 5, 0); controls.enableDamping = true; controls.update();
+const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+sun.position.set(20, 40, 20); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, far: 200 });
+scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x334155, 0.4));
+
+const mat = {
+  table: new THREE.MeshStandardMaterial({ color: 0x3f3f46, roughness: 0.8 }),
+  board: new THREE.MeshStandardMaterial({ color: 0x1b4d8c, roughness: 0.45 }),
+  cap: new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.4 }),
+  capTop: new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.3, metalness: 1 }),
+  fet: new THREE.MeshStandardMaterial({ color: 0x0a0a0a, roughness: 0.5 }),
+  sink: new THREE.MeshStandardMaterial({ color: 0x9ca3af, roughness: 0.4, metalness: 0.9 }),
+  ic: new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.5 }),
+  copper: new THREE.MeshStandardMaterial({ color: 0xd08a4c, roughness: 0.3, metalness: 0.9 }),
+  nickel: new THREE.MeshStandardMaterial({ color: 0xd8dde3, roughness: 0.35, metalness: 1, emissive: 0xff5a1f, emissiveIntensity: 0 }),
+  cell: new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.35 }),
+  cellTop: new THREE.MeshStandardMaterial({ color: 0xb8bec8, roughness: 0.3, metalness: 1 }),
+  led: new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xfde047, emissiveIntensity: 0 }),
+  elec: new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.3, metalness: 1, emissive: 0xff7a1a, emissiveIntensity: 0 }),
+};
+function box(w, h, d, m, x, y, z) { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; scene.add(o); return o; }
+function cyl(r, h, m, x, y, z, seg = 24) { const o = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg), m); o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; scene.add(o); return o; }
+
+// Masa ve güç kartı
+box(40, 0.5, 30, mat.table, 0, -0.25, 0);
+box(16, 0.2, 11, mat.board, -10, 0.1, -6);
+// Kondansatör bankası (4 adet)
+const capMeshes = [];
+for (let i = 0; i < 4; i++) {
+  const x = -15 + i * 2.2;
+  cyl(0.9, 2.8, mat.cap, x, 1.4, -10);
+  cyl(0.92, 0.25, mat.capTop, x, 2.9, -10);
+  capMeshes.push(i);
+}
+// 555 entegresi ve DOLU LED
+box(1.6, 0.5, 0.9, mat.ic, -12, 0.45, -1);
+const dolu = new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 12), mat.led); dolu.position.set(-6, 0.5, -2); scene.add(dolu);
+// MOSFET grubu (gövde + soğutucu kanatları)
+box(2.2, 1.6, 1.4, mat.fet, 2, 0.9, 2);
+box(4, 0.2, 2.2, mat.sink, 2, 0.1, 3.6);
+for (let i = 0; i < 5; i++) box(3.8, 2, 0.15, mat.sink, 2, 1.1, 2.4 + i * 0.3);
+// Kaynak yapılan hücre (18650) ve nikel şerit
+cyl(0.9, 6.5, mat.cell, 0, 3.25, 0);
+cyl(0.9, 0.05, mat.cellTop, 0, 6.52, 0);
+const strip = box(3.2, 0.05, 0.9, mat.nickel, 0, 6.6, 0);
+// Elektrotlar
+const elecA = cyl(0.28, 9, mat.elec, -0.8, 11, 0);
+const elecB = cyl(0.28, 9, mat.elec, 0.8, 11, 0);
+// Kablolar (elektrotlardan MOSFET ve kondansatöre)
+const cableMat = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.6 });
+cyl(0.18, 14, cableMat, -0.8, 13.5, 6).rotation.x = Math.PI / 2;
+// Kıvılcım noktaları
+sparkGeo = new THREE.BufferGeometry();
+sparkPts = new Float32Array(SPARKS * 3);
+sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkPts, 3));
+const sparkMat = new THREE.PointsMaterial({ color: 0xffd27a, size: 0.25, transparent: true, opacity: 0.95, depthWrite: false });
+const sparkObj = new THREE.Points(sparkGeo, sparkMat);
+scene.add(sparkObj);
+for (let i = 0; i < SPARKS; i++) { sparkVel.push(new THREE.Vector3()); }
+function burst() {
+  sparkAge = 0;
+  for (let i = 0; i < SPARKS; i++) {
+    sparkPts[i * 3] = 0; sparkPts[i * 3 + 1] = 6.7; sparkPts[i * 3 + 2] = 0;
+    sparkVel[i].set((Math.random() - 0.5) * 9, 2 + Math.random() * 6, (Math.random() - 0.5) * 9);
+  }
+}
+function updateSparks(dt) {
+  sparkAge += dt;
+  const live = sparkAge < 0.6;
+  for (let i = 0; i < SPARKS; i++) {
+    const v = sparkVel[i];
+    if (live) {
+      v.y -= 9.8 * dt * 0.6;
+      sparkPts[i * 3] += v.x * dt; sparkPts[i * 3 + 1] += v.y * dt; sparkPts[i * 3 + 2] += v.z * dt;
+    }
+  }
+  sparkGeo.attributes.position.needsUpdate = true;
+  sparkMat.opacity = live ? Math.max(0, 1 - sparkAge / 0.6) : 0;
+}
+
+function animate(now) {
+  requestAnimationFrame(animate);
+  const dt = Math.min(0.05, (now - (animate.last || now)) / 1000);
+  animate.last = now;
+  tNow += dt;
+  simulate(dt);
+  updateSparks(dt);
+  // Cell ve elektrot ışıltısı
+  const firingOn = mode === 'firing' && (tNow - tFire) < PULSE;
+  mat.nickel.emissiveIntensity = firingOn ? 2.2 : 0;
+  mat.elec.emissiveIntensity = firingOn ? 1.4 : 0;
+  // Dolu LED
+  const charged = V / Vs;
+  mat.led.emissiveIntensity = charged > 0.95 ? 2.5 : (charged > 0.05 ? 0.4 : 0);
+  controls.update();
+  renderer.render(scene, camera);
+  drawGraph();
+  updateUI();
+}
+
+// ---------- simülasyon ----------
+function simulate(dt) {
+  if (mode === 'charging') {
+    const tau = RCH * C;             // 0,188 s
+    V = V + (Vs - V) * (1 - Math.exp(-dt / tau));
+    if (V > Vs - 0.05) { V = Vs; mode = 'idle'; }
+  } else if (mode === 'discharging') {
+    const tau = RDIS * C;            // ~18,8 s
+    V = V * Math.exp(-dt / tau);
+    if (V < 0.2) { V = 0; mode = 'idle'; }
+  } else if (mode === 'firing') {
+    const t = tNow - tFire;
+    const tauD = RPATH * C;          // ~0,94 ms
+    if (t < PULSE) {
+      V = Vfire * Math.exp(-t / tauD);
+    } else {
+      // Kaynak bitti: MOSFET kapandı, kalan gerilim kondansatörde
+      mode = 'idle';
+      V = Vfire * Math.exp(-PULSE / tauD);
+      Efire = 0.5 * C * (Vfire * Vfire - V * V);
+    }
+    flowG.classList.toggle('on', t < PULSE);
+    chgPath.style.display = 'none';
+  }
+  if (mode !== 'firing') flowG.classList.remove('on');
+  chgPath.style.display = mode === 'charging' ? '' : 'none';
+  hist.push({ t: tNow, v: V });
+  while (hist.length && hist[0].t < tNow - 8) hist.shift();
+}
+
+function updateUI() {
+  const e = 0.5 * C * V * V;
+  const modeTxt = { idle: 'Hazır', charging: 'Şarj ediliyor', firing: 'Kaynak yapılıyor', discharging: 'Boşaltılıyor' }[mode];
+  stat.innerHTML = `Durum: <span class="val">${modeTxt}</span> · Kondansatör gerilimi: <span class="val">${V.toFixed(1)} V</span> · Depolanan enerji: <span class="val">${e.toFixed(2)} J</span>` +
+    (lastFire ? ` · Son kaynak enerjisi: <span class="val">${Efire.toFixed(2)} J</span>` : '');
+  fireBtn.disabled = mode === 'firing' || V < 1;
+  chgBtn.disabled = mode === 'charging' || V > Vs - 0.1 && mode === 'idle';
+}
+
+// ---------- grafik ----------
+const g = document.getElementById('graph').getContext('2d');
+function drawGraph() {
+  const W = 940, Hg = 170;
+  g.clearRect(0, 0, W, Hg);
+  g.strokeStyle = '#1f2937'; g.lineWidth = 1;
+  for (let k = 0; k <= 4; k++) { const y = 20 + k * 32; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  g.fillStyle = '#94a3b8'; g.font = '12px Arial'; g.fillText(Vs + ' V', 4, 14);
+  g.fillText('0 V', 4, 160);
+  if (hist.length < 2) return;
+  const tEnd = tNow, tStart = tEnd - 8;
+  g.strokeStyle = '#38bdf8'; g.lineWidth = 2.5; g.beginPath();
+  hist.forEach((p, i) => {
+    const x = (p.t - tStart) / 8 * W;
+    const y = 165 - (p.v / 36) * 145;
+    if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+  });
+  g.stroke();
+}
+
+// Başlangıç
+hist.push({ t: 0, v: 0 });
+requestAnimationFrame(animate);
+window.addEventListener('resize', () => {
+  const w = container.clientWidth;
+  renderer.setSize(w, H);
+  camera.aspect = w / H; camera.updateProjectionMatrix();
+});
+</script>
+</body>
+</html>

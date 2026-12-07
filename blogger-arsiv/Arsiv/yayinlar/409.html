@@ -1,0 +1,50 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nokta Kaynak Makinesi — Kondansatörlü Darbe ile Nikel Şerit Kaynağı | Elektronik Akademi</title><meta name="description" content="Dört adet 4700 µF kondansatör, 555 darbe devresi ve paralel MOSFET ile nikel şerit nokta kaynak devresi: şema, 3B görünüm, kaynak animasyonu ve enerji hesabı."><link rel="stylesheet" href="../../assets/archive.css"></head><body><header><a href="../index.html">← Tüm yayınlara dön</a><h1>Nokta Kaynak Makinesi — Kondansatörlü Darbe ile Nikel Şerit Kaynağı</h1><div>2026-12-07 · Güç ve Besleme</div></header><main><article class="panel"><div>
+
+<p>Bu proje, lityum hücrelerden pil paketi yaparken kullanılan <b>nokta kaynak</b> makinesinin basit bir ev yapımı versiyonudur. Kondansatör bankası <b>24 V</b> ile şarj edilir; ardından <b>555</b> tarafından üretilen kısa bir darbe (yaklaşık <b>24 ms</b>) MOSFET'leri açar ve enerji nikel şerit üzerinden boşalır. Tahmini kaynak enerjisi, 24 V'ta yaklaşık <b>5,4 J</b>'dür.</p>
+
+<div style="background:#fff8e6;border:1px solid #f0d38a;border-left:6px solid #d29922;border-radius:10px;padding:14px 16px;margin:18px 0">
+<b>Önemli uyarı:</b> Bu devre <b>şebekeye doğrudan bağlanmaz</b>; yalnızca 24 V DC ile çalışır. Kondansatörler şarjlıyken ve kaynak sırasında yüksek akım çeker. Lityum hücreyle çalışırken yangın riski vardır: önce hurda nikel şeritte deneyin, yangın söndürücü ve gözlük kullanın, hücreye temas etmeden önce kısa devre riskini değerlendirin. Bu bir eğitim projesidir; ürün veya güvenlik onayı taşımaz.
+</div>
+
+<h2>Kullanılan malzemeler</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr))">
+<div>
+<ul>
+<li><b>24 V DC güç kaynağı</b> (en az 5 A)</li>
+<li><b>10 A yavaş sigorta</b> + yuva</li>
+<li><b>4 × 4700 µF / 35 V</b> düşük ESR elektrolitik kondansatör</li>
+<li><b>10 Ω / 25 W</b> tel sargılı şarj direnci</li>
+<li><b>3–4 × IRFB3207</b> MOSFET (paralel, soğutucu üzerinde)</li>
+</ul>
+</div>
+<div>
+<ul>
+<li><b>NE555</b> (monostable, 24 ms darbe)</li>
+<li><b>7812</b> regülatör (12 V, 555 ve kapı için)</li>
+<li>Dirençler: 10 kΩ (×2), 100 Ω, 1 kΩ, 10 kΩ pull-down</li>
+<li><b>2,2 µF</b> (555 zamanlama), 100 nF (filtre)</li>
+<li><b>ARM</b> anahtarı, NO buton, dolu LED</li>
+<li>Bakır/pirinç elektrot (4–6 mm uç), en az 16 mm² kablo</li>
+</ul>
+</div>
+</div>
+
+<h2>Devre ve animasyon</h2>
+<p>Aşağıdaki sayfada devre şeması, 3B görünüm ve animasyon birlikte yer alır. Şarj ve kaynak butonlarıyla kondansatör gerilimini, depolanan enerjiyi ve kaynak anındaki kıvılcımları izleyebilirsiniz. Devre şemasındaki akım noktaları kaynak anında yolu izler.</p>
+
+<iframe src="../../assets/nokta-kaynak/index.html" title="Nokta kaynak makinesi şema, 3B görünüm ve animasyon" style="width:100%;height:1500px;border:1px solid #dce4ec;border-radius:12px;margin:10px 0"></iframe>
+
+<h2>Çalışma sırası</h2>
+<ol>
+<li>ARM anahtarını açın; kondansatörler şarj olur ve dolu LED yanar.</li>
+<li>Elektrotları nikel şerit üzerine bastırın.</li>
+<li>Butona basın: 555 yaklaşık 24 ms MOSFET'leri açar, kaynak olur.</li>
+<li>İş bitince ARM'ı kapatın ve kondansatörleri boşaltın.</li>
+</ol>
+
+<h2>Enerji hesabı</h2>
+<p>Depolanan enerji <b>E = ½ · C · V²</b> ile hesaplanır. 18 800 µF ve 24 V için E ≈ <b>5,4 J</b>. Kaynak devresinin toplam direnci 0,05 Ω varsayılmıştır; bu bir tahmindir. Gerçek kaynak enerjisi elektrotlara, kablo uzunluğuna ve şerit kalınlığına göre değişir ve ancak ölçümle belirlenir.</p>
+
+<p><i>Kaynak: <a href="https://github.com/kareas35/elec-n" target="_blank" rel="noopener noreferrer">kareas35/elec-n</a></i></p>
+
+</div></article></main><footer>Elektronik Akademi · Dijital yayın arşivi</footer><script src="../../assets/lightbox.js" defer></script><script src="../../assets/archive-spacing.js" defer></script></body></html>

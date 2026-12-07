@@ -1,5 +1,31 @@
 [
   {
+    "title": "Nokta Kaynak Makinesi — Kondansatörlü Darbe ile Nikel Şerit Kaynağı",
+    "date": "2026-12-07",
+    "category": "Güç ve Besleme",
+    "labels": [
+      "Nokta Kaynak",
+      "Kondansatör",
+      "555",
+      "MOSFET",
+      "Nikel Şerit",
+      "Lityum",
+      "Animasyon"
+    ],
+    "url": "yayinlar/409.html",
+    "source": "https://github.com/kareas35/elec-n",
+    "summary": "24 V ile şarj edilen 4 × 4700 µF kondansatör bankası, 555 ile 24 ms darbe üreten devre ve paralel MOSFET ile nikel şerit nokta kaynağı: şema, 3B görünüm, kaynak animasyonu ve enerji hesabı (≈5,4 J).",
+    "content_type": "project",
+    "technical_tags": [
+      "Nokta Kaynak",
+      "Kondansatör",
+      "555",
+      "MOSFET",
+      "Animasyon",
+      "3B"
+    ]
+  },
+  {
     "title": "12 V ZVS İndüksiyon Isıtıcı — IRFZ44N ile Deneysel İndüksiyon Devresi",
     "date": "2026-12-06",
     "category": "Güç ve Besleme",
