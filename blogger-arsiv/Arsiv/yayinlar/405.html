@@ -1,4 +1,133 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>555entegresi ve Dc Motor Çalıştırma | Elektronik Akademi</title><link rel="stylesheet" href="../../assets/archive.css"></head><body><header><a href="../index.html">← Tüm yayınlara dön</a><h1>555entegresi ve Dc Motor Çalıştırma</h1><div>2011-02-05 · Motor ve Sürücüler</div></header><main><article class="panel"><div dir="ltr" trbidi="on"><div><br/>
-</div><div><br/>
-</div><div>555 entegresi ve Dc motor kontrolu ile yapılan bir devre burada ki değerleri değiştirerek Motorun devrini ayarlayabilirsiniz Bu değerlerle 400 ve 985 devir arasında bir değer elde ediliyor.</div><div><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiBU785qQcW6R5EJ4ylbKMfKXlG8xTCUn4le71nVIoICcd4epsvTLPELqM8-0c-BL-zZ7o-_G5Q8ZWNxk26MQhP2XK0y9h4Aa2jYCOR9z1Rw0-O8RUpB-MjHxNQjybgcQcfix-kOjrQj7NU/s1600/ads%25C4%25B1z.JPG" imageanchor="1" rel="noopener noreferrer"><img border="0" height="240" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiBU785qQcW6R5EJ4ylbKMfKXlG8xTCUn4le71nVIoICcd4epsvTLPELqM8-0c-BL-zZ7o-_G5Q8ZWNxk26MQhP2XK0y9h4Aa2jYCOR9z1Rw0-O8RUpB-MjHxNQjybgcQcfix-kOjrQj7NU/s320/ads%25C4%25B1z.JPG" width="320"/></a></div><br/>
-</div></article><p class="sub">Bu yazı, orijinal yayın tarihi korunarak eski Blogger arşivinden aktarılmıştır. Teknik bilgiler tarihsel olabilir ve güncel güvenlik standartlarına göre gözden geçirilmelidir.</p><p><a href="https://16f84pic.blogspot.com/2011/02/555entegresi-ve-dc-motor-calstrma.html" target="_blank" rel="noopener noreferrer">Orijinal Blogger yayını</a> · <a href="../index.html">Arşive dön</a></p></main><footer>Elektronik Akademi · Dijital yayın arşivi</footer><script src="../../assets/lightbox.js" defer></script></body></html>
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>555 Entegresi ile DC Motor Hız Kontrolü (PWM) | Elektronik Akademi</title>
+<link rel="stylesheet" href="../../assets/archive.css">
+</head>
+<body>
+<header>
+  <a href="../index.html">← Tüm yayınlara dön</a>
+  <h1>555 Entegresi ile DC Motor Hız Kontrolü (PWM)</h1>
+  <div>2011-02-05 · Motor ve Sürücüler</div>
+</header>
+<main>
+  <article class="panel">
+    <div dir="ltr" trbidi="on">
+      <h2>Bu projede ne yapılıyor?</h2>
+      <p>555 zamanlayıcı (NE555P) ile üretilen <b>PWM</b> sinyali, <b>IRFZ44N</b> N-kanal MOSFET üzerinden 12 V DC motorun hızını değiştirir. <b>RV1 (100 kΩ)</b> ile doluluk (duty) ayarlanır; doluluk arttıkça motorun ortalama gerilimi ve hızı artar. Uygulamada tipik aralık <b>~400–985 rpm</b> düzeyinde temsil edilir (gerçek hız motor ve yüke bağlıdır).</p>
+
+      <div class="warn">
+        <b>Güvenlik uyarısı.</b> Bu proje yalnızca <b>12 V DC</b> deneysel eğitim devresidir. <b>220 V AC şebekeye bağlanmaz.</b> Motor ve MOSFET ısınır; ilk denemede düşük hızla başlayın, F1 <b>3 A</b> sigorta ve <b>D3 flyback</b> diyodu (motor uçlarında) kullanılmalıdır. Soğutucu ve yalıtkan pul kullanın; çalışırken çıplak elle dokunmayın.
+      </div>
+
+      <h2>Çevrimdışı animasyon (hız kontrolü)</h2>
+      <p>Aşağıdaki simülasyon tamamen yereldir (CDN yoktur). <b>RV1</b> ile hızı, <b>Motor yükü</b> ile temsilî yükü ayarlayın; PWM dalga biçimleri, motor dönüşü ve ölçümler animasyonla gösterilir.</p>
+      <p><a class="devre-animasyon-ac" href="../../assets/motor555/gorsel/simulasyon.html">Animasyonu tam ekranda aç</a></p>
+      <figure class="devre-animasyon">
+        <iframe title="555 PWM DC Motor Hız Kontrolü çevrimdışı animasyonu" src="../../assets/motor555/gorsel/simulasyon.html" loading="lazy" scrolling="no"></iframe>
+      </figure>
+
+      <h2>Orijinal Proteus (ISIS) görüntüsü</h2>
+      <p>Sayfanın orijinal yayınından alınan devre ekran görüntüsü aşağıdadır. Aşağıdaki şemalar ve PCB çalışmaları bu devreye dayanarak güncellenmiştir.</p>
+      <figure class="devre-figure">
+        <a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiBU785qQcW6R5EJ4ylbKMfKXlG8xTCUn4le71nVIoICcd4epsvTLPELqM8-0c-BL-zZ7o-_G5Q8ZWNxk26MQhP2XK0y9h4Aa2jYCOR9z1Rw0-O8RUpB-MjHxNQjybgcQcfix-kOjrQj7NU/s1600/ads%25C4%25B1z.JPG" rel="noopener noreferrer">
+          <img class="devre-img" style="max-height:480px;width:auto;" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiBU785qQcW6R5EJ4ylbKMfKXlG8xTCUn4le71nVIoICcd4epsvTLPELqM8-0c-BL-zZ7o-_G5Q8ZWNxk26MQhP2XK0y9h4Aa2jYCOR9z1Rw0-O8RUpB-MjHxNQjybgcQcfix-kOjrQj7NU/s1600/ads%25C4%25B1z.JPG" alt="Proteus ISIS: 555 ve IRFZ44N ile DC motor hız kontrolü devresi" loading="lazy">
+        </a>
+        <figcaption>Proteus ISIS ekran görüntüsü (orijinal yayın, referans). Tıklayarak büyütebilirsiniz.</figcaption>
+      </figure>
+
+      <h2>Gerçek kablo bağlantılı devre şeması</h2>
+      <p>Her kablo, pinden pine giden renkli hat olarak çizilmiştir. Dolu daireler gerçek bağlantı noktalarını gösterir.</p>
+      <figure class="devre-figure">
+        <a href="../../assets/motor555/cikti/sema.svg" rel="noopener noreferrer">
+          <img class="devre-img" src="../../assets/motor555/cikti/sema.svg" alt="555 PWM DC motor hız kontrolü gerçek kablo bağlantılı şeması" loading="lazy">
+        </a>
+        <figcaption>Gerçek kablo bağlantılı şema (SVG). Tıklayarak yeni sekmede açabilirsiniz.</figcaption>
+      </figure>
+
+      <h2>Fiziksel kablolama şeması</h2>
+      <p>12 V DC adaptör, S1 (SPDT) anahtar, kontrol kartı (J1) ve motor (J2/M1) arasındaki dış kablolar gösterilir.</p>
+      <figure class="devre-figure">
+        <a href="../../assets/motor555/cikti/kablo_sema.svg" rel="noopener noreferrer">
+          <img class="devre-img" src="../../assets/motor555/cikti/kablo_sema.svg" alt="555 PWM DC motor hız kontrolü fiziksel kablolama şeması" loading="lazy">
+        </a>
+        <figcaption>Fiziksel kablolama şeması (SVG). Dış kablo bağlantılarını özetler.</figcaption>
+      </figure>
+
+      <h2>Baskı devre (PCB) — 3B ve katman görselleri</h2>
+      <p>90 × 70 mm, 2 katmanlı kart. Aşağıdaki görseller bu proje için üretilmiş tasarım çıktılarıdır.</p>
+      <div class="media-grid">
+        <figure>
+          <a href="../../assets/motor555/cikti/pcb_3d_ust.png" rel="noopener noreferrer">
+            <img class="devre-img" src="../../assets/motor555/cikti/pcb_3d_ust.png" alt="PCB 3B üst görünüm (555 PWM motor sürücüsü)" loading="lazy">
+          </a>
+          <figcaption>3B görünüm — üst</figcaption>
+        </figure>
+        <figure>
+          <a href="../../assets/motor555/cikti/pcb_3d_iso.png" rel="noopener noreferrer">
+            <img class="devre-img" src="../../assets/motor555/cikti/pcb_3d_iso.png" alt="PCB 3B izometrik görünüm (555 PWM motor sürücüsü)" loading="lazy">
+          </a>
+          <figcaption>3B görünüm — izometrik</figcaption>
+        </figure>
+        <figure>
+          <a href="../../assets/motor555/cikti/pcb_3d_alt.png" rel="noopener noreferrer">
+            <img class="devre-img" src="../../assets/motor555/cikti/pcb_3d_alt.png" alt="PCB 3B alt görünüm (555 PWM motor sürücüsü)" loading="lazy">
+          </a>
+          <figcaption>3B görünüm — alt</figcaption>
+        </figure>
+        <figure>
+          <a href="../../assets/motor555/cikti/pcb_ust.svg" rel="noopener noreferrer">
+            <img class="devre-img" src="../../assets/motor555/cikti/pcb_ust.svg" alt="PCB üst katman ve silkscreen SVG" loading="lazy">
+          </a>
+          <figcaption>PCB üst katman (SVG)</figcaption>
+        </figure>
+        <figure>
+          <a href="../../assets/motor555/cikti/pcb_alt.svg" rel="noopener noreferrer">
+            <img class="devre-img" src="../../assets/motor555/cikti/pcb_alt.svg" alt="PCB alt katman SVG" loading="lazy">
+          </a>
+          <figcaption>PCB alt katman (SVG)</figcaption>
+        </figure>
+        <figure>
+          <a href="../../assets/motor555/cikti/motor_555_kontrol.svg" rel="noopener noreferrer">
+            <img class="devre-img" src="../../assets/motor555/cikti/motor_555_kontrol.svg" alt="KiCad şematik SVG" loading="lazy">
+          </a>
+          <figcaption>KiCad şematik (SVG)</figcaption>
+        </figure>
+      </div>
+
+      <h2>Temel bileşenler (özet)</h2>
+      <ul>
+        <li>U1: NE555P (DIP-8), PWM üretimi</li>
+        <li>RV1: 100 kΩ (duty ayarı), D1/D2: 1N4148, C1: 10 nF (~1,4 kHz)</li>
+        <li>Q1: IRFZ44N, R2: 270 Ω (gate), R3: 10 kΩ (gate-GND)</li>
+        <li>J1: 12 V giriş, F1: 3 A, C3: 100 µF/25 V, C4: 100 nF</li>
+        <li>J2: Motor çıkışı (1=+12 V, 2=MOTOR_A); D3: 1N4148 flyback (önerilir)</li>
+      </ul>
+      <p class="note">Not: Orijinal Proteus'taki 390 kΩ/100 nF zamanlama bazı yorumlarda farklı yazılmış olabilir. Bu sayfadaki tasarım <b>100 kΩ/10 nF</b> ile yaklaşık <b>1,4 kHz</b> PWM üretir (motor sesi ve kontrol daha kararlı). Gerçek değerler bileşen toleransına göre değişebilir.</p>
+    </div>
+  </article>
+  <p class="sub">Bu yazı, orijinal yayın tarihi korunarak eski Blogger arşivinden aktarılmıştır ve yeni görseller/animasyon eklenmiştir. Teknik bilgiler tarihsel olabilir; deneyde güvenlik önlemleri uygulanmalıdır.</p>
+  <p><a href="https://16f84pic.blogspot.com/2011/02/555entegresi-ve-dc-motor-calstrma.html" target="_blank" rel="noopener noreferrer">Orijinal Blogger yayını</a> · <a href="../index.html">Arşive dön</a></p>
+</main>
+<footer>Elektronik Akademi · Dijital yayın arşivi</footer>
+<script src="../../assets/lightbox.js" defer></script>
+<script src="../../assets/archive-spacing.js" defer></script>
+<script>
+(function () {
+  function bindMotorIframe() {
+    var iframe = document.querySelector('.devre-animasyon iframe[src*="motor555/gorsel/simulasyon.html"]');
+    if (!iframe) return;
+    window.addEventListener('message', function (event) {
+      if (!event.data || typeof event.data.motorYukseklik !== 'number') return;
+      var height = Math.max(720, Math.ceil(event.data.motorYukseklik));
+      iframe.style.height = height + 'px';
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindMotorIframe);
+  else bindMotorIframe();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 980" width="1400" height="980" role="img" aria-label="555 PWM DC motor hiz kontrolu fiziksel kablo baglanti semasi">
+<defs>
+      <linearGradient id="pcb" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#167a52"/><stop offset="1" stop-color="#0d5138"/>
+      </linearGradient>
+      <linearGradient id="pcbIn" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0f6344"/><stop offset="1" stop-color="#0b4a34"/>
+      </linearGradient>
+      <linearGradient id="psu" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#3b4757"/><stop offset="1" stop-color="#232c38"/>
+      </linearGradient>
+      <radialGradient id="motor" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#6b7785"/><stop offset="1" stop-color="#333c47"/>
+      </radialGradient>
+      <filter id="kabuk" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#122949" flood-opacity="0.18"/>
+      </filter>
+      <pattern id="izgara" width="24" height="24" patternUnits="userSpaceOnUse">
+        <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e3eaf2" stroke-width="1"/>
+      </pattern>
+    </defs>
+<rect width="1400" height="980" fill="#f7f9fc"/>
+<rect width="1400" height="980" fill="url(#izgara)"/>
+<text x="48" y="54" font-size="27" font-weight="800" fill="#132a45" font-family="Segoe UI,Arial,sans-serif">555 PWM Motor Hız Kontrolü · Fiziksel Kablolama</text>
+<text x="48" y="82" font-size="15" fill="#5b6b7f" font-family="Segoe UI,Arial,sans-serif">12 V DC adaptör, SPDT açma/kapama anahtarı, kontrol kartı ve DC motor arasındaki gerçek bağlantılar</text>
+<text x="1352" y="54" text-anchor="end" font-size="13" font-weight="700" fill="#1565c0" font-family="Segoe UI,Arial,sans-serif">Elektronik Akademi</text>
+<text x="1352" y="76" text-anchor="end" font-size="11" fill="#75859a" font-family="Consolas,monospace">12 V DC · 3 A · ~1,4 kHz PWM · deneysel</text>
+<g filter="url(#kabuk)"><rect x="52" y="300" width="250" height="210" rx="16" fill="url(#psu)" stroke="#151c25" stroke-width="3"/></g>
+<rect x="68" y="316" width="218" height="178" rx="9" fill="#2b3542" stroke="#4a5768" stroke-width="1.4"/>
+<text x="177" y="354" text-anchor="middle" font-size="16" font-weight="800" fill="#eef4fb" font-family="Segoe UI,Arial,sans-serif">12 V DC ADAPTÖR</text>
+<text x="177" y="376" text-anchor="middle" font-size="10.5" fill="#9fb0c2" font-family="Consolas,monospace">SABİT 12 V · EN AZ 3 A</text>
+<rect x="92" y="396" width="170" height="36" rx="6" fill="#101720" stroke="#55637a" stroke-width="1.2"/>
+<text x="177" y="419" text-anchor="middle" font-size="16" font-weight="800" fill="#7dffb3" font-family="Consolas,monospace">12.0 V</text>
+<text x="177" y="456" text-anchor="middle" font-size="10.5" fill="#b9c7d6" font-family="Segoe UI,Arial,sans-serif">Kısa devre korumalı çıkış</text>
+<text x="177" y="474" text-anchor="middle" font-size="10.5" fill="#b9c7d6" font-family="Segoe UI,Arial,sans-serif">Motor yükü için 3 A sınıfı yeterli</text>
+<text x="177" y="502" text-anchor="middle" font-size="9.5" fill="#8b99a8" font-family="Consolas,monospace">220 V AC GİRİŞLİ ADAPTÖR OLABİLİR</text>
+<rect x="290" y="334" width="20" height="96" rx="4" fill="#141b23" stroke="#55637a" stroke-width="1.4"/>
+<circle cx="310" cy="350" r="7.5" fill="#f7d774" stroke="#9a7415" stroke-width="2"/>
+<text x="296" y="354" text-anchor="end" font-size="11" font-family="Consolas,monospace" font-weight="700" fill="#ffd7d3">+12 V</text>
+<circle cx="310" cy="410" r="7.5" fill="#f7d774" stroke="#9a7415" stroke-width="2"/>
+<text x="296" y="414" text-anchor="end" font-size="11" font-family="Consolas,monospace" font-weight="700" fill="#d7dde5">GND</text>
+<text x="382" y="306" text-anchor="middle" font-size="11.5" font-weight="800" fill="#20344b" font-family="Segoe UI,Arial,sans-serif">S1 · SPDT</text>
+<text x="382" y="321" text-anchor="middle" font-size="9" fill="#5b6b7f" font-family="Consolas,monospace">aç / kapa</text>
+<rect x="338" y="330" width="88" height="40" rx="6" fill="#eaf1f8" stroke="#8a97a6" stroke-width="1.4"/>
+<circle cx="352" cy="350" r="5" fill="#f7d774" stroke="#9a7415" stroke-width="1.6"/>
+<circle cx="412" cy="350" r="5" fill="#f7d774" stroke="#9a7415" stroke-width="1.6"/>
+<line x1="355" y1="347" x2="408" y2="337" stroke="#6b5312" stroke-width="4" stroke-linecap="round"/>
+<text x="382" y="389" text-anchor="middle" font-size="8.5" fill="#75859a" font-family="Consolas,monospace">üçüncü uç boş</text>
+<text x="770" y="196" text-anchor="middle" font-size="13" font-weight="800" fill="#20344b" font-family="Segoe UI,Arial,sans-serif">KONTROL KARTI · 90 × 70 mm · 2 katman</text>
+<g filter="url(#kabuk)"><rect x="500" y="220" width="540" height="420" rx="14" fill="url(#pcb)" stroke="#083c29" stroke-width="3"/></g>
+<rect x="514" y="234" width="512" height="392" rx="8" fill="url(#pcbIn)" stroke="#2f9b7d" stroke-width="1.2"/>
+<circle cx="524" cy="244" r="7" fill="#0a2c1f" stroke="#9fb0c2" stroke-width="1.6"/>
+<circle cx="1016" cy="244" r="7" fill="#0a2c1f" stroke="#9fb0c2" stroke-width="1.6"/>
+<circle cx="524" cy="616" r="7" fill="#0a2c1f" stroke="#9fb0c2" stroke-width="1.6"/>
+<circle cx="1016" cy="616" r="7" fill="#0a2c1f" stroke="#9fb0c2" stroke-width="1.6"/>
+<rect x="530" y="250" width="190" height="180" rx="8" fill="#0a3f2c" stroke="#3fae8a" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="540" y="268" font-size="10.5" font-weight="800" fill="#9fe8cf" font-family="Segoe UI,Arial,sans-serif" letter-spacing=".04em">GİRİŞ + SİGORTA</text>
+<text x="540" y="282" font-size="8.5" fill="#7fc4ad" font-family="Consolas,monospace">J1 · F1 3 A · C3/C4</text>
+<rect x="732" y="250" width="190" height="200" rx="8" fill="#0a3f2c" stroke="#3fae8a" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="742" y="268" font-size="10.5" font-weight="800" fill="#9fe8cf" font-family="Segoe UI,Arial,sans-serif" letter-spacing=".04em">555 ZAMANLAMA</text>
+<text x="742" y="282" font-size="8.5" fill="#7fc4ad" font-family="Consolas,monospace">U1 · RV1 · D1/D2</text>
+<rect x="934" y="250" width="100" height="300" rx="8" fill="#0a3f2c" stroke="#3fae8a" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="944" y="268" font-size="10.5" font-weight="800" fill="#9fe8cf" font-family="Segoe UI,Arial,sans-serif" letter-spacing=".04em">SÜRÜCÜ</text>
+<text x="944" y="282" font-size="8.5" fill="#7fc4ad" font-family="Consolas,monospace">R2 · R3 · Q1</text>
+<rect x="732" y="462" width="190" height="88" rx="8" fill="#0a3f2c" stroke="#3fae8a" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="742" y="480" font-size="10.5" font-weight="800" fill="#9fe8cf" font-family="Segoe UI,Arial,sans-serif" letter-spacing=".04em">FLYBACK</text>
+<text x="742" y="494" font-size="8.5" fill="#7fc4ad" font-family="Consolas,monospace">D3 1N4148</text>
+<rect x="548" y="300" width="66" height="26" rx="4" fill="#20262d" stroke="#8a97a6" stroke-width="1.4"/>
+<rect x="558" y="307" width="46" height="12" rx="2" fill="#d29922" stroke="#8a6412" stroke-width="1.2"/>
+<text x="581" y="344" text-anchor="middle" font-size="9" font-weight="700" fill="#cfe9df" font-family="Consolas,monospace">F1 · 3 A</text>
+<rect x="626" y="294" width="28" height="38" rx="7" fill="#1b232c" stroke="#9fb0c2" stroke-width="1.4"/>
+<path d="M626 304 H654" stroke="#c7d2de" stroke-width="2"/>
+<text x="640" y="348" text-anchor="middle" font-size="8.5" font-weight="700" fill="#cfe9df" font-family="Consolas,monospace">C3 100 µF</text>
+<rect x="668" y="298" width="24" height="22" rx="4" fill="#2b3542" stroke="#8a97a6" stroke-width="1.3"/>
+<text x="680" y="348" text-anchor="middle" font-size="8.5" font-weight="700" fill="#cfe9df" font-family="Consolas,monospace">C4</text>
+<text x="625" y="394" text-anchor="middle" font-size="8.5" fill="#8fd3bd" font-family="Segoe UI,Arial,sans-serif">giriş filtresi + sigorta</text>
+<rect x="800" y="290" width="56" height="76" rx="5" fill="#20262d" stroke="#9fb0c2" stroke-width="1.5"/>
+<text x="828" y="322" text-anchor="middle" font-size="10" font-weight="800" fill="#eef4fb" font-family="Consolas,monospace">U1</text>
+<text x="828" y="338" text-anchor="middle" font-size="8.5" fill="#aebccb" font-family="Consolas,monospace">NE555P</text>
+<circle cx="872" cy="330" r="15" fill="#2b3542" stroke="#8a97a6" stroke-width="1.4"/>
+<line x1="872" y1="330" x2="883" y2="321" stroke="#c7d2de" stroke-width="2.4" stroke-linecap="round"/>
+<text x="872" y="360" text-anchor="middle" font-size="8.5" font-weight="700" fill="#cfe9df" font-family="Consolas,monospace">RV1 100k</text>
+<text x="800" y="386" font-size="8.3" fill="#bfe7d8" font-family="Consolas,monospace">R1 1 kΩ · C1 10 nF</text>
+<text x="800" y="400" font-size="8.3" fill="#bfe7d8" font-family="Consolas,monospace">C2 100 nF · D1/D2 1N4148</text>
+<text x="828" y="430" text-anchor="middle" font-size="8.2" fill="#8fd3bd" font-family="Segoe UI,Arial,sans-serif">duty (hız) ayarı</text>
+<rect x="969" y="333" width="30" height="34" rx="3" fill="#20262d" stroke="#556372" stroke-width="1.6"/>
+<rect x="965" y="322" width="38" height="14" rx="2" fill="#9aa7b4" stroke="#6b7785" stroke-width="1.2"/>
+<line x1="973" y1="322" x2="973" y2="310" stroke="#9aa7b4" stroke-width="2"/>
+<line x1="980" y1="322" x2="980" y2="310" stroke="#9aa7b4" stroke-width="2"/>
+<line x1="988" y1="322" x2="988" y2="310" stroke="#9aa7b4" stroke-width="2"/>
+<line x1="995" y1="322" x2="995" y2="310" stroke="#9aa7b4" stroke-width="2"/>
+<line x1="975" y1="367" x2="975" y2="380" stroke="#b9c4d0" stroke-width="2.4"/>
+<line x1="984" y1="367" x2="984" y2="380" stroke="#b9c4d0" stroke-width="2.4"/>
+<line x1="993" y1="367" x2="993" y2="380" stroke="#b9c4d0" stroke-width="2.4"/>
+<text x="984" y="424" text-anchor="middle" font-size="9.5" font-weight="700" fill="#cfe9df" font-family="Consolas,monospace">Q1 IRFZ44N</text>
+<text x="984" y="440" text-anchor="middle" font-size="8.2" fill="#8fd3bd" font-family="Segoe UI,Arial,sans-serif">soğutucu + yalıtkan pul</text>
+<text x="944" y="474" font-size="8.3" fill="#bfe7d8" font-family="Consolas,monospace">R2 270 Ω</text>
+<text x="944" y="488" font-size="8.3" fill="#bfe7d8" font-family="Consolas,monospace">R3 10 kΩ</text>
+<text x="828" y="492" text-anchor="middle" font-size="8.2" fill="#8fd3bd" font-family="Segoe UI,Arial,sans-serif">D3 motor uçlarında · kart üzerinde</text>
+<text x="828" y="514" text-anchor="middle" font-size="8.2" fill="#8fd3bd" font-family="Segoe UI,Arial,sans-serif">D3 yönü: katot +12 V tarafı</text>
+<rect x="486" y="326" width="30" height="106" rx="4" fill="#141b23" stroke="#8a97a6" stroke-width="1.6"/>
+<circle cx="486" cy="350" r="7.5" fill="#f7d774" stroke="#9a7415" stroke-width="2"/>
+<circle cx="486" cy="410" r="7.5" fill="#f7d774" stroke="#9a7415" stroke-width="2"/>
+<text x="476" y="378" text-anchor="end" font-size="10.5" font-weight="800" fill="#20344b" font-family="Consolas,monospace">J1</text>
+<text x="476" y="392" text-anchor="end" font-size="8" fill="#5b6b7f" font-family="Consolas,monospace">12 V GİRİŞ</text>
+<rect x="1024" y="346" width="30" height="106" rx="4" fill="#141b23" stroke="#8a97a6" stroke-width="1.6"/>
+<circle cx="1024" cy="370" r="7.5" fill="#f7d774" stroke="#9a7415" stroke-width="2"/>
+<circle cx="1024" cy="430" r="7.5" fill="#f7d774" stroke="#9a7415" stroke-width="2"/>
+<text x="1014" y="398" text-anchor="end" font-size="10.5" font-weight="800" fill="#d8f5ea" font-family="Consolas,monospace">J2</text>
+<text x="1014" y="412" text-anchor="end" font-size="8" fill="#9fd8c6" font-family="Consolas,monospace">MOTOR</text>
+<path d="M 310 350 H 352" fill="none" stroke="#ffffff" stroke-width="12.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 310 350 H 352" fill="none" stroke="#d62828" stroke-width="6.0" stroke-linecap="round" stroke-linejoin="round"/>
+<g><rect x="302.5" y="320.0" width="57.0" height="24" rx="10" fill="#ffffff" stroke="#d62828" stroke-width="1.6"/><text x="331.0" y="336.5" text-anchor="middle" fill="#d62828" font-size="12" font-weight="700">+12 V</text></g>
+<path d="M 412 350 H 486" fill="none" stroke="#ffffff" stroke-width="12.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 412 350 H 486" fill="none" stroke="#d62828" stroke-width="6.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 310 410 H 486" fill="none" stroke="#ffffff" stroke-width="12.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 310 410 H 486" fill="none" stroke="#222831" stroke-width="6.0" stroke-linecap="round" stroke-linejoin="round"/>
+<g><rect x="370.5" y="416.0" width="43.0" height="24" rx="10" fill="#ffffff" stroke="#222831" stroke-width="1.6"/><text x="392.0" y="432.5" text-anchor="middle" fill="#222831" font-size="12" font-weight="700">GND</text></g>
+<circle cx="310" cy="350" r="5.4" fill="#d62828" stroke="#ffffff" stroke-width="2.2"/>
+<circle cx="310" cy="410" r="5.4" fill="#222831" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 1024 370 H 1110 V 372" fill="none" stroke="#ffffff" stroke-width="12.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1024 370 H 1110 V 372" fill="none" stroke="#d62828" stroke-width="6.0" stroke-linecap="round" stroke-linejoin="round"/>
+<g><rect x="1053.5" y="340.0" width="57.0" height="24" rx="10" fill="#ffffff" stroke="#d62828" stroke-width="1.6"/><text x="1082.0" y="356.5" text-anchor="middle" fill="#d62828" font-size="12" font-weight="700">+12 V</text></g>
+<path d="M 1024 430 H 1110 V 428" fill="none" stroke="#ffffff" stroke-width="12.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1024 430 H 1110 V 428" fill="none" stroke="#db2777" stroke-width="6.0" stroke-linecap="round" stroke-linejoin="round"/>
+<g><rect x="1039.5" y="436.0" width="85.0" height="24" rx="10" fill="#ffffff" stroke="#db2777" stroke-width="1.6"/><text x="1082.0" y="452.5" text-anchor="middle" fill="#db2777" font-size="12" font-weight="700">MOTOR (−)</text></g>
+<text x="1190" y="304" text-anchor="middle" font-size="13" font-weight="800" fill="#20344b" font-family="Segoe UI,Arial,sans-serif">M1 · 12 V DC MOTOR</text>
+<g filter="url(#kabuk)"><circle cx="1190" cy="400" r="60" fill="url(#motor)" stroke="#1f2833" stroke-width="3"/></g>
+<circle cx="1190" cy="400" r="42" fill="none" stroke="#8e9aa8" stroke-width="2"/>
+<circle cx="1190" cy="400" r="9" fill="#1f2833" stroke="#b9c4d0" stroke-width="2"/>
+<text x="1190" y="407" text-anchor="middle" font-size="22" font-weight="800" fill="#eef4fb" font-family="Consolas,monospace">M</text>
+<line x1="1150" y1="372" x2="1110" y2="372" stroke="#d62828" stroke-width="6" stroke-linecap="round"/>
+<line x1="1150" y1="428" x2="1110" y2="428" stroke="#db2777" stroke-width="6" stroke-linecap="round"/>
+<text x="1190" y="486" text-anchor="middle" font-size="9.5" fill="#5b6b7f" font-family="Segoe UI,Arial,sans-serif">şaft: hız, PWM doluluk oranıyla değişir</text>
+<text x="1190" y="502" text-anchor="middle" font-size="9" fill="#75859a" font-family="Consolas,monospace">uçlar ters çevrilirse dönüş yönü değişir</text>
+<rect x="48" y="652" width="600" height="286" rx="14" fill="#ffffff" stroke="#d7e0ea" stroke-width="1.8"/>
+<text x="70" y="682" font-size="13" font-weight="800" fill="#132a45" font-family="Segoe UI,Arial,sans-serif">KLEMENS VE KABLO BAĞLANTILARI</text>
+<circle cx="78" cy="708" r="4.6" fill="#d62828"/>
+<text x="94" y="712" font-size="10.5" font-weight="700" fill="#20344b" font-family="Consolas,monospace">J1 · 1</text>
+<text x="160" y="712" font-size="10.5" font-weight="700" fill="#d62828" font-family="Consolas,monospace">+12 V</text>
+<text x="230" y="712" font-size="10" fill="#4a5768" font-family="Segoe UI,Arial,sans-serif">Adaptör (+) · S1 SPDT üzerinden · F1 3 A</text>
+<circle cx="78" cy="736" r="4.6" fill="#222831"/>
+<text x="94" y="740" font-size="10.5" font-weight="700" fill="#20344b" font-family="Consolas,monospace">J1 · 2</text>
+<text x="160" y="740" font-size="10.5" font-weight="700" fill="#222831" font-family="Consolas,monospace">GND</text>
+<text x="230" y="740" font-size="10" fill="#4a5768" font-family="Segoe UI,Arial,sans-serif">Adaptör (−)</text>
+<circle cx="78" cy="764" r="4.6" fill="#d62828"/>
+<text x="94" y="768" font-size="10.5" font-weight="700" fill="#20344b" font-family="Consolas,monospace">J2 · 1</text>
+<text x="160" y="768" font-size="10.5" font-weight="700" fill="#d62828" font-family="Consolas,monospace">+12 V</text>
+<text x="230" y="768" font-size="10" fill="#4a5768" font-family="Segoe UI,Arial,sans-serif">Motor (+) ucu</text>
+<circle cx="78" cy="792" r="4.6" fill="#db2777"/>
+<text x="94" y="796" font-size="10.5" font-weight="700" fill="#20344b" font-family="Consolas,monospace">J2 · 2</text>
+<text x="160" y="796" font-size="10.5" font-weight="700" fill="#db2777" font-family="Consolas,monospace">MOTOR_A</text>
+<text x="230" y="796" font-size="10" fill="#4a5768" font-family="Segoe UI,Arial,sans-serif">Motor (−) ucu · Q1 drain</text>
+<text x="70" y="846" font-size="9.6" fill="#75859a" font-family="Segoe UI,Arial,sans-serif">Kablo kesiti: besleme ve motor hattı en az 0,75 mm² (1 A üzeri yüklerde 1,5 mm² önerilir).</text>
+<text x="70" y="866" font-size="9.6" fill="#75859a" font-family="Segoe UI,Arial,sans-serif">Kart üzerindeki tüm bağlantılar (555, pot, diyotlar, MOSFET) PCB üzerinde lehimlidir; dışarıya yalnızca J1 ve J2 çıkar.</text>
+<text x="70" y="886" font-size="9.6" fill="#75859a" font-family="Segoe UI,Arial,sans-serif">S1 SPDT anahtarın kullanılmayan üçüncü ucu boş bırakılır; anahtar +12 V hattına seri bağlanır.</text>
+<text x="70" y="912" font-size="9.6" fill="#a05a00" font-family="Segoe UI,Arial,sans-serif">Motor uçlarını sökerken önce S1 ile enerjiyi kesin; D3 flyback diyodu kart üzerinde kalmalıdır.</text>
+<rect x="672" y="652" width="680" height="286" rx="14" fill="#fff8e6" stroke="#f0d38a" stroke-width="1.8"/>
+<rect x="672" y="652" width="8" height="286" rx="4" fill="#d29922"/>
+<text x="698" y="682" font-size="13" font-weight="800" fill="#7a5200" font-family="Segoe UI,Arial,sans-serif">GÜVENLİK VE İLK ÇALIŞTIRMA</text>
+<circle cx="704" cy="708" r="2.6" fill="#a8760a"/>
+<text x="716" y="712" font-size="10.3" fill="#6b5320" font-family="Segoe UI,Arial,sans-serif">Yalnızca 12 V DC adaptör kullanın; 220 V şebekeye doğrudan bağlamayın.</text>
+<circle cx="704" cy="738" r="2.6" fill="#a8760a"/>
+<text x="716" y="742" font-size="10.3" fill="#6b5320" font-family="Segoe UI,Arial,sans-serif">F1 3 A sigorta, C3 100 µF/25 V ve D3 1N4148 kart üzerinde takılı olmalıdır.</text>
+<circle cx="704" cy="768" r="2.6" fill="#a8760a"/>
+<text x="716" y="772" font-size="10.3" fill="#6b5320" font-family="Segoe UI,Arial,sans-serif">İlk denemede RV1'i en düşük hıza alın; motoru boşta çalıştırıp akımı izleyin.</text>
+<circle cx="704" cy="798" r="2.6" fill="#a8760a"/>
+<text x="716" y="802" font-size="10.3" fill="#6b5320" font-family="Segoe UI,Arial,sans-serif">Q1 IRFZ44N ısınır: TO-220 soğutucu ve yalıtkan pul kullanın, çıplak elle dokunmayın.</text>
+<circle cx="704" cy="828" r="2.6" fill="#a8760a"/>
+<text x="716" y="832" font-size="10.3" fill="#6b5320" font-family="Segoe UI,Arial,sans-serif">Motoru sıkıştırmayın; stall (kilitli rotor) akımı MOSFET'i aşırı ısıtır.</text>
+<circle cx="704" cy="858" r="2.6" fill="#a8760a"/>
+<text x="716" y="862" font-size="10.3" fill="#6b5320" font-family="Segoe UI,Arial,sans-serif">Deneysel eğitim devresidir; ürün veya güvenlik onayı taşımaz.</text>
+</svg>
