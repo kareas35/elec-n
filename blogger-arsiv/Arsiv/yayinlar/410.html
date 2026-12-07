@@ -16,6 +16,18 @@ body .ea-lightbox .ea-lightbox-close {
   position: fixed !important;
   z-index: 1;
 }
+/* Sayfa içindeki çizimler daha küçük; lightbox bundan etkilenmez. */
+article.panel figure > img {
+  display: block;
+  width: 75%;
+  max-width: 1000px;
+  height: auto;
+  margin: 0 auto;
+}
+article.panel figure > figcaption { text-align: center; }
+@media (max-width: 700px) {
+  article.panel figure > img { width: 100%; }
+}
 </style>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
