@@ -1,0 +1,31 @@
+NOKTA KAYNAK KONTROL KARTI - BASKI DEVRE PAKETİ
+===============================================
+Kart: 60 x 40 mm, 2 katman, 1,6 mm FR-4.
+Bakır: 1 oz. Yüzey: HASL (kurşunsuz) veya benzeri.
+Lehim maskesi: yeşil, iki yüz. Serigrafi: yok (boş dosyalar).
+
+Tasarım değerleri (kontrol scripti ile ölçüldü):
+  En küçük iz: 0,20 mm
+  En küçük bakır boşluğu: 0,30 mm (sınır 0,127 mm)
+  Delikler: pad 0,8 mm, via 0,35 mm (min 0,30 mm)
+  Pad halkası: 1,5 mm çap (halka ~0,35 mm)
+
+Dosyalar (GERBER.zip içinde):
+  nokta-kontrol-F_Cu.gtl / nokta-kontrol-B_Cu.gbl ........ bakır
+  nokta-kontrol-F_Mask.gts / nokta-kontrol-B_Mask.gbs .... lehim maskesi
+  nokta-kontrol-F_Silkscreen.gto / -B_Silkscreen.gbo ..... serigrafi (boş)
+  nokta-kontrol-Edge_Cuts.gko ............................ kart kenarı
+  nokta-kontrol-PTH.drl .................................. delikler (Excellon, mm)
+
+Sipariş öncesi kontrol:
+  - JLCPCB Gerber görüntüleyicisinde yükleyip bakın.
+  - Üretici DRC'si ayrıca çalıştırılmalı; bu paket yalnızca tasarım scripti ile doğrulandı.
+
+Güç ve bağlantılar:
+  J1 (VIN): 24 V DC girişi. Yüksek akım (kaynak) yolu bu kartta değildir;
+            MOSFET, kondansatör bankası ve elektrotlar kablo/bakır bara ile bağlanır.
+  JB: buton (TRIG ↔ GND)
+  JG: MOSFET kapı çıkışı (GATE ↔ GND)
+
+Not: Eğitim amaçlı prototip. Lityum hücre ile çalışırken yangın ve kısa devre riski vardır;
+     kart üzerinde mutlaka sigorta ve yalıtım kontrolü yapılmalıdır.

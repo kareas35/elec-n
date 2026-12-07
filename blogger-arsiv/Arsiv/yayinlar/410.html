@@ -1,0 +1,101 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nokta Kaynak Kontrol Kartı — 555 Darbe ve 7812 ile JLCPCB Baskı Paketi | Elektronik Akademi</title><meta name="description" content="Nokta kaynak makinesinin kontrol kartı: 7812 regülatör, NE555 monostable darbe devresi ve 100 Ω kapı direnci. 60 × 40 mm, iki katman, JLCPCB için Gerber + delik dosyaları, malzeme listesi ve üst/alt bakır görselleri."><link rel="stylesheet" href="../../assets/archive.css"></head><body><header><a href="../index.html">← Tüm yayınlara dön</a><h1>Nokta Kaynak Kontrol Kartı — 555 Darbe ve 7812 ile JLCPCB Baskı Paketi</h1><div>2026-12-07 · Güç ve Besleme</div></header><main><article class="panel"><div>
+
+<p>Bu yazı, <a href="409.html">nokta kaynak makinesi</a> yazısındaki kondansatörlü darbe devresinin <b>kontrol kartını</b> anlatır. Kart; 24 V girişi 12 V'a indiren bir <b>7812</b> regülatör, butona basınca yaklaşık <b>24 ms</b> darbe üreten bir <b>NE555</b> monostable devresi ve darbeyi dış MOSFET'lere <b>100 Ω</b> kapı direnci üzerinden gönderen bir çıkıştan oluşur.</p>
+
+<div style="background:#fff8e6;border:1px solid #f0d38a;border-left:6px solid #d29922;border-radius:10px;padding:14px 16px;margin:18px 0">
+<b>Önemli sınır:</b> Yüksek akım yolu (kondansatör bankası, MOSFET'ler, elektrotlar) bu kartta <b>değildir</b>. Kart yalnızca kontrol kısmını taşır. Lityum hücre veya kondansatör bankasıyla çalışırken yangın ve kısa devre riski vardır; kart üzerinde sigorta yoktur, 24 V girişinde harici sigorta kullanın.
+</div>
+
+<h2>Kullanılan malzemeler</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr))">
+<div>
+<ul>
+<li><b>1 × NE555</b> zamanlayıcı (DIP-8)</li>
+<li><b>1 × 7812</b> 12 V regülatör (TO-220)</li>
+<li><b>2 × 10 kΩ</b> direnç (zamanlama R1, tetik çekme R2)</li>
+<li><b>1 × 100 Ω</b> direnç (kapı seri R3)</li>
+<li><b>1 × 1 kΩ</b> direnç (LED R4)</li>
+</ul>
+</div>
+<div>
+<ul>
+<li><b>1 × 100 µF / 35 V</b> elektrolitik (C1)</li>
+<li><b>2,2 µF / 35 V</b> elektrolitik (C3)</li>
+<li><b>100 nF</b> ve <b>10 nF</b> seramik (C2, C4)</li>
+<li><b>1 × kırmızı 5 mm LED</b> (D1)</li>
+<li><b>3 konnektör:</b> J1 (VIN, 2 pin vidalı), JB (buton, 1×2), JG (kapı, 1×2)</li>
+</ul>
+</div>
+</div>
+<p class="sub">Tam liste, değerler ve paketler aşağıdaki tabloda ve <code>bom.csv</code> dosyasında yer alır.</p>
+
+<h2>Devre nasıl çalışıyor?</h2>
+<p>J1'den gelen 24 V, 7812 regülatörle 12 V'a indirilir. NE555, monostable modunda çalışır: JB butonu TRIG ucunu GND'ye çektiğinde çıkış yaklaşık <b>24 ms</b> yükselir. Bu darbe R3 (100 Ω) üzerinden JG çıkışına gider ve dış MOSFET'in kapısını sürer. Zamanlama R1 ve C3 ile yapılır (yaklaşık 1,1 × 10 kΩ × 2,2 µF ≈ 24 ms); R2 tetik ucunu +12 V'a çeker, C4 ise kontrol ucuna (5. pin) bağlı 10 nF'lık filtredir. C1 giriş, C2 çıkış süzgecidir. D1 ve R4 besleme göstergesidir ve besleme varken yanar.</p>
+
+<h2>Malzeme yüzü</h2>
+<p>Aşağıdaki çizim, malzemelerin kart üzerindeki gerçeğe yakın yerleşimini gösterir. Bileşen gövdeleri ve kutup işaretleri üstten görünümdedir.</p>
+<figure>
+<img src="../../assets/nokta-kontrol/malzeme_yuzu.svg" alt="Nokta kaynak kontrol kartının malzeme yüzü çizimi" loading="lazy">
+<figcaption>Malzeme yüzü (üstten görünüm). <b>Büyütmek için görsele tıklayın.</b></figcaption>
+</figure>
+
+<h2>Bağlantılar</h2>
+<table>
+<thead><tr><th>Konnektör</th><th>Pin</th><th>Bağlantı</th></tr></thead>
+<tbody>
+<tr><td>J1 (VIN)</td><td>1 / 2</td><td>+24 V / GND</td></tr>
+<tr><td>JB (buton)</td><td>1 / 2</td><td>TRIG / GND (buton NO)</td></tr>
+<tr><td>JG (kapı)</td><td>1 / 2</td><td>GATE / GND (MOSFET kapısı)</td></tr>
+</tbody>
+</table>
+
+<h2>Baskı devre (PCB)</h2>
+<p>Kart <b>60 × 40 mm</b>, iki katmanlı ve 1,6 mm FR-4'tür. En küçük iz 0,20 mm, pad halkası 1,5 mm, delikler pad için 0,8 mm ve via için 0,35 mm'dir. Yollar bir ızgara otomatik yönlendirme ile çizildi; bakır boşluğu tasarım kontrol scriptinde en az 0,30 mm ölçüldü (sınır 0,127 mm).</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr))">
+<figure>
+<img src="../../assets/nokta-kontrol/pcb_ust.svg" alt="Nokta kaynak kontrol kartının üst bakır çizimi" loading="lazy">
+<figcaption>Üst katman: bakır izler ve pad'ler (ölçekli).</figcaption>
+</figure>
+<figure>
+<img src="../../assets/nokta-kontrol/pcb_alt.svg" alt="Nokta kaynak kontrol kartının alt bakır çizimi" loading="lazy">
+<figcaption>Alt katman: bakır izler ve pad'ler (aynalanmış).</figcaption>
+</figure>
+</div>
+
+<h2>Üretim dosyaları (JLCPCB)</h2>
+<p>Üretim için hazır dosyalar:
+<a href="../../assets/nokta-kontrol/GERBER.zip" download>Gerber + delik dosyaları (zip)</a> ·
+<a href="../../assets/nokta-kontrol/FAB.txt" download>Fabrikasyon notları (txt)</a> ·
+<a href="../../assets/nokta-kontrol/bom.csv" download>Malzeme listesi (CSV)</a> ·
+<a href="../../assets/nokta-kontrol/README.md" download>README (md)</a> ·
+<a href="../../assets/nokta-kontrol/malzeme_yuzu.svg" download>Malzeme yüzü (SVG)</a>.</p>
+<p class="sub">Siparişten önce Gerber dosyalarını JLCPCB'nin Gerber görüntüleyicisinde açıp kontrol edin. Dosyalar yalnızca tasarım scripti ile doğrulandı; üretici DRC'si ayrıca yapılmalıdır.</p>
+
+<h2>Malzeme listesi</h2>
+<table>
+<thead><tr><th>Referans</th><th>Değer</th><th>Paket</th><th>Adet</th></tr></thead>
+<tbody>
+<tr><td>J1</td><td>VIN 2 pin vidalı terminal</td><td>TerminalBlock 5,08 mm 2P</td><td>1</td></tr>
+<tr><td>JB</td><td>Başlık 1×2</td><td>PinHeader 2,54 mm 1×2</td><td>1</td></tr>
+<tr><td>JG</td><td>Başlık 1×2</td><td>PinHeader 2,54 mm 1×2</td><td>1</td></tr>
+<tr><td>U1</td><td>NE555 zamanlayıcı</td><td>DIP-8</td><td>1</td></tr>
+<tr><td>U2</td><td>7812 regülatör (12 V)</td><td>TO-220</td><td>1</td></tr>
+<tr><td>C1</td><td>100 µF / 35 V elektrolitik</td><td>Ø6,3 mm, 5 mm aralık</td><td>1</td></tr>
+<tr><td>C2</td><td>100 nF seramik</td><td>5 mm aralık</td><td>1</td></tr>
+<tr><td>C3</td><td>2,2 µF / 35 V elektrolitik</td><td>Ø5 mm, 5 mm aralık</td><td>1</td></tr>
+<tr><td>C4</td><td>10 nF seramik</td><td>5 mm aralık</td><td>1</td></tr>
+<tr><td>R1</td><td>10 kΩ 1/4 W (zamanlama)</td><td>Axial 7,62 mm</td><td>1</td></tr>
+<tr><td>R2</td><td>10 kΩ 1/4 W (tetik çekme)</td><td>Axial 7,62 mm</td><td>1</td></tr>
+<tr><td>R3</td><td>100 Ω 1/4 W (kapı seri)</td><td>Axial 7,62 mm</td><td>1</td></tr>
+<tr><td>R4</td><td>1 kΩ 1/4 W (LED)</td><td>Axial 7,62 mm</td><td>1</td></tr>
+<tr><td>D1</td><td>LED kırmızı 5 mm</td><td>LED 5 mm</td><td>1</td></tr>
+</tbody>
+</table>
+
+<h2>Uyarılar</h2>
+<div style="background:#fff8e6;border:1px solid #f0d38a;border-left:6px solid #d29922;border-radius:10px;padding:14px 16px;margin:18px 0">
+<b>Deneysel / eğitim notu:</b> Bu kart bir eğitim prototipidir. Kart üzerinde sigorta yoktur; 24 V girişinde harici sigorta kullanın. Lityum hücre veya kondansatör bankasıyla çalışırken yangın ve kısa devre riski vardır. Kartı yanıcı yüzeylerden uzak tutun ve kutup yönlerini lehimlemeden önce kontrol edin.
+</div>
+
+</div>
+</article><p class="sub">Bu yayın Elektronik Akademi için hazırlanmış özgün bir projedir. Şema, PCB ve üretim dosyaları depo içinde birlikte yer alır.</p><p><a href="https://github.com/kareas35/elec-n" target="_blank" rel="noopener noreferrer">Kaynak deposu</a> · <a href="../index.html">Arşive dön</a></p></main><footer>Elektronik Akademi · Dijital yayın arşivi</footer><script src="../../assets/lightbox.js" defer></script><script src="../../assets/archive-spacing.js" defer></script></body></html>

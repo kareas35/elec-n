@@ -1,5 +1,31 @@
 [
   {
+    "title": "Nokta Kaynak Kontrol Kartı — 555 Darbe ve 7812 ile JLCPCB Baskı Paketi",
+    "date": "2026-12-07",
+    "category": "Güç ve Besleme",
+    "labels": [
+      "Nokta Kaynak",
+      "555",
+      "7812",
+      "PCB",
+      "JLCPCB",
+      "Gerber",
+      "BOM"
+    ],
+    "url": "yayinlar/410.html",
+    "source": "https://github.com/kareas35/elec-n",
+    "summary": "Nokta kaynak makinesinin kontrol kartı: 7812 regülatör, NE555 ile 24 ms darbe ve 100 Ω kapı direnci. 60 × 40 mm iki katmanlı kart; üst/alt bakır görselleri, malzeme listesi ve JLCPCB için Gerber + delik dosyaları.",
+    "content_type": "project",
+    "technical_tags": [
+      "555",
+      "7812",
+      "PCB",
+      "JLCPCB",
+      "Gerber",
+      "BOM"
+    ]
+  },
+  {
     "title": "Nokta Kaynak Makinesi — Kondansatörlü Darbe ile Nikel Şerit Kaynağı",
     "date": "2026-12-07",
     "category": "Güç ve Besleme",
