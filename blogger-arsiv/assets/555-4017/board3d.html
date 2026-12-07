@@ -26,7 +26,7 @@ select,input{font:inherit}
 <body>
 <div id="wrap">
   <div class="panel">
-    <div id="view"><div class="tag" style="left:12px">Ön yüz · sürükle: döndür · tekerlek: yakınlaştır</div><div class="tag" style="left:50%;margin-left:12px">Arka yüz (ters görünüm, ters hareket eder)</div></div>
+    <div id="view"><div class="tag">Sürükle: kartı döndür (iki yüzü de görünür) · tekerlek: yakınlaştır</div></div>
   </div>
   <div class="panel">
     <div class="row">
@@ -70,33 +70,16 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
 const camera = new THREE.PerspectiveCamera(34, container.clientWidth / H, 1, 1000);
-camera.position.set(150, 190, 215);
+camera.position.set(118, 150, 165);
 // Kartın altını aydınlatan ışıklar (arka yüz için)
 const under = new THREE.DirectionalLight(0xffffff, 1.4);
 under.position.set(40, -140, 30);
 scene.add(under);
 scene.add(new THREE.HemisphereLight(0x94a3b8, 0x1e293b, 0.6));
-// Arka yüz kamerası: ön kameranın kartın altına yansıtılmış hali (ters görünüm)
-const camBot = new THREE.PerspectiveCamera(34, 1, 1, 1000);
-function renderBoth() {
-  const w = container.clientWidth, half = Math.floor(w / 2);
-  renderer.setScissorTest(true);
-  // Sol: ön yüz
-  renderer.setViewport(0, 0, half, H); renderer.setScissor(0, 0, half, H);
-  camera.aspect = half / H; camera.updateProjectionMatrix();
-  renderer.render(scene, camera);
-  // Sağ: arka yüz (y eksenini ters çevirince kart altından görünür)
-  camBot.position.set(-camera.position.x, -camera.position.y, -camera.position.z);
-  camBot.up.set(0, 1, 0); camBot.lookAt(0, 0, 0);
-  camBot.aspect = half / H; camBot.updateProjectionMatrix();
-  renderer.setViewport(half, 0, w - half, H); renderer.setScissor(half, 0, w - half, H);
-  renderer.render(scene, camBot);
-  renderer.setScissorTest(false);
-}
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.target.set(0, 0, 0);
 controls.enableDamping = true;
-controls.maxPolarAngle = Math.PI * 0.49;
+controls.maxPolarAngle = Math.PI;      // kartı altından da görebilmek için serbest döndürme
 controls.update();
 
 const sun = new THREE.DirectionalLight(0xffffff, 1.6);
@@ -169,6 +152,21 @@ for (const [name, [x, y]] of Object.entries(D.pads)) {
   const hole = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.08, 16), M.hole);
   hole.position.set(X(x), BT + 0.04, Z(y));
   scene.add(hole);
+}
+
+// Alt yüz: bağlantı pedleri ve via'lar (arkadan görünür)
+for (const [name, [x, y]] of Object.entries(D.pads)) {
+  const bring = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.05, 24), M.gold);
+  bring.position.set(X(x), -0.03, Z(y));
+  scene.add(bring);
+  const bhole = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.08, 16), M.hole);
+  bhole.position.set(X(x), -0.04, Z(y));
+  scene.add(bhole);
+}
+for (const [net, x, y] of D.vias) {
+  const bv = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.05, 16), M.gold);
+  bv.position.set(X(x), -0.03, Z(y));
+  scene.add(bv);
 }
 
 // Bakır izler (üst katman: altın-bakır, alt katman: koyu, alttan görünür)
@@ -402,7 +400,7 @@ function step(now) {
 function animate(now) {
   step(now || performance.now());
   controls.update();
-  renderBoth();
+  renderer.render(scene, camera);
   requestAnimationFrame(animate);
 }
 window.addEventListener('resize', () => {
