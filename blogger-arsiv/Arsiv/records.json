@@ -341,18 +341,21 @@
     "technical_tags": []
   },
   {
-    "title": "555entegresi ve Dc Motor Çalıştırma",
+    "title": "555 Entegresi ile DC Motor Hız Kontrolü (PWM)",
     "date": "2011-02-05",
     "category": "Motor ve Sürücüler",
     "labels": [],
     "url": "yayinlar/405.html",
     "source": "https://16f84pic.blogspot.com/2011/02/555entegresi-ve-dc-motor-calstrma.html",
-    "summary": "555 entegresi ve Dc motor kontrolu ile yapılan bir devre burada ki değerleri değiştirerek Motorun devrini ayarlayabilirsiniz Bu değerlerle 400 ve 985 devir arasında bir değer elde ediliyor.",
+    "summary": "555 (NE555P) ve IRFZ44N ile 12 V DC motor için PWM hız kontrolü. Animasyon, gerçek kablolu şema, fiziksel kablolama ve PCB/3B görselleri içerir; yaklaşık 400–985 rpm ayar aralığı temsilidir.",
     "content_type": "project",
     "technical_tags": [
       "Motor",
-      "555 Entegresi"
-    ]
+      "PWM",
+      "555 Entegresi",
+      "MOSFET"
+    ],
+    "title_tr": "555 Entegresi ile DC Motor Hız Kontrolü (PWM)"
   },
   {
     "title": "L297-L6203-L6203 Entegreli Motor Sürücü Devresi",

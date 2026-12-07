@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>555 PWM DC Motor Hız Kontrolü — Çevrimdışı Animasyon</title>
+<style>
+:root{
+  --bg:#0b1016;--card:#151c25;--card2:#101720;--line:#2b3644;--txt:#e6edf3;--mut:#8b99a8;
+  --blue:#58a6ff;--green:#3fb950;--yellow:#d29922;--red:#f85149;--cyan:#39d3c3;
+  --copper:#e0a66a;--hot:#ff7a2f;--pink:#f778ba;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1100px 620px at 50% -200px,#1a2b3d 0%,#0b1016 62%);color:var(--txt);font:14px/1.55 Segoe UI,Arial,sans-serif}
+header{padding:18px 24px;border-bottom:1px solid var(--line);background:#0e141b}
+h1{margin:0;font-size:20px}
+h1 small{display:block;font-weight:400;color:var(--mut);font-size:12px;margin-top:4px}
+.sim{container-type:inline-size}
+.wrap{display:grid;grid-template-columns:286px minmax(0,1fr) 320px;gap:16px;padding:16px;max-width:1560px;margin:auto}
+.card{background:linear-gradient(180deg,#161e28,#131a22);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px;box-shadow:0 8px 24px #0004}
+.card h2{margin:0 0 10px;font-size:13px;letter-spacing:.09em;color:var(--blue);display:flex;align-items:center;justify-content:space-between;gap:8px;text-transform:uppercase}
+.badge{border:1px solid var(--line);border-radius:6px;padding:3px 8px;font:11px Consolas,monospace;color:var(--mut);white-space:nowrap;text-transform:none;letter-spacing:0}
+.badge.ok{color:#8ee0a8;border-color:#265c38;background:#10241a}
+.badge.warn{color:#f2cc6b;border-color:#5c4a1e;background:#241d10}
+.badge.hot{color:#ffb08a;border-color:#5c2b1e;background:#241410}
+button{font:inherit;color:var(--txt);background:#212a35;border:1px solid #384657;border-radius:8px;padding:9px 12px;cursor:pointer;transition:background .12s,transform .08s}
+button:hover{background:#2a3542}
+button:active{transform:translateY(1px)}
+button.primary{background:#1f6feb;border-color:#3e86f5}
+button.primary:hover{background:#2b7bf5}
+button.danger{background:#6e2b2b;border-color:#a34444}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row button{flex:1;min-width:108px}
+label.ctl{display:block;margin-top:14px;font-size:12px;color:var(--mut)}
+label.ctl b{color:var(--txt);font:700 12px Consolas,monospace;float:right}
+input[type=range]{width:100%;margin:8px 0 2px;accent-color:#39d3c3}
+.not{color:var(--mut);font-size:11.5px;margin:9px 0 0}
+.not b{color:var(--yellow)}
+kbd{background:#212a35;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 5px;font:11px Consolas,monospace}
+
+.stage-card{position:relative;overflow:hidden}
+.stage{position:relative;width:100%;margin:0 auto}
+#scene{width:100%;height:auto;display:block;border-radius:12px;background:#05090d}
+.overlay{position:absolute;left:14px;top:12px;display:flex;gap:10px;flex-wrap:wrap;pointer-events:none}
+.overlay div{background:#07100bcc;border:1px solid #1e3a2f;border-radius:8px;padding:6px 10px;backdrop-filter:blur(3px)}
+.overlay span{display:block;font:9.5px Consolas,monospace;color:#7f9b90;letter-spacing:.12em}
+.overlay b{font:700 18px Consolas,monospace;color:#ffb26b}
+.overlay small{font:10px Consolas,monospace;color:#9bb4a9}
+#wave{width:100%;height:auto;display:block;border-radius:10px;background:#060b10;border:1px solid #22303c}
+.wave-note{display:flex;justify-content:space-between;gap:10px;color:var(--mut);font:10.5px Consolas,monospace;margin-top:7px;flex-wrap:wrap}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font:11px Consolas,monospace;color:var(--mut)}
+.legend i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+
+.lines{display:grid;gap:7px}
+.line{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:#0e141b;font-size:11.5px}
+.line i{width:10px;height:10px;border-radius:3px;background:var(--c);box-shadow:0 0 9px var(--c);flex:0 0 auto}
+.line b{font:700 11px Consolas,monospace;color:var(--txt)}
+.line small{display:block;color:var(--mut);font-size:10px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.metric{border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:#0e141b}
+.metric span{display:block;font:9.5px Consolas,monospace;color:var(--mut);letter-spacing:.1em;text-transform:uppercase}
+.metric b{font:700 19px Consolas,monospace;color:var(--txt)}
+.metric small{font:10px Consolas,monospace;color:var(--mut)}
+.metric.wide{grid-column:1/-1}
+.metric.wide b{font-size:26px}
+.bar{height:7px;border-radius:5px;background:#1e2833;margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;width:0%;border-radius:5px;background:linear-gradient(90deg,#3fb950,#d29922,#f85149);transition:width .1s linear}
+.info{max-width:1560px;margin:0 auto;padding:0 16px 8px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.info .card{margin:0}
+.info h3{margin:0 0 6px;font-size:12.5px;color:var(--cyan);letter-spacing:.04em}
+.info p{margin:0;color:var(--mut);font-size:11.8px}
+.info b{color:var(--txt)}
+footer{max-width:1560px;margin:auto;padding:4px 16px 28px;color:var(--mut);font-size:11.5px}
+@container (max-width:1120px){
+  .wrap{grid-template-columns:230px minmax(0,1fr) 280px;gap:12px;padding:12px}
+  .card{padding:12px}
+}
+@container (max-width:920px){
+  .wrap{grid-template-columns:1fr;gap:12px}
+  .wrap>div:last-child{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .wrap>div:last-child .card{margin:0}
+  .info{grid-template-columns:1fr}
+}
+@container (max-width:620px){
+  .wrap>div:last-child{display:block}
+  .wrap>div:last-child .card{margin-bottom:12px}
+  .readout{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>555 PWM DC Motor Hız Kontrolü <small>NE555P + IRFZ44N · 12 V DC · pot ile doluluk (duty) ayarı · çevrimdışı animasyon</small></h1>
+</header>
+
+<div class="sim">
+<div class="wrap">
+  <!-- SOL -->
+  <div>
+    <div class="card">
+      <h2>Deney Kontrolü <span class="badge ok" id="durumRozet">çalışıyor</span></h2>
+      <div class="row">
+        <button class="primary" id="oynat" type="button">Duraklat</button>
+        <button id="sifirla" type="button">Baştan başlat</button>
+      </div>
+      <label class="ctl" for="pot">RV1 · hız (PWM doluluk) <b id="potYazi">%45</b></label>
+      <input id="pot" type="range" min="0" max="100" step="1" value="45">
+      <label class="ctl" for="yuk">Motor yükü <b id="yukYazi">%20</b></label>
+      <input id="yuk" type="range" min="0" max="100" step="1" value="20">
+      <div class="row">
+        <button id="tamhiz" type="button">Tam hız</button>
+        <button class="danger" id="durdur" type="button">Enerjiyi kes</button>
+      </div>
+      <p class="not">Animasyon zamanı <b>×1</b>; motor dönüşü temsilidir. <kbd>Boşluk</kbd> duraklatır/devam ettirir.</p>
+    </div>
+
+    <div class="card">
+      <h2>Klemens Bağlantıları</h2>
+      <div class="lines">
+        <div class="line"><i style="--c:#d62828"></i><span><b>J1 · 1 → +12 V</b><small>adaptör (+), S1 ve F1 üzerinden</small></span></div>
+        <div class="line"><i style="--c:#222831"></i><span><b>J1 · 2 → GND</b><small>adaptör (−)</small></span></div>
+        <div class="line"><i style="--c:#d62828"></i><span><b>J2 · 1 → motor +</b><small>+12 V</small></span></div>
+        <div class="line"><i style="--c:#f778ba"></i><span><b>J2 · 2 → motor −</b><small>MOTOR_A · Q1 drain</small></span></div>
+      </div>
+      <p class="not">Motor uçları ters çevrilirse dönüş yönü değişir; <b>D3 flyback</b> kart üzerinde kalır.</p>
+    </div>
+  </div>
+
+  <!-- ORTA -->
+  <div>
+    <div class="card stage-card">
+      <h2>Motor ve Sürücü <span class="badge" id="motorRozet">1 050 rpm</span></h2>
+      <div class="stage">
+        <canvas id="scene" width="720" height="460" aria-label="555 PWM kartı, potansiyometre ve dönen DC motor animasyonu"></canvas>
+        <div class="overlay">
+          <div><span>MOTOR HIZI</span><b id="buyukHiz">1 050 rpm</b></div>
+          <div><span>PWM DOLULUK</span><b id="buyukDuty">%45</b><small>~1,4 kHz</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Dalga Biçimleri <span class="badge" id="frekansRozet">1,4 kHz</span></h2>
+      <canvas id="wave" width="720" height="270" aria-label="555 çıkışı, motor gerilimi ve motor akımı dalga biçimleri"></canvas>
+      <div class="wave-note"><span id="zamanEksen">0,7 ms / kare</span><span>sarı: V<sub>OUT</sub> (pin 3) · mavi: V<sub>motor</sub></span><span>yeşil: I<sub>motor</sub></span></div>
+      <div class="legend">
+        <span><i style="background:#d29922"></i>555 çıkışı (gate)</span>
+        <span><i style="background:#58a6ff"></i>Motor gerilimi</span>
+        <span><i style="background:#3fb950"></i>Motor akımı</span>
+        <span><i style="background:#8b99a8"></i>ortalama</span>
+      </div>
+      <p class="not">MOSFET iletimdeyken motor uçları GND'ye çekilir; kapalıyken D3 serbest tekerlek diyodu motor akımını döndürür.</p>
+    </div>
+  </div>
+
+  <!-- SAĞ -->
+  <div>
+    <div class="card">
+      <h2>Ölçümler <span class="badge" id="gucRozet">1,0 A</span></h2>
+      <div class="readout">
+        <div class="metric wide"><span>motor hızı</span><b id="hiz">1 050 rpm</b><small id="hizNot">potansiyometre %45</small><div class="bar"><i id="hizBar"></i></div></div>
+        <div class="metric"><span>PWM doluluk</span><b id="duty">45</b><small>%</small></div>
+        <div class="metric"><span>PWM frekansı</span><b id="frekans">1,43</b><small>kHz</small></div>
+        <div class="metric"><span>motor gerilimi</span><b id="motorV">5,3</b><small>V (ortalama)</small></div>
+        <div class="metric"><span>motor akımı</span><b id="motorA">1,0</b><small>A (ortalama)</small></div>
+        <div class="metric"><span>Q1 sıcaklığı</span><b id="mosfet">27</b><small>°C</small></div>
+        <div class="metric"><span>motor gücü</span><b id="guc">5,3</b><small>W</small></div>
+      </div>
+      <p class="not" id="durumNot">Doluluk arttıkça motor gerilimi ve hızı artar; MOSFET daha çok ısınır.</p>
+    </div>
+
+    <div class="card">
+      <h2>Neler Oluyor?</h2>
+      <div class="lines">
+        <div class="line"><i style="--c:#d62828"></i><span><b>+12 V → 555 (pin 8/4)</b><small>zamanlayıcı ve kapı sürücüsü beslenir</small></span></div>
+        <div class="line"><i style="--c:#39d3c3"></i><span><b>RV1 + D1/D2</b><small>şarj/deşarj sürelerini ayırır: duty</small></span></div>
+        <div class="line"><i style="--c:#d29922"></i><span><b>Pin 3 → R2 270 Ω</b><small>Q1 gate'ini 1,4 kHz'de sürer</small></span></div>
+        <div class="line"><i style="--c:#f778ba"></i><span><b>Q1 → motor</b><small>düşük taraf anahtarlama; D3 flyback</small></span></div>
+      </div>
+      <p class="not">Duty %3–%97 arasında değişir. Çok düşük duty'de motor döner ama tork çok azalır; tam hızda akım ve ısı en yüksektir.</p>
+    </div>
+  </div>
+</div>
+
+<div class="info">
+  <div class="card"><h3>PWM neden hız değiştirir?</h3><p>Motorun gördüğü <b>ortalama gerilim</b> 12 V × duty'dir. MOSFET açıkken tam gerilim, kapalıyken 0 V uygulanır; motorun mekanik ataleti bu darbeleri düzgün dönüşe çevirir.</p></div>
+  <div class="card"><h3>D1/D2 ne yapar?</h3><p>Potansiyometrenin iki yarısı ayrı yollardan şarj ve deşarj edilir. Böylece duty geniş bir aralıkta, frekans fazla değişmeden ayarlanır. D1/D2 yönü ters bağlanırsa ayar çalışmaz.</p></div>
+  <div class="card"><h3>Güvenlik</h3><p>Yalnızca <b>12 V DC</b> kullanın; 220 V şebekeye bağlamayın. Q1 ve motor ısınır; 3 A sigorta, soğutucu ve D3 flyback diyodu olmadan çalıştırmayın. Deneysel eğitim devresidir.</p></div>
+</div>
+</div>
+
+<footer>
+  Bu sayfa çevrimdışı bir davranış animasyonudur; gerçek ölçüm veya güvenlik onayı yerine geçmez.
+  Hız, akım ve sıcaklık değerleri temsilidir; osiloskop/takometre ölçümü değildir.
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+  const scene = $("scene");
+  const sctx = scene.getContext("2d");
+  const wave = $("wave");
+  const wctx = wave.getContext("2d");
+
+  const SABIT = {
+    R1: 1000,
+    RV: 100000,
+    C1: 10e-9,
+    VCC: 12,
+    dutyMin: 0.03,
+    dutyMax: 0.97,
+    hizMin: 400,
+    hizMax: 985
+  };
+
+  let acik = true;
+  let calisiyor = true;
+  let pot = 0.45;
+  let yuk = 0.20;
+  let aci = 0;
+  let faz = 0;
+  let mosfetSicaklik = 25;
+  let motorSicaklik = 25;
+  let sonZaman = 0;
+  let sonBildirilen = 0;
+
+  function sinirla(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function trSayi(v, basamak) {
+    return v.toFixed(basamak === undefined ? 0 : basamak).replace(".", ",");
+  }
+  function binlik(v) {
+    return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  }
+
+  function duty() {
+    return acik ? SABIT.dutyMin + pot * (SABIT.dutyMax - SABIT.dutyMin) : 0;
+  }
+
+  function frekans() {
+    return 1.44 / ((SABIT.R1 + SABIT.RV) * SABIT.C1);
+  }
+
+  function hizRpm() {
+    if (!acik) return 0;
+    return (SABIT.hizMin + (SABIT.hizMax - SABIT.hizMin) * duty()) * (1 - 0.12 * yuk);
+  }
+
+  function motorAkim() {
+    if (!acik) return 0;
+    return (0.15 + 1.6 * duty() + 0.7 * yuk) * 0.98;
+  }
+
+  function motorGerilim() {
+    if (!acik) return 0;
+    return Math.max(0, SABIT.VCC * duty() - 0.16);
+  }
+
+  function motorGuc() {
+    return motorGerilim() * motorAkim();
+  }
+
+  /* ------------------------------------------------------------ sahne */
+  function sahneCiz() {
+    const W = 720, H = 460;
+    sctx.clearRect(0, 0, W, H);
+    const bg = sctx.createRadialGradient(360, 230, 40, 360, 240, 430);
+    bg.addColorStop(0, "#0b151d");
+    bg.addColorStop(1, "#04080b");
+    sctx.fillStyle = bg;
+    sctx.fillRect(0, 0, W, H);
+
+    sctx.strokeStyle = "#12202b";
+    sctx.lineWidth = 1;
+    for (let x = 0; x <= W; x += 45) {
+      sctx.beginPath(); sctx.moveTo(x, 0); sctx.lineTo(x, H); sctx.stroke();
+    }
+    for (let y = 0; y <= H; y += 45) {
+      sctx.beginPath(); sctx.moveTo(0, y); sctx.lineTo(W, y); sctx.stroke();
+    }
+
+    const d = duty();
+    const rpm = hizRpm();
+    const akim = motorAkim();
+    const gerilim = motorGerilim();
+    const aktif = acik && d > 0;
+
+    // --- kart (sol) -------------------------------------------------------
+    const bx = 46, by = 132, bw = 268, bh = 196;
+    sctx.save();
+    sctx.shadowColor = "rgba(0,0,0,.55)";
+    sctx.shadowBlur = 18;
+    sctx.fillStyle = "#0f6344";
+    sctx.strokeStyle = "#2f9b7d";
+    sctx.lineWidth = 2;
+    sctx.beginPath(); sctx.roundRect(bx, by, bw, bh, 10); sctx.fill(); sctx.stroke();
+    sctx.restore();
+    sctx.strokeStyle = "rgba(159,232,207,.22)";
+    sctx.lineWidth = 1;
+    sctx.beginPath(); sctx.roundRect(bx + 8, by + 8, bw - 16, bh - 16, 7); sctx.stroke();
+
+    // 555 gövde
+    sctx.fillStyle = "#20262d";
+    sctx.strokeStyle = "#8a97a6";
+    sctx.lineWidth = 1.3;
+    sctx.beginPath(); sctx.roundRect(bx + 78, by + 34, 52, 66, 4); sctx.fill(); sctx.stroke();
+    sctx.fillStyle = "#eef4fb";
+    sctx.font = "700 11px Consolas,monospace";
+    sctx.textAlign = "center";
+    sctx.fillText("NE555P", bx + 104, by + 60);
+    sctx.fillStyle = "#aebccb";
+    sctx.font = "9px Consolas,monospace";
+    sctx.fillText("U1", bx + 104, by + 76);
+    for (let i = 0; i < 4; i++) {
+      const yy = by + 44 + i * 14;
+      sctx.strokeStyle = "#b9c4d0";
+      sctx.beginPath(); sctx.moveTo(bx + 64, yy); sctx.lineTo(bx + 78, yy); sctx.stroke();
+      sctx.beginPath(); sctx.moveTo(bx + 130, yy); sctx.lineTo(bx + 144, yy); sctx.stroke();
+    }
+
+    // potansiyometre (dönen knob)
+    const px = bx + 190, py = by + 70;
+    sctx.fillStyle = "#2b3542";
+    sctx.strokeStyle = "#8a97a6";
+    sctx.beginPath(); sctx.arc(px, py, 22, 0, Math.PI * 2); sctx.fill(); sctx.stroke();
+    sctx.save();
+    sctx.translate(px, py);
+    sctx.rotate(-Math.PI * 0.75 + pot * Math.PI * 1.5);
+    sctx.strokeStyle = "#f7d774";
+    sctx.lineWidth = 3.4;
+    sctx.lineCap = "round";
+    sctx.beginPath(); sctx.moveTo(0, 0); sctx.lineTo(0, -15); sctx.stroke();
+    sctx.restore();
+    sctx.fillStyle = "#cfe0ee";
+    sctx.font = "700 10px Consolas,monospace";
+    sctx.fillText("RV1", px, py + 38);
+    sctx.fillStyle = "#8b99a8";
+    sctx.font = "9px Consolas,monospace";
+    sctx.fillText("100 kΩ", px, py + 51);
+
+    // MOSFET
+    sctx.fillStyle = "#20262d";
+    sctx.strokeStyle = "#8a97a6";
+    sctx.beginPath(); sctx.roundRect(bx + 186, by + 116, 44, 34, 3); sctx.fill(); sctx.stroke();
+    sctx.fillStyle = "#9aa7b4";
+    sctx.fillRect(bx + 189, by + 108, 38, 9);
+    sctx.fillStyle = "#eef4fb";
+    sctx.font = "700 9px Consolas,monospace";
+    sctx.fillText("Q1", bx + 208, by + 137);
+    sctx.fillStyle = "#aebccb";
+    sctx.font = "8px Consolas,monospace";
+    sctx.fillText("IRFZ44N", bx + 208, by + 148);
+
+    // sigorta + kapasitorler
+    sctx.fillStyle = "#d29922";
+    sctx.strokeStyle = "#8a6412";
+    sctx.beginPath(); sctx.roundRect(bx + 20, by + 26, 38, 14, 3); sctx.fill(); sctx.stroke();
+    sctx.fillStyle = "#cfe0ee";
+    sctx.font = "8px Consolas,monospace";
+    sctx.textAlign = "left";
+    sctx.fillText("F1 3A", bx + 20, by + 54);
+    sctx.fillStyle = "#1b232c";
+    sctx.strokeStyle = "#9fb0c2";
+    sctx.beginPath(); sctx.roundRect(bx + 22, by + 74, 22, 30, 5); sctx.fill(); sctx.stroke();
+    sctx.strokeStyle = "#c7d2de";
+    sctx.beginPath(); sctx.moveTo(bx + 17, by + 82); sctx.lineTo(bx + 49, by + 82); sctx.stroke();
+    sctx.fillStyle = "#cfe0ee";
+    sctx.font = "8px Consolas,monospace";
+    sctx.fillText("C3", bx + 20, by + 118);
+    sctx.fillStyle = "#2b3542";
+    sctx.strokeStyle = "#8a97a6";
+    sctx.beginPath(); sctx.roundRect(bx + 24, by + 128, 18, 14, 3); sctx.fill(); sctx.stroke();
+    sctx.fillStyle = "#cfe0ee";
+    sctx.font = "8px Consolas,monospace";
+    sctx.fillText("C4", bx + 20, by + 154);
+
+    // diyotlar
+    sctx.fillStyle = "#c9971a";
+    sctx.font = "8px Consolas,monospace";
+    sctx.fillText("D1", bx + 58, by + 62);
+    sctx.fillText("D2", bx + 58, by + 92);
+    sctx.strokeStyle = "#b9c4d0";
+    sctx.beginPath(); sctx.moveTo(bx + 50, by + 70); sctx.lineTo(bx + 64, by + 70); sctx.stroke();
+    sctx.beginPath(); sctx.moveTo(bx + 50, by + 100); sctx.lineTo(bx + 64, by + 100); sctx.stroke();
+
+    // terminal etiketleri
+    sctx.fillStyle = "#9fe8cf";
+    sctx.font = "700 9px Consolas,monospace";
+    sctx.fillText("J1", bx + 8, by + 182);
+    sctx.fillText("+12V", bx + 8, by + 194);
+    sctx.fillStyle = "#f7d774";
+    sctx.fillText("J2", bx + 224, by + 182);
+    sctx.fillText("MOTOR", bx + 216, by + 194);
+
+    // kart basligi
+    sctx.fillStyle = "#9fe8cf";
+    sctx.font = "700 10px Consolas,monospace";
+    sctx.textAlign = "center";
+    sctx.fillText("555 PWM SÜRÜCÜ KARTI", bx + bw / 2, by + 18);
+
+    // --- kablolar ---------------------------------------------------------
+    function kablo(x1, y1, x2, y2, renk) {
+      sctx.strokeStyle = "rgba(0,0,0,.55)";
+      sctx.lineWidth = 8;
+      sctx.lineCap = "round";
+      sctx.beginPath();
+      sctx.moveTo(x1, y1);
+      sctx.bezierCurveTo(x1 + 60, y1, x2 - 60, y2, x2, y2);
+      sctx.stroke();
+      sctx.strokeStyle = renk;
+      sctx.lineWidth = 5;
+      sctx.beginPath();
+      sctx.moveTo(x1, y1);
+      sctx.bezierCurveTo(x1 + 60, y1, x2 - 60, y2, x2, y2);
+      sctx.stroke();
+      sctx.lineCap = "butt";
+    }
+    kablo(bx + bw - 6, by + 170, 512, 196, "#d62828");
+    kablo(bx + bw - 6, by + 182, 512, 236, "#f778ba");
+
+    // --- motor (sag) ------------------------------------------------------
+    const mx = 570, my = 214, mr = 70;
+    const hizOran = sinirla(rpm / SABIT.hizMax, 0, 1);
+
+    if (aktif) {
+      const glow = sctx.createRadialGradient(mx, my, 25, mx, my, 180);
+      glow.addColorStop(0, `rgba(57,211,195,${0.05 + 0.10 * hizOran})`);
+      glow.addColorStop(1, "rgba(57,211,195,0)");
+      sctx.fillStyle = glow;
+      sctx.fillRect(mx - 180, my - 180, 360, 360);
+    }
+
+    sctx.save();
+    sctx.shadowColor = "rgba(0,0,0,.5)";
+    sctx.shadowBlur = 16;
+    sctx.fillStyle = "#333c47";
+    sctx.strokeStyle = "#1f2833";
+    sctx.lineWidth = 3;
+    sctx.beginPath(); sctx.arc(mx, my, mr, 0, Math.PI * 2); sctx.fill(); sctx.stroke();
+    sctx.restore();
+
+    // sogutma kanatları
+    for (let i = 0; i < 18; i++) {
+      const a = (i / 18) * Math.PI * 2;
+      sctx.strokeStyle = "#4a5563";
+      sctx.lineWidth = 4;
+      sctx.beginPath();
+      sctx.moveTo(mx + Math.cos(a) * (mr + 2), my + Math.sin(a) * (mr + 2));
+      sctx.lineTo(mx + Math.cos(a) * (mr + 11), my + Math.sin(a) * (mr + 11));
+      sctx.stroke();
+    }
+    sctx.fillStyle = "#3d4754";
+    sctx.strokeStyle = "#8e9aa8";
+    sctx.lineWidth = 2;
+    sctx.beginPath(); sctx.arc(mx, my, mr - 9, 0, Math.PI * 2); sctx.fill(); sctx.stroke();
+
+    // dönen mil + fan
+    sctx.save();
+    sctx.translate(mx, my);
+    sctx.rotate(aci);
+    for (let i = 0; i < 4; i++) {
+      sctx.rotate(Math.PI / 2);
+      sctx.fillStyle = aktif ? "#e0a66a" : "#5b6773";
+      sctx.beginPath();
+      sctx.moveTo(0, 0);
+      sctx.quadraticCurveTo(26, -13, 40, 0);
+      sctx.quadraticCurveTo(26, 13, 0, 0);
+      sctx.fill();
+      sctx.strokeStyle = "#7a4a22";
+      sctx.lineWidth = 1;
+      sctx.stroke();
+    }
+    sctx.fillStyle = "#1f2833";
+    sctx.beginPath(); sctx.arc(0, 0, 12, 0, Math.PI * 2); sctx.fill();
+    sctx.strokeStyle = "#b9c4d0";
+    sctx.lineWidth = 2;
+    sctx.stroke();
+    sctx.restore();
+
+    // hız halkası
+    sctx.strokeStyle = "#21313f";
+    sctx.lineWidth = 6;
+    sctx.beginPath(); sctx.arc(mx, my, mr + 24, Math.PI * 0.75, Math.PI * 0.75 + Math.PI * 1.5); sctx.stroke();
+    if (aktif) {
+      sctx.strokeStyle = hizOran > 0.8 ? "#f0883e" : "#39d3c3";
+      sctx.lineWidth = 6;
+      sctx.beginPath();
+      sctx.arc(mx, my, mr + 24, Math.PI * 0.75, Math.PI * 0.75 + Math.PI * 1.5 * hizOran);
+      sctx.stroke();
+    }
+
+    sctx.textAlign = "center";
+    sctx.fillStyle = "#cfe0ee";
+    sctx.font = "700 12px Segoe UI,Arial,sans-serif";
+    sctx.fillText("M1 · 12 V DC MOTOR", mx, my - mr - 30);
+    sctx.fillStyle = aktif ? "#7de2b0" : "#8b99a8";
+    sctx.font = "10px Consolas,monospace";
+    sctx.fillText(aktif ? "dönüyor" : "durdu", mx, my + mr + 34);
+
+    // --- alt bilgi --------------------------------------------------------
+    sctx.textAlign = "left";
+    sctx.fillStyle = "#9fb4c4";
+    sctx.font = "10px Consolas,monospace";
+    sctx.fillText("PWM: 555 pin 3 → R2 270 Ω → Q1 gate", 46, 360);
+    sctx.fillText("Motor: +12 V ile Q1 drain arasında; D3 flyback", 46, 376);
+    sctx.fillStyle = aktif ? "#7de2b0" : "#8b99a8";
+    sctx.fillText(aktif ? "S1 kapalı · " + trSayi(gerilim, 1) + " V ortalama" : "S1 açık · enerji yok", 46, 396);
+
+    // sag alt okuma
+    sctx.textAlign = "right";
+    sctx.fillStyle = "#c9971a";
+    sctx.font = "700 11px Consolas,monospace";
+    sctx.fillText("RV1: %" + Math.round(pot * 100), 690, 388);
+    sctx.fillStyle = "#9fb4c4";
+    sctx.font = "10px Consolas,monospace";
+    sctx.fillText("yük: %" + Math.round(yuk * 100), 690, 404);
+  }
+
+  /* ------------------------------------------------------------ dalgalar */
+  function dalgaCiz() {
+    const W = 720, H = 270;
+    wctx.clearRect(0, 0, W, H);
+    wctx.fillStyle = "#060b10";
+    wctx.fillRect(0, 0, W, H);
+
+    const sol = 58, sag = 700, ust = 22, alt = 208;
+    const d = duty();
+    const aktif = acik && d > 0;
+    const periyot = 1 / (frekans() * 1000); // ms
+    const pencere = periyot * 3;
+
+    // izgara
+    wctx.strokeStyle = "#16242f";
+    wctx.lineWidth = 1;
+    for (let i = 0; i <= 6; i++) {
+      const x = sol + (sag - sol) * i / 6;
+      wctx.beginPath(); wctx.moveTo(x, ust); wctx.lineTo(x, alt); wctx.stroke();
+    }
+    for (let i = 0; i <= 4; i++) {
+      const y = ust + (alt - ust) * i / 4;
+      wctx.beginPath(); wctx.moveTo(sol, y); wctx.lineTo(sag, y); wctx.stroke();
+    }
+    wctx.strokeStyle = "#2b3b4a";
+    wctx.beginPath(); wctx.moveTo(sol, alt); wctx.lineTo(sag, alt); wctx.stroke();
+
+    const span = sag - sol;
+    const hizKat = 0.92;
+    const akim = motorAkim();
+    const iOrt = akim;
+    const iRip = 0.20 + 0.35 * d;
+
+    function xOf(t) { return sol + (t / pencere) * span; }
+
+    function ciz(fn, renk, kal, dash) {
+      wctx.save();
+      wctx.strokeStyle = renk;
+      wctx.lineWidth = kal;
+      wctx.setLineDash(dash || []);
+      wctx.beginPath();
+      for (let i = 0; i <= span; i += 2) {
+        const t = (i / span) * pencere;
+        const v = fn(t);
+        const x = sol + i;
+        const y = alt - v * (alt - ust) * hizKat;
+        if (i === 0) wctx.moveTo(x, y); else wctx.lineTo(x, y);
+      }
+      wctx.stroke();
+      wctx.restore();
+    }
+
+    if (aktif) {
+      // 555 çıkışı: 0/12 V kare dalga
+      ciz((t) => {
+        const f = (t / periyot) % 1;
+        if (f < d) return 0.82;
+        if (f < d + 0.012) return lerp(0.82, 0.06, (f - d) / 0.012);
+        if (f > 0.988) return lerp(0.06, 0.82, (f - 0.988) / 0.012);
+        return 0.06;
+      }, "#d29922", 2.0);
+
+      // motor gerilimi: açıkken ~0, kapalıyken 12 V + flyback tepesi
+      ciz((t) => {
+        const f = (t / periyot) % 1;
+        if (f < d) return 0.03;
+        if (f < d + 0.035) return lerp(0.03, 0.90, (f - d) / 0.035);
+        if (f < 0.55) return 0.90 + 0.06 * Math.exp(-(f - d - 0.035) * 26);
+        return 0.90;
+      }, "#58a6ff", 2.2);
+
+      // motor akımı: iletimde yükselir, kapalıyken düşer
+      const oran = sinirla(iOrt / 2.6, 0.05, 1);
+      const taban = 0.16 + 0.62 * oran;
+      const dalga = 0.10 + 0.16 * oran;
+      ciz((t) => {
+        const f = (t / periyot) % 1;
+        if (f < d) return taban - dalga / 2 + (dalga * f) / Math.max(d, 0.01);
+        return taban + dalga / 2 - (dalga * (f - d)) / Math.max(1 - d, 0.01);
+      }, "#3fb950", 2.3);
+
+      // ortalama akım
+      ciz(() => taban, "#8b99a8", 1.4, [6, 5]);
+    } else {
+      ciz(() => 0.04, "#33414f", 1.6);
+    }
+
+    // imleç
+    const gx = sol + ((faz % 1) * span);
+    wctx.strokeStyle = "rgba(255,255,255,.20)";
+    wctx.lineWidth = 1;
+    wctx.beginPath(); wctx.moveTo(gx, ust); wctx.lineTo(gx, alt); wctx.stroke();
+    wctx.fillStyle = "rgba(255,255,255,.5)";
+    wctx.beginPath(); wctx.arc(gx, ust, 2.2, 0, Math.PI * 2); wctx.fill();
+
+    // eksen yazıları
+    wctx.fillStyle = "#6f8496";
+    wctx.font = "9.5px Consolas,monospace";
+    wctx.textAlign = "right";
+    wctx.fillText("12 V", sol - 8, ust + 8);
+    wctx.fillText("6 V", sol - 8, (ust + alt) / 2 + 3);
+    wctx.fillText("0", sol - 8, alt - 2);
+    wctx.textAlign = "center";
+    wctx.fillText("0", sol, alt + 18);
+    wctx.fillText(trSayi(pencere / 2, 2) + " ms", sol + span / 2, alt + 18);
+    wctx.fillText(trSayi(pencere, 2) + " ms", sag, alt + 18);
+
+    // duty gölgesi
+    if (aktif) {
+      const x1 = sol;
+      const x2 = sol + span * (d * 3 / 3);
+      wctx.fillStyle = "rgba(210,153,34,.07)";
+      wctx.fillRect(x1, ust, (x2 - x1) * 3 > span ? span : (x2 - x1) * 3, alt - ust);
+    }
+  }
+
+  /* ------------------------------------------------------------ arayuz */
+  function arayuzGuncelle() {
+    const d = duty();
+    const rpm = hizRpm();
+    const akim = motorAkim();
+    const gerilim = motorGerilim();
+    const f = frekans();
+
+    $("potYazi").textContent = "%" + Math.round(pot * 100);
+    $("yukYazi").textContent = "%" + Math.round(yuk * 100);
+    $("motorRozet").textContent = acik ? binlik(rpm) + " rpm" : "durdu";
+    $("buyukHiz").textContent = acik ? binlik(rpm) + " rpm" : "0 rpm";
+    $("buyukDuty").textContent = "%" + trSayi(d * 100, 0);
+    $("hiz").textContent = acik ? binlik(rpm) : "0";
+    $("duty").textContent = trSayi(d * 100, 0);
+    $("frekans").textContent = trSayi(f / 1000, 2);
+    $("frekansRozet").textContent = trSayi(f / 1000, 1) + " kHz";
+    $("motorV").textContent = trSayi(gerilim, 1);
+    $("motorA").textContent = trSayi(akim, 1);
+    $("guc").textContent = trSayi(motorGuc(), 1);
+    $("mosfet").textContent = Math.round(mosfetSicaklik);
+    $("hizBar").style.width = sinirla(rpm / SABIT.hizMax * 100, 0, 100) + "%";
+    $("hizNot").textContent = acik
+      ? "potansiyometre %" + Math.round(pot * 100) + " · yük %" + Math.round(yuk * 100)
+      : "S1 açık · enerji yok";
+    $("gucRozet").textContent = acik ? trSayi(akim, 1) + " A" : "0 A";
+    $("gucRozet").className = "badge " + (acik ? (akim > 2.0 ? "hot" : "warn") : "");
+    $("durumRozet").textContent = !acik ? "enerji kesik" : (calisiyor ? "çalışıyor" : "duraklatıldı");
+    $("durumRozet").className = "badge " + (!acik ? "warn" : (calisiyor ? "ok" : "warn"));
+    $("durumNot").textContent = !acik
+      ? "Enerji kesildi; motor serbest yavaşlar. D3 flyback diyodu motor uçlarındaki gerilimi sınırlar."
+      : (d < 0.12 ? "Çok düşük doluluk: motor döner ama tork zayıftır." :
+         (d > 0.85 ? "Yüksek doluluk: hız yüksek, akım ve MOSFET sıcaklığı artar." :
+          "Doluluk arttıkça motor gerilimi ve hızı artar; MOSFET daha çok ısınır."));
+    $("zamanEksen").textContent = trSayi(3 / (f / 1000), 2) + " ms / ekran";
+  }
+
+  /* ------------------------------------------------------------ dongu */
+  function adim(now) {
+    if (!sonZaman) sonZaman = now;
+    let dt = (now - sonZaman) / 1000;
+    sonZaman = now;
+    dt = sinirla(dt, 0, 0.06);
+
+    if (calisiyor) {
+      const rpm = hizRpm();
+      if (rpm > 0) aci += rpm / 60 * Math.PI * 2 * dt * 0.16;
+      faz = (faz + dt * (acik ? 1.3 : 0)) % 1;
+
+      const hedef = acik ? 25 + 62 * Math.pow(motorAkim() / 2.6, 2) : 25;
+      mosfetSicaklik += (hedef - mosfetSicaklik) * dt * 0.55;
+      const hedefMotor = acik ? 25 + 28 * Math.pow(motorAkim() / 2.6, 2) : 25;
+      motorSicaklik += (hedefMotor - motorSicaklik) * dt * 0.18;
+    }
+
+    sahneCiz();
+    dalgaCiz();
+    arayuzGuncelle();
+    requestAnimationFrame(adim);
+  }
+
+  /* ------------------------------------------------------------ olaylar */
+  $("oynat").addEventListener("click", () => {
+    calisiyor = !calisiyor;
+    $("oynat").textContent = calisiyor ? "Duraklat" : "Devam et";
+    arayuzGuncelle();
+  });
+  $("sifirla").addEventListener("click", () => {
+    acik = true; calisiyor = true; pot = 0.45; yuk = 0.20; aci = 0; faz = 0;
+    mosfetSicaklik = 25; motorSicaklik = 25;
+    $("pot").value = 45; $("yuk").value = 20;
+    $("oynat").textContent = "Duraklat";
+    arayuzGuncelle();
+  });
+  $("tamhiz").addEventListener("click", () => {
+    acik = true; calisiyor = true; pot = 1;
+    $("pot").value = 100;
+    $("oynat").textContent = "Duraklat";
+    arayuzGuncelle();
+  });
+  $("durdur").addEventListener("click", () => {
+    acik = false;
+    arayuzGuncelle();
+  });
+  $("pot").addEventListener("input", (e) => { pot = parseFloat(e.target.value) / 100; arayuzGuncelle(); });
+  $("yuk").addEventListener("input", (e) => { yuk = parseFloat(e.target.value) / 100; arayuzGuncelle(); });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.code === "Space" && e.target === document.body) {
+      e.preventDefault();
+      $("oynat").click();
+    }
+  });
+
+  /* ------------------------------------------------------------ yukseklik */
+  function yukseklikBildir() {
+    const h = Math.ceil(document.documentElement.scrollHeight);
+    if (h === sonBildirilen) return;
+    sonBildirilen = h;
+    try { parent.postMessage({ motorYukseklik: h }, "*"); } catch (err) {}
+  }
+  if (window.ResizeObserver) {
+    new ResizeObserver(yukseklikBildir).observe(document.body);
+  }
+  window.addEventListener("load", yukseklikBildir);
+  setTimeout(yukseklikBildir, 400);
+  setTimeout(yukseklikBildir, 1200);
+
+  arayuzGuncelle();
+  requestAnimationFrame(adim);
+})();
+</script>
+</body>
+</html>
