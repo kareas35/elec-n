@@ -1,4 +1,21 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yumurta pişirirken süre ayarlama Devresi | Elektronik Akademi</title><link rel="stylesheet" href="../../assets/archive.css"></head><body><header><a href="../index.html">← Tüm yayınlara dön</a><h1>Yumurta pişirirken süre ayarlama Devresi</h1><div>2011-03-08 · Diğer Elektronik Projeleri</div></header><main><article class="panel"><div dir="ltr" trbidi="on"><span></span><br/>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yumurta pişirirken süre ayarlama Devresi | Elektronik Akademi</title><link rel="stylesheet" href="../../assets/archive.css"><style>
+.egg-sec{margin:22px 0}
+.egg-fig{margin:18px 0;background:#fff;border:1px solid #e3e8ef;border-radius:12px;padding:12px}
+.egg-fig img{display:block;width:100%;height:auto;border-radius:8px;background:#0d1117}
+.egg-fig figcaption{font-size:.88rem;line-height:1.5;color:#536174;margin-top:8px}
+.egg-fig figcaption b{color:#1d2939}
+.egg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0}
+.egg-card{background:#fff;border:1px solid #e3e8ef;border-radius:12px;padding:14px}
+.egg-card h3{margin:.1em 0 .4em;font-size:1rem;color:#1d2939}
+.egg-card p{margin:.25em 0;font-size:.93rem}
+.egg-table{width:100%;border-collapse:collapse;font-size:.9rem;margin:10px 0}
+.egg-table th,.egg-table td{border:1px solid #dde3ea;padding:6px 9px;text-align:left;vertical-align:top}
+.egg-table th{background:#eef2f7;color:#1d2939}
+.egg-note{background:#fff8e6;border-left:4px solid #f0b429;padding:10px 14px;border-radius:6px;font-size:.92rem;margin:14px 0;color:#3a4657}
+.egg-parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px 16px;font-size:.9rem;margin:10px 0}
+.egg-parts span b{display:inline-block;min-width:64px;color:#1d2939}
+.egg-links{font-size:.9rem;margin:8px 0 0}
+</style></head><body><header><a href="../index.html">← Tüm yayınlara dön</a><h1>Yumurta pişirirken süre ayarlama Devresi</h1><div>2011-03-08 · Diğer Elektronik Projeleri</div></header><main><article class="panel"><div dir="ltr" trbidi="on"><span></span><br/>
 <table><tbody>
 <tr><td colspan="2" valign="top">Pazartesi, 28 Şubat 2011</td></tr>
 <tr><td colspan="2" valign="top"><table border="0"><tbody>
@@ -21,4 +38,66 @@
 </div><div><br/>
 </div><div><br/>
 </div><div><span><span>100K değerinde bir potansiyometre ile “buzzer”ın ötme süresini ayarlayacaksınız. Yani yumurtayı buzdolabından çıkarttınız, soğuk suya koydunuz, cezvenin altındaki ateşi orta karar ayarladınız. İstediğiniz sertlikte veya yumuşaklıkta yumurtanın kaç dakikada pişeceğini de deneme-yanılma yöntemiyle buldunuz… </span></span><span><span> </span></span><span><span>P1 potansiyometresi aracılığıyla istediğiniz süreyi ayarlarsanız, her seferinde iyi sonuç alırsınız. Elbette poransiyometreyi çevirdiğinizde ortaya çıkacak farklı süreleri de basit bir yuvarlak kadran çizerek dakika olarak yazmalısınız.</span></span><span><span> </span></span><span><span>Bu düdüklü ikaz devresini, çorba pişirirken de kullanabilirsiniz. Teknik açıdan herhangi bir sakıncası yoktur.</span></span><span><span> </span></span></div><div><span><span>PARÇALAR :</span></span><span><span> </span></span></div><div><span><span>R1<span>                   </span>220K</span></span><span><span>R2<span>                   </span>47K</span></span><span><span>R3, R6<span>              </span>1K</span></span><span><span>R4, R5<span>              </span>220</span></span><span><span>R7<span>                  </span>100</span></span><span><span>C1<span>                  </span>220uF – 16V</span></span><span><span>P1<span>                  </span>100K</span></span><span><span>U1<span>                  </span>NE555 / LM555</span></span><span><span>Led1, Led2 <span>        </span>Kırmızı / Yeşil</span></span><span><span>BUZZER<span>            </span>6V</span></span><span><span>Q1<span>                  </span>2N3904</span></span><span><span> </span></span><span><span> </span></span></div><div> Antrak Gazete V3AVR tarafından gönderilmiştir .Teşekkür ederiz.</div></td></tr>
-</tbody></table></div></article><p class="sub">Bu yazı, orijinal yayın tarihi korunarak eski Blogger arşivinden aktarılmıştır. Teknik bilgiler tarihsel olabilir ve güncel güvenlik standartlarına göre gözden geçirilmelidir.</p><p><a href="https://16f84pic.blogspot.com/2011/03/yumurta-pisirirken-sure-ayarlama.html" target="_blank" rel="noopener noreferrer">Orijinal Blogger yayını</a> · <a href="../index.html">Arşive dön</a></p></main><footer>Elektronik Akademi · Dijital yayın arşivi</footer><script src="../../assets/lightbox.js" defer></script><script src="../../assets/archive-spacing.js" defer></script></body></html>
+</tbody></table></div>
+<div class="egg-sec">
+  <h2>Devre şeması (NE555 monostable)</h2>
+  <p>Aşağıdaki şema, yazıdaki parça listesine göre çizilmiş standart <b>NE555 tek atış (monostable)</b> uygulamasıdır. Güç verildiğinde C1 boş olduğu için tetikleme kendiliğinden olur; süre dolunca çıkış kapanır, pin 7 yükselir ve buzzer ile kırmızı LED devreye girer.</p>
+  <figure class="egg-fig">
+    <a href="../../assets/egg-timer/egg-timer-schematic.svg" target="_blank" rel="noopener noreferrer">
+      <img src="../../assets/egg-timer/egg-timer-schematic.svg" alt="NE555 yumurta zamanlayıcı devre şeması: R1 220K, P1 100K, R2 47K, C1 220uF, iki LED, 2N3904 ve buzzer" loading="lazy">
+    </a>
+    <figcaption><b>Şekil 1 —</b> NE555 monostable zamanlayıcı. Süre ≈ 1,1 × (R1 + P1 + R2) × C1. P1 ile süre ayarlanır; LED1 yeşil pişirme sırasında, LED2 kırmızı süre bitince yanar.</figcaption>
+  </figure>
+  <div class="egg-grid">
+    <div class="egg-card">
+      <h3>Nasıl çalışır?</h3>
+      <p>C1, R1 + P1 + R2 üzerinden VCC’ye doğru şarj olur. C1 gerilimi 2/3 VCC’ye ulaşınca 555 çıkışı düşer ve süre biter. <b>P1</b> direnci büyüttükçe süre uzar.</p>
+    </div>
+    <div class="egg-card">
+      <h3>Çıkışlar</h3>
+      <p><b>Pin 3</b> süre boyunca yüksektir: R4 üzerinden yeşil LED yanar. Süre bitince pin 3 düşer, <b>pin 7</b> yükselir: R5 ile kırmızı LED, R3 ile Q1 tetiklenir ve buzzer öter.</p>
+    </div>
+    <div class="egg-card">
+      <h3>Süreyi uzatmak</h3>
+      <p>Yazıdaki değerlerle süre yaklaşık 1,5 dakikaya kadar çıkar. Daha uzun süre için C1’i (örn. 1000 µF) veya R1/P1 toplamını büyütün; 555’in 2/3 eşiği değişmediği için hesap aynı kalır.</p>
+    </div>
+  </div>
+
+  <h2>3B animasyon: süre ayarı, pişirme ve alarm</h2>
+  <p>Animasyonda P1 kadranı süreyi temsil eder; yeşil LED pişirme süresini, süre bitince yanan kırmızı LED ve ses dalgaları buzzer alarmını gösterir. Kart üzerindeki yollar ve parça yerleşimi temsilîdir.</p>
+  <figure class="egg-fig">
+    <a href="../../assets/egg-timer/egg-timer-3d.svg" target="_blank" rel="noopener noreferrer">
+      <img src="../../assets/egg-timer/egg-timer-3d.svg" alt="NE555 yumurta zamanlayıcı kartının 3B animasyonu: dönen potansiyometre, yeşil/kırmızı LED ve buzzer" loading="lazy">
+    </a>
+    <figcaption><b>Şekil 2 —</b> 3B görünüm. Dönen düğme P1’i, yeşil LED pişirme süresini, kırmızı LED + ses dalgaları süre sonu alarmını temsil eder. Animasyon döngüseldir.</figcaption>
+  </figure>
+  <p class="egg-links"><a href="../../assets/egg-timer/egg-timer-3d.svg" target="_blank" rel="noopener noreferrer">3B animasyonu tam boyut aç →</a></p>
+
+  <h2>PCB baskı devre yerleşimi</h2>
+  <p>Aşağıdaki yerleşim, şemadaki bağlantıları tek kart üzerinde toplar: solda güç klemensi ve C1, ortada NE555, sağda süre ağı (R1/P1/R2) ve buzzer. Kırmızı çizgiler üst bakırı, mavi kesikli çizgiler alt bakır GND yolunu, sarı halkalar via’ları gösterir.</p>
+  <figure class="egg-fig">
+    <a href="../../assets/egg-timer/egg-timer-pcb.svg" target="_blank" rel="noopener noreferrer">
+      <img src="../../assets/egg-timer/egg-timer-pcb.svg" alt="NE555 yumurta zamanlayıcı PCB yerleşimi: U1, R1-R7, P1, C1, LED1, LED2, Q1 ve buzzer" loading="lazy">
+    </a>
+    <figcaption><b>Şekil 3 —</b> Tek taraflı/çift taraflı PCB yerleşimi (temsilî). Üst bakır: kırmızı; alt bakır GND: mavi kesikli; via: sarı halka; pad: altın.</figcaption>
+  </figure>
+  <div class="egg-note">
+    <b>Üretim notu:</b> Bu çizim ölçülendirilmemiş temsilî bir yerleşimdir. Gerçek PCB için KiCad’de kart ölçüsünü, iz genişliklerini, delik çaplarını ve DRC kurallarını üreticiye göre ayarlayın. U1 soketi kullanılacaksa DIP-8 soket ayak izi seçin; C1’in polaritesini (+/-) kontrol edin.
+  </div>
+
+  <h2>Parça listesi ve bağlantı özeti</h2>
+  <div class="egg-parts">
+    <span><b>R1</b> 220K</span><span><b>R2</b> 47K</span><span><b>R3, R6</b> 1K</span>
+    <span><b>R4, R5</b> 220</span><span><b>R7</b> 100</span><span><b>C1</b> 220µF / 16V</span>
+    <span><b>P1</b> 100K potansiyometre</span><span><b>U1</b> NE555 / LM555</span><span><b>Q1</b> 2N3904</span>
+    <span><b>LED1</b> yeşil</span><span><b>LED2</b> kırmızı</span><span><b>BZ1</b> 6V buzzer</span>
+    <span><b>C2</b> 100nF (önerilir)</span><span><b>J1</b> 2 pin klemens</span><span><b>Besleme</b> 9V DC</span>
+  </div>
+  <div class="egg-parts" style="display:block;margin-top:6px">
+    <p><b>U1:</b> 1 GND · 2 TRIG · 3 OUT · 4 RESET · 5 CONT · 6 THRES · 7 DISCH · 8 VCC.</p>
+    <p><b>Bağlantı:</b> +9V → R1 → P1 → pin 7; pin 7 → R2 → pin 6 (ve pin 2); C1 pin 6 ↔ GND. Pin 4 ve pin 8 +9V’a, pin 1 GND’ye, pin 5 C2 ile GND’ye bağlanır.</p>
+  </div>
+  <div class="egg-note">
+    <b>Not:</b> Gönderdiğin ekran görüntüsü bu modelde okunamadığı için şema, yazıdaki parça listesine ve standart NE555 monostable bağlantısına göre yeniden çizildi. Elindeki devrede farklı bir bağlantı varsa (örn. butonla tetikleme veya farklı pin sırası), söyle; şemayı ona göre düzeltirim.
+  </div>
+</div></article><p class="sub">Bu yazı, orijinal yayın tarihi korunarak eski Blogger arşivinden aktarılmıştır. Teknik bilgiler tarihsel olabilir ve güncel güvenlik standartlarına göre gözden geçirilmelidir.</p><p><a href="https://16f84pic.blogspot.com/2011/03/yumurta-pisirirken-sure-ayarlama.html" target="_blank" rel="noopener noreferrer">Orijinal Blogger yayını</a> · <a href="../index.html">Arşive dön</a></p></main><footer>Elektronik Akademi · Dijital yayın arşivi</footer><script src="../../assets/lightbox.js" defer></script><script src="../../assets/archive-spacing.js" defer></script></body></html>
