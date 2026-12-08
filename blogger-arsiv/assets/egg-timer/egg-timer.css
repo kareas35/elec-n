@@ -1,0 +1,59 @@
+/* 278 — Yumurta zamanlayıcı: şema, simülasyon, PCB */
+.egg-sec{margin:28px 0}
+.egg-sec h2{font-size:1.28rem;line-height:1.35;margin:0 0 8px}
+.egg-sec h3{font-size:1.02rem;line-height:1.4;margin:18px 0 8px;color:#1d2939}
+.egg-sec p{margin:8px 0}
+.egg-fig{margin:16px 0;background:#fff;border:1px solid #e3e8ef;border-radius:12px;padding:10px}
+.egg-fig a{display:block}
+.egg-fig img{display:block;width:100%;height:auto;border-radius:8px;background:#fff}
+.egg-fig-scroll{overflow-x:auto;border-radius:8px}
+@media (max-width:760px){.egg-fig-scroll img{min-width:760px;max-width:none}}
+.egg-fig figcaption{font-size:.87rem;line-height:1.5;color:#536174;margin-top:8px}
+.egg-fig figcaption b{color:#1d2939}
+.egg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0}
+.egg-card{background:#fff;border:1px solid #e3e8ef;border-radius:12px;padding:13px}
+.egg-card h3{margin:0 0 6px;font-size:.98rem}
+.egg-card p{margin:4px 0;font-size:.92rem;line-height:1.55}
+.egg-table{width:100%;border-collapse:collapse;font-size:.88rem;margin:12px 0}
+.egg-table th,.egg-table td{border:1px solid #dde3ea;padding:6px 8px;text-align:left;vertical-align:top}
+.egg-table th{background:#eef2f7;color:#1d2939;white-space:nowrap}
+.egg-table td code{background:#f1f4f8;border-radius:4px;padding:1px 4px;font-size:.85em}
+.egg-note{background:#fff8e6;border-left:4px solid #f0b429;padding:10px 13px;border-radius:6px;font-size:.92rem;margin:14px 0;color:#3a4657}
+.egg-warn{background:#fff0f0;border-left:4px solid #e03131;padding:10px 13px;border-radius:6px;font-size:.92rem;margin:14px 0;color:#4a2b2b}
+.egg-parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:5px 14px;font-size:.9rem;margin:10px 0}
+.egg-parts span b{display:inline-block;min-width:58px;color:#1d2939}
+.egg-links{font-size:.9rem;margin:8px 0 0}
+
+/* --- simülasyon --- */
+.egg-sim{border:1px solid #dde5ee;border-radius:14px;background:linear-gradient(#fbfdff,#eef3f9);padding:12px;margin:14px 0}
+.egg-sim-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:14px;align-items:start}
+@media (max-width:840px){.egg-sim-grid{grid-template-columns:1fr}}
+.egg-stage{position:relative;background:#0c1420;border-radius:12px;padding:8px;overflow:hidden}
+.egg-stage svg{display:block;width:100%;height:auto}
+.egg-stage-badge{position:absolute;top:14px;left:16px;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#0c1420;background:#8ce99a;border-radius:999px;padding:3px 9px}
+.egg-stage-badge.busy{background:#ffd43b}
+.egg-stage-badge.alarm{background:#ff8787;animation:egg-blink .7s steps(2,end) infinite}
+@keyframes egg-blink{50%{opacity:.45}}
+.egg-panel{display:flex;flex-direction:column;gap:10px;font-size:.9rem}
+.egg-panel label{font-weight:600;color:#1d2939;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.egg-panel input[type=range]{width:100%;accent-color:#2f9e44;margin:0}
+.egg-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.egg-presets button{font:inherit;font-size:.8rem;line-height:1.25;padding:7px 4px;border:1px solid #cfdae6;background:#fff;border-radius:9px;cursor:pointer;color:#1d2939}
+.egg-presets button:hover{border-color:#2f9e44}
+.egg-presets button small{color:#68758a;font-size:.72rem}
+.egg-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.egg-btn{font:inherit;font-weight:600;padding:9px 10px;border-radius:9px;border:1px solid #cfdae6;background:#fff;color:#1d2939;cursor:pointer}
+.egg-btn:hover{border-color:#8fa4bb}
+.egg-btn-primary{background:#2f9e44;border-color:#2f9e44;color:#fff}
+.egg-btn-primary:hover{background:#268a3a;border-color:#268a3a}
+.egg-btn:disabled{opacity:.55;cursor:not-allowed}
+.egg-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.egg-row label{font-weight:600;display:flex;gap:6px;align-items:center}
+.egg-row select{font:inherit;padding:5px 7px;border:1px solid #cfdae6;border-radius:7px;background:#fff}
+.egg-status{margin:0;padding:9px 11px;border-radius:8px;background:#fff;border:1px dashed #cfdae6;font-size:.86rem;line-height:1.45;color:#38465a;min-height:2.6em}
+.egg-live{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0}
+.egg-live div{background:#fff;border:1px solid #e3e8ef;border-radius:8px;padding:6px 8px}
+.egg-live dt{font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;color:#68758a;margin:0}
+.egg-live dd{margin:1px 0 0;font-weight:700;font-size:.9rem;font-variant-numeric:tabular-nums;color:#1d2939}
+.egg-hint{margin:0;font-size:.78rem;line-height:1.45;color:#5c6a7d}
+.egg-kbd{font:inherit;font-size:.8em;background:#eef2f7;border:1px solid #d5dee8;border-bottom-width:2px;border-radius:4px;padding:0 4px}

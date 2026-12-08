@@ -1,189 +1,193 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" width="1000" height="660" role="img" aria-label="NE555 yumurta zamanlayıcı devre şeması">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" width="1200" height="850" role="img" aria-label="NE555 yumurta zamanlayıcı doğru bağlantı şeması: R1 220k, P1 100k, C1 1000 mikrofarad, iki LED, aktif buzzer ve başlatma ağı">
   <defs>
     <style>
       .w{fill:none;stroke:#24303c;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-      .wl{fill:none;stroke:#c92a2a;stroke-width:2.4;stroke-linecap:round}
-      .wg{fill:none;stroke:#343a40;stroke-width:2.4;stroke-linecap:round}
-      .lbl{fill:#1d2939;font:600 15px "Segoe UI",Arial,sans-serif}
-      .val{fill:#495057;font:13px "Consolas",monospace}
-      .pin{fill:#1d2939;font:600 12px "Consolas",monospace}
-      .net{fill:#1c7ed6;font:600 13px "Consolas",monospace}
-      .box{fill:#fff9e6;stroke:#8a6d3b;stroke-width:2.4}
       .part{fill:#ffffff;stroke:#24303c;stroke-width:2}
+      .lbl{fill:#1d2939;font:700 16px "Segoe UI",Arial,sans-serif}
+      .val{fill:#495057;font:14px Consolas,monospace}
+      .pname{fill:#495057;font:13px "Segoe UI",Arial,sans-serif}
+      .pin{fill:#1d2939;font:700 12px Consolas,monospace}
+      .net{fill:#1c7ed6;font:700 13px Consolas,monospace}
+      .pw{fill:#c92a2a;font:700 13px Consolas,monospace}
+      .gn{fill:#343a40;font:700 13px Consolas,monospace}
       .dot{fill:#24303c}
-      .rail{fill:none;stroke:#c92a2a;stroke-width:2.6}
-      .gnd{fill:none;stroke:#343a40;stroke-width:2.6}
+      .note{fill:#6c757d;font:12px "Segoe UI",Arial,sans-serif}
+      .title{fill:#1d2939;font:700 22px "Segoe UI",Arial,sans-serif}
+      .sub{fill:#6c757d;font:13px "Segoe UI",Arial,sans-serif}
+      .u{fill:#1d2939;font:700 18px "Segoe UI",Arial,sans-serif}
+      .uv{fill:#495057;font:14px Consolas,monospace}
     </style>
+    <g id="p9v">
+      <line x1="0" y1="0" x2="0" y2="-16" fill="none" stroke="#c92a2a" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="-10" y1="-16" x2="10" y2="-16" fill="none" stroke="#c92a2a" stroke-width="2.6" stroke-linecap="round"/>
+      <text x="0" y="-24" text-anchor="middle" class="pw">+9V</text>
+    </g>
+    <g id="gnd">
+      <line x1="0" y1="0" x2="0" y2="12" fill="none" stroke="#343a40" stroke-width="2.2"/>
+      <line x1="-13" y1="12" x2="13" y2="12" fill="none" stroke="#343a40" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="-8" y1="19" x2="8" y2="19" fill="none" stroke="#343a40" stroke-width="2.4" stroke-linecap="round"/>
+      <line x1="-3" y1="26" x2="3" y2="26" fill="none" stroke="#343a40" stroke-width="2.2" stroke-linecap="round"/>
+      <text x="0" y="42" text-anchor="middle" class="gn">GND</text>
+    </g>
   </defs>
 
-  <rect x="0" y="0" width="1000" height="660" fill="#ffffff"/>
-  <text x="500" y="30" text-anchor="middle" fill="#1d2939" font-size="19" font-weight="700" font-family="Segoe UI,Arial">NE555 yumurta zamanlayıcı · monostable (tek atış)</text>
+  <rect width="1200" height="850" fill="#ffffff"/>
+  <text class="title" x="600" y="44" text-anchor="middle">NE555 yumurta zamanlayıcı — doğru bağlantı şeması</text>
+  <text class="sub" x="600" y="70" text-anchor="middle">9 V DC · tek atış (monostable) · P1 ile 4–6 dakika · aktif buzzer</text>
 
-  <!-- güç rayları -->
-  <line class="rail" x1="90" y1="60" x2="910" y2="60"/>
-  <text class="lbl" x="90" y="52" fill="#c92a2a">+9 V</text>
-  <line class="gnd" x1="90" y1="600" x2="910" y2="600"/>
-  <text class="lbl" x="90" y="628" fill="#343a40">GND</text>
+  <!-- ================= U1 ================= -->
+  <rect class="part" x="520" y="300" width="140" height="240" rx="8"/>
+  <text class="u" x="590" y="332" text-anchor="middle">U1</text>
+  <text class="uv" x="590" y="354" text-anchor="middle">NE555</text>
 
-  <!-- U1 gövde -->
-  <rect class="box" x="440" y="250" width="150" height="170" rx="8"/>
-  <text class="lbl" x="515" y="322" text-anchor="middle" font-size="18">U1</text>
-  <text class="val" x="515" y="344" text-anchor="middle">NE555</text>
-  <text class="val" x="515" y="364" text-anchor="middle">LM555</text>
+  <!-- sol pinler -->
+  <line class="w" x1="480" y1="370" x2="520" y2="370"/>
+  <text class="pin" x="514" y="362" text-anchor="end">7</text>
+  <text class="pname" x="530" y="376">DISCH</text>
+  <line class="w" x1="480" y1="430" x2="520" y2="430"/>
+  <text class="pin" x="514" y="422" text-anchor="end">6</text>
+  <text class="pname" x="530" y="436">THRES</text>
+  <line class="w" x1="480" y1="490" x2="520" y2="490"/>
+  <text class="pin" x="514" y="482" text-anchor="end">5</text>
+  <text class="pname" x="530" y="496">CONT</text>
 
-  <!-- sol pinler: 1,2,6,4 -->
-  <line class="w" x1="440" y1="275" x2="410" y2="275"/>
-  <text class="pin" x="424" y="268" text-anchor="middle">1</text>
-  <text class="val" x="448" y="279">GND</text>
-  <line class="w" x1="440" y1="315" x2="410" y2="315"/>
-  <text class="pin" x="424" y="308" text-anchor="middle">2</text>
-  <text class="val" x="448" y="319">TRIG</text>
-  <line class="w" x1="440" y1="355" x2="410" y2="355"/>
-  <text class="pin" x="424" y="348" text-anchor="middle">6</text>
-  <text class="val" x="448" y="359">THRES</text>
-  <line class="w" x1="440" y1="395" x2="410" y2="395"/>
-  <text class="pin" x="424" y="388" text-anchor="middle">4</text>
-  <text class="val" x="448" y="399">RESET</text>
+  <!-- sağ pinler -->
+  <line class="w" x1="660" y1="370" x2="700" y2="370"/>
+  <text class="pin" x="666" y="362">3</text>
+  <text class="pname" x="650" y="376" text-anchor="end">OUT</text>
+  <text class="net" x="706" y="364">OUT</text>
 
-  <!-- sağ pinler: 8,7,3,5 -->
-  <line class="w" x1="590" y1="275" x2="620" y2="275"/>
-  <text class="pin" x="606" y="268" text-anchor="middle">8</text>
-  <text class="val" x="582" y="279" text-anchor="end">VCC</text>
-  <line class="w" x1="590" y1="315" x2="620" y2="315"/>
-  <text class="pin" x="606" y="308" text-anchor="middle">7</text>
-  <text class="val" x="582" y="319" text-anchor="end">DISCH</text>
-  <line class="w" x1="590" y1="355" x2="620" y2="355"/>
-  <text class="pin" x="606" y="348" text-anchor="middle">3</text>
-  <text class="val" x="582" y="359" text-anchor="end">OUT</text>
-  <line class="w" x1="590" y1="395" x2="620" y2="395"/>
-  <text class="pin" x="606" y="388" text-anchor="middle">5</text>
-  <text class="val" x="582" y="399" text-anchor="end">CONT</text>
+  <line class="w" x1="660" y1="430" x2="760" y2="430"/>
+  <text class="pin" x="666" y="422">2</text>
+  <text class="pname" x="650" y="436" text-anchor="end">TRIG</text>
 
-  <!-- pin8 -> +9V -->
-  <path class="wl" d="M620 275 H650 V60"/>
-  <circle class="dot" cx="650" cy="60" r="4.5"/>
+  <line class="w" x1="660" y1="490" x2="690" y2="490"/>
+  <text class="pin" x="666" y="482">4</text>
+  <text class="pname" x="650" y="496" text-anchor="end">RESET</text>
+  <text class="pw" x="696" y="494">+9V</text>
 
-  <!-- pin1 -> GND -->
-  <path class="wg" d="M410 275 H380 V600"/>
-  <circle class="dot" cx="380" cy="600" r="4.5"/>
+  <!-- üst: VCC 8 -->
+  <line class="w" x1="590" y1="300" x2="590" y2="250"/>
+  <text class="pin" x="598" y="288">8</text>
+  <use href="#p9v" x="590" y="250"/>
 
-  <!-- pin4 -> R6 -> +9V -->
-  <path class="w" d="M410 395 H355 V250"/>
-  <rect class="part" x="342" y="200" width="26" height="50" rx="3"/>
-  <text class="lbl" x="332" y="222" text-anchor="end">R6</text>
-  <text class="val" x="332" y="240" text-anchor="end">1K</text>
-  <path class="wl" d="M355 200 V60"/>
-  <circle class="dot" cx="355" cy="60" r="4.5"/>
+  <!-- alt: GND 1 -->
+  <line class="w" x1="590" y1="540" x2="590" y2="590"/>
+  <text class="pin" x="598" y="556">1</text>
+  <use href="#gnd" x="590" y="590"/>
 
-  <!-- pin5 -> C2 -> GND -->
-  <path class="w" d="M620 395 H690 V468"/>
-  <line class="w" x1="666" y1="468" x2="714" y2="468"/>
-  <line class="w" x1="666" y1="486" x2="714" y2="486"/>
-  <path class="wg" d="M690 486 V600"/>
-  <text class="lbl" x="726" y="470">C2</text>
-  <text class="val" x="726" y="488">100nF</text>
-  <text class="val" x="726" y="504" fill="#868e96">(önerilir)</text>
+  <!-- ================= zamanlama: R1 + P1 + C1 ================= -->
+  <use href="#p9v" x="200" y="120"/>
+  <line class="w" x1="200" y1="120" x2="200" y2="150"/>
+  <rect class="part" x="186" y="150" width="28" height="80" rx="3"/>
+  <text class="lbl" x="178" y="182" text-anchor="end">R1</text>
+  <text class="val" x="178" y="200" text-anchor="end">220k</text>
+  <line class="w" x1="200" y1="230" x2="200" y2="255"/>
 
-  <!-- TRIG net etiketleri -->
-  <line class="w" x1="410" y1="315" x2="384" y2="315"/>
-  <text class="net" x="378" y="311" text-anchor="end">TRIG</text>
-  <line class="w" x1="620" y1="355" x2="646" y2="355"/>
-  <text class="net" x="652" y="351">TRIG</text>
+  <rect class="part" x="186" y="255" width="28" height="90" rx="3"/>
+  <line class="w" x1="240" y1="300" x2="216" y2="300"/>
+  <path d="M216 300 L226 294 L226 306 Z" fill="#24303c"/>
+  <line class="w" x1="240" y1="300" x2="240" y2="345"/>
+  <line class="w" x1="240" y1="345" x2="200" y2="345"/>
+  <text class="lbl" x="178" y="284" text-anchor="end">P1</text>
+  <text class="val" x="178" y="302" text-anchor="end">100k</text>
 
-  <!-- pin7 DISP node -->
-  <path class="w" d="M620 315 H700"/>
-  <circle class="dot" cx="700" cy="315" r="5"/>
-  <text class="net" x="700" y="303" text-anchor="middle">DIS</text>
+  <line class="w" x1="200" y1="345" x2="200" y2="430"/>
+  <line class="w" x1="200" y1="370" x2="480" y2="370"/>
+  <line class="w" x1="200" y1="430" x2="480" y2="430"/>
+  <circle class="dot" cx="200" cy="370" r="4.5"/>
+  <circle class="dot" cx="200" cy="400" r="4.5"/>
+  <text class="net" x="210" y="362">T</text>
 
-  <!-- R1 + P1 seri, +9V -> DIS -->
-  <path class="wl" d="M700 60 V110"/>
-  <circle class="dot" cx="700" cy="60" r="4.5"/>
-  <rect class="part" x="687" y="110" width="26" height="50" rx="3"/>
-  <text class="lbl" x="676" y="132" text-anchor="end">R1</text>
-  <text class="val" x="676" y="150" text-anchor="end">220K</text>
-  <path class="w" d="M700 160 V190"/>
-  <rect class="part" x="687" y="190" width="26" height="55" rx="3"/>
-  <path class="w" d="M700 210 L712 225 L688 240 L712 255 L700 262" stroke-width="2"/>
-  <text class="lbl" x="676" y="215" text-anchor="end">P1</text>
-  <text class="val" x="676" y="233" text-anchor="end">100K</text>
-  <path class="w" d="M700 262 V315"/>
+  <!-- C1 -->
+  <line class="w" x1="200" y1="400" x2="140" y2="400"/>
+  <line class="w" x1="140" y1="400" x2="140" y2="470"/>
+  <line x1="114" y1="470" x2="166" y2="470" stroke="#24303c" stroke-width="3.4" stroke-linecap="round"/>
+  <line x1="114" y1="482" x2="166" y2="482" stroke="#24303c" stroke-width="3.4" stroke-linecap="round"/>
+  <text x="112" y="464" text-anchor="end" fill="#c92a2a" font-size="17" font-weight="700" font-family="Consolas,monospace">+</text>
+  <line class="w" x1="140" y1="482" x2="140" y2="540"/>
+  <use href="#gnd" x="140" y="540"/>
+  <text class="lbl" x="152" y="504">C1</text>
+  <text class="val" x="152" y="522">1000µF</text>
 
-  <!-- R2 DIS -> TRIG -->
-  <path class="w" d="M700 315 H790 V340"/>
-  <rect class="part" x="777" y="340" width="26" height="50" rx="3"/>
-  <text class="lbl" x="816" y="362">R2</text>
-  <text class="val" x="816" y="380">47K</text>
-  <path class="w" d="M790 390 V430"/>
-  <text class="net" x="790" y="424" text-anchor="middle">TRIG</text>
-  <circle class="dot" cx="790" cy="430" r="4.5"/>
+  <!-- ================= başlatma: R2 + SW1 + C3 ================= -->
+  <use href="#p9v" x="760" y="250"/>
+  <line class="w" x1="760" y1="250" x2="760" y2="280"/>
+  <rect class="part" x="746" y="280" width="28" height="80" rx="3"/>
+  <line class="w" x1="760" y1="360" x2="760" y2="430"/>
+  <text class="lbl" x="774" y="304">R2</text>
+  <text class="val" x="774" y="322">47k</text>
 
-  <!-- C1 -> GND -->
-  <line class="w" x1="766" y1="460" x2="814" y2="460"/>
-  <line class="w" x1="766" y1="478" x2="814" y2="478"/>
-  <path class="w" d="M790 430 V460"/>
-  <path class="wg" d="M790 478 V600"/>
-  <text class="lbl" x="826" y="462">C1</text>
-  <text class="val" x="826" y="480">220µF</text>
-  <text class="val" x="826" y="496">16 V</text>
+  <circle class="dot" cx="760" cy="430" r="4.5"/>
+  <line class="w" x1="760" y1="430" x2="760" y2="474"/>
+  <circle cx="760" cy="478" r="4" fill="#fff" stroke="#24303c" stroke-width="2"/>
+  <line class="w" x1="760" y1="478" x2="782" y2="462"/>
+  <circle cx="760" cy="506" r="4" fill="#fff" stroke="#24303c" stroke-width="2"/>
+  <line class="w" x1="760" y1="510" x2="760" y2="540"/>
+  <use href="#gnd" x="760" y="540"/>
+  <text class="lbl" x="790" y="486">SW1</text>
+  <text class="val" x="790" y="504">başlat</text>
 
-  <!-- OUT -> R4 -> LED1 -> GND -->
-  <path class="w" d="M620 355 H660 V430"/>
-  <rect class="part" x="647" y="430" width="26" height="50" rx="3"/>
-  <text class="lbl" x="686" y="452">R4</text>
-  <text class="val" x="686" y="470">220</text>
-  <path class="w" d="M660 480 V505"/>
-  <path d="M660 505 L646 533 H674 Z" fill="#ff8787" stroke="#24303c" stroke-width="2"/>
-  <line class="w" x1="643" y1="533" x2="677" y2="533"/>
-  <path class="wg" d="M660 533 V600"/>
-  <text class="lbl" x="686" y="524">LED1</text>
-  <text class="val" x="686" y="542" fill="#2f9e44">yeşil · pişiyor</text>
+  <!-- C3 -->
+  <line class="w" x1="760" y1="430" x2="860" y2="430"/>
+  <line class="w" x1="860" y1="430" x2="860" y2="470"/>
+  <line x1="834" y1="470" x2="886" y2="470" stroke="#24303c" stroke-width="3.4" stroke-linecap="round"/>
+  <line x1="834" y1="482" x2="886" y2="482" stroke="#24303c" stroke-width="3.4" stroke-linecap="round"/>
+  <line class="w" x1="860" y1="482" x2="860" y2="540"/>
+  <use href="#gnd" x="860" y="540"/>
+  <text class="lbl" x="898" y="472">C3</text>
+  <text class="val" x="898" y="490">10µF</text>
 
-  <!-- OUT etiketi (pin3) -->
-  <circle class="dot" cx="660" cy="355" r="4.5"/>
-  <text class="net" x="670" y="349">OUT</text>
+  <!-- ================= C2 (pin 5) ================= -->
+  <line class="w" x1="480" y1="490" x2="430" y2="490"/>
+  <line class="w" x1="430" y1="490" x2="430" y2="530"/>
+  <line x1="404" y1="530" x2="456" y2="530" stroke="#24303c" stroke-width="3.4" stroke-linecap="round"/>
+  <line x1="404" y1="542" x2="456" y2="542" stroke="#24303c" stroke-width="3.4" stroke-linecap="round"/>
+  <line class="w" x1="430" y1="542" x2="430" y2="600"/>
+  <use href="#gnd" x="430" y="600"/>
+  <text class="lbl" x="466" y="532">C2</text>
+  <text class="val" x="466" y="550">100nF</text>
 
-  <!-- +9V -> R5 -> LED2 -> OUT (süre bitince yanar) -->
-  <path class="wl" d="M900 60 V90"/>
-  <circle class="dot" cx="900" cy="60" r="4.5"/>
-  <rect class="part" x="887" y="90" width="26" height="50" rx="3"/>
-  <text class="lbl" x="926" y="112">R5</text>
-  <text class="val" x="926" y="130">220</text>
-  <path class="w" d="M900 140 V164"/>
-  <path d="M886 164 H914 L900 190 Z" fill="#ff6b6b" stroke="#24303c" stroke-width="2"/>
-  <line class="w" x1="884" y1="192" x2="916" y2="192"/>
-  <path class="w" d="M900 192 V222"/>
-  <text class="net" x="900" y="240" text-anchor="middle">OUT</text>
-  <text class="lbl" x="926" y="182">LED2</text>
-  <text class="val" x="926" y="200" fill="#c92a2a">kırmızı</text>
+  <!-- ================= çıkışlar ================= -->
+  <!-- yeşil: OUT -> R3 -> LED1 -> GND -->
+  <text class="net" x="700" y="610">OUT</text>
+  <line class="w" x1="700" y1="620" x2="750" y2="620"/>
+  <rect class="part" x="750" y="608" width="60" height="24" rx="3"/>
+  <line class="w" x1="810" y1="620" x2="840" y2="620"/>
+  <path d="M840 608 L840 632 L866 620 Z" fill="#b2f2bb" stroke="#24303c" stroke-width="2"/>
+  <line x1="866" y1="606" x2="866" y2="634" stroke="#24303c" stroke-width="2.8" stroke-linecap="round"/>
+  <line class="w" x1="866" y1="620" x2="900" y2="620"/>
+  <text class="gn" x="906" y="624">GND</text>
+  <text class="val" x="750" y="600">R3 220Ω</text>
+  <text class="val" x="840" y="600">LED1 yeşil</text>
 
-  <!-- +9V -> R3 -> Q1 base; Q1 emitter OUT; Q1 collector -> buzzer -->
-  <path class="wl" d="M760 60 V200"/>
-  <circle class="dot" cx="760" cy="60" r="4.5"/>
-  <rect class="part" x="747" y="200" width="26" height="50" rx="3"/>
-  <text class="lbl" x="790" y="215">R3</text>
-  <text class="val" x="790" y="233">1K</text>
-  <path class="w" d="M760 250 V272"/>
-  <text class="net" x="760" y="290" text-anchor="middle">BASE</text>
-  <circle cx="820" cy="340" r="26" fill="#ffffff" stroke="#24303c" stroke-width="2"/>
-  <line class="w" x1="780" y1="340" x2="808" y2="340"/>
-  <line class="w" x1="808" y1="328" x2="808" y2="352"/>
-  <text class="net" x="778" y="336" text-anchor="end">BASE</text>
-  <line class="w" x1="820" y1="314" x2="820" y2="274"/>
-  <line class="w" x1="820" y1="366" x2="820" y2="390"/>
-  <text class="net" x="820" y="408" text-anchor="middle">OUT</text>
-  <text class="lbl" x="856" y="344">Q1</text>
-  <text class="val" x="856" y="362">2N3904</text>
+  <!-- kırmızı: +9V -> R4 -> LED2 -> OUT -->
+  <text class="pw" x="700" y="680">+9V</text>
+  <line class="w" x1="700" y1="690" x2="750" y2="690"/>
+  <rect class="part" x="750" y="678" width="60" height="24" rx="3"/>
+  <line class="w" x1="810" y1="690" x2="840" y2="690"/>
+  <path d="M840 678 L840 702 L866 690 Z" fill="#ffc9c9" stroke="#24303c" stroke-width="2"/>
+  <line x1="866" y1="676" x2="866" y2="704" stroke="#24303c" stroke-width="2.8" stroke-linecap="round"/>
+  <line class="w" x1="866" y1="690" x2="900" y2="690"/>
+  <text class="net" x="906" y="694">OUT</text>
+  <text class="val" x="750" y="670">R4 220Ω</text>
+  <text class="val" x="840" y="670">LED2 kırmızı</text>
 
-  <path class="wl" d="M820 60 V150"/>
-  <circle class="dot" cx="820" cy="60" r="4.5"/>
-  <rect class="part" x="807" y="150" width="26" height="50" rx="3"/>
-  <text class="lbl" x="846" y="172">R7</text>
-  <text class="val" x="846" y="190">100</text>
-  <path class="w" d="M820 200 V226"/>
-  <circle cx="820" cy="250" r="24" fill="#fff" stroke="#24303c" stroke-width="2"/>
-  <path class="w" d="M808 250 a12 12 0 0 1 24 0" fill="none"/>
-  <text class="val" x="820" y="292" text-anchor="middle">BZ1 6V</text>
+  <!-- buzzer: +9V -> R5 -> BZ1 -> OUT -->
+  <text class="pw" x="700" y="750">+9V</text>
+  <line class="w" x1="700" y1="760" x2="750" y2="760"/>
+  <rect class="part" x="750" y="748" width="60" height="24" rx="3"/>
+  <line class="w" x1="810" y1="760" x2="832" y2="760"/>
+  <circle cx="860" cy="760" r="28" fill="#ffffff" stroke="#24303c" stroke-width="2"/>
+  <circle cx="860" cy="760" r="8" fill="none" stroke="#24303c" stroke-width="2"/>
+  <path d="M897 746 a20 20 0 0 1 0 28" fill="none" stroke="#868e96" stroke-width="2"/>
+  <path d="M906 738 a31 31 0 0 1 0 44" fill="none" stroke="#868e96" stroke-width="2"/>
+  <line class="w" x1="888" y1="760" x2="916" y2="760"/>
+  <text class="net" x="922" y="764">OUT</text>
+  <text class="val" x="750" y="740">R5 100Ω</text>
+  <text class="val" x="860" y="722">BZ1 5V</text>
 
-  <!-- açıklama -->
-  <text class="val" x="90" y="646" fill="#495057">Süre ≈ 1,1 × (R1 + P1 + R2) × C1 · Güç verilince otomatik başlar; süre bitince röle yok, buzzer + kırmızı LED devreye girer.</text>
+  <!-- notlar -->
+  <text class="note" x="600" y="812" text-anchor="middle">Süre ≈ 1,1 × (R1 + P1) × C1 · P1 = 0…100 kΩ, C1 = 1000 µF → 4:02 – 5:52 · C1 = 220 µF olursa 53 – 77 s (hızlı deneme)</text>
+  <text class="note" x="600" y="834" text-anchor="middle">Renkli yazılar net etiketidir: aynı isimli etiketler aynı tele bağlıdır. Buzzer “aktif” (kendi osilatörlü) tip olmalıdır.</text>
 </svg>

@@ -1,176 +1,196 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" role="img" aria-label="NE555 yumurta zamanlayıcı PCB baskı devre yerleşimi">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" role="img" aria-label="NE555 yumurta zamanlayıcı PCB yerleşim plânı: parça konumları, pad numaraları ve net etiketleri">
   <defs>
+    <linearGradient id="pcbBoard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b7f4d"/>
+      <stop offset="1" stop-color="#12603a"/>
+    </linearGradient>
     <style>
-      .out{fill:none;stroke:#1b7f4d;stroke-width:3}
-      .silk{fill:none;stroke:#eaf7ef;stroke-width:1.4}
-      .txt{fill:#eaf7ef;font:10px "Consolas",monospace}
-      .top{fill:none;stroke:#d6336c;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-      .bot{fill:none;stroke:#1c7ed6;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:7 5}
+      .board{fill:url(#pcbBoard);stroke:#c9a227;stroke-width:2.5}
+      .silk{fill:none;stroke:#eaf7ef;stroke-width:1.4;opacity:.85}
+      .ref{fill:#eaf7ef;font:700 11px "Segoe UI",Arial,sans-serif}
+      .val{fill:#c8f0d8;font:10px Consolas,monospace}
+      .net9{font:700 9px Consolas,monospace}
       .pad{fill:#f2c94c;stroke:#a67c00;stroke-width:1.2}
-      .hole{fill:#0b3d24;stroke:#f2c94c;stroke-width:2}
-      .body{fill:#161b22;stroke:#6c757d;stroke-width:1.5}
-      .part{fill:#2b3a4a;stroke:#adb5bd;stroke-width:1.2}
+      .hole{fill:#f8f9fa}
+      .body{fill:#161b22;stroke:#adb5bd;stroke-width:1.4}
+      .chip{fill:#20262e;stroke:#adb5bd;stroke-width:1.4}
       .cap{fill:#1c4f8a;stroke:#adb5bd;stroke-width:1.2}
-      .via{fill:#0b3d24;stroke:#ffd43b;stroke-width:2}
+      .pot{fill:#1c4f8a;stroke:#adb5bd;stroke-width:1.2}
+      .ledG{fill:#2f9e44;stroke:#adb5bd;stroke-width:1.2}
+      .ledR{fill:#e03131;stroke:#adb5bd;stroke-width:1.2}
+      .note{fill:#5c6a7d;font:12px "Segoe UI",Arial,sans-serif}
+      .legend{fill:#3a4657;font:12px "Segoe UI",Arial,sans-serif}
     </style>
   </defs>
 
   <rect width="1000" height="700" fill="#f8f9fa"/>
-  <text x="500" y="30" text-anchor="middle" fill="#1d2939" font-size="18" font-weight="700" font-family="Segoe UI,Arial">PCB yerleşimi · NE555 yumurta zamanlayıcı (üstten görünüm)</text>
+  <text x="500" y="32" text-anchor="middle" fill="#1d2939" font-size="18" font-weight="700" font-family="Segoe UI,Arial">PCB yerleşim plânı · NE555 yumurta zamanlayıcı</text>
+  <text x="500" y="54" text-anchor="middle" class="note">Parça konumları ve pad numaraları · izler bilerek çizilmedi, bağlantılar net etiketleriyle gösterilir</text>
 
-  <!-- kart -->
-  <rect x="70" y="55" width="860" height="525" rx="18" fill="#1b7f4d" stroke="#c9a227" stroke-width="2.5"/>
-  <rect x="76" y="61" width="848" height="513" rx="14" fill="none" stroke="#2fbf71" stroke-width="1" opacity=".7"/>
+  <rect class="board" x="50" y="80" width="900" height="530" rx="18"/>
+  <rect x="58" y="88" width="884" height="514" rx="14" fill="none" stroke="#2fbf71" stroke-width="1" opacity=".55"/>
 
   <!-- montaj delikleri -->
-  <circle class="hole" cx="105" cy="90" r="14"/><circle cx="105" cy="90" r="7" fill="#f8f9fa"/>
-  <circle class="hole" cx="895" cy="90" r="14"/><circle cx="895" cy="90" r="7" fill="#f8f9fa"/>
-  <circle class="hole" cx="105" cy="545" r="14"/><circle cx="105" cy="545" r="7" fill="#f8f9fa"/>
-  <circle class="hole" cx="895" cy="545" r="14"/><circle cx="895" cy="545" r="7" fill="#f8f9fa"/>
+  <circle class="pad" cx="82" cy="112" r="13"/><circle class="hole" cx="82" cy="112" r="6"/>
+  <circle class="pad" cx="918" cy="112" r="13"/><circle class="hole" cx="918" cy="112" r="6"/>
+  <circle class="pad" cx="82" cy="578" r="13"/><circle class="hole" cx="82" cy="578" r="6"/>
+  <circle class="pad" cx="918" cy="578" r="13"/><circle class="hole" cx="918" cy="578" r="6"/>
 
-  <!-- ===== üst bakır: güç ve sinyal ===== -->
-  <path class="top" d="M140 150 V90 H600 V110"/>
-  <path class="top" d="M480 90 V210"/>
-  <path class="top" d="M850 90 V300"/>
-  <path class="top" d="M670 120 H700 V150"/>
-  <path class="top" d="M700 190 V230 H520 V240"/>
-  <path class="top" d="M482 240 H520"/>
-  <path class="top" d="M520 240 V400 H650 V430"/>
-  <path class="top" d="M520 400 H500"/>
-  <path class="top" d="M520 240 H820 V300"/>
-  <path class="top" d="M820 210 V240"/>
-  <path class="top" d="M820 290 V330 H560 V330"/>
-  <path class="top" d="M200 410 V330 H560"/>
-  <path class="top" d="M482 290 H560"/>
-  <path class="top" d="M482 330 H520 V350"/>
-  <path class="top" d="M368 290 H330 V470"/>
-  <path class="top" d="M330 520 V508"/>
-  <path class="top" d="M650 480 V508"/>
-  <path class="top" d="M560 420 H568"/>
-  <path class="top" d="M580 424 V400 H850 V408"/>
-
-  <!-- ===== alt bakır: GND ===== -->
-  <path class="bot" d="M140 170 V540 H880"/>
-  <path class="bot" d="M200 470 V540"/>
-  <path class="bot" d="M368 210 H340 V540"/>
-  <path class="bot" d="M580 476 V540"/>
-  <path class="bot" d="M350 540 V550"/>
-  <path class="bot" d="M680 540 V550"/>
-  <path class="bot" d="M850 492 V540"/>
-  <path class="bot" d="M540 370 V540"/>
-
-  <!-- vias -->
-  <circle class="via" cx="520" cy="240" r="5"/>
-  <circle class="via" cx="520" cy="400" r="5"/>
-  <circle class="via" cx="820" cy="330" r="5"/>
-  <circle class="via" cx="560" cy="330" r="5"/>
-  <circle class="via" cx="340" cy="540" r="5"/>
-  <circle class="via" cx="540" cy="540" r="5"/>
-
-  <!-- J1 klemens -->
-  <rect class="part" x="110" y="140" width="60" height="60" rx="4"/>
-  <circle class="pad" cx="140" cy="150" r="10"/><circle class="pad" cx="140" cy="170" r="10"/>
-  <text class="txt" x="112" y="130">J1</text>
-  <text class="txt" x="150" y="150">+9V</text>
-  <text class="txt" x="150" y="176">GND</text>
-
-  <!-- C1 -->
-  <circle class="cap" cx="200" cy="440" r="40"/>
-  <circle cx="200" cy="440" r="30" fill="none" stroke="#9fb0c2" stroke-width="1" opacity=".7"/>
-  <circle class="pad" cx="200" cy="410" r="6"/><circle class="pad" cx="200" cy="470" r="6"/>
-  <text class="txt" x="172" y="494">C1 220µF</text>
-  <text class="txt" x="214" y="404">+</text>
-
-  <!-- U1 DIP-8 -->
-  <rect x="350" y="185" width="130" height="160" rx="4" fill="#161b22" stroke="#6c757d" stroke-width="1.5"/>
-  <path class="silk" d="M392 185 a12 12 0 0 0 24 0"/>
-  <g>
-    <circle class="pad" cx="368" cy="210" r="6"/><circle class="pad" cx="368" cy="250" r="6"/>
-    <circle class="pad" cx="368" cy="290" r="6"/><circle class="pad" cx="368" cy="330" r="6"/>
-    <circle class="pad" cx="482" cy="210" r="6"/><circle class="pad" cx="482" cy="240" r="6"/>
-    <circle class="pad" cx="482" cy="290" r="6"/><circle class="pad" cx="482" cy="330" r="6"/>
-  </g>
-  <text class="txt" x="378" y="204">1</text><text class="txt" x="378" y="244">2</text>
-  <text class="txt" x="378" y="284">3</text><text class="txt" x="378" y="324">4</text>
-  <text class="txt" x="458" y="204">8</text><text class="txt" x="458" y="234">7</text>
-  <text class="txt" x="458" y="284">6</text><text class="txt" x="458" y="324">5</text>
-  <text class="txt" x="390" y="270">U1 NE555</text>
-
-  <!-- R6 -->
-  <rect class="part" x="252" y="230" width="20" height="64" rx="6"/>
-  <circle class="pad" cx="262" cy="230" r="5"/><circle class="pad" cx="262" cy="294" r="5"/>
-  <text class="txt" x="276" y="248">R6 1K</text>
-
-  <!-- R4 + LED1 -->
-  <rect class="part" x="320" y="470" width="20" height="50" rx="6"/>
-  <circle class="pad" cx="330" cy="470" r="5"/><circle class="pad" cx="330" cy="520" r="5"/>
-  <text class="txt" x="344" y="488">R4 220</text>
-  <circle cx="350" cy="530" r="12" fill="#2f9e44" stroke="#adb5bd" stroke-width="1.2"/>
-  <circle class="pad" cx="350" cy="516" r="4"/><circle class="pad" cx="350" cy="544" r="4"/>
-  <text class="txt" x="368" y="534">LED1</text>
-
-  <!-- R3 + Q1 -->
-  <rect class="part" x="500" y="414" width="60" height="18" rx="6"/>
-  <circle class="pad" cx="500" cy="423" r="5"/><circle class="pad" cx="560" cy="423" r="5"/>
-  <text class="txt" x="504" y="408">R3 1K</text>
-  <path class="body" d="M554 470 a26 26 0 0 1 52 0 v8 h-52 z"/>
-  <circle class="pad" cx="568" cy="478" r="4"/><circle class="pad" cx="580" cy="478" r="4"/><circle class="pad" cx="592" cy="478" r="4"/>
-  <text class="txt" x="610" y="480">Q1</text>
-
-  <!-- R5 + LED2 -->
-  <rect class="part" x="640" y="430" width="20" height="50" rx="6"/>
-  <circle class="pad" cx="650" cy="430" r="5"/><circle class="pad" cx="650" cy="480" r="5"/>
-  <text class="txt" x="664" y="450">R5 220</text>
-  <circle cx="680" cy="530" r="12" fill="#e03131" stroke="#adb5bd" stroke-width="1.2"/>
-  <circle class="pad" cx="680" cy="516" r="4"/><circle class="pad" cx="680" cy="544" r="4"/>
-  <text class="txt" x="698" y="534">LED2</text>
+  <!-- J1 -->
+  <rect class="body" x="105" y="150" width="58" height="64" rx="4"/>
+  <rect class="silk" x="98" y="143" width="72" height="78" rx="6"/>
+  <circle class="pad" cx="134" cy="168" r="7"/><circle class="hole" cx="134" cy="168" r="3"/>
+  <circle class="pad" cx="134" cy="196" r="7"/><circle class="hole" cx="134" cy="196" r="3"/>
+  <text class="ref" x="134" y="132" text-anchor="middle">J1</text>
+  <text class="val" x="134" y="238" text-anchor="middle">9V DC</text>
+  <text class="net9" x="150" y="166" fill="#ff8787">+9V</text>
+  <text class="net9" x="150" y="200" fill="#adb5bd">GND</text>
 
   <!-- R1 -->
-  <rect class="part" x="600" y="102" width="70" height="18" rx="6"/>
-  <circle class="pad" cx="600" cy="111" r="5"/><circle class="pad" cx="670" cy="111" r="5"/>
-  <text class="txt" x="604" y="96">R1 220K</text>
+  <rect class="body" x="185" y="150" width="66" height="20" rx="6"/>
+  <rect class="silk" x="180" y="143" width="76" height="34" rx="6"/>
+  <circle class="pad" cx="188" cy="160" r="5"/><circle class="pad" cx="248" cy="160" r="5"/>
+  <text class="ref" x="215" y="134" text-anchor="middle">R1</text>
+  <text class="val" x="215" y="186" text-anchor="middle">220k</text>
 
   <!-- P1 -->
-  <rect class="cap" x="696" y="146" width="82" height="82" rx="5"/>
-  <circle cx="737" cy="187" r="22" fill="#2f6fad" stroke="#adb5bd" stroke-width="1.2"/>
-  <circle cx="737" cy="187" r="8" fill="#e9ecef" stroke="#adb5bd"/>
-  <circle class="pad" cx="700" cy="150" r="5"/><circle class="pad" cx="700" cy="190" r="5"/><circle class="pad" cx="700" cy="230" r="5"/>
-  <text class="txt" x="714" y="242">P1 100K</text>
+  <rect class="pot" x="300" y="128" width="86" height="86" rx="6"/>
+  <rect class="silk" x="292" y="120" width="102" height="102" rx="8"/>
+  <circle cx="343" cy="171" r="24" fill="#2f6fad" stroke="#adb5bd" stroke-width="1.2"/>
+  <circle cx="343" cy="171" r="8" fill="#e9ecef" stroke="#adb5bd"/>
+  <circle class="pad" cx="306" cy="136" r="5"/><circle class="pad" cx="380" cy="136" r="5"/><circle class="pad" cx="343" cy="206" r="5"/>
+  <text class="ref" x="343" y="116" text-anchor="middle">P1</text>
+  <text class="val" x="343" y="240" text-anchor="middle">100k · süre</text>
+  <text class="net9" x="316" y="130" fill="#ff8787">+9V</text>
+  <text class="net9" x="352" y="224" fill="#b197fc">T</text>
+
+  <!-- C1 -->
+  <circle class="cap" cx="150" cy="355" r="42"/>
+  <circle cx="150" cy="355" r="31" fill="none" stroke="#9fb0c2" stroke-width="1" opacity=".6"/>
+  <circle class="silk" cx="150" cy="355" r="50"/>
+  <circle class="pad" cx="150" cy="320" r="6"/><circle class="hole" cx="150" cy="320" r="3"/>
+  <circle class="pad" cx="150" cy="390" r="6"/><circle class="hole" cx="150" cy="390" r="3"/>
+  <text class="ref" x="150" y="300" text-anchor="middle">C1</text>
+  <text class="val" x="150" y="420" text-anchor="middle">1000µF</text>
+  <text class="net9" x="160" y="316" fill="#b197fc">T</text>
+  <text class="net9" x="160" y="394" fill="#adb5bd">GND</text>
+
+  <!-- U1 -->
+  <rect class="chip" x="300" y="250" width="120" height="150" rx="5"/>
+  <rect x="300" y="250" width="120" height="9" fill="#0b0f14"/>
+  <path d="M348 254 a12 12 0 0 1 24 0" fill="none" stroke="#6c757d" stroke-width="1.6"/>
+  <rect class="silk" x="290" y="240" width="140" height="170" rx="8"/>
+  <g>
+    <circle class="pad" cx="290" cy="270" r="6"/><circle class="pad" cx="290" cy="300" r="6"/>
+    <circle class="pad" cx="290" cy="330" r="6"/><circle class="pad" cx="290" cy="360" r="6"/>
+    <circle class="pad" cx="430" cy="360" r="6"/><circle class="pad" cx="430" cy="330" r="6"/>
+    <circle class="pad" cx="430" cy="300" r="6"/><circle class="pad" cx="430" cy="270" r="6"/>
+  </g>
+  <text class="ref" x="360" y="292" text-anchor="middle">U1</text>
+  <text class="val" x="360" y="308" text-anchor="middle">NE555</text>
+  <text class="val" x="360" y="324" text-anchor="middle">DIP-8</text>
+  <text class="net9" x="282" y="268" text-anchor="end" fill="#adb5bd">GND</text>
+  <text class="net9" x="282" y="298" text-anchor="end" fill="#ffa94d">TRIG</text>
+  <text class="net9" x="282" y="328" text-anchor="end" fill="#74c0fc">OUT</text>
+  <text class="net9" x="282" y="358" text-anchor="end" fill="#ff8787">+9V</text>
+  <text class="net9" x="438" y="358" fill="#4dabf7">C2</text>
+  <text class="net9" x="438" y="334" fill="#b197fc">T</text>
+  <text class="net9" x="438" y="304" fill="#b197fc">T</text>
+  <text class="net9" x="438" y="274" fill="#ff8787">+9V</text>
 
   <!-- R2 -->
-  <rect class="part" x="810" y="210" width="20" height="70" rx="6"/>
-  <circle class="pad" cx="820" cy="210" r="5"/><circle class="pad" cx="820" cy="280" r="5"/>
-  <text class="txt" x="834" y="238">R2</text>
-  <text class="txt" x="834" y="252">47K</text>
+  <rect class="body" x="215" y="500" width="66" height="20" rx="6"/>
+  <rect class="silk" x="210" y="493" width="76" height="34" rx="6"/>
+  <circle class="pad" cx="218" cy="510" r="5"/><circle class="pad" cx="278" cy="510" r="5"/>
+  <text class="ref" x="245" y="484" text-anchor="middle">R2</text>
+  <text class="val" x="245" y="536" text-anchor="middle">47k</text>
+  <text class="net9" x="210" y="532" fill="#ff8787">+9V</text>
+  <text class="net9" x="286" y="514" fill="#ffa94d">TRIG</text>
+
+  <!-- SW1 -->
+  <rect class="pot" x="350" y="486" width="48" height="48" rx="6"/>
+  <rect class="silk" x="343" y="479" width="62" height="62" rx="8"/>
+  <circle cx="374" cy="510" r="13" fill="#e9ecef" stroke="#adb5bd"/>
+  <circle cx="374" cy="510" r="5" fill="#c92a2a"/>
+  <circle class="pad" cx="356" cy="510" r="5"/><circle class="pad" cx="392" cy="510" r="5"/>
+  <text class="ref" x="374" y="474" text-anchor="middle">SW1</text>
+  <text class="val" x="374" y="562" text-anchor="middle">başlat</text>
+
+  <!-- C3 -->
+  <circle class="cap" cx="480" cy="505" r="22"/>
+  <circle class="silk" cx="480" cy="505" r="28"/>
+  <circle class="pad" cx="480" cy="483" r="5"/><circle class="pad" cx="480" cy="527" r="5"/>
+  <text class="ref" x="480" y="466" text-anchor="middle">C3</text>
+  <text class="val" x="480" y="552" text-anchor="middle">10µF</text>
+  <text class="net9" x="490" y="479" fill="#ffa94d">TRIG</text>
+  <text class="net9" x="490" y="531" fill="#adb5bd">GND</text>
 
   <!-- C2 -->
-  <circle class="cap" cx="540" cy="360" r="20"/>
-  <circle class="pad" cx="540" cy="345" r="4"/><circle class="pad" cx="540" cy="375" r="4"/>
-  <text class="txt" x="514" y="336">C2 100nF</text>
+  <circle class="cap" cx="580" cy="505" r="22"/>
+  <circle class="silk" cx="580" cy="505" r="28"/>
+  <circle class="pad" cx="580" cy="483" r="5"/><circle class="pad" cx="580" cy="527" r="5"/>
+  <text class="ref" x="580" y="466" text-anchor="middle">C2</text>
+  <text class="val" x="580" y="552" text-anchor="middle">100nF</text>
+  <text class="net9" x="590" y="479" fill="#4dabf7">C2</text>
+  <text class="net9" x="590" y="531" fill="#adb5bd">GND</text>
 
-  <!-- R7 -->
-  <rect class="part" x="840" y="300" width="20" height="60" rx="6"/>
-  <circle class="pad" cx="850" cy="300" r="5"/><circle class="pad" cx="850" cy="360" r="5"/>
-  <text class="txt" x="864" y="322">R7 100</text>
+  <!-- R3 / D1 -->
+  <rect class="body" x="680" y="150" width="66" height="20" rx="6"/>
+  <rect class="silk" x="675" y="143" width="76" height="34" rx="6"/>
+  <circle class="pad" cx="683" cy="160" r="5"/><circle class="pad" cx="743" cy="160" r="5"/>
+  <text class="ref" x="710" y="134" text-anchor="middle">R3</text>
+  <text class="val" x="710" y="186" text-anchor="middle">220Ω</text>
+  <text class="net9" x="668" y="164" text-anchor="end" fill="#74c0fc">OUT</text>
 
-  <!-- BZ1 -->
-  <circle class="body" cx="850" cy="450" r="42"/>
-  <circle cx="850" cy="450" r="16" fill="#0b0f14" stroke="#6c757d"/>
-  <circle class="pad" cx="850" cy="408" r="5"/><circle class="pad" cx="850" cy="492" r="5"/>
-  <text class="txt" x="806" y="504">BZ1 6V</text>
+  <circle class="ledG" cx="800" cy="160" r="13"/>
+  <circle class="silk" cx="800" cy="160" r="19"/>
+  <circle class="pad" cx="800" cy="144" r="4"/><circle class="pad" cx="800" cy="176" r="4"/>
+  <text class="ref" x="800" y="200" text-anchor="middle">D1</text>
+  <text class="val" x="800" y="214" text-anchor="middle">yeşil</text>
+  <text class="net9" x="812" y="196" fill="#adb5bd">GND</text>
 
-  <!-- silkscreen çerçeve ve not -->
-  <rect class="silk" x="88" y="72" width="824" height="490" rx="10" opacity=".35"/>
-  <text class="txt" x="90" y="568">YUMURTA ZAMANLAYICI · NE555 · 9V</text>
+  <!-- R4 / D2 -->
+  <rect class="body" x="680" y="240" width="66" height="20" rx="6"/>
+  <rect class="silk" x="675" y="233" width="76" height="34" rx="6"/>
+  <circle class="pad" cx="683" cy="250" r="5"/><circle class="pad" cx="743" cy="250" r="5"/>
+  <text class="ref" x="710" y="224" text-anchor="middle">R4</text>
+  <text class="val" x="710" y="276" text-anchor="middle">220Ω</text>
+  <text class="net9" x="668" y="254" text-anchor="end" fill="#ff8787">+9V</text>
+
+  <circle class="ledR" cx="800" cy="250" r="13"/>
+  <circle class="silk" cx="800" cy="250" r="19"/>
+  <circle class="pad" cx="800" cy="234" r="4"/><circle class="pad" cx="800" cy="266" r="4"/>
+  <text class="ref" x="800" y="290" text-anchor="middle">D2</text>
+  <text class="val" x="800" y="304" text-anchor="middle">kırmızı</text>
+  <text class="net9" x="812" y="286" fill="#74c0fc">OUT</text>
+
+  <!-- R5 / BZ1 -->
+  <rect class="body" x="680" y="320" width="66" height="20" rx="6"/>
+  <rect class="silk" x="675" y="313" width="76" height="34" rx="6"/>
+  <circle class="pad" cx="683" cy="330" r="5"/><circle class="pad" cx="743" cy="330" r="5"/>
+  <text class="ref" x="710" y="304" text-anchor="middle">R5</text>
+  <text class="val" x="710" y="356" text-anchor="middle">100Ω</text>
+  <text class="net9" x="668" y="334" text-anchor="end" fill="#ff8787">+9V</text>
+
+  <circle class="body" cx="810" cy="410" r="40"/>
+  <circle cx="810" cy="410" r="15" fill="#0b0f14" stroke="#6c757d"/>
+  <circle class="silk" cx="810" cy="410" r="48"/>
+  <circle class="pad" cx="810" cy="368" r="6"/><circle class="pad" cx="810" cy="452" r="6"/>
+  <text class="ref" x="810" y="474" text-anchor="middle">BZ1</text>
+  <text class="val" x="810" y="488" text-anchor="middle">5V aktif</text>
+  <text class="net9" x="822" y="364" fill="#ff8787">+9V</text>
+  <text class="net9" x="822" y="456" fill="#74c0fc">OUT</text>
+
+  <!-- silkscreen başlık -->
+  <text x="500" y="592" text-anchor="middle" fill="#eaf7ef" font-family="Consolas,monospace" font-size="12" letter-spacing="1">YUMURTA ZAMANLAYICI · NE555 · 9V</text>
 
   <!-- lejant -->
-  <line x1="120" y1="630" x2="170" y2="630" stroke="#d6336c" stroke-width="3"/>
-  <text x="180" y="634" fill="#1d2939" font-size="13" font-family="Segoe UI,Arial">Üst bakır (sinyal + güç)</text>
-  <line x1="380" y1="630" x2="430" y2="630" stroke="#1c7ed6" stroke-width="3" stroke-dasharray="7 5"/>
-  <text x="440" y="634" fill="#1d2939" font-size="13" font-family="Segoe UI,Arial">Alt bakır (GND)</text>
-  <circle cx="650" cy="630" r="6" fill="#0b3d24" stroke="#ffd43b" stroke-width="2"/>
-  <text x="664" y="634" fill="#1d2939" font-size="13" font-family="Segoe UI,Arial">Via</text>
-  <circle cx="730" cy="630" r="6" fill="#f2c94c" stroke="#a67c00"/>
-  <text x="744" y="634" fill="#1d2939" font-size="13" font-family="Segoe UI,Arial">Pad</text>
-  <text x="500" y="672" text-anchor="middle" fill="#6c757d" font-size="12" font-family="Segoe UI,Arial">Temsilî yerleşim · üretim öncesi KiCad’de DRC, iz genişliği ve ölçüler doğrulanmalıdır.</text>
+  <circle cx="90" cy="650" r="7" class="pad"/><text x="104" y="654" class="legend">Pad (delikli bakır)</text>
+  <text x="250" y="654" class="legend" fill="#ff8787">+9V</text>
+  <text x="300" y="654" class="legend" fill="#adb5bd">GND</text>
+  <text x="340" y="654" class="legend" fill="#ffa94d">TRIG</text>
+  <text x="400" y="654" class="legend" fill="#b197fc">T (zamanlama)</text>
+  <text x="530" y="654" class="legend" fill="#74c0fc">OUT</text>
+  <text x="580" y="654" class="legend" fill="#4dabf7">C2</text>
+  <text x="500" y="682" text-anchor="middle" class="note">İzler bilerek çizilmedi: kart üzerinde yalnızca parça yerleşimi var. Hangi pad’in hangi nete gittiği tabloda; izleri KiCad’de bu netlere göre çizeceksin.</text>
 </svg>
