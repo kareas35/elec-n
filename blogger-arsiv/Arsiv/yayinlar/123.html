@@ -30,6 +30,16 @@
 .prog-card .tag{display:inline-block;font:.78rem/1.4 Consolas,monospace;color:#536174;background:#edf5ff;border-radius:6px;padding:2px 8px;margin-bottom:8px}
 .prog-card p{margin:0;color:#1d2939;font-size:.92rem;line-height:1.55}
 .note-box{border-left:4px solid #1565c0;background:#f0f6ff;padding:12px 14px;border-radius:0 10px 10px 0;margin:16px 0;font-size:.92rem}
+.faq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin:16px 0}
+.faq-card{border:1px solid #dce4ec;border-radius:12px;padding:14px 16px;background:#f8fbff}
+.faq-card h3{margin:0 0 8px;font-size:1rem;color:#124d90;line-height:1.35}
+.faq-card p{margin:0;font-size:.92rem;line-height:1.55;color:#1d2939}
+.drv-table td:first-child{white-space:nowrap;font-weight:600}
+.cnc-drive-svg{width:100%;height:auto;display:block;margin:8px 0}
+.wire-legend{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 4px;font:.82rem/1.4 Consolas,monospace;color:#3a4657}
+.wire-legend i{display:inline-block;width:16px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.cnc-replay{background:#1f6feb;border:1px solid #3e86f5;color:#fff;border-radius:8px;padding:8px 14px;font:600 13px "Segoe UI",Arial,sans-serif;cursor:pointer}
+.cnc-replay:hover{background:#2b7bf5}
 </style>
 </head>
 <body>
@@ -140,6 +150,343 @@
         <div class="cnc-legend"><span><i style="background:#58a6ff"></i>Animasyonlu oklar: yönlendirilen komut / sinyal akışı (şematik)</span></div>
       </div>
 
+      <h2>Ev yapımı CNC kurulum animasyonu</h2>
+      <p>Aşağıdaki animasyon, bir ev yapımı CNC’nin parçalarını sırayla yerleştirir ve ardından çalışmasını gösterir: gövde/tabla → gantry → eksen motorları → Z ekseni ve spindle → Arduino + CNC Shield + A4988 sürücüler → L298N spindle sürücü → kablolar. Sonra X ekseni sağa-sola, Z ekseni aşağı-yukarı hareket eder ve spindle döner.</p>
+      <div class="cnc-anim-card">
+        <p class="cnc-anim-title">Kurulum ve çalışma</p>
+        <p class="cnc-anim-sub">Renkli hatlar: kırmızı +12–24 V, gri GND, turuncu STEP/DIR, mor spindle PWM, yeşil limit/endstop.</p>
+        <svg class="cnc-drive-svg" viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ev yapımı CNC kurulumu ve çalışma animasyonu">
+          <defs>
+            <style>
+              .c3-blk{fill:#1a2230;stroke:#3d4f63;stroke-width:1.4}
+              .c3-metal{fill:#22303f;stroke:#4b5f76;stroke-width:1.2}
+              .c3-bed{fill:#131c26;stroke:#3d4f63;stroke-width:1.4}
+              .c3-grid{stroke:#243140;stroke-width:1}
+              .c3-lbl{fill:#e6edf3;font:600 12px "Segoe UI",Arial,sans-serif}
+              .c3-sml{fill:#9fb0c2;font:10px "Consolas",monospace}
+              .c3-part{opacity:0;animation:c3in .7s ease forwards}
+              .c3-wire{fill:none;stroke-width:2.2;stroke-dasharray:6 5;animation:c3flow 1s linear infinite}
+              .c3-wire.pwr{stroke:#e03131}
+              .c3-wire.gnd{stroke:#adb5bd}
+              .c3-wire.step{stroke:#f59f00}
+              .c3-wire.spin{stroke:#a78bfa}
+              .c3-wire.lim{stroke:#3fb950}
+              .c3-car{animation:c3car 8s ease-in-out infinite}
+              .c3-z{animation:c3z 3.2s ease-in-out infinite}
+              .c3-dot{animation:c3pulse 1.4s ease-in-out infinite}
+              .c3-laser{animation:c3pulse 1.1s ease-in-out infinite}
+              @keyframes c3in{to{opacity:1}}
+              @keyframes c3flow{to{stroke-dashoffset:-22}}
+              @keyframes c3car{0%,100%{transform:translateX(-78px)}50%{transform:translateX(78px)}}
+              @keyframes c3z{0%,100%{transform:translateY(0)}50%{transform:translateY(16px)}}
+              @keyframes c3pulse{0%,100%{opacity:.2}50%{opacity:1}}
+            </style>
+          </defs>
+
+          <text x="480" y="30" text-anchor="middle" fill="#58a6ff" font-size="13" font-weight="700" font-family="Segoe UI,Arial">Ev yapımı CNC · parça parça kurulum ve çalışma</text>
+
+          <!-- govde / tabla -->
+          <g class="c3-part" style="animation-delay:.15s">
+            <rect class="c3-bed" x="330" y="402" width="540" height="120" rx="8"/>
+            <rect x="330" y="402" width="540" height="10" fill="#1d2a38"/>
+            <g class="c3-grid">
+              <line x1="390" y1="416" x2="390" y2="512"/><line x1="450" y1="416" x2="450" y2="512"/>
+              <line x1="510" y1="416" x2="510" y2="512"/><line x1="570" y1="416" x2="570" y2="512"/>
+              <line x1="630" y1="416" x2="630" y2="512"/><line x1="690" y1="416" x2="690" y2="512"/>
+              <line x1="750" y1="416" x2="750" y2="512"/><line x1="810" y1="416" x2="810" y2="512"/>
+              <line x1="340" y1="440" x2="860" y2="440"/><line x1="340" y1="470" x2="860" y2="470"/><line x1="340" y1="500" x2="860" y2="500"/>
+            </g>
+            <rect class="c3-metal" x="318" y="150" width="26" height="372" rx="5"/>
+            <rect class="c3-metal" x="856" y="150" width="26" height="372" rx="5"/>
+            <rect class="c3-metal" x="318" y="150" width="564" height="20" rx="6"/>
+            <rect class="c3-metal" x="304" y="504" width="56" height="18" rx="4"/>
+            <rect class="c3-metal" x="840" y="504" width="56" height="18" rx="4"/>
+          </g>
+
+          <!-- gantry kirisi -->
+          <g class="c3-part" style="animation-delay:.8s">
+            <rect class="c3-metal" x="344" y="236" width="512" height="26" rx="6"/>
+            <rect class="c3-metal" x="344" y="236" width="16" height="66" rx="3"/>
+            <rect class="c3-metal" x="856" y="236" width="16" height="66" rx="3"/>
+          </g>
+
+          <!-- X / Y motorlari -->
+          <g class="c3-part" style="animation-delay:1.35s">
+            <circle cx="868" cy="249" r="13" fill="#2b3a4a" stroke="#4b5f76"/>
+            <g><line x1="868" y1="249" x2="868" y2="238" stroke="#ffd43b" stroke-width="3" stroke-linecap="round"/>
+              <animateTransform attributeName="transform" type="rotate" from="0 868 249" to="360 868 249" dur="1.1s" repeatCount="indefinite"/></g>
+            <circle cx="333" cy="512" r="13" fill="#2b3a4a" stroke="#4b5f76"/>
+            <g><line x1="333" y1="512" x2="333" y2="501" stroke="#ffd43b" stroke-width="3" stroke-linecap="round"/>
+              <animateTransform attributeName="transform" type="rotate" from="0 333 512" to="360 333 512" dur="1.3s" repeatCount="indefinite"/></g>
+            <text class="c3-sml" x="886" y="253">X</text>
+            <text class="c3-sml" x="316" y="534">Y</text>
+          </g>
+
+          <!-- Z / spindle tasiyici -->
+          <g transform="translate(600,0)">
+            <g class="c3-part" style="animation-delay:1.9s">
+              <g class="c3-car">
+                <circle cx="0" cy="242" r="10" fill="#2b3a4a" stroke="#4b5f76"/>
+                <g><line x1="0" y1="242" x2="0" y2="233" stroke="#ffd43b" stroke-width="2.4" stroke-linecap="round"/>
+                  <animateTransform attributeName="transform" type="rotate" from="0 0 242" to="360 0 242" dur=".9s" repeatCount="indefinite"/></g>
+                <rect class="c3-metal" x="-36" y="252" width="72" height="42" rx="7"/>
+                <g class="c3-z">
+                  <rect x="-30" y="294" width="8" height="18" fill="#4b5f76"/>
+                  <rect x="22" y="294" width="8" height="18" fill="#4b5f76"/>
+                  <rect x="-20" y="292" width="40" height="52" rx="6" fill="#2b3a4a" stroke="#4b5f76"/>
+                  <rect x="-10" y="344" width="20" height="14" fill="#4b5f76"/>
+                  <g>
+                    <path d="M0 356 L3.5 366 L0 376 L-3.5 366 Z" fill="#cfd8e3"/>
+                    <animateTransform attributeName="transform" type="rotate" from="0 0 366" to="360 0 366" dur=".5s" repeatCount="indefinite"/>
+                  </g>
+                  <rect x="24" y="300" width="14" height="30" rx="2" fill="#3a2233" stroke="#e83e8c"/>
+                  <line class="c3-laser" x1="31" y1="330" x2="31" y2="400" stroke="#ff5db1" stroke-width="2"/>
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- Arduino + CNC Shield -->
+          <g class="c3-part" style="animation-delay:2.5s">
+            <rect class="c3-blk" x="28" y="300" width="196" height="150" rx="10"/>
+            <text class="c3-lbl" x="126" y="326" text-anchor="middle">Arduino UNO</text>
+            <text class="c3-sml" x="126" y="344" text-anchor="middle">CNC Shield v3.0</text>
+            <text class="c3-sml" x="126" y="360" text-anchor="middle">A4988 sürücüler</text>
+            <circle class="c3-dot" cx="206" cy="314" r="4" fill="#3fb950"/>
+            <text class="c3-sml" x="126" y="440" text-anchor="middle" fill="#ff8787">12–24 V DC</text>
+          </g>
+
+          <!-- A4988 modulleri -->
+          <g class="c3-part" style="animation-delay:3.05s">
+            <rect x="42" y="372" width="46" height="30" rx="4" fill="#22303f" stroke="#4b5f76"/>
+            <text class="c3-sml" x="65" y="391" text-anchor="middle" fill="#ffd43b">X</text>
+            <rect x="92" y="372" width="46" height="30" rx="4" fill="#22303f" stroke="#4b5f76"/>
+            <text class="c3-sml" x="115" y="391" text-anchor="middle" fill="#ffd43b">Y</text>
+            <rect x="142" y="372" width="46" height="30" rx="4" fill="#22303f" stroke="#4b5f76"/>
+            <text class="c3-sml" x="165" y="391" text-anchor="middle" fill="#ffd43b">Z</text>
+            <rect x="40" y="414" width="148" height="18" rx="3" fill="#2b3a4a" stroke="#4b5f76"/>
+          </g>
+
+          <!-- L298N spindle surucu -->
+          <g class="c3-part" style="animation-delay:3.35s">
+            <rect class="c3-blk" x="28" y="466" width="196" height="70" rx="8"/>
+            <text class="c3-lbl" x="126" y="486" text-anchor="middle" font-size="11">L298N · spindle sürücü</text>
+            <text class="c3-sml" x="126" y="502" text-anchor="middle">IN1–IN4 · ENA/ENB</text>
+            <text class="c3-sml" x="126" y="518" text-anchor="middle">OUT1/OUT2 → DC spindle</text>
+          </g>
+
+          <!-- kablolar -->
+          <g class="c3-part" style="animation-delay:3.8s">
+            <path class="c3-wire pwr" d="M224 330 H300 V250 H344"/>
+            <path class="c3-wire gnd" d="M224 350 H288 V272 H344"/>
+            <path class="c3-wire step" d="M224 384 H252 V120 H868 V236"/>
+            <path class="c3-wire spin" d="M224 500 H300 V360 H560 V330"/>
+            <path class="c3-wire lim" d="M224 410 H420"/>
+          </g>
+
+          <!-- etiketler + is parcasi -->
+          <g class="c3-part" style="animation-delay:4.4s">
+            <text class="c3-sml" x="672" y="222" fill="#f59f00">X ekseni</text>
+            <text class="c3-sml" x="600" y="196" fill="#a78bfa" text-anchor="middle">Z / spindle</text>
+            <text class="c3-sml" x="600" y="545" fill="#39d3c3" text-anchor="middle">iş parçası / tabla (Y)</text>
+            <rect x="470" y="432" width="120" height="64" fill="none" stroke="#39d3c3" stroke-dasharray="6 5" stroke-width="1.5" opacity=".8"/>
+            <rect x="412" y="404" width="16" height="10" fill="#3fb950"/>
+            <rect x="806" y="404" width="16" height="10" fill="#3fb950"/>
+            <text class="c3-sml" x="430" y="398" fill="#3fb950">limit</text>
+          </g>
+        </svg>
+        <div class="wire-legend">
+          <span><i style="background:#e03131"></i>+12–24 V</span>
+          <span><i style="background:#adb5bd"></i>GND</span>
+          <span><i style="background:#f59f00"></i>STEP/DIR</span>
+          <span><i style="background:#a78bfa"></i>spindle PWM</span>
+          <span><i style="background:#3fb950"></i>limit</span>
+        </div>
+        <p style="margin:12px 0 0;font:.82rem/1.6 Consolas,monospace;color:#c9d5e1"><b style="color:#ffd43b">Standart pinler:</b> X STEP D2 / DIR D5 · Y STEP D3 / DIR D6 · Z STEP D4 / DIR D7 · EN D8 · Spindle EN D12 · DIR D13 · PWM D11</p>
+        <p style="margin:10px 0 0"><button type="button" class="cnc-replay" onclick="cncReplay(this)">Kurulumu yeniden oynat</button></p>
+      </div>
+
+      <h2>Sık sorulan sorular</h2>
+      <div class="faq-grid">
+        <div class="faq-card">
+          <h3>GRBL 3 Eksen CNC Kontrol Kartı ne işe yarar?</h3>
+          <p>CNC makinesi ya da lazer kesme tezgâhında X, Y ve Z eksenlerindeki hareketleri kontrol eder. Üzerindeki üç A4988 sürücü ile üç step motoru doğrudan sürer; spindle motor bağlantısını klemens üzerinden yapar.</p>
+        </div>
+        <div class="faq-card">
+          <h3>GRBL 3 Eksen CNC Kontrol Kartı hangi motorları sürer?</h3>
+          <p>Kart, üzerindeki üç adet A4988 step motor sürücü ile üç step motoru sürebilir. Spindle motor bağlantısı ise karttaki klemenslerle yapılır. A soketi bağımsız bir dördüncü eksen değildir; jumper ile X/Y/Z’den birine klonlanarak ikinci bir motoru (örn. çift Y) sürer. Bağımsız takım bağlama motoru için harici sürücü (TB6600 gibi) gerekir.</p>
+        </div>
+        <div class="faq-card">
+          <h3>GRBL 3 Eksen CNC Kontrol Kartı lazer modülüyle kullanılabilir mi?</h3>
+          <p>Evet. Kartta farklı lazer türleri için ayrı girişler bulunur, bu sayede çoğu lazer modülüyle kullanılabilir. Bağlantı yapmadan önce lazer modülünüzün türünü (TTL/PWM seviyesi ve beslemesi) kontrol edin.</p>
+        </div>
+      </div>
+
+      <h2>Sürücü kartları: A4988 ve L298N</h2>
+      <p>CNC eksenleri için <b>A4988</b> step sürücü modülleri kullanılır: her modül bir bipolar step motoru STEP/DIR sinyalleriyle ve mikrostep desteğiyle hassas sürer. <b>L298N</b> ise çift H-köprü yapısındadır; genellikle <b>DC spindle motoru</b> gibi yön ve hız kontrolü istenen yüklerde, bazen de iki bobinli bir step motoru sürmek için kullanılır. L298N’de mikrostep yoktur ve gerilim düşümü daha yüksektir; bu yüzden CNC eksenlerinde A4988 tercih edilir.</p>
+      <div class="grbl-table-wrap">
+        <table class="grbl-table drv-table">
+          <thead>
+            <tr><th>Özellik</th><th>A4988 step sürücü</th><th>L298N (L298) sürücü</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Sürdüğü motor</td><td>Bipolar step motor</td><td>2 × DC motor veya 2 bobinli bipolar step</td></tr>
+            <tr><td>Kontrol girişleri</td><td>STEP / DIR / ENABLE</td><td>IN1–IN4 + ENA/ENB</td></tr>
+            <tr><td>Motor çıkışları</td><td>1A1 / 1B1 / 1A2 / 1B2 (4 tel)</td><td>OUT1–OUT4</td></tr>
+            <tr><td>Mikrostep</td><td>Var (MS1/MS2/MS3)</td><td>Yok</td></tr>
+            <tr><td>Akım</td><td>~1–2 A (soğutma ile)</td><td>~2 A/kanal (soğutma ile)</td></tr>
+            <tr><td>Tipik kullanım</td><td>X/Y/Z/A eksen step motorları</td><td>DC spindle, ikinci DC motor</td></tr>
+            <tr><td>Not</td><td>Hassas konum, sessiz hareket</td><td>Gerilim düşümü yüksek, hassas değil</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Standart pin haritası (Arduino UNO + CNC Shield v3.0, GRBL v0.9)</h2>
+      <p>GRBL v0.9’un ATmega328P (Arduino UNO) için varsayılan pin eşlemesi aşağıdaki gibidir. CNC Shield v3.0 bu pinleri soketlere ve klemenslere taşır; eksen motorları A4988 modüllerine, sürücü kontrolü STEP/DIR hatlarına bağlanır.</p>
+      <div class="grbl-table-wrap">
+        <table class="grbl-table">
+          <thead>
+            <tr><th>Eksen</th><th>STEP</th><th>DIR</th><th>A4988 soketi</th><th>Motor çıkışı (A4988)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>X</td><td>D2</td><td>D5</td><td>X</td><td>1A1 / 1A2 / 1B1 / 1B2</td></tr>
+            <tr><td>Y</td><td>D3</td><td>D6</td><td>Y</td><td>1A1 / 1A2 / 1B1 / 1B2</td></tr>
+            <tr><td>Z</td><td>D4</td><td>D7</td><td>Z</td><td>1A1 / 1A2 / 1B1 / 1B2</td></tr>
+            <tr><td>A (kopya eksen)</td><td>Jumper → X/Y/Z STEP</td><td>Jumper → X/Y/Z DIR</td><td>A</td><td>1A1 / 1A2 / 1B1 / 1B2</td></tr>
+            <tr><td>Sürücü enable</td><td colspan="2">D8 (aktif düşük)</td><td>EN (tüm A4988)</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:.88rem;color:#536174;">* GRBL v0.9 üç eksen sürer; A soketi bağımsız dördüncü eksen değildir. A üzerindeki STEP/DIR hatları jumper ile X, Y veya Z eksenine bağlanır (tipik kullanım: çift Y motoru). Bağımsız bir 4. motor (örn. takım bağlama) için harici sürücü (TB6600 gibi) gerekir.</p>
+      <div class="grbl-table-wrap">
+        <table class="grbl-table">
+          <thead>
+            <tr><th>İşlev</th><th>Arduino pini</th><th>Shield üzerinde</th><th>Not</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>X limit / endstop</td><td>D9</td><td>X- / X+</td><td>Homing ve güvenlik</td></tr>
+            <tr><td>Y limit / endstop</td><td>D10</td><td>Y- / Y+</td><td>Homing ve güvenlik</td></tr>
+            <tr><td>Z limit / endstop</td><td>D11</td><td>Z- / Z+</td><td>Değişken spindle PWM açıksa bu pin PWM olur</td></tr>
+            <tr><td>Spindle aç/kapa</td><td>D12</td><td>SpnEn</td><td>M3/M4/M5 röle veya enable</td></tr>
+            <tr><td>Spindle yönü</td><td>D13</td><td>SpnDir</td><td>DC spindle yönü</td></tr>
+            <tr><td>Spindle hız / PWM</td><td>D11 (değişken spindle)</td><td>SpnEn yanı / Z limit pini</td><td>VARIABLE_SPINDLE açıksa Z limit devre dışı</td></tr>
+            <tr><td>Soğutma</td><td>A3 (flood) / A4 (mist)</td><td>CoolEn</td><td>Pompa / fan</td></tr>
+            <tr><td>Prob</td><td>A5</td><td>Probe</td><td>Z-probe</td></tr>
+            <tr><td>Abort / Reset</td><td>A0</td><td>Abort</td><td>Acil durdurma butonu</td></tr>
+            <tr><td>Feed hold</td><td>A1</td><td>Hold</td><td>Duraklat</td></tr>
+            <tr><td>Resume</td><td>A2</td><td>Resume</td><td>Devam</td></tr>
+            <tr><td>Motor beslemesi</td><td>—</td><td>VMOT / güç klemensi</td><td>+12–36 V DC + GND</td></tr>
+            <tr><td>USB / seri</td><td>D0/D1 (USB)</td><td>—</td><td>G-code gönderimi</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Sürücü sinyalleri animasyonu (A4988 + L298N)</h2>
+      <p>GRBL’in ürettiği STEP/DIR sinyalleri A4988’e gider; A4988 motor bobinlerini sırayla enerjilendirir ve step motor adım adım döner. L298N ise PWM ile DC spindle’ın hızını/yönünü ayarlar; lazer çıkışı TTL/PWM olarak anahtarlanır.</p>
+      <div class="cnc-anim-card">
+        <p class="cnc-anim-title">Sinyal akışı ve bobin sırası</p>
+        <p class="cnc-anim-sub">Turuncu: STEP/DIR · yeşil: DIR · mor: PWM · pembe: lazer. Bobin kutuları 1-2-3-4 sırasıyla yanar.</p>
+        <svg class="cnc-drive-svg" viewBox="0 0 900 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A4988 ve L298N sürücü sinyal animasyonu">
+          <defs>
+            <style>
+              .c4-blk{fill:#1a2230;stroke:#3d4f63;stroke-width:1.4}
+              .c4-metal{fill:#22303f;stroke:#4b5f76;stroke-width:1.2}
+              .c4-lbl{fill:#e6edf3;font:600 12px "Segoe UI",Arial,sans-serif}
+              .c4-sml{fill:#9fb0c2;font:10px "Consolas",monospace}
+              .c4-wire{fill:none;stroke-width:2.2;stroke-dasharray:6 5;animation:c4flow 1s linear infinite}
+              .c4-wire.step{stroke:#f59f00}
+              .c4-wire.dir{stroke:#3fb950}
+              .c4-wire.pwm{stroke:#a78bfa}
+              .c4-wire.coil{stroke:#ff922b}
+              .c4-wire.laser{stroke:#e83e8c}
+              .c4-coil{fill:#ff922b;opacity:.18;animation:c4coil 1.6s linear infinite}
+              .c4-coil.a2{animation-delay:.4s}
+              .c4-coil.a3{animation-delay:.8s}
+              .c4-coil.a4{animation-delay:1.2s}
+              .c4-laser{animation:c4laser 1.1s ease-in-out infinite}
+              @keyframes c4flow{to{stroke-dashoffset:-22}}
+              @keyframes c4coil{0%,100%{opacity:.12}20%,40%{opacity:1}}
+              @keyframes c4laser{0%,100%{opacity:.2}50%{opacity:1}}
+            </style>
+          </defs>
+
+          <rect class="c4-blk" x="20" y="100" width="120" height="90" rx="8"/>
+          <text class="c4-lbl" x="80" y="130" text-anchor="middle">GRBL</text>
+          <text class="c4-sml" x="80" y="148" text-anchor="middle">Arduino</text>
+          <text class="c4-sml" x="80" y="164" text-anchor="middle">D2–D7 STEP/DIR</text>
+          <text class="c4-sml" x="80" y="178" text-anchor="middle">D8 EN · D11 PWM</text>
+          <text class="c4-sml" x="80" y="192" text-anchor="middle">D12/D13 spindle</text>
+
+          <rect class="c4-blk" x="200" y="70" width="140" height="120" rx="8"/>
+          <text class="c4-lbl" x="270" y="96" text-anchor="middle">A4988</text>
+          <text class="c4-sml" x="270" y="114" text-anchor="middle">mikrostep</text>
+
+          <rect class="c4-blk" x="410" y="70" width="190" height="120" rx="8"/>
+          <circle cx="505" cy="125" r="34" fill="#131c26" stroke="#4b5f76"/>
+          <g><line x1="505" y1="125" x2="505" y2="99" stroke="#58a6ff" stroke-width="3" stroke-linecap="round"/>
+            <line x1="505" y1="125" x2="525" y2="125" stroke="#58a6ff" stroke-width="3" stroke-linecap="round"/>
+            <animateTransform attributeName="transform" type="rotate" from="0 505 125" to="360 505 125" dur="1.4s" repeatCount="indefinite"/></g>
+          <text class="c4-sml" x="505" y="180" text-anchor="middle">Step motor (X/Y/Z)</text>
+
+          <rect class="c4-blk" x="200" y="215" width="140" height="80" rx="8"/>
+          <text class="c4-lbl" x="270" y="242" text-anchor="middle">L298N</text>
+          <text class="c4-sml" x="270" y="260" text-anchor="middle">çift H-köprü</text>
+
+          <rect class="c4-blk" x="410" y="215" width="190" height="80" rx="8"/>
+          <g><path d="M505 240 L509 250 L505 260 L501 250 Z" fill="#cfd8e3"/>
+            <animateTransform attributeName="transform" type="rotate" from="0 505 250" to="360 505 250" dur=".6s" repeatCount="indefinite"/></g>
+          <text class="c4-sml" x="505" y="283" text-anchor="middle">DC spindle motoru</text>
+
+          <rect class="c4-blk" x="660" y="80" width="180" height="70" rx="8"/>
+          <text class="c4-lbl" x="750" y="105" text-anchor="middle">Lazer modülü</text>
+          <text class="c4-sml" x="750" y="123" text-anchor="middle">TTL/PWM</text>
+          <line class="c4-laser" x1="750" y1="150" x2="750" y2="200" stroke="#e83e8c" stroke-width="3"/>
+
+          <path class="c4-wire step" d="M140 125 H200"/>
+          <path class="c4-wire dir" d="M140 150 H200"/>
+          <path class="c4-wire pwm" d="M140 175 H170 V255 H200"/>
+          <path class="c4-wire coil" d="M340 100 H410"/>
+          <path class="c4-wire coil" d="M340 125 H410"/>
+          <path class="c4-wire coil" d="M340 150 H410"/>
+          <path class="c4-wire coil" d="M340 175 H410"/>
+          <path class="c4-wire pwm" d="M340 235 H410"/>
+          <path class="c4-wire pwm" d="M340 260 H410"/>
+          <path class="c4-wire laser" d="M80 100 V40 H750 V80"/>
+
+          <rect class="c4-coil" x="364" y="94" width="12" height="12" rx="2"/>
+          <rect class="c4-coil a2" x="364" y="119" width="12" height="12" rx="2"/>
+          <rect class="c4-coil a3" x="364" y="144" width="12" height="12" rx="2"/>
+          <rect class="c4-coil a4" x="364" y="169" width="12" height="12" rx="2"/>
+          <text class="c4-sml" x="352" y="92">1A1</text>
+          <text class="c4-sml" x="352" y="117">1B1</text>
+          <text class="c4-sml" x="352" y="142">1A2</text>
+          <text class="c4-sml" x="352" y="167">1B2</text>
+        </svg>
+        <div class="wire-legend">
+          <span><i style="background:#f59f00"></i>STEP</span>
+          <span><i style="background:#3fb950"></i>DIR</span>
+          <span><i style="background:#ff922b"></i>bobin sırası</span>
+          <span><i style="background:#a78bfa"></i>spindle PWM</span>
+          <span><i style="background:#e83e8c"></i>lazer</span>
+        </div>
+      </div>
+
+      <h2>Kart üzerindeki soketler ve klemensler</h2>
+      <p>CNC Shield v3.0, Arduino UNO’nun üstüne oturur ve GRBL v0.9’un pinlerini standart soket/klemenslere taşır. Aşağıdaki liste kart üzerindeki yerleşimi özetler:</p>
+      <ul>
+        <li><b>X / Y / Z A4988 soketleri:</b> her eksen için bir A4988 modülü. Motorun dört teli (1A1, 1B1, 1A2, 1B2) ilgili sürücünün motor çıkışına bağlanır; STEP/DIR pinleri GRBL’den gelir (X: D2/D5, Y: D3/D6, Z: D4/D7).</li>
+        <li><b>A ekseni soketi:</b> dördüncü A4988 modülü. STEP/DIR hatları jumper ile X, Y veya Z eksenine bağlanır (örn. ikinci Y motoru); GRBL v0.9’da bağımsız 4. eksen yoktur.</li>
+        <li><b>EN (enable):</b> tüm A4988 modüllerinin enable hattı D8’e bağlıdır ve aktif düşüktür.</li>
+        <li><b>Spindle klemensi:</b> SpnEn (D12) aç/kapa, SpnDir (D13) yön ve değişken hız için D11 PWM. DC spindle’da bu sinyaller L298N’in ENA/IN1 girişlerine, motor ise OUT1/OUT2’ye bağlanır.</li>
+        <li><b>Lazer başlığı:</b> SpnEn PWM çıkışı TTL/PWM lazer modülünün kontrol girişine; besleme ve GND lazer tipine göre ayrı verilir.</li>
+        <li><b>Limit / endstop:</b> X- / X+ (D9), Y- / Y+ (D10), Z- / Z+ (D11) girişleri; uç şalteri sinyal + GND olarak bağlanır.</li>
+        <li><b>Prob / acil durdurma:</b> Probe (A5), Abort (A0), Hold (A1), Resume (A2) pinleri.</li>
+        <li><b>Besleme:</b> VMOT klemensi +12–36 V DC ve GND; akımı motorlara yetecek güç kaynağı seçilmelidir. A4988’lerin akım limiti potansiyometre ile ayarlanır.</li>
+      </ul>
+      <div class="note-box">
+        <b>Not:</b> Pin adları GRBL v0.9 ve CNC Shield v3.0 varsayılanlarıdır; shield revizyonuna göre soket yerleşimi değişebilir. Enerji vermeden önce bağlantıları multimetre ile teyit edin; motor kablolarını sökerken gücü kesin.
+      </div>
+
       <h2>Hızlı Karşılaştırma Tablosu</h2>
       <div class="grbl-table-wrap">
         <table class="grbl-table">
@@ -204,6 +551,16 @@
   <p><a href="https://16f84pic.blogspot.com/2020/05/grbl-v09-ile-arduino-cnc-shield-kalkan.html" target="_blank" rel="noopener noreferrer">Orijinal Blogger yayını</a> · <a href="../index.html">Arşive dön</a></p>
 </main>
 <footer>Elektronik Akademi · Dijital yayın arşivi</footer>
+<script>
+  function cncReplay(btn){
+    var card = btn.closest('.cnc-anim-card');
+    if(!card){return;}
+    var svg = card.querySelector('svg');
+    if(!svg){return;}
+    var clone = svg.cloneNode(true);
+    svg.parentNode.replaceChild(clone, svg);
+  }
+</script>
 <script src="../../assets/lightbox.js" defer></script>
 <script src="../../assets/archive-spacing.js" defer></script>
 </body>
