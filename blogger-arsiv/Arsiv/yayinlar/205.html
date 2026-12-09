@@ -288,4 +288,92 @@
   <div class="p84-warn"><b>Son uyarı:</b> Bu sayfa tarihsel bir devreyi eğitim amacıyla yeniden çizer. Gerçek RS-232 seviyeleri ve PIC programlama süreleri için güncel veri sayfasını ve güvenli bir USB-TTL arayüzünü esas al. Devreyi çalıştırmadan önce besleme polaritesini ve 5 V kaynağını ölç.</div>
 </div>
 
+<div class="p84-sec" id="p84-program">
+  <h2>7 · PIC16F84 için örnek program</h2>
+  <p>Programlayıcı, PIC'in içine doğrudan kaynak kodu değil, derlenmiş bir <b>.hex</b> dosyası yazar. Aşağıdaki örnek, 4 MHz kristalle çalışan PIC16F84A'nın RB0 bacağına bağlı LED'i yaklaşık 1,8 saniyede bir yakıp söndürür. Kod, 2010 döneminde yaygın olan MPASM/GPASM sözdizimindedir. Türkçe açıklamalar bu sayfada, kısa notlar ise kodun içindedir.</p>
+
+  <div class="p84-explain">
+    <div><b>Ne yapar?</b> RB0 çıkışını sırayla 1 ve 0 yapar; arada <code>gecikme</code> alt yordamını çağırır. Böylece LED gözle görülür hızda yanıp söner.</div>
+    <div><b>Banka geçişi</b> STATUS'un RP0 biti 1 yapılıp TRISB'ye 0 yazılır; PORTB'nin sekiz bacağı da çıkış olur, sonra RP0 temizlenir.</div>
+    <div><b>Gecikme</b> sayac1=255, sayac2=255, sayac3=7 olan üç iç içe döngüdür. 4 MHz'de komut çevrimi 1 µs olduğundan yaklaşık 1,8 s sürer.</div>
+    <div><b>Yapılandırma</b> WDT kapalı, XT osilatör, güç verme gecikmesi açık, kod koruma kapalı. Kristal 4 MHz ise XT doğru seçimdir.</div>
+  </div>
+
+  <div class="p84-code">
+    <div class="p84-code-head"><b>led-yanip-sonme.asm</b><a href="../../assets/pic16f84-programlayici/ornek/led-yanip-sonme.asm" download>Kaynağı indir (.asm)</a></div>
+    <pre><code>; ============================================================
+;  led-yanip-sonme.asm
+;  PIC16F84A - 4 MHz XT - RB0'a bagli LED'i yakip sondurur
+;  Derleyici : MPASM (MPLAB X) veya GPASM
+;  Cikti     : led-yanip-sonme.hex
+;
+;  Not: Programlayici bu kaynaktan uretilen .hex dosyasini
+;  PIC'in program bellegine yazar. Kaynak dosya tek basina
+;  PIC'e yuklenmez.
+; ============================================================
+
+        LIST    p=16F84A
+        #include &lt;p16f84a.inc&gt;
+
+        __CONFIG _CP_OFF &amp; _WDT_OFF &amp; _PWRTE_ON &amp; _XT_OSC
+
+sayac1  EQU     0x0C
+sayac2  EQU     0x0D
+sayac3  EQU     0x0E
+
+        ORG     0x0000
+        goto    basla
+
+        ORG     0x0004
+        retfie
+
+basla
+        bsf     STATUS, RP0       ; Bank 1'e gec
+        movlw   b'00000000'
+        movwf   TRISB             ; PORTB'nin tamami cikis
+        bcf     STATUS, RP0       ; Bank 0'a don
+        clrf    PORTB             ; tum cikislar 0
+
+dongu
+        bsf     PORTB, 0          ; RB0 = 1, LED yanar
+        call    gecikme
+        bcf     PORTB, 0          ; RB0 = 0, LED soner
+        call    gecikme
+        goto    dongu
+
+; --- ic ice uc dongu: 4 MHz'de yaklasik 1,8 saniye ---
+gecikme
+        movlw   0xFF
+        movwf   sayac1
+g1
+        movlw   0xFF
+        movwf   sayac2
+g2
+        movlw   0x07
+        movwf   sayac3
+g3
+        decfsz  sayac3, f
+        goto    g3
+        decfsz  sayac2, f
+        goto    g2
+        decfsz  sayac1, f
+        goto    g1
+        return
+
+        END</code></pre>
+  </div>
+
+  <h3>Deneme devresi ve .hex üretimi</h3>
+  <ul>
+    <li><b>Osilatör:</b> OSC1/OSC2 arasına 4 MHz kristal, her bacaktan GND'ye 22 pF.</li>
+    <li><b>LED:</b> RB0 → 330 Ω → LED → GND. RB0 programlama hatlarından biri değildir; LED bağlı kalabilir.</li>
+    <li><b>MCLR:</b> Çalışma modunda 10K ile +5 V'a çekilir. Programlama sırasında programlayıcı MCLR'a yaklaşık 13 V verir; emin olmak için bu direnci sökün.</li>
+    <li><b>Besleme:</b> VDD = +5 V, VSS = GND, VDD–VSS arasına 100 nF dekuplaj kondansatörü.</li>
+    <li><b>Derleme:</b> MPLAB X'te Standalone Project → PIC16F84A → MPASM seçip dosyayı ekleyin ve derleyin; komut satırında <code>gpasm -p 16f84a led-yanip-sonme.asm</code> da aynı .hex dosyasını üretir.</li>
+    <li><b>Yükleme:</b> PICPgm veya IC-Prog gibi bir yazılımda .hex dosyasını açıp "Programla" deyin. Bu sayfadaki 2. bölüm, programlayıcının VPP/PGC/PGD sırasını temsilî olarak gösterir.</li>
+  </ul>
+
+  <div class="p84-note"><b>Not:</b> Derlenmiş .hex dosyası, kullanılan assembler sürümüne ve seçilen yapılandırma bitlerine göre değişebileceği için buraya sabit bir kopya eklenmedi. Kaynak dosyayı kendi MPLAB X/GPASM kurulumunuzda derleyerek .hex'i üretebilirsiniz. Gerçek PIC programlama süreleri mikrosaniye mertebesindedir; 2. bölümdeki animasyon hızı anlaşılır olması için ölçeklenmiştir.</div>
+</div>
+
 </article><p class="sub">Bu yazı, orijinal yayın tarihi korunarak eski Blogger arşivinden aktarılmıştır. Teknik bilgiler tarihsel olabilir ve güncel güvenlik standartlarına göre gözden geçirilmelidir.</p><p><a href="https://16f84pic.blogspot.com/2010/11/pic16f84-programlama-devresi.html" target="_blank" rel="noopener noreferrer">Orijinal Blogger yayını</a> · <a href="../index.html">Arşive dön</a></p></main><footer>Elektronik Akademi · Dijital yayın arşivi</footer><script src="../../assets/lightbox.js" defer></script><script src="../../assets/archive-spacing.js" defer></script><script src="../../assets/pic16f84-programlayici/pic16f84.js" defer></script></body></html>
