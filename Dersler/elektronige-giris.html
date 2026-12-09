@@ -13,8 +13,8 @@ header{background:linear-gradient(115deg,#0e4480,#227acb);color:#fff;padding:25p
 </style>
 </head>
 <body>
-<header><a href="../index.html">← Elektronik Akademi ana sayfa</a><p class="eyebrow">Ders 01 • Başlangıç seviyesi</p><h1>Elektroniğe Giriş</h1><p class="intro">Temel kavramları öğren, akım ve güç hesaplarını canlı dene, öğrendiklerini mini testle pekiştir.</p><div class="chips"><span class="chip">6 konu</span><span class="chip">Etkileşimli hesaplamalar</span><span class="chip">3 soruluk test</span></div></header>
-<div class="wrap grid"><aside class="toc" aria-label="Ders içeriği"><strong>İçindekiler</strong><a href="#elektrik">1. Elektrik ve elektronik</a><a href="#kavramlar">2. Temel kavramlar</a><a href="#ohm">3. Ohm Kanunu</a><a href="#guc">4. Elektriksel güç</a><a href="#elemanlar">5. Devre elemanları</a><a href="#test">6. Mini test</a></aside>
+<header><a href="../index.html">← Elektronik Akademi ana sayfa</a><p class="eyebrow">Ders 01 • Başlangıç seviyesi</p><h1>Elektroniğe Giriş</h1><p class="intro">Temel kavramları öğren, akım ve güç hesaplarını canlı dene, öğrendiklerini mini testle pekiştir.</p><div class="chips"><span class="chip">7 konu</span><span class="chip">Etkileşimli hesaplamalar</span><span class="chip">3 soruluk test</span></div></header>
+<div class="wrap grid"><aside class="toc" aria-label="Ders içeriği"><strong>İçindekiler</strong><a href="#elektrik">1. Elektrik ve elektronik</a><a href="#kavramlar">2. Temel kavramlar</a><a href="#ohm">3. Ohm Kanunu</a><a href="#guc">4. Elektriksel güç</a><a href="#elemanlar">5. Devre elemanları</a><a href="#pcb">6. PCB ve malzemeler</a><a href="#test">7. Mini test</a></aside>
 <main>
 <section class="panel" id="elektrik"><h2>1. Elektrik ve elektronik nedir?</h2><p><strong>Elektrik</strong>, elektrik yüklerinin varlığı ve hareketiyle ilgili olayları ifade eder. <strong>Elektronik</strong> ise devre elemanları kullanarak elektriksel işaretleri kontrol etmeye ve işlemeye odaklanır.</p><p>Örneğin bir el fenerinde pil enerji sağlar, anahtar devreyi açıp kapatır, LED ise elektrik enerjisini ışığa dönüştürür.</p><div class="example"><strong>Hatırla:</strong> Bir devrede akımın akabilmesi için uygun bir gerilim kaynağına ve kapalı bir iletim yoluna ihtiyaç vardır.</div></section>
 <section class="panel" id="kavramlar"><h2>2. Gerilim, akım ve direnç</h2><div class="concepts"><div class="concept"><strong>V</strong><h3>Gerilim</h3><p>İki nokta arasındaki elektriksel potansiyel farkıdır.</p><span class="muted">Birim: volt (V)</span></div><div class="concept"><strong>I</strong><h3>Akım</h3><p>Bir kesitten birim zamanda geçen net elektrik yüküdür.</p><span class="muted">Birim: amper (A)</span></div><div class="concept"><strong>R</strong><h3>Direnç</h3><p>Bir elemanın elektrik akımına karşı gösterdiği karşı koymadır.</p><span class="muted">Birim: ohm (Ω)</span></div></div><p class="small muted">Basit bir benzetme: gerilim suyu hareket ettiren basınç farkına, akım suyun akışına, direnç ise akışı zorlaştıran dar bir boruya benzetilebilir. Bu benzetmenin sınırları vardır.</p></section>
@@ -159,7 +159,75 @@ header{background:linear-gradient(115deg,#0e4480,#227acb);color:#fff;padding:25p
 </iframe>
 </section>
 
-<section class="panel" id="test"><h2>6. Mini bilgi testi</h2><p>Üç soruyu cevapla ve <strong>Sonuçları kontrol et</strong> düğmesine bas.</p><form id="quiz">
+<section class="panel" id="pcb"><h2>6. Baskı devre kartı (PCB) ve malzemeleri</h2>
+<p>Breadboard üzerindeki bağlantılar geçicidir. Kalıcı bir üründe ise elemanlar <strong>baskı devre kartı (PCB)</strong> üzerine lehimlenir. PCB, yalıtkan bir taban malzemesinin üzerine kazınmış bakır izlerle elemanları birbirine bağlar.</p>
+<div class="concepts">
+<div class="concept"><h3>Taban</h3><p>Kartın omurgasıdır. Mekanik dayanım ve yalıtım sağlar.</p><span class="muted">Çoğunlukla FR-4</span></div>
+<div class="concept"><h3>Bakır</h3><p>İzleri, pedleri ve toprak düzlemlerini oluşturur.</p><span class="muted">1 oz ≈ 35 µm</span></div>
+<div class="concept"><h3>Kaplamalar</h3><p>Yeşil lehim maskesi lehimlenmemesi gereken yerleri korur. Serigrafi bileşen isimlerini gösterir.</p></div>
+</div>
+<h3>Tek katmanlı ve çok katmanlı PCB kesiti</h3>
+<div class="diagram"><svg viewBox="0 0 430 150" role="img" aria-label="Tek katmanlı PCB kesit çizimi: üstte bakır izler ve yeşil maske, altta taban malzemesi">
+<rect x="30" y="72" width="260" height="58" fill="#e8d9a8" stroke="#9c8650"/>
+<rect x="30" y="66" width="260" height="8" fill="#2e8b57" opacity="0.85"/>
+<rect x="50" y="52" width="70" height="14" fill="#c8913b" stroke="#8a5f1d"/>
+<rect x="150" y="52" width="50" height="14" fill="#c8913b" stroke="#8a5f1d"/>
+<rect x="225" y="52" width="60" height="14" fill="#c8913b" stroke="#8a5f1d"/>
+<text x="300" y="60" font-family="Arial" font-size="12" fill="#234d7b">Bakır iz</text>
+<text x="300" y="70" font-family="Arial" font-size="12" fill="#234d7b">(üst yüzde)</text>
+<text x="300" y="100" font-family="Arial" font-size="12" fill="#234d7b">Taban (FR-4)</text>
+<text x="300" y="124" font-family="Arial" font-size="12" fill="#234d7b">Yeşil lehim maskesi</text>
+<text x="30" y="145" font-family="Arial" font-size="12" fill="#5b6472">Alt yüzde bakır yok: bağlantılar yalnızca üstte.</text>
+</svg><p class="small muted">Tek katmanlı PCB kesiti (şematik, ölçekli değildir).</p></div>
+<div class="diagram"><svg viewBox="0 0 430 230" role="img" aria-label="Dört katmanlı PCB kesit çizimi: dört bakır katman, aralarındaki yalıtkan katmanlar ve katmanları bağlayan via">
+<rect x="30" y="24" width="260" height="6" fill="#2e8b57" opacity="0.85"/>
+<rect x="30" y="30" width="260" height="8" fill="#c8913b"/>
+<rect x="30" y="38" width="260" height="22" fill="#f3e7c2" stroke="#c9b67a"/>
+<rect x="30" y="60" width="260" height="6" fill="#c8913b"/>
+<rect x="30" y="66" width="260" height="50" fill="#e8d9a8" stroke="#9c8650"/>
+<rect x="30" y="116" width="260" height="6" fill="#c8913b"/>
+<rect x="30" y="122" width="260" height="22" fill="#f3e7c2" stroke="#c9b67a"/>
+<rect x="30" y="144" width="260" height="8" fill="#c8913b"/>
+<rect x="30" y="152" width="260" height="6" fill="#2e8b57" opacity="0.85"/>
+<rect x="196" y="28" width="16" height="130" fill="#d4a017" stroke="#8a5f1d"/>
+<rect x="190" y="29" width="28" height="6" fill="#d4a017"/>
+<rect x="190" y="61" width="28" height="4" fill="#d4a017"/>
+<rect x="190" y="117" width="28" height="4" fill="#d4a017"/>
+<rect x="190" y="145" width="28" height="6" fill="#d4a017"/>
+<g font-family="Arial" font-size="12" fill="#234d7b">
+<text x="300" y="30">Üst bakır + maske</text>
+<text x="300" y="52">Prepreg (yapıştırıcı)</text>
+<text x="300" y="66">İç katman: toprak</text>
+<text x="300" y="98">Çekirdek (FR-4)</text>
+<text x="300" y="120">İç katman: besleme</text>
+<text x="300" y="138">Prepreg (yapıştırıcı)</text>
+<text x="300" y="156">Alt bakır + maske</text>
+<text x="300" y="186">Via: katmanları bağlayan</text>
+<text x="300" y="200">metal kaplı delik</text>
+</g>
+<path d="M289 186 L212 150" stroke="#234d7b" fill="none"/>
+</svg><p class="small muted">Dört katmanlı PCB kesiti (şematik, ölçekli değildir). Toprak ve besleme düzlemleri gürültüyü azaltmaya yardım eder.</p></div>
+<h3>Hangi taban malzemesi, hangi iş için?</h3>
+<ul>
+<li><strong>FR-4 (cam elyaf takviyeli epoksi):</strong> Arduino, sensör ve genel amaçlı devreler. Ucuz ve dayanıklıdır.</li>
+<li><strong>Yüksek Tg FR-4:</strong> Sıcak ortamda çalışan veya çok katmanlı kartlar. Tg, malzemenin yumuşamaya başladığı sıcaklıktır.</li>
+<li><strong>Alüminyum (MCPCB):</strong> LED modülleri ve güç katları. Isıyı metal tabana aktarır.</li>
+<li><strong>Yüksek frekans laminatı:</strong> Anten ve radyo frekanslı (RF) devreler. Pahalıdır, sinyal kaybı düşüktür.</li>
+<li><strong>Poliimid esnek devre:</strong> Eğilebilen veya katlanan bağlantılar, giyilebilir ürünler.</li>
+</ul>
+<h3>Bakır kalınlığı ve kart kalınlığı</h3>
+<p>Bakır kalınlığı genellikle <strong>oz</strong> cinsinden verilir. 1 oz yaklaşık 35 µm'dir ve hobi kartlarında standarttır. Yüksek akım taşıyan izlerde 2 oz tercih edilir. Kart kalınlığının standardı <strong>1,6 mm</strong>'dir; çoğu konnektör ve kart yuvası bu kalınlığa göre tasarlanır.</p>
+<div class="example"><strong>Projeye göre kısa rehber:</strong>
+<ul>
+<li>Arduino ile LED ve sensör denemesi: FR-4, 2 katman, 1 oz bakır, 1,6 mm.</li>
+<li>Motor sürücü veya yüksek akım: FR-4, 2 oz bakır, geniş izler.</li>
+<li>Yüksek güçlü LED modülü: Alüminyum (MCPCB), tek katman.</li>
+<li>Kablosuz modül veya anten: Yüksek frekans laminatı.</li>
+</ul></div>
+<p class="small muted">Siparişten önce Gerber dosyalarını bir görüntüleyicide aç, iz genişliği ve aralıklarının üreticinin standart değerleri içinde olduğunu kontrol et. Burada verilen sayılar genel bilgidir; gerçek bir proje için üreticinin veri sayfasını ve tasarım kurallarını kullan.</p>
+</section>
+
+<section class="panel" id="test"><h2>7. Mini bilgi testi</h2><p>Üç soruyu cevapla ve <strong>Sonuçları kontrol et</strong> düğmesine bas.</p><form id="quiz">
 <fieldset class="question"><legend>1. Gerilimin birimi hangisidir?</legend><label><input required type="radio" name="q1" value="a"> Amper</label><label><input type="radio" name="q1" value="b"> Volt</label><label><input type="radio" name="q1" value="c"> Ohm</label><div class="feedback" id="f1" aria-live="polite"></div></fieldset>
 <fieldset class="question"><legend>2. 10 V gerilim, 200 Ω direnç için akım kaç mA'dir?</legend><label><input required type="radio" name="q2" value="a"> 20 mA</label><label><input type="radio" name="q2" value="b"> 50 mA</label><label><input type="radio" name="q2" value="c"> 200 mA</label><div class="feedback" id="f2" aria-live="polite"></div></fieldset>
 <fieldset class="question"><legend>3. Gerilim sabitken direnç iki katına çıkarsa akım ne olur?</legend><label><input required type="radio" name="q3" value="a"> İki katına çıkar</label><label><input type="radio" name="q3" value="b"> Değişmez</label><label><input type="radio" name="q3" value="c"> Yarıya iner</label><div class="feedback" id="f3" aria-live="polite"></div></fieldset>
