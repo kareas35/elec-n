@@ -84,13 +84,13 @@
 .p84-kbd{font:inherit;font-size:.8em;background:#eef2f7;border:1px solid #d5dee8;border-bottom-width:2px;border-radius:4px;padding:0 4px}
 
 /* --- ornek program --- */
-.p84-code{margin:14px 0;border:1px solid #1b2a3a;border-radius:12px;overflow:hidden;background:#0c1420;color:#dbe7f3}
-.p84-code-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;background:#121e2d;border-bottom:1px solid #1e3047;flex-wrap:wrap}
-.p84-code-head b{font-size:.85rem;color:#cfe0f1}
-.p84-code-head a{font-size:.8rem;color:#8ce99a;text-decoration:none;border:1px solid #2b4a33;border-radius:999px;padding:3px 10px}
-.p84-code-head a:hover{background:#17301f}
-.p84-code pre{margin:0;padding:12px 14px;overflow:auto;font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}
-.p84-code code{white-space:pre}
+.p84-code{margin:14px 0;border:1px solid #d7e2ec;border-radius:12px;overflow:hidden;background:#f7fafc}
+.p84-code-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;background:#eaf1f8;border-bottom:1px solid #d7e2ec;flex-wrap:wrap}
+.p84-code-head b{font-size:.85rem;color:#1d2939}
+.p84-code-head a{font-size:.8rem;color:#0b6b7a;text-decoration:none;border:1px solid #bcd6dd;border-radius:999px;padding:3px 10px;background:#fff}
+.p84-code-head a:hover{background:#e6f4f6}
+.p84-code pre{margin:0;padding:12px 14px;overflow:auto;font:13.5px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2;color:#16212e}
+.p84-code code{white-space:pre;color:#16212e}
 .p84-explain{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:12px 0}
 @media (max-width:760px){.p84-explain{grid-template-columns:1fr}}
 .p84-explain div{background:#f7fafc;border:1px solid #e3e8ef;border-radius:10px;padding:10px 12px;font-size:.88rem;line-height:1.5}
