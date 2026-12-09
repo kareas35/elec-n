@@ -1,7 +1,7 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PIC16F84  PROGRAMLAMA DEVRESI | Elektronik Akademi</title><link rel="stylesheet" href="../../assets/archive.css"><link rel="stylesheet" href="../../assets/pic16f84-programlayici/pic16f84.css"></head><body><header><a href="../index.html">← Tüm yayınlara dön</a><h1>PIC16F84  PROGRAMLAMA DEVRESI</h1><div>2010-11-03 · PIC ve Mikrodenetleyiciler</div></header><main><article class="panel"><div><span><strong> PIC16F84  YÜKLEME DEVRESI </strong>  </span>  </div><div align="justify"><span>        Asagidaki devre ile PIC16F84 mikrodenetleyiciyi okuma veya yazma islemi yapilabilir.  PIC, bilgisayarin COM portu üzerinden seri konnektör araciligiyla programlanir. Devre +5V’luk besleme gerilimini seri konnektör araciligiyla direkt COM port üzerinden aldigindan harici bir beslemeye gerek yoktur.</span></div><div align="justify"> </div><div align="center"><img alt="" height="326" loading="lazy" src="http://www.mavikitaplar.com/ftp_images/elektronik_bilgi/PIC/PIC2/image011.gif" title="" width="498"/></div><div align="center"> </div><div align="center"> </div><div align="center"> </div>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PIC16F84  PROGRAMLAMA DEVRESI | Elektronik Akademi</title><link rel="stylesheet" href="../../assets/archive.css"><link rel="stylesheet" href="../../assets/pic16f84-programlayici/pic16f84.css"></head><body><header><a href="../index.html">← Tüm yayınlara dön</a><h1>PIC16F84  PROGRAMLAMA DEVRESI</h1><div>2010-11-03 · PIC ve Mikrodenetleyiciler</div></header><main><article class="panel"><div><span><strong> PIC16F84  YÜKLEME DEVRESI </strong>  </span>  </div><div align="justify"><span>        Asagidaki devre ile PIC16F84 mikrodenetleyiciyi okuma veya yazma islemi yapilabilir.  PIC, bilgisayarin COM portu üzerinden seri konnektör araciligiyla programlanir. Devre +5V’luk besleme gerilimini seri konnektör araciligiyla direkt COM port üzerinden aldigindan harici bir beslemeye gerek yoktur.</span></div><div align="justify"> </div><div align="center"><img alt="2010 tarihli orijinal PIC16F84 seri port programlayıcı şeması" height="326" loading="lazy" src="../../assets/pic16f84-programlayici/orijinal-sema-2010.gif" title="Orijinal 2010 şeması" width="498"/></div><div align="center"> </div><div align="center"> </div><div align="center"> </div>
 <div class="p84-sec" id="p84-sema">
   <h2>1 · Devrenin yeniden çizimi ve şematik</h2>
-  <p>2010 tarihli yayındaki devre, PIC16F84A’yı bilgisayarın seri portundan (COM) programlamak için kullanılan klasik bir <b>JDM benzeri</b> arayüzdür. Arşiv görseli düşük çözünürlüklü olduğu için devre; görünen parça değerleri (BC547B, 8,2 V zener, 3 × 1N4148, 10K dirençler, 100 n ve 10 µF kondansatörler) ve tipik bağlantı şeması esas alınarak <b>KiCad 10</b>’da yeniden çizildi.</p>
+  <p>2010 tarihli yayındaki devre, PIC16F84A’yı bilgisayarın seri portundan (COM) programlamak için kullanılan klasik bir <b>JDM benzeri</b> arayüzdür. Sayfanın başındaki 2010 taraması düşük çözünürlüklü olduğu için devre; görünen parça değerleri (BC547B, 8,2 V zener, 3 × 1N4148, 10K dirençler, 100 n ve 10 µF kondansatörler) ve tipik bağlantı şeması esas alınarak <b>KiCad 10</b>’da yeniden çizildi.</p>
   <div class="p84-note"><b>Yorum notu:</b> Orijinal taramada tel grafiğinin bir kısmı etiketlerin ve tarama lekelerinin altında kalıyor. Aşağıdaki şema, görünen değerlerle tutarlı ve çalışan bir yeniden çizimdir; birebir fotokopi değildir. Şüpheli noktalar metin içinde ayrıca belirtildi.</div>
 
   <figure class="p84-fig">
@@ -71,17 +71,6 @@
   </div>
 
   <div class="p84-warn"><b>Güvenlik:</b> Gerçek RS-232 hatları ±12 V seviyeleri kullanır. Bu tarihsel devreyi doğrudan anakart COM portuna bağlamak risklidir. USB-TTL dönüştürücü kullanın; 5 V beslemeyi ve GND’yi ortaklayın. PIC’in yalnızca VPP, VDD, VSS, PGC ve PGD bacaklarına bağlantı yapın.</div>
-
-  <h3>Orijinal 2010 taraması</h3>
-  <p>Yayındaki orijinal görselin barındırıldığı site artık yanıt vermiyor. Aşağıdaki kopya, 2010 tarihli taramanın kendisidir; düşük çözünürlüğü nedeniyle bazı teller seçilemiyor, bu yüzden yukarıdaki yeniden çizim hazırlandı.</p>
-  <figure class="p84-fig">
-    <div class="p84-fig-scroll">
-      <a href="../../assets/pic16f84-programlayici/orijinal-sema-2010.gif" target="_blank" rel="noopener noreferrer">
-        <img src="../../assets/pic16f84-programlayici/orijinal-sema-2010.gif" alt="2010 tarihli orijinal PIC16F84 seri port programlayıcı şeması taraması" width="498" height="326" loading="lazy">
-      </a>
-    </div>
-    <figcaption><b>Şekil 1b —</b> Orijinal 2010 taraması (498 × 326). Arşiv kopyası; tel bağlantılarının bir kısmı tarama lekeleri ve etiketler altında kalıyor.</figcaption>
-  </figure>
 </div>
 
 <div class="p84-sec" id="p84-simulasyon">
