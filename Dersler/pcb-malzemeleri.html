@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Elektronik Akademi: PCB malzemeleri, kart turleri ve delikli-yuzey montaj farki">
+<title>PCB Malzemeleri ve Doğru Kartı Seçmek | Elektronik Akademi</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1d2939;--muted:#536174;--primary:#1565c0;--line:#dce4ec;--soft:#edf5ff;--good:#116b39;--bad:#a52525}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Segoe UI',Arial,sans-serif}a{color:var(--primary)}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffb700;outline-offset:3px}
+header{background:linear-gradient(115deg,#0e4480,#227acb);color:#fff;padding:25px max(20px,calc((100% - 1050px)/2))}header a{color:#fff}.eyebrow{opacity:.88;font-size:.85rem;letter-spacing:.07em;text-transform:uppercase}h1{font-size:clamp(2rem,5vw,2.7rem);line-height:1.2;margin:12px 0}h2{line-height:1.25;margin-top:0}h3{margin:0 0 8px}.intro{max-width:720px}.wrap{max-width:1050px;margin:auto;padding:24px 18px 80px}.grid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;align-items:start}.toc,.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:23px;box-shadow:0 4px 20px #1229490a}.toc{position:sticky;top:16px}.toc a{display:block;padding:7px 0;text-decoration:none;font-size:.9rem}.panel{margin-bottom:22px;scroll-margin-top:15px}.muted{color:var(--muted)}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}.chip{background:var(--soft);color:#0d4b88;border-radius:99px;padding:4px 12px;font-size:.85rem}.concepts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.concept{border:1px solid var(--line);border-radius:12px;padding:16px}.concept strong{font-size:1.25rem;color:var(--primary)}.example{background:var(--soft);border-left:4px solid var(--primary);border-radius:9px;padding:15px;margin-top:16px}.ctrl{margin:22px 0}.ctrl label{display:flex;justify-content:space-between;font-weight:600}.ctrl input{width:100%;margin-top:12px;accent-color:var(--primary)}.result{background:#e9f6ee;border:1px solid #bce6cc;border-radius:12px;padding:20px}.result strong{font-size:1.8rem;color:#165d36}.formula{font-size:1.25rem;font-weight:700;text-align:center;padding:10px}.diagram{background:var(--soft);border-radius:12px;padding:15px}.diagram svg{width:100%;max-height:170px}.question{border:1px solid var(--line);border-radius:12px;padding:17px;margin:15px 0}.question legend{font-weight:700;margin-bottom:10px}.question label{display:block;padding:7px 0}.question input{accent-color:var(--primary);margin-right:8px}.action{border:0;border-radius:9px;background:var(--primary);color:#fff;padding:11px 18px}.feedback{font-weight:600;margin-top:12px}.feedback.good{color:var(--good)}.feedback.bad{color:var(--bad)}.small{font-size:.9rem}footer{text-align:center;padding:24px;background:#0f477f;color:white}footer a{color:white}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.toc{position:static}.concepts{grid-template-columns:1fr}header{padding:22px 20px}.wrap{padding:18px 12px 50px}.panel,.toc{padding:18px}}
+</style><style>
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.95em}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:18px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{margin-top:8px;color:var(--muted);font-size:.95rem}
+</style>
+</head>
+<body>
+<header><a href="../index.html">← Elektronik Akademi ana sayfa</a><p class="eyebrow">Ders • PCB</p><h1>PCB Malzemeleri ve Doğru Kartı Seçmek</h1><p class="intro">Kartın taban malzemesi, bakır kalınlığı ve montaj türü, projenin güvenilirliğini belirler.</p></header>
+<div class="wrap"><section class="panel">
+<div class="ozet">
+<strong>Bu derste ne öğreneceksiniz?</strong> PCB'nin katmanlarını, kullanılan taban malzemelerini, bakır kalınlığı ve kart kalınlığı gibi temel ölçüleri ve bir projeye göre nasıl karar vereceğinizi öğreneceksiniz.
+</div>
+
+<h2>1. PCB nedir, neden katmanlıdır?</h2>
+<p>PCB (baskı devre kartı), elektronik bileşenleri birbirine bağlayan ve onları mekanik olarak tutan karttır. Bağlantılar, taban malzemesinin üzerine kazınmış bakır izlerle yapılır. Kart üç ana parçadan oluşur:</p>
+<ul>
+  <li><strong>Taban (substrate):</strong> Kartın omurgasıdır. Mekanik dayanımı ve yalıtımı sağlar.</li>
+  <li><strong>Bakır:</strong> İzleri, pedleri ve toprak/besleme düzlemlerini oluşturur.</li>
+  <li><strong>Kaplamalar:</strong> Lehim maskesi (yeşil kaplama, lehimlenmemesi gereken yerleri korur) ve serigrafi (bileşen isimleri ve işaretleri) yüzeyin üstünde yer alır.</li>
+</ul>
+
+<h2 id="montaj">Montaj türleri: delikli ve yüzey montajlı</h2><p>Aynı kartın üzerine iki farklı yöntemle eleman yerleştirilebilir.</p><figure class="fig"><svg viewBox="0 0 500 300" role="img" aria-label="Delikli bacaklı (THT) montajlı PCB görünümü">
+<rect x="20" y="30" width="460" height="240" rx="10" fill="#1f7a45" stroke="#145a30" stroke-width="2"/>
+<g fill="none" stroke="#c9d7c4" stroke-width="1.5" opacity=".7"><path d="M40 60 H180 V90 H260"/><path d="M330 240 H470"/></g>
+<!-- DIP-8 IC: bacaklar deliklerden geçer -->
+<g stroke="#d8d8d8" stroke-width="3" fill="none">
+<path d="M182 124 H198"/><path d="M182 144 H198"/><path d="M182 164 H198"/><path d="M182 184 H198"/>
+<path d="M302 124 H318"/><path d="M302 144 H318"/><path d="M302 164 H318"/><path d="M302 184 H318"/></g>
+<g fill="none" stroke="#d4a017" stroke-width="3"><circle cx="176" cy="124" r="6"/><circle cx="176" cy="144" r="6"/><circle cx="176" cy="164" r="6"/><circle cx="176" cy="184" r="6"/><circle cx="324" cy="124" r="6"/><circle cx="324" cy="144" r="6"/><circle cx="324" cy="164" r="6"/><circle cx="324" cy="184" r="6"/></g>
+<rect x="198" y="112" width="104" height="84" rx="3" fill="#1b1b1b"/>
+<path d="M198 124 a6 6 0 0 1 0 12" fill="none" stroke="#444" stroke-width="2"/>
+<circle cx="215" cy="122" r="3" fill="#555"/>
+<text x="250" y="160" text-anchor="middle" font-family="Arial" font-size="12" fill="#e8e8e8">DIP-8</text>
+<!-- Direnç: gövde + renk bantları -->
+<g stroke="#d4a017" stroke-width="3" fill="none"><circle cx="60" cy="66" r="6"/><circle cx="130" cy="66" r="6"/></g>
+<path d="M54 66 H72 M118 66 H136" stroke="#c9c9c9" stroke-width="2.5"/>
+<rect x="72" y="58" width="46" height="16" rx="7" fill="#d9b98a" stroke="#9c7a4a"/>
+<rect x="84" y="58" width="4" height="16" fill="#6b3a1e"/><rect x="92" y="58" width="4" height="16" fill="#111"/><rect x="100" y="58" width="4" height="16" fill="#c0392b"/>
+<text x="95" y="92" text-anchor="middle" font-family="Arial" font-size="12" fill="#e8f5e9">R1</text>
+<!-- Seramik kapasitör -->
+<g stroke="#d4a017" stroke-width="3" fill="none"><circle cx="372" cy="180" r="6"/><circle cx="400" cy="180" r="6"/></g>
+<path d="M366 180 H380 M392 180 H406" stroke="#c9c9c9" stroke-width="2.5"/>
+<circle cx="386" cy="150" r="14" fill="#e6c27a" stroke="#9c7a4a"/>
+<path d="M386 136 V150 M386 150 V164" stroke="#c9c9c9" stroke-width="2.5"/>
+<text x="386" y="200" text-anchor="middle" font-family="Arial" font-size="12" fill="#e8f5e9">C1</text>
+<!-- LED: bacakları delikten geçer -->
+<g stroke="#d4a017" stroke-width="3" fill="none"><circle cx="58" cy="236" r="6"/><circle cx="78" cy="236" r="6"/></g>
+<path d="M58 236 V222 M78 236 V222" stroke="#c9c9c9" stroke-width="2.5"/>
+<circle cx="68" cy="214" r="10" fill="#c0392b" stroke="#7b1d14"/>
+<text x="68" y="262" text-anchor="middle" font-family="Arial" font-size="12" fill="#e8f5e9">LED</text>
+</svg><figcaption><strong>Lead Insertion (THT):</strong> Dip kılıflı entegreler, dirençler ve LED gibi elemanların bacakları karttaki deliklerden geçirilir ve alt yüzeyde lehimlenir. Bağlantısı güçlüdür; elle lehimleme ve prototip için uygundur.</figcaption></figure><figure class="fig"><svg viewBox="0 0 500 300" role="img" aria-label="Yüzey montajlı (SMT) PCB görünümü">
+<rect x="20" y="30" width="460" height="240" rx="10" fill="#1f7a45" stroke="#145a30" stroke-width="2"/>
+<g fill="none" stroke="#c9d7c4" stroke-width="1.5" opacity=".7"><path d="M40 60 H150 V100"/><path d="M330 250 H470"/></g>
+<!-- SOIC-8 IC: uçlar pedlere lehimlenir, delik yok -->
+<g fill="#d4a017"><rect x="166" y="114" width="20" height="12"/><rect x="166" y="134" width="20" height="12"/><rect x="166" y="154" width="20" height="12"/><rect x="166" y="174" width="20" height="12"/>
+<rect x="314" y="114" width="20" height="12"/><rect x="314" y="134" width="20" height="12"/><rect x="314" y="154" width="20" height="12"/><rect x="314" y="174" width="20" height="12"/></g>
+<g fill="#e3e3e3"><rect x="186" y="116" width="12" height="8"/><rect x="186" y="136" width="12" height="8"/><rect x="186" y="156" width="12" height="8"/><rect x="186" y="176" width="12" height="8"/>
+<rect x="302" y="116" width="12" height="8"/><rect x="302" y="136" width="12" height="8"/><rect x="302" y="156" width="12" height="8"/><rect x="302" y="176" width="12" height="8"/></g>
+<rect x="198" y="110" width="104" height="80" rx="3" fill="#1b1b1b"/>
+<circle cx="214" cy="120" r="3" fill="#555"/>
+<text x="250" y="156" text-anchor="middle" font-family="Arial" font-size="12" fill="#e8e8e8">SOIC-8</text>
+<!-- 0805 chip dirençler: iki uç pedde -->
+<g fill="#d4a017"><rect x="52" y="200" width="10" height="16"/><rect x="82" y="200" width="10" height="16"/></g>
+<rect x="62" y="202" width="20" height="12" fill="#2b2b2b"/>
+<g fill="#d4a017"><rect x="352" y="60" width="10" height="16"/><rect x="382" y="60" width="10" height="16"/></g>
+<rect x="362" y="62" width="20" height="12" fill="#2b2b2b"/>
+<g fill="#d4a017"><rect x="352" y="90" width="10" height="16"/><rect x="382" y="90" width="10" height="16"/></g>
+<rect x="362" y="92" width="20" height="12" fill="#2b2b2b"/>
+<!-- 0603 kapasitör -->
+<g fill="#d4a017"><rect x="120" y="60" width="8" height="14"/><rect x="142" y="60" width="8" height="14"/></g>
+<rect x="128" y="62" width="14" height="10" fill="#c9a86a"/>
+<!-- lehim pastası / fillet -->
+<g fill="#cfd6dc" opacity=".9"><ellipse cx="59" cy="201" rx="5" ry="3"/><ellipse cx="88" cy="201" rx="5" ry="3"/><ellipse cx="359" cy="61" rx="4" ry="3"/><ellipse cx="389" cy="61" rx="4" ry="3"/></g>
+<text x="72" y="232" text-anchor="middle" font-family="Arial" font-size="12" fill="#e8f5e9">0805</text>
+<text x="372" y="122" text-anchor="middle" font-family="Arial" font-size="12" fill="#e8f5e9">R2, R3</text>
+<text x="250" y="262" text-anchor="middle" font-family="Arial" font-size="12" fill="#e8f5e9">Parçalar yüzeydeki pedlere lehimlenir, delik açılmaz</text>
+</svg><figcaption><strong>Surface Mount (SMT):</strong> Küçük elemanlar doğrudan yüzeydeki pedlere yapıştırılıp lehimlenir. Kart yoğunluğu yüksek ve boyut küçüktür; genellikle makine ile yerleştirilir.</figcaption></figure><p class="small muted">Görseller eğitim amacıyla çizilmiş temsili örneklerdir; ölçekli değildir.</p><h2>2. Taban malzemesi: en önemli karar</h2>
+<p>Kartın türünü en çok taban malzemesi belirler. Hobi ve eğitim projelerinin büyük çoğunluğunda <strong>FR-4</strong> kullanılır.</p>
+
+<table>
+  <tr><th>Malzeme</th><th>Ne için uygundur?</th><th>Dikkat edilecekler</th></tr>
+  <tr><td><strong>FR-4</strong> (cam elyaf takviyeli epoksi)</td><td>Arduino, sensör kartları, genel amaçlı devreler. Fiyatı uygundur ve dayanıklıdır.</td><td>Yüksek frekanslı (GHz) devrelerde kayıp yüksektir.</td></tr>
+  <tr><td><strong>Yüksek Tg FR-4</strong></td><td>Sıcak ortamda çalışan, lehimleme ısısına çok maruz kalan veya çok katmanlı kartlar.</td><td>Normal FR-4'e göre biraz pahalıdır. Tg, malzemenin yumuşamaya başladığı sıcaklıktır.</td></tr>
+  <tr><td><strong>Alüminyum (MCPCB)</strong></td><td>LED aydınlatma, güç katları ve sıcak çalışan bileşenler. Isıyı alüminyum tabana aktarır.</td><td>Genellikle tek katmanlıdır. Tasarımda ısı yolu düşünülmelidir.</td></tr>
+  <tr><td><strong>Yüksek frekans malzemesi</strong> (ör. Rogers gibi PTFE esaslı laminatlar)</td><td>Radyo frekansı (RF), anten ve yüksek hızlı sinyal devreleri.</td><td>Pahalıdır ve işlenmesi zordur. Dielektrik sabiti ve kayıp değerleri üretici veri sayfasından alınmalıdır.</td></tr>
+  <tr><td><strong>Poliimid (esnek devre)</strong></td><td>Eğilebilen veya katlanan bağlantılar, giyilebilir ürünler, sınırlı alanlı tasarımlar.</td><td>Tek seferlik bükme için uygundur, sürekli hareket için özel tasarım gerekir.</td></tr>
+</table>
+
+<div class="not">
+<strong>Not:</strong> Taban malzemesi kartın yanmazlık sınıfını da belirler. UL94 V-0 işaretli malzemeler alev almaya karşı daha dayanıklıdır. Ticari ürünlerde bu işaret genellikle istenir.
+</div>
+
+<h2>3. Bakır kalınlığı</h2>
+<p>Bakır kalınlığı genellikle <strong>oz (ounce)</strong> cinsinden verilir. 1 oz yaklaşık <strong>35 µm</strong> bakır demektir. Hobi kartlarında 1 oz standarttır.</p>
+<ul>
+  <li><strong>1 oz:</strong> Sinyal ve düşük akımlı devreler için yeterlidir.</li>
+  <li><strong>2 oz:</strong> Motor sürücüleri, güç hatları ve yüksek akım taşıyan izler için daha uygundur.</li>
+  <li><strong>3 oz ve üzeri:</strong> Çok yüksek akım uygulamalarında kullanılır. Üretimi daha pahalı ve zordur.</li>
+</ul>
+<p>Bir iz ne kadar geniş ve ne kadar kalın bakırlı olursa, o kadar fazla akım taşıyabilir. Akım kapasitesi için iz genişliği ve sıcaklık artışı birlikte hesaplanmalıdır.</p>
+
+<h2>4. Kart kalınlığı ve katman sayısı</h2>
+<ul>
+  <li><strong>1,6 mm:</strong> En yaygın standart kalınlıktır. Çoğu konnektör ve kart yuvası bu kalınlığa göre tasarlanır.</li>
+  <li><strong>0,8 mm veya 1,0 mm:</strong> İnce kasalar ve hafif uygulamalar için kullanılır.</li>
+  <li><strong>2,0 mm ve üzeri:</strong> Ağır bileşenler ve mekanik dayanım gerektiren kartlarda tercih edilir.</li>
+</ul>
+<p>Katman sayısı arttıkça kart daha karmaşık ve pahalı olur. Basit Arduino projeleri çoğunlukla <strong>2 katmanla</strong> yapılır. Yüksek hızlı sinyaller veya çok sayıda bağlantı için 4 veya daha fazla katman tercih edilir. Dördüncü katman genellikle toprak ve besleme düzlemleri için kullanılır ve gürültüyü azaltır.</p>
+
+<h2>5. Üretim ölçüleri: iz genişliği, aralık ve via</h2>
+<ul>
+  <li><strong>İz genişliği ve aralık:</strong> Üreticiler genellikle 0,15 mm (6 mil) ve üzerini standart fiyatla üretir. Daha ince izler üretim maliyetini ve hata riskini artırır.</li>
+  <li><strong>Via (katmanlar arası bağlantı deliği):</strong> Standart via genellikle bütün kartı deler. Kör ve gömülü via'lar daha pahalıdır ve yalnızca çok katmanlı kartlarda kullanılır.</li>
+  <li><strong>Yüzey kaplaması:</strong> HASL (kalay-kurşunsuz lehim kaplama) en ucuz seçenektir. ENIG (altın kaplama) düz yüzey ve uzun raf ömrü sağlar, ince aralıklı bileşenler için tercih edilir.</li>
+</ul>
+
+<h2>6. Bir projeye göre kart seçmek</h2>
+<table>
+  <tr><th>Proje</th><th>Önerilen seçim</th><th>Neden?</th></tr>
+  <tr><td>Arduino ile LED ve sensör denemesi</td><td>FR-4, 2 katman, 1 oz bakır, 1,6 mm, HASL</td><td>Ucuz, yaygın ve yeterlidir.</td></tr>
+  <tr><td>Motor sürücü veya 5 A üzeri akım</td><td>FR-4, 2 oz bakır, geniş izler</td><td>Daha fazla akımı ve ısıyı taşır.</td></tr>
+  <tr><td>Yüksek güçlü LED modülü</td><td>Alüminyum (MCPCB), tek katman</td><td>Isıyı hızla dışarı çıkarır.</td></tr>
+  <tr><td>Kablosuz modül veya anten</td><td>Yüksek frekans laminatı veya özel RF tasarımı</td><td>Sinyal kaybını azaltır. Kart fiyatı yükselir.</td></tr>
+  <tr><td>Giyilebilir veya katlanan ürün</td><td>Poliimid esnek devre veya rijit-esnek kart</td><td>Eğilme ve kıvrılmaya dayanır.</td></tr>
+  <tr><td>Hızlı dijital devre (USB, SD kart)</td><td>FR-4, 4 katman, toprak düzlemi</td><td>Sinyal bütünlüğü ve gürültü için daha iyidir.</td></tr>
+</table>
+
+<h2>7. Siparişten önce kontrol listesi</h2>
+<ol>
+  <li>Kartın kalınlığı ve bakır ağırlığı tasarımınızla uyumlu mu?</li>
+  <li>En ince iz ve aralık, seçtiğiniz üreticinin standart değerlerinin üstünde mi?</li>
+  <li>Yüzey kaplaması lehimleme yöntemiyle uyumlu mu?</li>
+  <li>Gerber dosyalarını bir görüntüleyicide açıp kontrol ettiniz mi?</li>
+  <li>Üreticinin tasarım kuralı kontrolünden (DRC) geçtiniz mi?</li>
+</ol>
+
+<div class="not">
+<strong>Son söz:</strong> Bu derste verilen sayılar genel değerlerdir ve kesin bir tasarım kuralı değildir. Gerçek bir proje için kullandığınız malzemenin ve üreticinin veri sayfasını ve kurallarını mutlaka kontrol edin.
+</div>
+</section></div>
+</body>
+</html>
