@@ -1,0 +1,84 @@
+﻿/* 205 — PIC16F84A seri port programlayıcı: şema, PCB, 3B, simülasyon */
+.p84-sec{margin:28px 0}
+.p84-sec h2{font-size:1.28rem;line-height:1.35;margin:0 0 8px}
+.p84-sec h3{font-size:1.02rem;line-height:1.4;margin:18px 0 8px;color:#1d2939}
+.p84-sec p{margin:8px 0}
+.p84-sec ul,.p84-sec ol{margin:8px 0 8px 1.25rem;padding:0}
+.p84-sec li{margin:4px 0}
+.p84-sec code{background:#eef2f7;border-radius:4px;padding:1px 5px;font-size:.86em}
+.p84-fig{margin:16px 0;background:#fff;border:1px solid #e3e8ef;border-radius:12px;padding:10px}
+.p84-fig a{display:block}
+.p84-fig img{display:block;width:100%;height:auto;border-radius:8px;background:#fff}
+.p84-fig-scroll{overflow-x:auto;border-radius:8px}
+@media (max-width:760px){.p84-fig-scroll img{min-width:760px;max-width:none}}
+.p84-fig figcaption{font-size:.87rem;line-height:1.5;color:#536174;margin-top:8px}
+.p84-fig figcaption b{color:#1d2939}
+.p84-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0}
+.p84-grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin:14px 0}
+.p84-card{background:#fff;border:1px solid #e3e8ef;border-radius:12px;padding:13px}
+.p84-card h3{margin:0 0 6px;font-size:.98rem}
+.p84-card p{margin:4px 0;font-size:.92rem;line-height:1.55}
+.p84-table{width:100%;border-collapse:collapse;font-size:.88rem;margin:12px 0}
+.p84-table th,.p84-table td{border:1px solid #dde3ea;padding:6px 8px;text-align:left;vertical-align:top}
+.p84-table th{background:#eef2f7;color:#1d2939;white-space:nowrap}
+.p84-table td code{background:#f1f4f8;border-radius:4px;padding:1px 4px;font-size:.85em}
+.p84-table tr:nth-child(even) td{background:#fafcfe}
+.p84-note{background:#eef8fb;border-left:4px solid #1098ad;padding:10px 13px;border-radius:6px;font-size:.92rem;margin:14px 0;color:#33475b}
+.p84-warn{background:#fff0f0;border-left:4px solid #e03131;padding:10px 13px;border-radius:6px;font-size:.92rem;margin:14px 0;color:#4a2b2b}
+.p84-ok{background:#ebfbee;border-left:4px solid #2f9e44;padding:10px 13px;border-radius:6px;font-size:.92rem;margin:14px 0;color:#2b4a33}
+.p84-parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:5px 14px;font-size:.9rem;margin:10px 0}
+.p84-parts span b{display:inline-block;min-width:62px;color:#1d2939}
+.p84-badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.p84-badge{display:inline-flex;align-items:center;gap:5px;background:#e7f5f8;color:#0b5d6b;border:1px solid #bde3ea;border-radius:999px;padding:3px 10px;font-size:.78rem;font-weight:600}
+.p84-badge.green{background:#ebfbee;color:#226b35;border-color:#b7e4c2}
+.p84-badge.amber{background:#fff9e6;color:#7a5600;border-color:#f3dfa2}
+
+/* --- 3B galeri --- */
+.p84-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0}
+.p84-gallery figure{margin:0;background:#0c1420;border:1px solid #dde5ee;border-radius:12px;overflow:hidden}
+.p84-gallery img{display:block;width:100%;height:auto;aspect-ratio:172/123;object-fit:cover;transition:transform .25s ease}
+.p84-gallery figure:hover img{transform:scale(1.03)}
+.p84-gallery figcaption{padding:8px 10px;font-size:.8rem;line-height:1.4;color:#3c4a5a;background:#fff}
+
+/* --- dönen kart --- */
+.p84-turn{background:#0c1420;border:1px solid #dde5ee;border-radius:14px;padding:10px;margin:14px 0}
+.p84-turn-stage{position:relative;border-radius:10px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#15283b,#070d15 72%)}
+.p84-turn-stage img{display:block;width:100%;height:auto;aspect-ratio:196/148;object-fit:contain;cursor:grab;touch-action:pan-y}
+.p84-turn-stage img:active{cursor:grabbing}
+.p84-turn-stage img.p84-drag{cursor:grabbing;user-select:none}
+.p84-turn-badge{position:absolute;top:12px;left:12px;font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#0c1420;background:#8ce99a;border-radius:999px;padding:3px 9px;pointer-events:none}
+.p84-turn-badge.paused{background:#ffd43b}
+.p84-turn-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 4px 2px}
+.p84-turn-bar button{font:inherit;font-weight:600;padding:7px 12px;border-radius:8px;border:1px solid #3d5068;background:#1b2a3d;color:#e7eef7;cursor:pointer}
+.p84-turn-bar button:hover{border-color:#93a9c4;background:#263a53}
+.p84-turn-bar input[type=range]{flex:1;min-width:140px;accent-color:#38bdf8}
+.p84-turn-bar output{font-size:.82rem;color:#bcd0e5;font-variant-numeric:tabular-nums;min-width:96px;text-align:right}
+.p84-turn-hint{margin:0;padding:2px 4px 4px;font-size:.78rem;color:#a9bdd3}
+
+/* --- simülasyon --- */
+.p84-sim{border:1px solid #dde5ee;border-radius:14px;background:linear-gradient(#fbfdff,#eef3f9);padding:12px;margin:14px 0}
+.p84-sim-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:14px;align-items:start}
+@media (max-width:880px){.p84-sim-grid{grid-template-columns:1fr}}
+.p84-stage{position:relative;background:#0c1420;border-radius:12px;padding:8px;overflow:hidden}
+.p84-stage svg{display:block;width:100%;height:auto}
+.p84-stage-badge{position:absolute;top:14px;left:16px;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#0c1420;background:#8ce99a;border-radius:999px;padding:3px 9px}
+.p84-stage-badge.busy{background:#ffd43b}
+.p84-stage-badge.done{background:#8ce99a}
+.p84-panel{display:flex;flex-direction:column;gap:10px;font-size:.9rem}
+.p84-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.p84-btn{font:inherit;font-weight:600;padding:9px 10px;border-radius:9px;border:1px solid #cfdae6;background:#fff;color:#1d2939;cursor:pointer}
+.p84-btn:hover{border-color:#8fa4bb}
+.p84-btn-primary{background:#0c8599;border-color:#0c8599;color:#fff}
+.p84-btn-primary:hover{background:#0b7285;border-color:#0b7285}
+.p84-btn:disabled{opacity:.55;cursor:not-allowed}
+.p84-full{width:100%}
+.p84-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.p84-row label{font-weight:600;display:flex;gap:6px;align-items:center}
+.p84-row select{font:inherit;padding:5px 7px;border:1px solid #cfdae6;border-radius:7px;background:#fff}
+.p84-status{margin:0;padding:9px 11px;border-radius:8px;background:#fff;border:1px dashed #cfdae6;font-size:.86rem;line-height:1.45;color:#38465a;min-height:3.6em}
+.p84-live{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0}
+.p84-live div{background:#fff;border:1px solid #e3e8ef;border-radius:8px;padding:6px 8px}
+.p84-live dt{font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;color:#68758a;margin:0}
+.p84-live dd{margin:1px 0 0;font-weight:700;font-size:.9rem;font-variant-numeric:tabular-nums;color:#1d2939}
+.p84-hint{margin:0;font-size:.78rem;line-height:1.45;color:#5c6a7d}
+.p84-kbd{font:inherit;font-size:.8em;background:#eef2f7;border:1px solid #d5dee8;border-bottom-width:2px;border-radius:4px;padding:0 4px}

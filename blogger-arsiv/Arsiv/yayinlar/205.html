@@ -1,1 +1,290 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PIC16F84  PROGRAMLAMA DEVRESI | Elektronik Akademi</title><link rel="stylesheet" href="../../assets/archive.css"></head><body><header><a href="../index.html">← Tüm yayınlara dön</a><h1>PIC16F84  PROGRAMLAMA DEVRESI</h1><div>2010-11-03 · PIC ve Mikrodenetleyiciler</div></header><main><article class="panel"><div><span><strong> PIC16F84  YÜKLEME DEVRESI </strong>  </span>  </div><div align="justify"><span>        Asagidaki devre ile PIC16F84 mikrodenetleyiciyi okuma veya yazma islemi yapilabilir.  PIC, bilgisayarin COM portu üzerinden seri konnektör araciligiyla programlanir. Devre +5V’luk besleme gerilimini seri konnektör araciligiyla direkt COM port üzerinden aldigindan harici bir beslemeye gerek yoktur.</span></div><div align="justify"> </div><div align="center"><img alt="" height="326" loading="lazy" src="http://www.mavikitaplar.com/ftp_images/elektronik_bilgi/PIC/PIC2/image011.gif" title="" width="498"/></div><div align="center"> </div><div align="center"> </div><div align="center"> </div></article><p class="sub">Bu yazı, orijinal yayın tarihi korunarak eski Blogger arşivinden aktarılmıştır. Teknik bilgiler tarihsel olabilir ve güncel güvenlik standartlarına göre gözden geçirilmelidir.</p><p><a href="https://16f84pic.blogspot.com/2010/11/pic16f84-programlama-devresi.html" target="_blank" rel="noopener noreferrer">Orijinal Blogger yayını</a> · <a href="../index.html">Arşive dön</a></p></main><footer>Elektronik Akademi · Dijital yayın arşivi</footer><script src="../../assets/lightbox.js" defer></script><script src="../../assets/archive-spacing.js" defer></script></body></html>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PIC16F84  PROGRAMLAMA DEVRESI | Elektronik Akademi</title><link rel="stylesheet" href="../../assets/archive.css"><link rel="stylesheet" href="../../assets/pic16f84-programlayici/pic16f84.css"></head><body><header><a href="../index.html">← Tüm yayınlara dön</a><h1>PIC16F84  PROGRAMLAMA DEVRESI</h1><div>2010-11-03 · PIC ve Mikrodenetleyiciler</div></header><main><article class="panel"><div><span><strong> PIC16F84  YÜKLEME DEVRESI </strong>  </span>  </div><div align="justify"><span>        Asagidaki devre ile PIC16F84 mikrodenetleyiciyi okuma veya yazma islemi yapilabilir.  PIC, bilgisayarin COM portu üzerinden seri konnektör araciligiyla programlanir. Devre +5V’luk besleme gerilimini seri konnektör araciligiyla direkt COM port üzerinden aldigindan harici bir beslemeye gerek yoktur.</span></div><div align="justify"> </div><div align="center"><img alt="2010 tarihli orijinal PIC16F84 seri port programlayıcı şeması" height="326" loading="lazy" src="../../assets/pic16f84-programlayici/orijinal-sema-2010.gif" title="Orijinal 2010 şeması" width="498"/></div><div align="center"> </div><div align="center"> </div><div align="center"> </div>
+<div class="p84-sec" id="p84-sema">
+  <h2>1 · Devrenin yeniden çizimi ve şematik</h2>
+  <p>2010 tarihli yayındaki devre, PIC16F84A’yı bilgisayarın seri portundan (COM) programlamak için kullanılan klasik bir <b>JDM benzeri</b> arayüzdür. Sayfanın başındaki 2010 taraması düşük çözünürlüklü olduğu için devre; görünen parça değerleri (BC547B, 8,2 V zener, 3 × 1N4148, 10K dirençler, 100 n ve 10 µF kondansatörler) ve tipik bağlantı şeması esas alınarak <b>KiCad 10</b>’da yeniden çizildi.</p>
+  <div class="p84-note"><b>Yorum notu:</b> Orijinal taramada tel grafiğinin bir kısmı etiketlerin ve tarama lekelerinin altında kalıyor. Aşağıdaki şema, görünen değerlerle tutarlı ve çalışan bir yeniden çizimdir; birebir fotokopi değildir. Şüpheli noktalar metin içinde ayrıca belirtildi.</div>
+
+  <figure class="p84-fig">
+    <div class="p84-fig-scroll">
+      <a href="../../assets/pic16f84-programlayici/sema/pic16f84_programlayici.svg" target="_blank" rel="noopener noreferrer">
+        <img src="../../assets/pic16f84-programlayici/sema/pic16f84_programlayici.svg" alt="PIC16F84A seri port programlayıcı şeması: DB9, BC547B, 8,2 V zener, üç 1N4148, 10K dirençler, 100 nF ve 10 µF kondansatörler" loading="lazy" width="1600" height="1131">
+      </a>
+    </div>
+    <figcaption><b>Şekil 1 —</b> KiCad 10 ile çizilen programlayıcı şeması. Yeşil etiketler net adlarıdır; aynı ada sahip noktalar aynı tele bağlıdır. VPP, DTR’nin ±12 V salınımından üretilir ve 8,2 V zener ile VDD’ye göre kelepçelenir.</figcaption>
+  </figure>
+  <p><a href="../../assets/pic16f84-programlayici/sema/pic16f84_programlayici.pdf" target="_blank" rel="noopener noreferrer">Şemayı PDF olarak aç</a> · <a href="../../assets/pic16f84-programlayici/pic16f84-kicad.zip">KiCad projesini indir (zip)</a></p>
+
+  <h3>Devre nasıl çalışıyor?</h3>
+  <ul>
+    <li><b>VPP / MCLR (U1 pin 4):</b> PIC’i programlama moduna alan yüksek gerilimdir. DTR hattının ±12 V salınımı C1, D2 ve D3 ile bir gerilim pompası kurar; D4 (8,2 V zener) VPP’yi VDD’ye göre sınırlar. Böylece VPP ≈ 5 V + 8,2 V = <b>13,2 V</b> olur.</li>
+    <li><b>PGC (U1 pin 12):</b> Programlama saatidir. RTS hattı R3 üzerinden PGC’yi sürer; D1 pozitif tepeyi +5 V’a kelepçeler.</li>
+    <li><b>PGD (U1 pin 13):</b> Çift yönlü veri hattıdır. PC’den gelen TXD, Q1 (BC547B) üzerinden PGD’yi aşağı çeker; R2 boşta PGD’yi +5 V’ta tutar. PIC’ten PC’ye giden veri ise DB9 pin 2 (RXD) üzerinden doğrudan okunur.</li>
+    <li><b>Besleme:</b> +5 V, DB9’un 9. ucundan alınır. C3 VDD dekuplajıdır; C2 VPP deposudur.</li>
+  </ul>
+
+  <h3>Bacak bacak bağlantı tablosu</h3>
+  <table class="p84-table">
+    <thead>
+      <tr><th>Eleman</th><th>Bacak</th><th>Bağlandığı yer</th><th>Görevi</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>J1 · DB9 dişi</td><td><code>2 RXD</code></td><td>PGD</td><td>PIC’ten PC’ye veri (okuma)</td></tr>
+      <tr><td>J1 · DB9 dişi</td><td><code>3 TXD</code></td><td>R1 → Q1 beyzi</td><td>PC’den PIC’e veri (yazma)</td></tr>
+      <tr><td>J1 · DB9 dişi</td><td><code>4 DTR</code></td><td>C1 → pompa</td><td>VPP üretimini pompala</td></tr>
+      <tr><td>J1 · DB9 dişi</td><td><code>5 GND</code></td><td>GND</td><td>Ortak toprak</td></tr>
+      <tr><td>J1 · DB9 dişi</td><td><code>7 RTS</code></td><td>R3 → PGC</td><td>Programlama saati</td></tr>
+      <tr><td>J1 · DB9 dişi</td><td><code>9</code></td><td>+5 V</td><td>Besleme (özel kablo / harici 5 V)</td></tr>
+      <tr><td>U1 · PIC16F84A</td><td><code>4 MCLR/VPP</code></td><td>VPP</td><td>Programlama gerilimi</td></tr>
+      <tr><td>U1 · PIC16F84A</td><td><code>5 VSS</code></td><td>GND</td><td>Toprak</td></tr>
+      <tr><td>U1 · PIC16F84A</td><td><code>14 VDD</code></td><td>+5 V</td><td>Besleme</td></tr>
+      <tr><td>U1 · PIC16F84A</td><td><code>12 RB6/PGC</code></td><td>PGC</td><td>Programlama saati</td></tr>
+      <tr><td>U1 · PIC16F84A</td><td><code>13 RB7/PGD</code></td><td>PGD</td><td>Programlama verisi</td></tr>
+      <tr><td>Q1 · BC547B</td><td><code>1 C</code></td><td>PGD</td><td>TXD seviyesini TTL’e çevirir</td></tr>
+      <tr><td>Q1 · BC547B</td><td><code>2 B</code></td><td>R1</td><td>Taban sürme</td></tr>
+      <tr><td>Q1 · BC547B</td><td><code>3 E</code></td><td>GND</td><td>Emitör</td></tr>
+      <tr><td>R1 · 10K</td><td>—</td><td>TXD_IN ↔ Q1_B</td><td>Taban akımını sınırlar</td></tr>
+      <tr><td>R2 · 10K</td><td>—</td><td>+5 V ↔ PGD</td><td>PGD’yi boşta HIGH tutar</td></tr>
+      <tr><td>R3 · 10K</td><td>—</td><td>RTS_IN ↔ PGC</td><td>PGC akımını sınırlar <i>(üretim eki)</i></td></tr>
+      <tr><td>D1 · 1N4148</td><td><code>A / K</code></td><td>PGC / +5 V</td><td>PGC’yi +5 V’a kelepçeler</td></tr>
+      <tr><td>D2 · 1N4148</td><td><code>A / K</code></td><td>GND / PUMP</td><td>Pompa dönüş diyodu</td></tr>
+      <tr><td>D3 · 1N4148</td><td><code>A / K</code></td><td>PUMP / VPP</td><td>Pompayı VPP’ye aktarır</td></tr>
+      <tr><td>D4 · 8,2 V zener</td><td><code>A / K</code></td><td>+5 V / VPP</td><td>VPP’yi 13,2 V’ta sınırlar</td></tr>
+      <tr><td>C1 · 100 nF</td><td>—</td><td>DTR_PUMP ↔ PUMP</td><td>Pompa kondansatörü</td></tr>
+      <tr><td>C2 · 10 µF</td><td><code>+ / −</code></td><td>VPP / GND</td><td>VPP deposu</td></tr>
+      <tr><td>C3 · 100 nF</td><td>—</td><td>+5 V ↔ GND</td><td>VDD dekuplajı <i>(üretim eki)</i></td></tr>
+    </tbody>
+  </table>
+
+  <div class="p84-grid">
+    <div class="p84-card">
+      <h3>VPP neden 13,2 V?</h3>
+      <p>DTR HIGH olduğunda C1’in PUMP ucu yükselir, D3 iletir ve C2’yi doldurur. D4 zeneri VPP’yi +5 V’un üzerine 8,2 V ekleyerek sınırlar: <b>5 + 8,2 = 13,2 V</b>. DTR LOW olduğunda D2 üzerinden C1 yeniden şarj olur; döngü tekrarlanır.</p>
+    </div>
+    <div class="p84-card">
+      <h3>Üç 1N4148 ne yapıyor?</h3>
+      <p><b>D1</b> PGC’nin +5 V’u aşmasını engeller. <b>D2</b> pompa dönüş yolunu, <b>D3</b> ise pompa geriliminin VPP deposuna aktarılmasını sağlar. 8,2 V zener (D4) bu üçlüden ayrı bir elemandır.</p>
+    </div>
+    <div class="p84-card">
+      <h3>+5 V nereden geliyor?</h3>
+      <p>Orijinal metin, beslemenin doğrudan COM portundan alındığını söyler. Standart bir PC’de 9. uç <b>RI</b>’dir ve +5 V vermez. Bu yüzden 5 V’u USB-TTL dönüştürücünün 5 V çıkışından veya harici regülatörden almak gerekir.</p>
+    </div>
+  </div>
+
+  <div class="p84-warn"><b>Güvenlik:</b> Gerçek RS-232 hatları ±12 V seviyeleri kullanır. Bu tarihsel devreyi doğrudan anakart COM portuna bağlamak risklidir. USB-TTL dönüştürücü kullanın; 5 V beslemeyi ve GND’yi ortaklayın. PIC’in yalnızca VPP, VDD, VSS, PGC ve PGD bacaklarına bağlantı yapın.</div>
+</div>
+
+<div class="p84-sec" id="p84-simulasyon">
+  <h2>2 · Çalışma zamanlaması ve etkileşimli simülasyon</h2>
+  <p>Aşağıdaki grafik, programlama sırasında VPP, PGC ve PGD hatlarının nasıl hareket ettiğini gösterir. <b>“Programla”</b> yazma, <b>“Oku”</b> ise doğrulama/okuma zamanlamasını canlandırır. Grafik temsilîdir; gerçek ICSP süreleri mikrosaniye mertebesindedir ve burada görülebilmesi için yavaşlatılmıştır.</p>
+
+  <div class="p84-sim" id="p84-sim">
+    <div class="p84-sim-grid">
+      <div class="p84-stage">
+        <span class="p84-stage-badge" id="p84-sim-badge">Hazır</span>
+        <svg viewBox="0 0 760 360" role="img" aria-label="PIC16F84A programlama zamanlaması: VPP, PGC ve PGD dalga şekilleri">
+          <defs>
+            <style>
+              .p84-grid-line{stroke:#243549;stroke-width:1}
+              .p84-lane{stroke:#31465f;stroke-width:1.2}
+              .p84-thr{stroke:#5c7590;stroke-width:1;stroke-dasharray:3 4}
+              .p84-trace{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+              .p84-lbl{fill:#cfe0f1;font:700 12px Consolas,monospace;letter-spacing:1px}
+              .p84-sub{fill:#8fa6bd;font:10px Consolas,monospace}
+              .p84-tick{fill:#6f859c;font:9px Consolas,monospace}
+            </style>
+          </defs>
+          <rect width="760" height="360" fill="#0c1420"/>
+          <text class="p84-lbl" x="20" y="26">PIC16F84A · ICSP PROGRAMLAMA ZAMANLAMASI</text>
+          <text class="p84-sub" x="20" y="44">temsilî · yatay eksen ölçekli değil</text>
+
+          <g>
+            <line class="p84-grid-line" x1="92" y1="64" x2="92" y2="330"/>
+            <line class="p84-grid-line" x1="173" y1="64" x2="173" y2="330"/>
+            <line class="p84-grid-line" x1="253" y1="64" x2="253" y2="330"/>
+            <line class="p84-grid-line" x1="334" y1="64" x2="334" y2="330"/>
+            <line class="p84-grid-line" x1="415" y1="64" x2="415" y2="330"/>
+            <line class="p84-grid-line" x1="496" y1="64" x2="496" y2="330"/>
+            <line class="p84-grid-line" x1="576" y1="64" x2="576" y2="330"/>
+            <line class="p84-grid-line" x1="657" y1="64" x2="657" y2="330"/>
+            <line class="p84-grid-line" x1="738" y1="64" x2="738" y2="330"/>
+          </g>
+
+          <text class="p84-lbl" x="18" y="104" fill="#ffd43b">VPP</text>
+          <text class="p84-sub" x="18" y="118">MCLR · pin 4</text>
+          <text class="p84-lbl" x="18" y="210" fill="#4dabf7">PGC</text>
+          <text class="p84-sub" x="18" y="224">RB6 · pin 12</text>
+          <text class="p84-lbl" x="18" y="292" fill="#69db7c">PGD</text>
+          <text class="p84-sub" x="18" y="306">RB7 · pin 13</text>
+
+          <line class="p84-lane" x1="92" y1="146" x2="738" y2="146"/>
+          <line class="p84-lane" x1="92" y1="238" x2="738" y2="238"/>
+          <line class="p84-lane" x1="92" y1="318" x2="738" y2="318"/>
+          <line class="p84-thr" x1="92" y1="121.7" x2="738" y2="121.7"/>
+          <line class="p84-thr" x1="92" y1="81.9" x2="738" y2="81.9"/>
+          <line class="p84-thr" x1="92" y1="194" x2="738" y2="194"/>
+          <line class="p84-thr" x1="92" y1="274" x2="738" y2="274"/>
+
+          <text class="p84-tick" x="732" y="118" text-anchor="end">5 V</text>
+          <text class="p84-tick" x="732" y="78" text-anchor="end">13,2 V</text>
+          <text class="p84-tick" x="732" y="190" text-anchor="end">5 V</text>
+          <text class="p84-tick" x="732" y="270" text-anchor="end">5 V</text>
+
+          <polyline id="p84-tr-vpp" class="p84-trace" stroke="#ffd43b" points=""/>
+          <polyline id="p84-tr-pgc" class="p84-trace" stroke="#4dabf7" points=""/>
+          <polyline id="p84-tr-pgd" class="p84-trace" stroke="#69db7c" points=""/>
+
+          <line id="p84-playhead" x1="92" y1="60" x2="92" y2="330" stroke="#ff8787" stroke-width="1.4" stroke-dasharray="4 4"/>
+
+          <text class="p84-tick" x="92" y="346">0%</text>
+          <text class="p84-tick" x="253" y="346" text-anchor="middle">25%</text>
+          <text class="p84-tick" x="415" y="346" text-anchor="middle">50%</text>
+          <text class="p84-tick" x="576" y="346" text-anchor="middle">75%</text>
+          <text class="p84-tick" x="738" y="346" text-anchor="end">100%</text>
+        </svg>
+      </div>
+
+      <div class="p84-panel">
+        <div class="p84-actions">
+          <button type="button" class="p84-btn p84-btn-primary" id="p84-run-program">Programla</button>
+          <button type="button" class="p84-btn" id="p84-run-read">Oku</button>
+        </div>
+        <button type="button" class="p84-btn p84-full" id="p84-stop" disabled>Durdur / sıfırla</button>
+        <div class="p84-row">
+          <label for="p84-speed">Hız
+            <select id="p84-speed">
+              <option value="0.5">0,5× yavaş</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2× hızlı</option>
+            </select>
+          </label>
+          <span class="p84-badge">temsilî</span>
+        </div>
+        <p class="p84-status" id="p84-sim-status" role="status" aria-live="polite">Hazır. “Programla” veya “Oku” ile zamanlamayı başlat.</p>
+        <dl class="p84-live">
+          <div><dt>VPP</dt><dd id="p84-out-vpp">5,0 V</dd></div>
+          <div><dt>PGC</dt><dd id="p84-out-pgc">LOW (0 V)</dd></div>
+          <div><dt>PGD</dt><dd id="p84-out-pgd">1 (5 V)</dd></div>
+          <div><dt>Faz</dt><dd id="p84-out-phase">Hazırlık</dd></div>
+        </dl>
+        <p class="p84-hint">Programlama modunda VPP önce 13,2 V’a çıkar, ardından PGC saat darbeleriyle PGD üzerinden veri gönderilir. Okuma modunda VPP 5 V’ta kalır; PIC veriyi PGD’ye bırakır.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Zamanlamada neler oluyor?</h3>
+  <ol>
+    <li><b>Hazırlık:</b> VDD = 5 V uygulanır; PGC ve PGD hatları boşa alınır.</li>
+    <li><b>VPP yükseliyor:</b> DTR salınımı C1/D2/D3 pompasını çalıştırır; VPP yaklaşık 13,2 V’a ulaşır.</li>
+    <li><b>Programlama:</b> PGC saat darbeleri gelirken PGD’deki komut ve veri bitleri PIC’e aktarılır.</li>
+    <li><b>VPP düşüyor:</b> Yazma bitince VPP 5 V’a indirilir; PIC normal çalışmaya döner.</li>
+    <li><b>Doğrulama:</b> Aynı hatlar okuma modunda kullanılarak yazılan sözcükler geri okunur.</li>
+  </ol>
+  <div class="p84-note"><b>Not:</b> Gerçek PIC16F84A ICSP zamanlaması veri sayfasındaki mikrosaniye değerlerine göre yapılmalıdır. Buradaki animasyon, mantıksal sırayı ve hatların rolünü anlatmak için hazırlanmıştır; gecikme süreleri ölçekli değildir.</div>
+</div>
+
+<div class="p84-sec" id="p84-pcb">
+  <h2>3 · PCB yerleşimi ve bakır yollar</h2>
+  <p>Kart <b>100 × 70 mm</b>, çift taraflı ve delikli (THT) bileşenler için tasarlandı. DB9 dişi sol kenarda, PIC16F84A soketi ortada, pompa ve filtre elemanları alt sırada yer alıyor. Arka bakır tamamen GND dolgusu; ön yüzde netler A* yönlendirici ile çizildi.</p>
+  <div class="p84-badges">
+    <span class="p84-badge green">DRC 0 hata</span>
+    <span class="p84-badge green">0 bağlanmamış</span>
+    <span class="p84-badge">86 iz segmenti</span>
+    <span class="p84-badge">6 via</span>
+    <span class="p84-badge">11 net</span>
+    <span class="p84-badge amber">2 katman</span>
+  </div>
+
+  <figure class="p84-fig">
+    <div class="p84-fig-scroll">
+      <a href="../../assets/pic16f84-programlayici/bakir/on-bakir.svg" target="_blank" rel="noopener noreferrer">
+        <img src="../../assets/pic16f84-programlayici/bakir/on-bakir.svg" alt="Ön bakır katmanı: kırmızı izler, padler ve beyaz silkscreen yazıları" loading="lazy">
+      </a>
+    </div>
+    <figcaption><b>Şekil 2 —</b> Ön bakır (F.Cu) ve silkscreen. DB9 solda, 18 pinli PIC soketi ortada; pompa diyotları ve kondansatörler alt sırada.</figcaption>
+  </figure>
+
+  <figure class="p84-fig">
+    <div class="p84-fig-scroll">
+      <a href="../../assets/pic16f84-programlayici/bakir/arka-bakir.svg" target="_blank" rel="noopener noreferrer">
+        <img src="../../assets/pic16f84-programlayici/bakir/arka-bakir.svg" alt="Arka bakır katmanı: mavi GND dolgusu ve geçiş delikleri" loading="lazy">
+      </a>
+    </div>
+    <figcaption><b>Şekil 3 —</b> Arka bakır (B.Cu). Yüzeyin büyük kısmı GND dolgusudur; sinyal dönüşleri ve via’lar bu katmanı kullanır.</figcaption>
+  </figure>
+
+  <div class="p84-note"><b>Yerleşim notları:</b> C2 VPP deposunu U1’in VPP bacağına yakın tuttum. C1/D2/D3 pompası DB9’a, R1/Q1 ise TXD girişine yakın. R2 PGD’yi, R3 PGC’yi çeker; D1 pozitif tepeyi sınırlar. GND dolgusu hem ekranlama hem de kısa dönüş yolu sağlar.</div>
+</div>
+
+<div class="p84-sec" id="p84-3b">
+  <h2>4 · 3B görüntüler</h2>
+  <p>Kartın KiCad 3B görüntüleyicisiyle altı farklı açıdan render’ı. Standart KiCad modelleri kullanıldı; DB9 ve DIP soket modelleri yaklaşık temsildir.</p>
+  <div class="p84-gallery">
+    <figure>
+      <a href="../../assets/pic16f84-programlayici/render/3b-ust.webp" target="_blank" rel="noopener noreferrer"><img src="../../assets/pic16f84-programlayici/render/3b-ust.webp" alt="PCB'nin üstten 3B görünümü" loading="lazy" width="1376" height="984"></a>
+      <figcaption>Üstten görünüm — yerleşimin tamamı.</figcaption>
+    </figure>
+    <figure>
+      <a href="../../assets/pic16f84-programlayici/render/3b-izometrik.webp" target="_blank" rel="noopener noreferrer"><img src="../../assets/pic16f84-programlayici/render/3b-izometrik.webp" alt="PCB'nin izometrik 3B görünümü" loading="lazy" width="1376" height="984"></a>
+      <figcaption>İzometrik görünüm — DB9 ve soket yükseklikleri.</figcaption>
+    </figure>
+    <figure>
+      <a href="../../assets/pic16f84-programlayici/render/3b-izometrik-2.webp" target="_blank" rel="noopener noreferrer"><img src="../../assets/pic16f84-programlayici/render/3b-izometrik-2.webp" alt="PCB'nin karşı köşeden izometrik 3B görünümü" loading="lazy" width="1376" height="984"></a>
+      <figcaption>Karşı açı — pompa ve filtre elemanları.</figcaption>
+    </figure>
+    <figure>
+      <a href="../../assets/pic16f84-programlayici/render/3b-alcak-aci.webp" target="_blank" rel="noopener noreferrer"><img src="../../assets/pic16f84-programlayici/render/3b-alcak-aci.webp" alt="PCB'nin alçak açıdan 3B görünümü" loading="lazy" width="1376" height="984"></a>
+      <figcaption>Alçak açı — lehim ve bileşen profili.</figcaption>
+    </figure>
+    <figure>
+      <a href="../../assets/pic16f84-programlayici/render/3b-arka.webp" target="_blank" rel="noopener noreferrer"><img src="../../assets/pic16f84-programlayici/render/3b-arka.webp" alt="PCB'nin arka yüzden 3B görünümü" loading="lazy" width="1376" height="984"></a>
+      <figcaption>Arka yüz — GND dolgusu ve alt padler.</figcaption>
+    </figure>
+    <figure>
+      <a href="../../assets/pic16f84-programlayici/render/3b-yan.webp" target="_blank" rel="noopener noreferrer"><img src="../../assets/pic16f84-programlayici/render/3b-yan.webp" alt="PCB'nin yandan 3B görünümü" loading="lazy" width="1376" height="984"></a>
+      <figcaption>Yandan — kart kalınlığı ve konektör.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<div class="p84-sec" id="p84-hareketli">
+  <h2>5 · Hareketli PCB görüntüsü</h2>
+  <p>Kartın 15° aralıklarla alınmış 24 karesi. Görüntü kendiliğinden döner; fareyle sürükleyerek veya alt kaydırıcıyı kullanarak istediğin açıda durdurabilirsin.</p>
+  <div class="p84-turn" id="p84-turn" data-frames="../../assets/pic16f84-programlayici/turntable/" data-count="24">
+    <div class="p84-turn-stage">
+      <span class="p84-turn-badge">Dönüyor</span>
+      <img data-turn-img src="../../assets/pic16f84-programlayici/turntable/frame00.webp" alt="Dönen PIC16F84A programlayıcı PCB'si; 3B turntable animasyonu" width="784" height="592" tabindex="0" draggable="false">
+    </div>
+    <div class="p84-turn-bar">
+      <button type="button" data-turn-toggle aria-pressed="true">Duraklat</button>
+      <input type="range" min="0" max="23" value="0" step="1" data-turn-slider aria-label="PCB döndürme açısı">
+      <output data-turn-out>0°</output>
+    </div>
+    <p class="p84-turn-hint">Sürükle · sol/sağ ok tuşları · kaydırıcı. Hareket azaltma açıksa animasyon kendiliğinden başlamaz.</p>
+  </div>
+</div>
+
+<div class="p84-sec" id="p84-parcalar">
+  <h2>6 · Parça listesi ve proje dosyaları</h2>
+  <div class="p84-parts">
+    <span><b>U1</b> PIC16F84A (18 pin DIP soket)</span>
+    <span><b>J1</b> DB9 dişi, dikey PCB tipi</span>
+    <span><b>Q1</b> BC547B</span>
+    <span><b>D1–D3</b> 1N4148</span>
+    <span><b>D4</b> 8,2 V zener, 0,5 W</span>
+    <span><b>R1–R3</b> 10K</span>
+    <span><b>C1</b> 100 nF seramik</span>
+    <span><b>C2</b> 10 µF / 25 V elektrolitik</span>
+    <span><b>C3</b> 100 nF seramik</span>
+    <span><b>PCB</b> 100 × 70 mm, çift taraflı</span>
+    <span><b>Montaj</b> 4 × M3 vida + somun</span>
+    <span><b>Besleme</b> +5 V (DB9 pin 9 veya harici)</span>
+  </div>
+  <div class="p84-note"><b>Üretim ekleri:</b> Orijinal değer listesinde 2 × 10K ve 1 × 100 n görünüyor. Bu yeniden çizimde PGC için R3 10K ve VDD dekuplajı için C3 100 n eklendi. Bunlar devrenin çalışma mantığını değiştirmez; hat korumasını ve gürültü bağışıklığını artırır.</div>
+  <ul>
+    <li><a href="../../assets/pic16f84-programlayici/sema/pic16f84_programlayici.pdf" target="_blank" rel="noopener noreferrer">Şematik PDF</a></li>
+    <li><a href="../../assets/pic16f84-programlayici/pic16f84-kicad.zip">KiCad 10 projesi (şema + PCB + üretici betikleri)</a></li>
+    <li>Doğrulama: <b>ERC 0 / 0</b>, <b>DRC 0 / 0 bağlanmamış</b>. Kart 2 katman, 86 iz segmenti, 6 via, 11 net.</li>
+  </ul>
+  <div class="p84-warn"><b>Son uyarı:</b> Bu sayfa tarihsel bir devreyi eğitim amacıyla yeniden çizer. Gerçek RS-232 seviyeleri ve PIC programlama süreleri için güncel veri sayfasını ve güvenli bir USB-TTL arayüzünü esas al. Devreyi çalıştırmadan önce besleme polaritesini ve 5 V kaynağını ölç.</div>
+</div>
+</article><p class="sub">Bu yazı, orijinal yayın tarihi korunarak eski Blogger arşivinden aktarılmıştır. Teknik bilgiler tarihsel olabilir ve güncel güvenlik standartlarına göre gözden geçirilmelidir.</p><p><a href="https://16f84pic.blogspot.com/2010/11/pic16f84-programlama-devresi.html" target="_blank" rel="noopener noreferrer">Orijinal Blogger yayını</a> · <a href="../index.html">Arşive dön</a></p></main><footer>Elektronik Akademi · Dijital yayın arşivi</footer><script src="../../assets/lightbox.js" defer></script><script src="../../assets/archive-spacing.js" defer></script><script src="../../assets/pic16f84-programlayici/pic16f84.js" defer></script></body></html>
