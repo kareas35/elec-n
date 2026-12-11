@@ -234,6 +234,52 @@ Failed chip erase: uploading error: exit status 1</code></pre>
   </section>
 
   <section class="panel">
+    <h2>Boş çip, yedek çip ve çip takas testi</h2>
+    <p>Çipi çıkarılabilir (soketli) Uno kartlarında bu yöntem, yeni alınan <strong>boş</strong> bir ATmega328P'ye de bootloader yazmak için kullanılır. Aşağıdaki bilgiler uygulamada işine yarar.</p>
+
+    <h3>Boş çipe bootloader yazma</h3>
+    <ol>
+      <li>Her şeyi enerjisiz yap: programlayıcının USB'sini çıkar.</li>
+      <li>Boş çipi hedef kartın soketine tak. <strong>Çipin çentiği, soketin çentiğiyle aynı tarafta olmalı.</strong> Çipi ters takarsan çip ve kart zarar görebilir.</li>
+      <li>Çip bacakları dik ve soketin deliklerine tam oturmalı. Bacak yamuksa çipi masada hafifçe yan yatırıp düzelt.</li>
+      <li>Dersteki kablolamayı kur ve <strong>Bootloader'ı Yükle</strong>'yi çalıştır. İmza <code>1E 95 0F</code> okunmalı.</li>
+      <li>Hedef kartı kendi USB'siyle takıp Blink'i yükle.</li>
+    </ol>
+    <p class="note small">Programlayıcı kartın çipini sökme. Programlayıcının kendi ATmega328P'si ArduinoISP'yi çalıştırır. Boş çipleri her seferinde <em>hedef</em> kartın soketine tak.</p>
+
+    <h3>Çip takas testi: arıza kartta mı, çipte mi?</h3>
+    <p>Bir Arduino çalışmıyorsa arızanın karttan mı çipten mi geldiğini çip değiştirerek ayırabilirsin:</p>
+    <ul>
+      <li><strong>Çalışan çipi şüpheli karta tak.</strong> Yükleme başarılı olursa kart sağlamdır, arıza eski çiptedir.</li>
+      <li><strong>Şüpheli çipi çalışan bir karta tak.</strong> Orada da çalışmazsa çip arızalıdır.</li>
+      <li>Her iki durumda da çalışmıyorsa kartın kendisi (USB-seri çipi, kristal, regülatör) arızalıdır.</li>
+    </ul>
+    <p class="small muted">Bu testle üç boş kartın sağlam olduğu, yalnızca bir çip kullanılarak doğrulanabilir. Çalışan çip her karta takılıp denenir.</p>
+
+    <h3>Çipi sökme ve takma</h3>
+    <ul>
+      <li>Çipi iki kenarından, ince bir tornavida veya çip sökme aletiyle sırayla azar azar kaldır. Tek uçtan zorlarsan bacaklar kırılır.</li>
+      <li>Çipin bacaklarına ve devre kartına dokunmadan önce metal bir yüzeye dokunarak statik elektriği boşalt.</li>
+      <li>Çipi takarken iki sıra bacağı birlikte hizala, sonra düz bastır.</li>
+    </ul>
+
+    <h3>Hangi çip alınmalı?</h3>
+    <table>
+      <tr><th>Kart tipi</th><th>Alınacak çip</th><th>Not</th></tr>
+      <tr><td>Soketli (DIP) Uno</td><td><strong>ATmega328P-PU</strong></td><td>28 bacaklı DIP paket</td></tr>
+      <tr><td>Lehimli (SMD) Uno</td><td><strong>ATmega328P-AU</strong></td><td>32 bacaklı TQFP. Lehimlemek ve sökmek hava tabancası gerektirir</td></tr>
+    </table>
+    <ul>
+      <li>İlanda <strong>"P"</strong> harfi olmalı. P'siz ATmega328'in imzası <code>1E 95 14</code> olduğu için standart Uno ayarıyla tanınmaz.</li>
+      <li>Satıcı <strong>Arduino/Optiboot bootloader yüklü</strong> seçeneği sunuyorsa çipi doğrudan kullanabilirsin. Boş çip alırsan bu derste anlatılan yöntemle kendin yazarsın.</li>
+      <li>Çok ucuz ve tanınmayan satıcılarda yeniden işaretlenmiş çip çıkabilir. İmza <code>1E 95 0F</code> okunuyorsa çip beklediğin çiptir.</li>
+    </ul>
+
+    <h3>Uyumlu başka çipler</h3>
+    <p>Aynı pin dizilimine sahip ATmega168/168P (16 KB), ATmega88 (8 KB) ve ATmega48 (4 KB) soketli kartlara takılabilir, ama flash belleği küçük olduğu için büyük programlar sığmaz. Bu çipler için Arduino IDE'nin standart Uno tanımı yetmez, <strong>MiniCore</strong> adlı ek kart paketini kurup doğru çipi seçmen gerekir. Başka bir şey düşünmüyorsan ATmega328P ile devam et.</p>
+  </section>
+
+  <section class="panel">
     <h2>Güvenlik ve dikkat edilecekler</h2>
     <div class="warn">
       <ul style="margin:0;padding-left:20px">
