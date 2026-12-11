@@ -198,11 +198,39 @@ figure{margin:0}figcaption{color:var(--muted);font-size:.9rem;margin-top:8px}
       <tr><th>Mesaj</th><th>Olası neden</th><th>Ne yapmalı</th></tr>
       <tr><td><code>Missing programmer</code></td><td>Programlayıcı seçilmemiş</td><td>Araçlar → Programlayıcı: Arduino as ISP</td></tr>
       <tr><td><code>programmer is not responding</code><br><code>not in sync: resp=0x00</code></td><td>Yanlış port, programlayıcıda ArduinoISP yüklü değil veya kondansatör takılıyken yüklenmeye çalışılmış</td><td>Port ve kart seçimini kontrol et, ArduinoISP'yi kondansatörsüz yeniden yükle</td></tr>
-      <tr><td><code>initialization failed, rc=-1</code><br><code>Device signature = 0x000000</code></td><td>Hedef çipe ulaşılamıyor: kablolama hatası, kopuk kablo veya çip arızalı</td><td>Tablodaki altı bağlantıyı tek tek kontrol et. Özellikle RST ve MISO'ya bak</td></tr>
-      <tr><td><code>Device signature = 0xffffff</code></td><td>MISO bağlı değil veya hedef çip beslenmiyor</td><td>5V, GND ve MISO kablolarını kontrol et</td></tr>
+      <tr><td><code>Device signature = FF FF FF</code><br><code>Error: invalid device signature</code><br>(eski sürümlerde <code>0xffffff</code>)</td><td>Hedef çipten cevap gelmiyor: MISO veya RST kablosu kopuk, hedef beslenmiyor ya da çip arızalı</td><td>Aşağıdaki <strong>Gerçek bir hata örneği</strong> bölümündeki kontrol sırasını uygula</td></tr>
+      <tr><td><code>initialization failed, rc=-1</code><br><code>Device signature = 00 00 00</code><br>(eski sürümlerde <code>0x000000</code>)</td><td>Hedef çipe ulaşılamıyor: kablolama hatası, kopuk kablo veya çip arızalı</td><td>Tablodaki altı bağlantıyı tek tek kontrol et. Özellikle RST ve MISO'ya bak</td></tr>
       <tr><td><code>Invalid device signature</code><br>(<code>1E 95 14</code> okunuyor)</td><td>Kart ATmega328P yerine eski <em>ATmega328</em> (P'siz) çipi taşıyor. Ucuz klonlarda görülür</td><td>Çip sağlam. Standart yöntem bu çipi tanımaz, ek ayar gerekir</td></tr>
       <tr><td><code>Done burning bootloader</code> ama yükleme yine olmuyor</td><td>Kristal (16 MHz) veya çipin kendisi arızalı</td><td>Başka bir ATmega328P ile dene; kristalin etrafındaki lehimleri kontrol et</td></tr>
     </table>
+  </section>
+
+  <section class="panel">
+    <h2>Gerçek bir hata örneği: Device signature = FF FF FF</h2>
+    <p>Aşağıdaki çıktı, bu dersteki kablolama kurulduğunda <strong>Araçlar → Bootloader'ı Yükle</strong> sırasında alınmış gerçek bir hatadır. Arduino IDE bu ayrıntıyı varsayılan olarak göstermez. Görmek için <strong>File → Preferences → Show verbose output during: upload</strong> (Türkçe arayüzde Dosya → Tercihler) kutusunu işaretle ve komutu tekrar çalıştır.</p>
+<pre><code>AVR device initialized and ready to accept instructions
+Device signature = FF FF FF (retrying)
+Device signature = FF FF FF (retrying)
+Device signature = FF FF FF
+Error: invalid device signature
+Error: expected signature for ATmega328P is 1E 95 0F
+  - double check connections and try again, or use -F to carry on regardless
+Failed chip erase: uploading error: exit status 1</code></pre>
+    <h3>Çıktıyı nasıl okuruz?</h3>
+    <ul>
+      <li><code>AVR device initialized and ready to accept instructions</code>: <strong>Programlayıcı sağlam.</strong> ArduinoISP doğru yüklenmiş, port ve programlayıcı seçimi doğru.</li>
+      <li><code>Device signature = FF FF FF</code>: Programlayıcı hedef çipten imzasını sormuş, ama hat boşta kalıp yüksekte okunmuş. Çip cevap vermiyor. Doğru imza <code>1E 95 0F</code> olmalıdır.</li>
+      <li><code>Failed chip erase</code>: Bu bir sonuçtur, ayrı bir arıza değildir. İmza doğrulanamadığı için işlem durmuştur.</li>
+    </ul>
+    <p class="note small">Çıktıdaki <code>Vtarget : 0.0 V</code> satırı hedef kartın beslendiğini <strong>göstermez</strong>. ArduinoISP gerilim ölçmediği için bu değer her zaman 0,0 V yazar. Beslemeyi hedef kartın ON LED'inden veya multimetreyle kontrol et.</p>
+    <h3>Kontrol sırası</h3>
+    <ol>
+      <li><strong>Hedef kartın ON LED'i yanıyor mu?</strong> (Hedef kartın USB'si takılı değil, 5V ve GND kablolarından besleniyor.) Yanmıyorsa 5V ve GND kablolarını kontrol et.</li>
+      <li><strong>Multimetreyle süreklilik ölç</strong> (bip konumu): programlayıcı D12 ↔ hedef ICSP <strong>MISO</strong> ve programlayıcı D10 ↔ hedef ICSP <strong>RST</strong>. Biplemeyen kabloyu değiştir. Ucuz jumper kabloların içi sık sık kopuktur.</li>
+      <li><strong>Kabloları pinlere tam oturt.</strong> Gevşek dişi uçlar en sık yapılan hatadır.</li>
+      <li><strong>Yöntemi çalışan bir kartla doğrula.</strong> Aynı kablolamayı çalışan bir Uno'ya bağla ve Bootloader'ı Yükle'yi çalıştır. <code>1E 95 0F</code> okunuyorsa kablolama ve yöntem doğrudur, sorun bozuk kartın kendisindedir.</li>
+    </ol>
+    <p>Kablolar ve besleme sağlamken imza hâlâ <code>FF FF FF</code> okunuyorsa <strong>hedef ATmega328P çipi arızalıdır</strong>. Bu durumda çipi (veya kartı) değiştirmek gerekir. Böyle bir kartta pin 13'teki L LED'inin sürekli yanık kalması da çipin çalışmadığına işaret eder.</p>
   </section>
 
   <section class="panel">
