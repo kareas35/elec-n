@@ -1,10 +1,10 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NE555 Servo SÃ¼rÃ¼cÃ¼ â€” PCB ve Åematik Denetimi, Ã‡alÄ±ÅŸan SimÃ¼lasyon | Elektronik Akademi</title>
-<meta name="description" content="KullanÄ±cÄ±nÄ±n servo Driver NE555li KiCad projesinin denetimi: bulunan topoloji ve DRC hatalarÄ±, Ã§alÄ±ÅŸan 555 astable + 2N3904 servo sinyal Ã¼reteci, ÅŸema, PCB, Ã¼retim dosyalarÄ± ve tarayÄ±cÄ± iÃ§i etkileÅŸimli simÃ¼lasyon.">
+<title>NE555 Servo Sürücü — PCB ve Şematik Denetimi, Çalışan Simülasyon | Elektronik Akademi</title>
+<meta name="description" content="Kullanıcının servo Driver NE555li KiCad projesinin denetimi: bulunan topoloji ve DRC hataları, çalışan 555 astable + 2N3904 servo sinyal üreteci, şema, PCB, üretim dosyaları ve tarayıcı içi etkileşimli simülasyon.">
 <link rel="stylesheet" href="../../assets/archive.css">
 <style>
 :root {--ink:#111827; --ink2:#374151; --muted:#6b7280;
@@ -110,212 +110,212 @@
 </head>
 <body>
 <header>
-  <a href="../index.html">&larr; TÃ¼m yayÄ±nlara dÃ¶n</a>
-  <h1>NE555 Servo SÃ¼rÃ¼cÃ¼ â€” PCB ve Åematik Denetimi</h1>
-  <div>2026-12-11 Â· Motor ve SÃ¼rÃ¼cÃ¼ler</div>
+  <a href="../index.html">&larr; Tüm yayınlara dön</a>
+  <h1>NE555 Servo Sürücü — PCB ve Şematik Denetimi</h1>
+  <div>2026-12-11 · Motor ve Sürücüler</div>
 </header>
 <main>
 <article class="panel">
 <div class="rapor">
 <div class="grid-3">
     <div class="kpi bad">
-      <div class="n">8 â†’ 0</div>
+      <div class="n">8 → 0</div>
       <div class="l">DRC ihlali</div>
-      <div class="d">Ã–lÃ§Ã¼ boÅŸluÄŸu 0,15 mm olan 1 mm adÄ±mlÄ± konnektÃ¶rler kaldÄ±rÄ±ldÄ±.</div>
+      <div class="d">Ölçü boşluğu 0,15 mm olan 1 mm adımlı konnektörler kaldırıldı.</div>
     </div>
     <div class="kpi ok">
       <div class="n">36 / 36</div>
-      <div class="l">netâ€“pad eÅŸleÅŸmesi</div>
-      <div class="d">Åema netlist'i ile PCB arasÄ±nda eksik, fazla veya yanlÄ±ÅŸ baÄŸlantÄ± yok.</div>
+      <div class="l">net–pad eşleşmesi</div>
+      <div class="d">Şema netlist'i ile PCB arasında eksik, fazla veya yanlış bağlantı yok.</div>
     </div>
     <div class="kpi ac">
-      <div class="n">0,72 â€“ 2,24 ms</div>
+      <div class="n">0,72 – 2,24 ms</div>
       <div class="l">ayarlanabilir darbe</div>
-      <div class="d">47â€“60 Hz Ã§erÃ§eve; merkez ayarda 1,50 ms â‰ˆ 50 Hz.</div>
+      <div class="d">47–60 Hz çerçeve; merkez ayarda 1,50 ms ≈ 50 Hz.</div>
     </div>
   </div>
 
   <nav class="toc">
-    <a href="#ozet">Ã–zet</a>
+    <a href="#ozet">Özet</a>
     <a href="#bulgular">Bulunan hatalar</a>
-    <a href="#tasarim">Yeni tasarÄ±m</a>
-    <a href="#sema">Åema</a>
+    <a href="#tasarim">Yeni tasarım</a>
+    <a href="#sema">Şema</a>
     <a href="#sim">Zamanlama</a>
-    <a href="#kontrol-sim">Servo simÃ¼lasyonu</a>
+    <a href="#kontrol-sim">Servo simülasyonu</a>
     <a href="#pcb">PCB</a>
-    <a href="#kontrol">Kontrol sonuÃ§larÄ±</a>
+    <a href="#kontrol">Kontrol sonuçları</a>
     <a href="#bom">Malzeme listesi</a>
-    <a href="#uretim">Ãœretim dosyalarÄ±</a>
+    <a href="#uretim">Üretim dosyaları</a>
     <a href="#riskler">Notlar ve riskler</a>
   </nav>
 
   <section id="ozet">
-    <h2><span class="no">1</span>Ã–zet</h2>
+    <h2><span class="no">1</span>Özet</h2>
     <p class="lead">
-      KullanÄ±cÄ±nÄ±n <b>â€œservo Driver Ne555liâ€</b> KiCad projesi iki ayrÄ± aÃ§Ä±dan denetlendi:
-      Ã¼retilebilirlik (DRC) ve elektriksel doÄŸruluk. Kart geometrisi dÃ¼zgÃ¼n olsa da
-      <b>devre topolojisi osilasyon Ã¼retemiyordu</b>: NE555'in eÅŸik bacaklarÄ± topraÄŸa baÄŸlÄ±ydÄ±,
-      zamanlama kondansatÃ¶rÃ¼ yoktu ve besleme kondansatÃ¶rÃ¼nÃ¼n iki bacaÄŸÄ± da topraktaydÄ±.
-      Bu nedenle yalnÄ±zca ayak izi dÃ¼zeltmek yeterli deÄŸildi; devre, <b>Ã§alÄ±ÅŸan bir 555 astable
-      servo sinyal Ã¼reteci</b> olarak yeniden Ã§izildi.
+      Kullanıcının <b>“servo Driver Ne555li”</b> KiCad projesi iki ayrı açıdan denetlendi:
+      üretilebilirlik (DRC) ve elektriksel doğruluk. Kart geometrisi düzgün olsa da
+      <b>devre topolojisi osilasyon üretemiyordu</b>: NE555'in eşik bacakları toprağa bağlıydı,
+      zamanlama kondansatörü yoktu ve besleme kondansatörünün iki bacağı da topraktaydı.
+      Bu nedenle yalnızca ayak izi düzeltmek yeterli değildi; devre, <b>çalışan bir 555 astable
+      servo sinyal üreteci</b> olarak yeniden çizildi.
     </p>
     <div class="callout ok">
-      <b>SonuÃ§</b>
-      Yeni ÅŸema ve PCB sÄ±fÄ±rdan Ã¼retildi: <b>ERC 0 ihlal</b>, <b>DRC 0 ihlal / 0 baÄŸlantÄ±sÄ±z pad</b>.
-      SimÃ¼lasyon 0,72â€“2,24 ms darbe ve 47â€“60 Hz Ã§erÃ§eve veriyor. Orijinal proje dosyalarÄ±na
-      dokunulmadÄ±; tÃ¼m Ã§alÄ±ÅŸma <code>uretim/</code> klasÃ¶rÃ¼nde yapÄ±ldÄ±.
+      <b>Sonuç</b>
+      Yeni şema ve PCB sıfırdan üretildi: <b>ERC 0 ihlal</b>, <b>DRC 0 ihlal / 0 bağlantısız pad</b>.
+      Simülasyon 0,72–2,24 ms darbe ve 47–60 Hz çerçeve veriyor. Orijinal proje dosyalarına
+      dokunulmadı; tüm çalışma <code>uretim/</code> klasöründe yapıldı.
     </div>
     <div class="two">
       <figure>
-        <div class="frame"><img src="../../assets/servo-driver-ne555/gorsel/eski_pcb_3d.png" alt="Ã–nceki kartÄ±n 3B gÃ¶rÃ¼nÃ¼mÃ¼: 1 mm adÄ±mlÄ± konnektÃ¶rler ve 0,2 mm izler" loading="lazy"></div>
-        <figcaption><b>Ã–nce â€”</b> 51 Ã— 47,5 mm, 8 DRC ihlali, GND dolgusu yok, izler 0,2 mm, servo konnektÃ¶rÃ¼ 1 mm adÄ±mlÄ±.</figcaption>
+        <div class="frame"><img src="../../assets/servo-driver-ne555/gorsel/eski_pcb_3d.png" alt="Önceki kartın 3B görünümü: 1 mm adımlı konnektörler ve 0,2 mm izler" loading="lazy"></div>
+        <figcaption><b>Önce —</b> 51 × 47,5 mm, 8 DRC ihlali, GND dolgusu yok, izler 0,2 mm, servo konnektörü 1 mm adımlı.</figcaption>
       </figure>
       <figure>
-        <div class="frame"><img src="../../assets/servo-driver-ne555/gorsel/pcb_3d.png" alt="Yeni kartÄ±n 3B gÃ¶rÃ¼nÃ¼mÃ¼: 2,54 mm servo konnektÃ¶rÃ¼, GND dolgusu ve 0,4 mm izler" loading="lazy"></div>
-        <figcaption><b>Sonra â€”</b> 70 Ã— 52 mm, 2,54 mm servo konnektÃ¶rÃ¼, arka yÃ¼zde GND dolgusu, 0,4 mm izler, 4 montaj deliÄŸi.</figcaption>
+        <div class="frame"><img src="../../assets/servo-driver-ne555/gorsel/pcb_3d.png" alt="Yeni kartın 3B görünümü: 2,54 mm servo konnektörü, GND dolgusu ve 0,4 mm izler" loading="lazy"></div>
+        <figcaption><b>Sonra —</b> 70 × 52 mm, 2,54 mm servo konnektörü, arka yüzde GND dolgusu, 0,4 mm izler, 4 montaj deliği.</figcaption>
       </figure>
     </div>
   </section>
 
   <section id="bulgular">
-    <h2><span class="no">2</span>Bulunan hatalar ve kanÄ±tlarÄ±</h2>
-    <p class="lead">AÅŸaÄŸÄ±daki maddeler, projenin kendi netlist'inden (<code>cikti/netlist.net</code>) ve DRC raporundan doÄŸrudan okundu. ERC'nin 0 Ã§Ä±kmasÄ± bu hatalarÄ± yakalamaz; ERC yalnÄ±zca kural (pin tipi, sÃ¼rÃ¼cÃ¼sÃ¼z net) denetler, topolojiyi denetlemez.</p>
+    <h2><span class="no">2</span>Bulunan hatalar ve kanıtları</h2>
+    <p class="lead">Aşağıdaki maddeler, projenin kendi netlist'inden (<code>cikti/netlist.net</code>) ve DRC raporundan doğrudan okundu. ERC'nin 0 çıkması bu hataları yakalamaz; ERC yalnızca kural (pin tipi, sürücüsüz net) denetler, topolojiyi denetlemez.</p>
 
     <table class="tbl">
       <thead>
-        <tr><th style="width:34%">Bulgu</th><th style="width:14%">Ã–nem</th><th>KanÄ±t / sonucu</th></tr>
+        <tr><th style="width:34%">Bulgu</th><th style="width:14%">Önem</th><th>Kanıt / sonucu</th></tr>
       </thead>
       <tbody>
         <tr>
           <td><b>U1 TRIG (2) ve THRES (6) toprakta</b></td>
           <td><span class="badge e">Kritik</span></td>
-          <td>Netlist: <code>PWR_GND â†’ U1.2, U1.6</code>. Her iki karÅŸÄ±laÅŸtÄ±rÄ±cÄ± giriÅŸi 0 V'ta kalÄ±r; kondansatÃ¶r hiÃ§bir zaman 1/3â€“2/3 Vcc aralÄ±ÄŸÄ±nda salÄ±nmaz. <b>Osilasyon yok.</b></td>
+          <td>Netlist: <code>PWR_GND → U1.2, U1.6</code>. Her iki karşılaştırıcı girişi 0 V'ta kalır; kondansatör hiçbir zaman 1/3–2/3 Vcc aralığında salınmaz. <b>Osilasyon yok.</b></td>
         </tr>
         <tr>
-          <td><b>C2 besleme kondansatÃ¶rÃ¼nÃ¼n iki bacaÄŸÄ± toprakta</b></td>
+          <td><b>C2 besleme kondansatörünün iki bacağı toprakta</b></td>
           <td><span class="badge e">Kritik</span></td>
-          <td>Netlist: <code>PWR_GND â†’ C2.1, C2.2</code>. KondansatÃ¶r kÄ±sa devre; dekuplaj iÅŸlevi yok, ayrÄ±ca gereksiz kÄ±sa devre.</td>
+          <td>Netlist: <code>PWR_GND → C2.1, C2.2</code>. Kondansatör kısa devre; dekuplaj işlevi yok, ayrıca gereksiz kısa devre.</td>
         </tr>
         <tr>
-          <td><b>Zamanlama kondansatÃ¶rÃ¼ yok</b></td>
+          <td><b>Zamanlama kondansatörü yok</b></td>
           <td><span class="badge e">Kritik</span></td>
-          <td>Netlist'te U1.7 (DISCH) yalnÄ±zca <code>P1</code> ve <code>R4</code>'e gidiyor; topraÄŸa veya beslemeye baÄŸlÄ± bir C yok. 555 astable iÃ§in <b>ÅŸarjâ€“deÅŸarj kondansatÃ¶rÃ¼ zorunludur</b>.</td>
+          <td>Netlist'te U1.7 (DISCH) yalnızca <code>P1</code> ve <code>R4</code>'e gidiyor; toprağa veya beslemeye bağlı bir C yok. 555 astable için <b>şarj–deşarj kondansatörü zorunludur</b>.</td>
         </tr>
         <tr>
-          <td><b>Pot baÄŸlantÄ±larÄ± astable topolojisine uymuyor</b></td>
+          <td><b>Pot bağlantıları astable topolojisine uymuyor</b></td>
           <td><span class="badge e">Kritik</span></td>
-          <td><code>P1.1â€“P1.2</code> kÄ±sa (rheostat), <code>R1.2â€“R1.3</code> toprakta. SonuÃ§: 555'in eÅŸik/darbe oranÄ±nÄ± belirleyen direnÃ§ aÄŸÄ± oluÅŸmuyor.</td>
+          <td><code>P1.1–P1.2</code> kısa (rheostat), <code>R1.2–R1.3</code> toprakta. Sonuç: 555'in eşik/darbe oranını belirleyen direnç ağı oluşmuyor.</td>
         </tr>
         <tr>
           <td><b>+9 V besleme</b></td>
           <td><span class="badge e">Kritik</span></td>
-          <td>Standart servo (SG90/MG996R vb.) 4,8â€“6 V ile Ã§alÄ±ÅŸÄ±r. 9 V servo ve sinyal seviyesi iÃ§in uygun deÄŸil. Yeni tasarÄ±m <b>+5 V</b>.</td>
+          <td>Standart servo (SG90/MG996R vb.) 4,8–6 V ile çalışır. 9 V servo ve sinyal seviyesi için uygun değil. Yeni tasarım <b>+5 V</b>.</td>
         </tr>
         <tr>
-          <td><b>J1 servo konnektÃ¶rÃ¼ 1,00 mm adÄ±mlÄ±</b></td>
+          <td><b>J1 servo konnektörü 1,00 mm adımlı</b></td>
           <td><span class="badge w">Mekanik</span></td>
-          <td>Servo kablosu 2,54 mm diÅŸi konnektÃ¶r ister. AyrÄ±ca 1 mm adÄ±mda 0,85 mm pedler arasÄ± boÅŸluk 0,15 mm kalÄ±yor â†’ DRC ihlali.</td>
+          <td>Servo kablosu 2,54 mm dişi konnektör ister. Ayrıca 1 mm adımda 0,85 mm pedler arası boşluk 0,15 mm kalıyor → DRC ihlali.</td>
         </tr>
         <tr>
-          <td><b>J3 Ã¼Ã§Ã¼ncÃ¼ pedi netsiz</b></td>
-          <td><span class="badge w">Ãœretim</span></td>
-          <td>2 pinli gÃ¼Ã§ giriÅŸi yerine 3 pinli header kullanÄ±lmÄ±ÅŸ; 3. ped havada. Lehim kÃ¶prÃ¼sÃ¼ riski.</td>
+          <td><b>J3 üçüncü pedi netsiz</b></td>
+          <td><span class="badge w">Üretim</span></td>
+          <td>2 pinli güç girişi yerine 3 pinli header kullanılmış; 3. ped havada. Lehim köprüsü riski.</td>
         </tr>
         <tr>
-          <td><b>8 Ã— DRC boÅŸluk ihlali</b></td>
-          <td><span class="badge e">Ãœretim</span></td>
-          <td><code>clearance: gereken 0,2000 mm, mevcut 0,1500 mm</code> â€” J1 ve J3 pedleri arasÄ±nda. Bu haliyle baskÄ±, standart bir Ã¼reticide reddedilir.</td>
+          <td><b>8 × DRC boşluk ihlali</b></td>
+          <td><span class="badge e">Üretim</span></td>
+          <td><code>clearance: gereken 0,2000 mm, mevcut 0,1500 mm</code> — J1 ve J3 pedleri arasında. Bu haliyle baskı, standart bir üreticide reddedilir.</td>
         </tr>
       </tbody>
     </table>
 
     <div class="callout bad">
-      <b>Neden dÃ¼zeltme deÄŸil, yeniden Ã§izim?</b>
-      HatalarÄ±n tamamÄ± <em>baÄŸlantÄ± ÅŸemasÄ±nda</em>. Ayak izi veya iz deÄŸiÅŸtirmek osilasyonu saÄŸlamaz;
-      zamanlama aÄŸÄ±nÄ±, tersleyici katÄ± ve konnektÃ¶rleri birlikte deÄŸiÅŸtirmek gerekir.
-      Bu nedenle mevcut yerleÅŸimi zorlamak yerine, aynÄ± iÅŸlevi doÄŸru kuran temiz bir
-      <b>Ã¼retim varyantÄ±</b> Ã§izildi. Orijinal dosyalar olduÄŸu gibi bÄ±rakÄ±ldÄ±.
+      <b>Neden düzeltme değil, yeniden çizim?</b>
+      Hataların tamamı <em>bağlantı şemasında</em>. Ayak izi veya iz değiştirmek osilasyonu sağlamaz;
+      zamanlama ağını, tersleyici katı ve konnektörleri birlikte değiştirmek gerekir.
+      Bu nedenle mevcut yerleşimi zorlamak yerine, aynı işlevi doğru kuran temiz bir
+      <b>üretim varyantı</b> çizildi. Orijinal dosyalar olduğu gibi bırakıldı.
     </div>
   </section>
 
   <section id="tasarim">
-    <h2><span class="no">3</span>Yeni tasarÄ±m: 555 astable + NPN tampon</h2>
+    <h2><span class="no">3</span>Yeni tasarım: 555 astable + NPN tampon</h2>
     <p class="lead">
-      NE555 standart astable baÄŸlantÄ±da Ã§alÄ±ÅŸÄ±r. Ã‡Ä±kÄ±ÅŸ (pin 3) yÃ¼ksekken T1 (2N3904) iletime girer ve
-      <b>servo sinyali LOW</b> olur. Bu nedenle <b>servo darbesi = 555'in t<sub>low</sub> sÃ¼resi</b>.
-      BÃ¶ylece darbe geniÅŸliÄŸi doÄŸrudan R1 ile, Ã§erÃ§eve ise P1 ile ayarlanÄ±r.
+      NE555 standart astable bağlantıda çalışır. Çıkış (pin 3) yüksekken T1 (2N3904) iletime girer ve
+      <b>servo sinyali LOW</b> olur. Bu nedenle <b>servo darbesi = 555'in t<sub>low</sub> süresi</b>.
+      Böylece darbe genişliği doğrudan R1 ile, çerçeve ise P1 ile ayarlanır.
     </p>
 
     <div class="eq">
-      t<sub>high</sub> = 0,693 Â· (R4 + P1 + R5 + R1) Â· C3<br>
-      t<sub>low</sub>&nbsp; = 0,693 Â· (R5 + R1) Â· C3&nbsp;&nbsp;â†’ servo darbesi<br>
+      t<sub>high</sub> = 0,693 · (R4 + P1 + R5 + R1) · C3<br>
+      t<sub>low</sub>&nbsp; = 0,693 · (R5 + R1) · C3&nbsp;&nbsp;→ servo darbesi<br>
       f = 1 / (t<sub>high</sub> + t<sub>low</sub>)
     </div>
 
     <table class="tbl">
-      <thead><tr><th>Eleman</th><th>DeÄŸer</th><th>GÃ¶rev</th><th>SeÃ§im gerekÃ§esi</th></tr></thead>
+      <thead><tr><th>Eleman</th><th>Değer</th><th>Görev</th><th>Seçim gerekçesi</th></tr></thead>
       <tbody>
-        <tr><td><code>R4</code></td><td>10 kÎ©</td><td>Åarj direnci</td><td>t<sub>high</sub>'Ä± belirler; Ã§erÃ§eveyi ~17â€“19 ms'de tutar.</td></tr>
-        <tr><td><code>P1</code></td><td>1 kÎ© trimpot</td><td>Ã‡erÃ§eve ince ayarÄ±</td><td>YalnÄ±zca t<sub>high</sub>'Ä± deÄŸiÅŸtirir; darbe geniÅŸliÄŸini etkilemez.</td></tr>
-        <tr><td><code>R5</code></td><td>470 Î©</td><td>DeÅŸarj direnci</td><td>En kÄ±sa darbeyi 0,72 ms'ye oturtur.</td></tr>
-        <tr><td><code>R1</code></td><td>1 kÎ© panel pot</td><td>Darbe geniÅŸliÄŸi</td><td>0,72â€“2,24 ms aralÄ±ÄŸÄ± (â‰ˆ 0Â°â€“180Â° servo).</td></tr>
-        <tr><td><code>C3</code></td><td>2,2 ÂµF</td><td>Zamanlama kondansatÃ¶rÃ¼</td><td>Film (MKS) veya kararlÄ± MLCC Ã¶nerilir; elektrolitik toleransÄ± yÃ¼ksektir.</td></tr>
-        <tr><td><code>C1</code></td><td>100 nF</td><td>CONT (pin 5) dekuplajÄ±</td><td>KarÅŸÄ±laÅŸtÄ±rÄ±cÄ± referansÄ±nÄ± temizler.</td></tr>
-        <tr><td><code>C2</code></td><td>10 ÂµF</td><td>Besleme dekuplajÄ±</td><td>Servo akÄ±m darbelerini yumuÅŸatÄ±r.</td></tr>
-        <tr><td><code>R3</code></td><td>10 kÎ©</td><td>T1 baz direnci</td><td>Baz akÄ±mÄ±nÄ± sÄ±nÄ±rlar (~0,4 mA).</td></tr>
-        <tr><td><code>T1</code></td><td>2N3904</td><td>Tersleyici tampon</td><td>555 Ã§Ä±kÄ±ÅŸÄ±nÄ± servo sinyaline Ã§evirir; 5 V seviyesinde Ã§alÄ±ÅŸÄ±r.</td></tr>
-        <tr><td><code>R2</code></td><td>820 Î©</td><td>Sinyal pull-up</td><td>T1 kesimdeyken hattÄ± +5 V'a Ã§eker (~6 mA).</td></tr>
-        <tr><td><code>U1</code></td><td>NE555P</td><td>ZamanlayÄ±cÄ±</td><td>DIP-8 soket; klasik astable.</td></tr>
-        <tr><td><code>J1</code></td><td>1Ã—3 Â· 2,54 mm</td><td>Servo Ã§Ä±kÄ±ÅŸÄ±</td><td>1 = +5 V, 2 = sinyal, 3 = GND (standart servo sÄ±rasÄ±).</td></tr>
-        <tr><td><code>J3</code></td><td>1Ã—2 Â· 2,54 mm</td><td>5 V gÃ¼Ã§ giriÅŸi</td><td>Kutuplama silkscreen'de yazÄ±lÄ±.</td></tr>
+        <tr><td><code>R4</code></td><td>10 kΩ</td><td>Şarj direnci</td><td>t<sub>high</sub>'ı belirler; çerçeveyi ~17–19 ms'de tutar.</td></tr>
+        <tr><td><code>P1</code></td><td>1 kΩ trimpot</td><td>Çerçeve ince ayarı</td><td>Yalnızca t<sub>high</sub>'ı değiştirir; darbe genişliğini etkilemez.</td></tr>
+        <tr><td><code>R5</code></td><td>470 Ω</td><td>Deşarj direnci</td><td>En kısa darbeyi 0,72 ms'ye oturtur.</td></tr>
+        <tr><td><code>R1</code></td><td>1 kΩ panel pot</td><td>Darbe genişliği</td><td>0,72–2,24 ms aralığı (≈ 0°–180° servo).</td></tr>
+        <tr><td><code>C3</code></td><td>2,2 µF</td><td>Zamanlama kondansatörü</td><td>Film (MKS) veya kararlı MLCC önerilir; elektrolitik toleransı yüksektir.</td></tr>
+        <tr><td><code>C1</code></td><td>100 nF</td><td>CONT (pin 5) dekuplajı</td><td>Karşılaştırıcı referansını temizler.</td></tr>
+        <tr><td><code>C2</code></td><td>10 µF</td><td>Besleme dekuplajı</td><td>Servo akım darbelerini yumuşatır.</td></tr>
+        <tr><td><code>R3</code></td><td>10 kΩ</td><td>T1 baz direnci</td><td>Baz akımını sınırlar (~0,4 mA).</td></tr>
+        <tr><td><code>T1</code></td><td>2N3904</td><td>Tersleyici tampon</td><td>555 çıkışını servo sinyaline çevirir; 5 V seviyesinde çalışır.</td></tr>
+        <tr><td><code>R2</code></td><td>820 Ω</td><td>Sinyal pull-up</td><td>T1 kesimdeyken hattı +5 V'a çeker (~6 mA).</td></tr>
+        <tr><td><code>U1</code></td><td>NE555P</td><td>Zamanlayıcı</td><td>DIP-8 soket; klasik astable.</td></tr>
+        <tr><td><code>J1</code></td><td>1×3 · 2,54 mm</td><td>Servo çıkışı</td><td>1 = +5 V, 2 = sinyal, 3 = GND (standart servo sırası).</td></tr>
+        <tr><td><code>J3</code></td><td>1×2 · 2,54 mm</td><td>5 V güç girişi</td><td>Kutuplama silkscreen'de yazılı.</td></tr>
       </tbody>
     </table>
   </section>
 
   <section id="sema">
-    <h2><span class="no">4</span>Åematik</h2>
+    <h2><span class="no">4</span>Şematik</h2>
     <p class="lead">
-      BaÄŸlantÄ±lar net etiketleriyle kurulur; her bacak ucundan kÄ±sa bir tel Ã§Ä±kÄ±p etiketle
-      sonlanÄ±r. AynÄ± adÄ± taÅŸÄ±yan etiketler aynÄ± neti oluÅŸturur (KiCad standardÄ±). Bu yÃ¶ntem
-      hem okunaklÄ±dÄ±r hem de netlist Ã¼zerinden makine ile doÄŸrulanabilir.
+      Bağlantılar net etiketleriyle kurulur; her bacak ucundan kısa bir tel çıkıp etiketle
+      sonlanır. Aynı adı taşıyan etiketler aynı neti oluşturur (KiCad standardı). Bu yöntem
+      hem okunaklıdır hem de netlist üzerinden makine ile doğrulanabilir.
     </p>
     <figure>
       <div class="frame">
         <a href="../../assets/servo-driver-ne555/gorsel/sema.svg" target="_blank" rel="noopener">
-          <img src="../../assets/servo-driver-ne555/gorsel/sema.svg" alt="NE555 servo sÃ¼rÃ¼cÃ¼ ÅŸemasÄ±: zamanlama aÄŸÄ± R4, P1, R5, R1, C3; U1 NE555P; R3 ve T1 2N3904 tersleyici; J1 servo ve J3 gÃ¼Ã§ konnektÃ¶rleri" loading="lazy">
+          <img src="../../assets/servo-driver-ne555/gorsel/sema.svg" alt="NE555 servo sürücü şeması: zamanlama ağı R4, P1, R5, R1, C3; U1 NE555P; R3 ve T1 2N3904 tersleyici; J1 servo ve J3 güç konnektörleri" loading="lazy">
         </a>
       </div>
-      <figcaption><b>Åekil 1 â€”</b> Yeni ÅŸema (A4). Zamanlama aÄŸÄ± solda, 555 ortada, tersleyici ve servo Ã§Ä±kÄ±ÅŸÄ± saÄŸda. BÃ¼yÃ¼tmek iÃ§in gÃ¶rsele tÄ±klayÄ±n.</figcaption>
+      <figcaption><b>Şekil 1 —</b> Yeni şema (A4). Zamanlama ağı solda, 555 ortada, tersleyici ve servo çıkışı sağda. Büyütmek için görsele tıklayın.</figcaption>
     </figure>
     <p class="muted">
-      <a href="../../assets/servo-driver-ne555/gorsel/sema.svg" target="_blank" rel="noopener">SVG olarak aÃ§</a> Â·
-      <a href="../../assets/servo-driver-ne555/gorsel/sema.pdf" target="_blank" rel="noopener">PDF olarak aÃ§</a> Â·
+      <a href="../../assets/servo-driver-ne555/gorsel/sema.svg" target="_blank" rel="noopener">SVG olarak aç</a> ·
+      <a href="../../assets/servo-driver-ne555/gorsel/sema.pdf" target="_blank" rel="noopener">PDF olarak aç</a> ·
       <a href="../../assets/servo-driver-ne555/servo-driver-ne555-kicad.zip">KiCad projesini indir (zip)</a>
     </p>
 
-    <h3>Bacak baÄŸlantÄ±larÄ±</h3>
+    <h3>Bacak bağlantıları</h3>
     <div class="two">
       <table class="tbl">
-        <thead><tr><th>U1 (NE555P)</th><th>BaÄŸlantÄ±</th></tr></thead>
+        <thead><tr><th>U1 (NE555P)</th><th>Bağlantı</th></tr></thead>
         <tbody>
           <tr><td>1 GND</td><td>GND</td></tr>
-          <tr><td>2 TRIG</td><td>TIMING (C3 Ã¼st uÃ§)</td></tr>
-          <tr><td>3 OUT</td><td>PWM â†’ R3</td></tr>
+          <tr><td>2 TRIG</td><td>TIMING (C3 üst uç)</td></tr>
+          <tr><td>3 OUT</td><td>PWM → R3</td></tr>
           <tr><td>4 RESET</td><td>+5 V</td></tr>
-          <tr><td>5 CONT</td><td>C1 100 nF â†’ GND</td></tr>
+          <tr><td>5 CONT</td><td>C1 100 nF → GND</td></tr>
           <tr><td>6 THRES</td><td>TIMING</td></tr>
           <tr><td>7 DISCH</td><td>DISCH (P1 / R5)</td></tr>
           <tr><td>8 VCC</td><td>+5 V</td></tr>
         </tbody>
       </table>
       <table class="tbl">
-        <thead><tr><th>KonnektÃ¶r</th><th>BaÄŸlantÄ±</th></tr></thead>
+        <thead><tr><th>Konnektör</th><th>Bağlantı</th></tr></thead>
         <tbody>
           <tr><td>J1.1</td><td>+5 V (servo beslemesi)</td></tr>
-          <tr><td>J1.2</td><td>SIG (T1 kolektÃ¶rÃ¼)</td></tr>
+          <tr><td>J1.2</td><td>SIG (T1 kolektörü)</td></tr>
           <tr><td>J1.3</td><td>GND</td></tr>
-          <tr><td>J3.1</td><td>+5 V giriÅŸ</td></tr>
-          <tr><td>J3.2</td><td>GND giriÅŸ</td></tr>
+          <tr><td>J3.1</td><td>+5 V giriş</td></tr>
+          <tr><td>J3.2</td><td>GND giriş</td></tr>
           <tr><td>T1</td><td>E=GND, B=R3, C=SIG</td></tr>
         </tbody>
       </table>
@@ -323,241 +323,241 @@
   </section>
 
   <section id="sim">
-    <h2><span class="no">5</span>Zamanlama analizi ve simÃ¼lasyon</h2>
+    <h2><span class="no">5</span>Zamanlama analizi ve simülasyon</h2>
     <p class="lead">
-      Bu makinede <code>ngspice</code> Ã§alÄ±ÅŸtÄ±rÄ±labiliri kurulu olmadÄ±ÄŸÄ± iÃ§in devre, 555'in gerÃ§ek
-      Ã§alÄ±ÅŸma kuralÄ±yla (1/3 ve 2/3 Vcc eÅŸikleri, RC Ã¼stel ÅŸarj/deÅŸarj, ideal karÅŸÄ±laÅŸtÄ±rÄ±cÄ±)
-      <b>olay tabanlÄ±</b> olarak Ã§Ã¶zÃ¼ldÃ¼. KullanÄ±lan baÄŸÄ±ntÄ±lar Ã¼retici veri sayfasÄ±ndaki astable
-      denklemleridir; sonuÃ§lar bileÅŸen toleransÄ± dÄ±ÅŸÄ±nda SPICE ile aynÄ±dÄ±r.
+      Bu makinede <code>ngspice</code> çalıştırılabiliri kurulu olmadığı için devre, 555'in gerçek
+      çalışma kuralıyla (1/3 ve 2/3 Vcc eşikleri, RC üstel şarj/deşarj, ideal karşılaştırıcı)
+      <b>olay tabanlı</b> olarak çözüldü. Kullanılan bağıntılar üretici veri sayfasındaki astable
+      denklemleridir; sonuçlar bileşen toleransı dışında SPICE ile aynıdır.
     </p>
     <figure>
-      <div class="frame"><img src="../../assets/servo-driver-ne555/gorsel/sim.png" alt="SimÃ¼lasyon: zamanlama kondansatÃ¶rÃ¼ gerilimi, 555 Ã§Ä±kÄ±ÅŸÄ±, terslenmiÅŸ servo sinyali ve 0,72â€“2,24 ms arasÄ± darbeler" loading="lazy"></div>
-      <figcaption><b>Åekil 2 â€”</b> Ãœstte bir Ã§erÃ§eve (V(C3), 555 Ã§Ä±kÄ±ÅŸÄ± ve J1 sinyali); sol altta aynÄ± yÃ¼kselen kenara hizalÄ± beÅŸ darbe (0,72 / 1,00 / 1,50 / 2,00 / 2,24 ms); saÄŸ altta darbe ve frekansÄ±n R1'e gÃ¶re deÄŸiÅŸimi.</figcaption>
+      <div class="frame"><img src="../../assets/servo-driver-ne555/gorsel/sim.png" alt="Simülasyon: zamanlama kondansatörü gerilimi, 555 çıkışı, terslenmiş servo sinyali ve 0,72–2,24 ms arası darbeler" loading="lazy"></div>
+      <figcaption><b>Şekil 2 —</b> Üstte bir çerçeve (V(C3), 555 çıkışı ve J1 sinyali); sol altta aynı yükselen kenara hizalı beş darbe (0,72 / 1,00 / 1,50 / 2,00 / 2,24 ms); sağ altta darbe ve frekansın R1'e göre değişimi.</figcaption>
     </figure>
 
     <div class="callout warn">
       <b>Dikkat: darbe = t<sub>low</sub></b>
-      T1 tersleyici olduÄŸu iÃ§in 555'in <em>yÃ¼ksek</em> kaldÄ±ÄŸÄ± sÃ¼re servo iÃ§in <em>boÅŸluk</em>,
-      <em>alÃ§ak</em> kaldÄ±ÄŸÄ± sÃ¼re ise <em>darbedir</em>. Bu yÃ¼zden darbe formÃ¼lÃ¼nde R4 ve P1
-      <b>yer almaz</b>; P1 yalnÄ±zca Ã§erÃ§eve frekansÄ±nÄ± deÄŸiÅŸtirir.
+      T1 tersleyici olduğu için 555'in <em>yüksek</em> kaldığı süre servo için <em>boşluk</em>,
+      <em>alçak</em> kaldığı süre ise <em>darbedir</em>. Bu yüzden darbe formülünde R4 ve P1
+      <b>yer almaz</b>; P1 yalnızca çerçeve frekansını değiştirir.
     </div>
 
     <table class="tbl">
-      <thead><tr><th>R1 (Î©)</th><th>Darbe t<sub>low</sub></th><th>t<sub>high</sub></th><th>Ã‡erÃ§eve</th><th>Frekans</th><th>Servo aÃ§Ä±sÄ± (Ã¶lÃ§ekli)</th></tr></thead>
+      <thead><tr><th>R1 (Ω)</th><th>Darbe t<sub>low</sub></th><th>t<sub>high</sub></th><th>Çerçeve</th><th>Frekans</th><th>Servo açısı (ölçekli)</th></tr></thead>
       <tbody>
-        <tr><td>0</td><td>0,717 ms</td><td>16,73 ms</td><td>17,44 ms</td><td>57,3 Hz</td><td>~0Â° (sol uÃ§)</td></tr>
-        <tr><td>250</td><td>1,098 ms</td><td>17,11 ms</td><td>18,20 ms</td><td>54,9 Hz</td><td>~45Â°</td></tr>
-        <tr><td>500</td><td>1,479 ms</td><td>17,49 ms</td><td>18,97 ms</td><td>52,7 Hz</td><td>~90Â° (orta)</td></tr>
-        <tr><td>750</td><td>1,860 ms</td><td>17,87 ms</td><td>19,73 ms</td><td>50,7 Hz</td><td>~135Â°</td></tr>
-        <tr><td>1000</td><td>2,241 ms</td><td>18,25 ms</td><td>20,49 ms</td><td>48,8 Hz</td><td>~180Â° (saÄŸ uÃ§)</td></tr>
+        <tr><td>0</td><td>0,717 ms</td><td>16,73 ms</td><td>17,44 ms</td><td>57,3 Hz</td><td>~0° (sol uç)</td></tr>
+        <tr><td>250</td><td>1,098 ms</td><td>17,11 ms</td><td>18,20 ms</td><td>54,9 Hz</td><td>~45°</td></tr>
+        <tr><td>500</td><td>1,479 ms</td><td>17,49 ms</td><td>18,97 ms</td><td>52,7 Hz</td><td>~90° (orta)</td></tr>
+        <tr><td>750</td><td>1,860 ms</td><td>17,87 ms</td><td>19,73 ms</td><td>50,7 Hz</td><td>~135°</td></tr>
+        <tr><td>1000</td><td>2,241 ms</td><td>18,25 ms</td><td>20,49 ms</td><td>48,8 Hz</td><td>~180° (sağ uç)</td></tr>
       </tbody>
     </table>
-    <p class="muted">Tablo, P1 = 500 Î© (orta) konumunda. P1'in tam aralÄ±ÄŸÄ± (0â€“1 kÎ©) Ã§erÃ§eveyi yaklaÅŸÄ±k <b>47â€“60 Hz</b> arasÄ±nda kaydÄ±rÄ±r; darbe geniÅŸliÄŸi deÄŸiÅŸmez.</p>
+    <p class="muted">Tablo, P1 = 500 Ω (orta) konumunda. P1'in tam aralığı (0–1 kΩ) çerçeveyi yaklaşık <b>47–60 Hz</b> arasında kaydırır; darbe genişliği değişmez.</p>
 
     <h3>Kalibrasyon</h3>
     <ol>
-      <li>R1'i ortaya getirin (1,5 ms â‰ˆ 90Â°).</li>
-      <li>P1 trimpotu ile Ã§erÃ§eveyi 50 Hz'e (20 ms) ayarlayÄ±n.</li>
-      <li>Gerekirse R1 uÃ§larÄ±nda 0,7 / 2,3 ms sÄ±nÄ±rlarÄ±nÄ± osiloskopla doÄŸrulayÄ±n.</li>
+      <li>R1'i ortaya getirin (1,5 ms ≈ 90°).</li>
+      <li>P1 trimpotu ile çerçeveyi 50 Hz'e (20 ms) ayarlayın.</li>
+      <li>Gerekirse R1 uçlarında 0,7 / 2,3 ms sınırlarını osiloskopla doğrulayın.</li>
     </ol>
-    <p class="muted">SimÃ¼lasyon betiÄŸi: <code>uretim/sim.py</code> Â· tablo: <code>uretim/sim_tablo.csv</code></p>
+    <p class="muted">Simülasyon betiği: <code>uretim/sim.py</code> · tablo: <code>uretim/sim_tablo.csv</code></p>
   </section>
 
   <section id="kontrol-sim">
-    <h2><span class="no">6</span>EtkileÅŸimli servo kontrol simÃ¼lasyonu</h2>
+    <h2><span class="no">6</span>Etkileşimli servo kontrol simülasyonu</h2>
     <p class="lead">
-      AÅŸaÄŸÄ±daki iki kaydÄ±rÄ±cÄ±, kart Ã¼zerindeki iki ayarÄ± birebir temsil eder: <b>R1</b> panel potu
-      servo darbe geniÅŸliÄŸini, <b>P1</b> trimpotu Ã§erÃ§eve sÃ¼resini deÄŸiÅŸtirir. Osiloskop, 555'in
-      gerÃ§ek eÅŸik kuralÄ±yla (1/3â€“2/3 V<sub>CC</sub>) hesaplanan sinyalleri canlÄ± Ã§izer; servo mili
-      de gelen darbeye gÃ¶re dÃ¶ner.
+      Aşağıdaki iki kaydırıcı, kart üzerindeki iki ayarı birebir temsil eder: <b>R1</b> panel potu
+      servo darbe genişliğini, <b>P1</b> trimpotu çerçeve süresini değiştirir. Osiloskop, 555'in
+      gerçek eşik kuralıyla (1/3–2/3 V<sub>CC</sub>) hesaplanan sinyalleri canlı çizer; servo mili
+      de gelen darbeye göre döner.
     </p>
 
     <div class="simpanel">
       <div class="simctl">
         <div class="row">
-          <label for="s-r1">R1 â€” darbe geniÅŸliÄŸi <output id="o-r1">500 Î©</output></label>
+          <label for="s-r1">R1 — darbe genişliği <output id="o-r1">500 Ω</output></label>
           <input id="s-r1" type="range" min="0" max="1000" step="1" value="500"
                  aria-describedby="h-r1">
-          <p class="hint" id="h-r1">0 Î© â†’ 0,72 ms Â· 1000 Î© â†’ 2,24 ms. Servo aÃ§Ä±sÄ±nÄ± belirler.</p>
+          <p class="hint" id="h-r1">0 Ω → 0,72 ms · 1000 Ω → 2,24 ms. Servo açısını belirler.</p>
         </div>
         <div class="row">
-          <label for="s-p1">P1 â€” Ã§erÃ§eve (trimpot) <output id="o-p1">500 Î©</output></label>
+          <label for="s-p1">P1 — çerçeve (trimpot) <output id="o-p1">500 Ω</output></label>
           <input id="s-p1" type="range" min="0" max="1000" step="1" value="500"
                  aria-describedby="h-p1">
-          <p class="hint" id="h-p1">YalnÄ±zca t<sub>high</sub>'Ä± deÄŸiÅŸtirir; darbe geniÅŸliÄŸine dokunmaz.</p>
+          <p class="hint" id="h-p1">Yalnızca t<sub>high</sub>'ı değiştirir; darbe genişliğine dokunmaz.</p>
         </div>
 
         <div class="simread" aria-live="off">
           <div><span>Darbe t<sub>low</sub></span><b id="v-pulse">1,48 ms</b></div>
-          <div><span>Ã‡erÃ§eve</span><b id="v-frame">18,97 ms</b></div>
+          <div><span>Çerçeve</span><b id="v-frame">18,97 ms</b></div>
           <div><span>Frekans</span><b id="v-freq">52,7 Hz</b></div>
-          <div><span>GÃ¶rev oranÄ±</span><b id="v-duty">%7,8</b></div>
+          <div><span>Görev oranı</span><b id="v-duty">%7,8</b></div>
         </div>
 
         <div class="simbtns">
           <button id="b-pause" type="button" aria-pressed="false">Duraklat</button>
           <button id="b-sweep" type="button" aria-pressed="false">Otomatik tara</button>
-          <button id="b-reset" type="button">SÄ±fÄ±rla</button>
+          <button id="b-reset" type="button">Sıfırla</button>
         </div>
       </div>
 
       <div class="simviews">
         <div>
           <canvas id="cv-scope" class="simcv" role="img"
-                  aria-label="CanlÄ± osiloskop: zamanlama kondansatÃ¶rÃ¼ gerilimi, 555 Ã§Ä±kÄ±ÅŸÄ± ve servo sinyali"></canvas>
-          <p class="cap"><b>CanlÄ± osiloskop â€”</b> son 45 ms. YeÅŸil bantlar servo darbesini gÃ¶sterir;
-            darbe geniÅŸliÄŸi R1 ile deÄŸiÅŸir, Ã§erÃ§eve P1 ile.</p>
+                  aria-label="Canlı osiloskop: zamanlama kondansatörü gerilimi, 555 çıkışı ve servo sinyali"></canvas>
+          <p class="cap"><b>Canlı osiloskop —</b> son 45 ms. Yeşil bantlar servo darbesini gösterir;
+            darbe genişliği R1 ile değişir, çerçeve P1 ile.</p>
         </div>
         <div>
           <canvas id="cv-servo" class="simcv" role="img"
-                  aria-label="Servo motor simÃ¼lasyonu: darbe geniÅŸliÄŸine gÃ¶re dÃ¶nen mil"></canvas>
-          <p class="cap"><b>Servo modeli â€”</b> mil, darbeye gÃ¶re yumuÅŸak hareketle hedef aÃ§Ä±ya gider.
-            Alttaki ÅŸerit, 0,5â€“2,5 ms standart servo aralÄ±ÄŸÄ±nda nerede olduÄŸunuzu gÃ¶sterir.</p>
+                  aria-label="Servo motor simülasyonu: darbe genişliğine göre dönen mil"></canvas>
+          <p class="cap"><b>Servo modeli —</b> mil, darbeye göre yumuşak hareketle hedef açıya gider.
+            Alttaki şerit, 0,5–2,5 ms standart servo aralığında nerede olduğunuzu gösterir.</p>
         </div>
       </div>
     </div>
 
-    <p class="muted" style="margin-top:12px"><a href="../../assets/servo-driver-ne555/gorsel/simulasyon.html" target="_blank" rel="noopener">SimÃ¼lasyonu ayrÄ± sekmede aÃ§</a> Â· <a href="../../assets/servo-driver-ne555/gorsel/sim.txt" download>Hesaplanan deÄŸerler (CSV)</a></p>
+    <p class="muted" style="margin-top:12px"><a href="../../assets/servo-driver-ne555/gorsel/simulasyon.html" target="_blank" rel="noopener">Simülasyonu ayrı sekmede aç</a> · <a href="../../assets/servo-driver-ne555/gorsel/sim.txt" download>Hesaplanan değerler (CSV)</a></p>
 
     <div class="callout warn">
-      <b>Bu bir arayÃ¼z simÃ¼lasyonu, osiloskop Ã¶lÃ§Ã¼mÃ¼ deÄŸil</b>
-      Grafikler bileÅŸen toleransÄ±, sÄ±caklÄ±k kaymasÄ± ve servo gecikmesini hesaba katmaz; amaÃ§
-      ayarlarÄ±n davranÄ±ÅŸÄ±nÄ± gÃ¶stermektir. AÃ§Ä± eÅŸlemesi bu kartÄ±n uÃ§ deÄŸerlerine (0,72â€“2,24 ms)
-      gÃ¶re 0Â°â€“180Â° Ã¶lÃ§eklenmiÅŸtir; standart 0,5â€“2,5 ms servo referansÄ±nda aynÄ± aralÄ±k yaklaÅŸÄ±k
-      20Â°â€“157Â°'ye karÅŸÄ±lÄ±k gelir.
+      <b>Bu bir arayüz simülasyonu, osiloskop ölçümü değil</b>
+      Grafikler bileşen toleransı, sıcaklık kayması ve servo gecikmesini hesaba katmaz; amaç
+      ayarların davranışını göstermektir. Açı eşlemesi bu kartın uç değerlerine (0,72–2,24 ms)
+      göre 0°–180° ölçeklenmiştir; standart 0,5–2,5 ms servo referansında aynı aralık yaklaşık
+      20°–157°'ye karşılık gelir.
     </div>
   </section>
 
   <section id="pcb">
-    <h2><span class="no">7</span>PCB dÃ¼zeni</h2>
+    <h2><span class="no">7</span>PCB düzeni</h2>
     <p class="lead">
-      Kart 70 Ã— 52 mm, 2 katman, tamamÄ± THT. Arka yÃ¼zde GND dolgusu, 0,4 mm iz geniÅŸliÄŸi,
-      0,2 mm boÅŸluk kuralÄ±. KÃ¶ÅŸelerde M3 montaj delikleri; J1 saÄŸda (servo), J3 solda (gÃ¼Ã§).
+      Kart 70 × 52 mm, 2 katman, tamamı THT. Arka yüzde GND dolgusu, 0,4 mm iz genişliği,
+      0,2 mm boşluk kuralı. Köşelerde M3 montaj delikleri; J1 sağda (servo), J3 solda (güç).
     </p>
     <div class="two">
       <figure>
-        <div class="frame"><img class="fill" src="../../assets/servo-driver-ne555/gorsel/pcb_on.svg" alt="PCB Ã¼st bakÄ±r ve silkscreen" loading="lazy"></div>
-        <figcaption><b>Åekil 3 â€”</b> Ãœst yÃ¼z (F.Cu + silkscreen).</figcaption>
+        <div class="frame"><img class="fill" src="../../assets/servo-driver-ne555/gorsel/pcb_on.svg" alt="PCB üst bakır ve silkscreen" loading="lazy"></div>
+        <figcaption><b>Şekil 3 —</b> Üst yüz (F.Cu + silkscreen).</figcaption>
       </figure>
       <figure>
-        <div class="frame"><img class="fill" src="../../assets/servo-driver-ne555/gorsel/pcb_arka.svg" alt="PCB arka bakÄ±r, aynalanmÄ±ÅŸ" loading="lazy"></div>
-        <figcaption><b>Åekil 4 â€”</b> Arka yÃ¼z (B.Cu, aynalanmÄ±ÅŸ) â€” GND dolgusu ve geÃ§iÅŸler.</figcaption>
+        <div class="frame"><img class="fill" src="../../assets/servo-driver-ne555/gorsel/pcb_arka.svg" alt="PCB arka bakır, aynalanmış" loading="lazy"></div>
+        <figcaption><b>Şekil 4 —</b> Arka yüz (B.Cu, aynalanmış) — GND dolgusu ve geçişler.</figcaption>
       </figure>
     </div>
     <figure>
-      <div class="frame"><img src="../../assets/servo-driver-ne555/gorsel/pcb_3d.png" alt="Yeni kartÄ±n 3B Ã¶nizlemesi" loading="lazy"></div>
-      <figcaption><b>Åekil 5 â€”</b> 3B Ã¶nizleme. Silkscreen'de konnektÃ¶r sÄ±rasÄ± ve besleme yazÄ±lÄ±.</figcaption>
+      <div class="frame"><img src="../../assets/servo-driver-ne555/gorsel/pcb_3d.png" alt="Yeni kartın 3B önizlemesi" loading="lazy"></div>
+      <figcaption><b>Şekil 5 —</b> 3B önizleme. Silkscreen'de konnektör sırası ve besleme yazılı.</figcaption>
     </figure>
 
-    <h3>Ã–nce / sonra</h3>
+    <h3>Önce / sonra</h3>
     <table class="tbl">
-      <thead><tr><th>Ã–lÃ§Ã¼t</th><th>Eski kart</th><th>Yeni kart</th></tr></thead>
+      <thead><tr><th>Ölçüt</th><th>Eski kart</th><th>Yeni kart</th></tr></thead>
       <tbody>
-        <tr><td>Boyut</td><td>51,0 Ã— 47,5 mm</td><td>70 Ã— 52 mm (4 Ã— M3 delik)</td></tr>
+        <tr><td>Boyut</td><td>51,0 × 47,5 mm</td><td>70 × 52 mm (4 × M3 delik)</td></tr>
         <tr><td>Katman</td><td>2</td><td>2</td></tr>
-        <tr><td>Ä°z geniÅŸliÄŸi</td><td>0,2 mm (tek tip)</td><td>0,4 mm (tek tip, â‰ˆ1 A)</td></tr>
-        <tr><td>Ä°z sayÄ±sÄ± / toplam</td><td>82 / 326 mm</td><td>56 / 332 mm</td></tr>
-        <tr><td>GeÃ§iÅŸ (via)</td><td>0</td><td>4 (0,8/0,4 mm)</td></tr>
-        <tr><td>GND dolgusu</td><td>Yok</td><td>Var â€” 3003 mmÂ² (kartÄ±n %82'si)</td></tr>
-        <tr><td>KonnektÃ¶r</td><td>1,00 mm adÄ±m (servo uyumsuz)</td><td>2,54 mm Ã— 3 ve Ã— 2</td></tr>
+        <tr><td>İz genişliği</td><td>0,2 mm (tek tip)</td><td>0,4 mm (tek tip, ≈1 A)</td></tr>
+        <tr><td>İz sayısı / toplam</td><td>82 / 326 mm</td><td>56 / 332 mm</td></tr>
+        <tr><td>Geçiş (via)</td><td>0</td><td>4 (0,8/0,4 mm)</td></tr>
+        <tr><td>GND dolgusu</td><td>Yok</td><td>Var — 3003 mm² (kartın %82'si)</td></tr>
+        <tr><td>Konnektör</td><td>1,00 mm adım (servo uyumsuz)</td><td>2,54 mm × 3 ve × 2</td></tr>
         <tr><td>DRC</td><td>8 ihlal</td><td>0 ihlal</td></tr>
-        <tr><td>BaÄŸlantÄ±sÄ±z ped</td><td>0</td><td>0</td></tr>
+        <tr><td>Bağlantısız ped</td><td>0</td><td>0</td></tr>
       </tbody>
     </table>
   </section>
 
   <section id="kontrol">
-    <h2><span class="no">8</span>Kontrol sonuÃ§larÄ±</h2>
+    <h2><span class="no">8</span>Kontrol sonuçları</h2>
     <table class="tbl">
-      <thead><tr><th>Kontrol</th><th>AraÃ§</th><th>SonuÃ§</th></tr></thead>
+      <thead><tr><th>Kontrol</th><th>Araç</th><th>Sonuç</th></tr></thead>
       <tbody>
-        <tr><td>Elektriksel kural (ERC)</td><td><code>kicad-cli sch erc</code></td><td><span class="badge o">0 hata Â· 0 uyarÄ±</span></td></tr>
-        <tr><td>TasarÄ±m kuralÄ± (DRC)</td><td><code>kicad-cli pcb drc</code></td><td><span class="badge o">0 ihlal Â· 0 baÄŸlantÄ±sÄ±z</span></td></tr>
-        <tr><td>Åema â†” PCB net eÅŸleÅŸmesi</td><td><code>uretim/_verify.py</code></td><td><span class="badge o">36 / 36 pad Â· 10 / 10 net</span></td></tr>
-        <tr><td>Silkscreen taÅŸmasÄ± / Ã¼st Ã¼ste binme</td><td>DRC (silk kurallarÄ±)</td><td><span class="badge o">Yok</span></td></tr>
-        <tr><td>Montaj delikleri â†” bileÅŸen Ã§akÄ±ÅŸmasÄ±</td><td>DRC (courtyard)</td><td><span class="badge o">Yok</span></td></tr>
-        <tr><td>Kart dÄ±ÅŸÄ±na taÅŸan bakÄ±r / delik</td><td>DRC (edge clearance)</td><td><span class="badge o">Yok</span></td></tr>
+        <tr><td>Elektriksel kural (ERC)</td><td><code>kicad-cli sch erc</code></td><td><span class="badge o">0 hata · 0 uyarı</span></td></tr>
+        <tr><td>Tasarım kuralı (DRC)</td><td><code>kicad-cli pcb drc</code></td><td><span class="badge o">0 ihlal · 0 bağlantısız</span></td></tr>
+        <tr><td>Şema ↔ PCB net eşleşmesi</td><td><code>uretim/_verify.py</code></td><td><span class="badge o">36 / 36 pad · 10 / 10 net</span></td></tr>
+        <tr><td>Silkscreen taşması / üst üste binme</td><td>DRC (silk kuralları)</td><td><span class="badge o">Yok</span></td></tr>
+        <tr><td>Montaj delikleri ↔ bileşen çakışması</td><td>DRC (courtyard)</td><td><span class="badge o">Yok</span></td></tr>
+        <tr><td>Kart dışına taşan bakır / delik</td><td>DRC (edge clearance)</td><td><span class="badge o">Yok</span></td></tr>
       </tbody>
     </table>
     <p class="muted">
-      Not: KiCad'de varsayÄ±lan olarak yok sayÄ±lan kontroller (Ã¶r. â€œtek baÅŸÄ±na global etiketâ€,
-      â€œfootprint filtresiâ€) kapatÄ±lmadÄ±; yalnÄ±zca bilerek yok sayÄ±lan varsayÄ±lan liste geÃ§erli.
+      Not: KiCad'de varsayılan olarak yok sayılan kontroller (ör. “tek başına global etiket”,
+      “footprint filtresi”) kapatılmadı; yalnızca bilerek yok sayılan varsayılan liste geçerli.
     </p>
     <div class="callout ok">
       <b>Denetim sonucu</b>
-      Sinyal yollarÄ± GND dolgusundan kaÃ§Ä±nÄ±larak Ã§izildi, tÃ¼m pad'ler baÄŸlÄ±, boÅŸluk kuralÄ±
-      her yerde 0,2 mm veya Ã¼zeri. Kart Ã¼retime hazÄ±r.
+      Sinyal yolları GND dolgusundan kaçınılarak çizildi, tüm pad'ler bağlı, boşluk kuralı
+      her yerde 0,2 mm veya üzeri. Kart üretime hazır.
     </div>
   </section>
 
   <section id="bom">
     <h2><span class="no">9</span>Malzeme listesi (BOM)</h2>
     <table class="tbl">
-      <thead><tr><th>Referans</th><th>DeÄŸer</th><th>KÄ±lÄ±f / ayak izi</th><th>Adet</th></tr></thead>
+      <thead><tr><th>Referans</th><th>Değer</th><th>Kılıf / ayak izi</th><th>Adet</th></tr></thead>
       <tbody>
         <tr><td>U1</td><td>NE555P</td><td>DIP-8 (7,62 mm) + soket</td><td>1</td></tr>
         <tr><td>T1</td><td>2N3904</td><td>TO-92 (inline)</td><td>1</td></tr>
-        <tr><td>R2</td><td>820 Î©</td><td>DIN0207, 7,62 mm</td><td>1</td></tr>
-        <tr><td>R3</td><td>10 kÎ©</td><td>DIN0207, 7,62 mm</td><td>1</td></tr>
-        <tr><td>R4</td><td>10 kÎ©</td><td>DIN0207, 7,62 mm</td><td>1</td></tr>
-        <tr><td>R5</td><td>470 Î©</td><td>DIN0207, 7,62 mm</td><td>1</td></tr>
-        <tr><td>R1</td><td>1 kÎ© (B doÄŸrusal)</td><td>Alps RK09K tekli, yatÄ±k panel potu</td><td>1</td></tr>
-        <tr><td>P1</td><td>1 kÎ© trimpot</td><td>ACP CA6, 2,5 mm</td><td>1</td></tr>
+        <tr><td>R2</td><td>820 Ω</td><td>DIN0207, 7,62 mm</td><td>1</td></tr>
+        <tr><td>R3</td><td>10 kΩ</td><td>DIN0207, 7,62 mm</td><td>1</td></tr>
+        <tr><td>R4</td><td>10 kΩ</td><td>DIN0207, 7,62 mm</td><td>1</td></tr>
+        <tr><td>R5</td><td>470 Ω</td><td>DIN0207, 7,62 mm</td><td>1</td></tr>
+        <tr><td>R1</td><td>1 kΩ (B doğrusal)</td><td>Alps RK09K tekli, yatık panel potu</td><td>1</td></tr>
+        <tr><td>P1</td><td>1 kΩ trimpot</td><td>ACP CA6, 2,5 mm</td><td>1</td></tr>
         <tr><td>C1</td><td>100 nF</td><td>Disk, 5 mm</td><td>1</td></tr>
-        <tr><td>C2</td><td>10 ÂµF / 16 V</td><td>Radyal, 3,5 mm</td><td>1</td></tr>
-        <tr><td>C3</td><td>2,2 ÂµF film (MKS)</td><td>Disk, 5 mm</td><td>1</td></tr>
+        <tr><td>C2</td><td>10 µF / 16 V</td><td>Radyal, 3,5 mm</td><td>1</td></tr>
+        <tr><td>C3</td><td>2,2 µF film (MKS)</td><td>Disk, 5 mm</td><td>1</td></tr>
         <tr><td>J1</td><td>3 pin header</td><td>2,54 mm dikey</td><td>1</td></tr>
         <tr><td>J3</td><td>2 pin header</td><td>2,54 mm dikey</td><td>1</td></tr>
       </tbody>
     </table>
-    <p class="muted">Montaj: 4 Ã— M3 vida/somun. R1 ve J1/J3 haricindeki tÃ¼m elemanlar 2,54 mm delik adÄ±mlÄ±dÄ±r.</p>
+    <p class="muted">Montaj: 4 × M3 vida/somun. R1 ve J1/J3 haricindeki tüm elemanlar 2,54 mm delik adımlıdır.</p>
   </section>
 
   <section id="uretim">
-    <h2><span class="no">10</span>Ãœretim Ã§Ä±ktÄ±larÄ±</h2>
-    <p class="lead">Gerber ve delik dosyalarÄ± KiCad 10.0.8 ile Ã¼retildi. <code>cikti/gerber/</code> klasÃ¶rÃ¼ doÄŸrudan Ã¼reticiye verilebilir.</p>
+    <h2><span class="no">10</span>Üretim çıktıları</h2>
+    <p class="lead">Gerber ve delik dosyaları KiCad 10.0.8 ile üretildi. <code>cikti/gerber/</code> klasörü doğrudan üreticiye verilebilir.</p>
     <div class="filelist">
-      <div><span>Ãœst bakÄ±r</span><b>servo_driver_ne555-F_Cu.gtl</b></div>
-      <div><span>Alt bakÄ±r</span><b>servo_driver_ne555-B_Cu.gbl</b></div>
-      <div><span>Ãœst silkscreen</span><b>servo_driver_ne555-F_Silkscreen.gto</b></div>
+      <div><span>Üst bakır</span><b>servo_driver_ne555-F_Cu.gtl</b></div>
+      <div><span>Alt bakır</span><b>servo_driver_ne555-B_Cu.gbl</b></div>
+      <div><span>Üst silkscreen</span><b>servo_driver_ne555-F_Silkscreen.gto</b></div>
       <div><span>Alt silkscreen</span><b>servo_driver_ne555-B_Silkscreen.gbo</b></div>
-      <div><span>Ãœst maske</span><b>servo_driver_ne555-F_Mask.gts</b></div>
+      <div><span>Üst maske</span><b>servo_driver_ne555-F_Mask.gts</b></div>
       <div><span>Alt maske</span><b>servo_driver_ne555-B_Mask.gbs</b></div>
-      <div><span>Kart kenarÄ±</span><b>servo_driver_ne555-Edge_Cuts.gm1</b></div>
+      <div><span>Kart kenarı</span><b>servo_driver_ne555-Edge_Cuts.gm1</b></div>
       <div><span>Delikler</span><b>servo_driver_ne555.drl</b></div>
     </div>
     <p style="margin-top:16px">
-      <a href="../../assets/servo-driver-ne555/gorsel/sema.pdf" target="_blank" rel="noopener">Åema (PDF)</a> Â·
-      <a href="../../assets/servo-driver-ne555/gorsel/sema.svg" target="_blank" rel="noopener">Åema (SVG)</a> Â·
-      <a href="../../assets/servo-driver-ne555/gorsel/pcb_3d.png" target="_blank" rel="noopener">3B gÃ¶rÃ¼nÃ¼m (PNG)</a> Â·
-      <a href="../../assets/servo-driver-ne555/servo-driver-ne555-kicad.zip">TÃ¼m proje (zip)</a>
+      <a href="../../assets/servo-driver-ne555/gorsel/sema.pdf" target="_blank" rel="noopener">Şema (PDF)</a> ·
+      <a href="../../assets/servo-driver-ne555/gorsel/sema.svg" target="_blank" rel="noopener">Şema (SVG)</a> ·
+      <a href="../../assets/servo-driver-ne555/gorsel/pcb_3d.png" target="_blank" rel="noopener">3B görünüm (PNG)</a> ·
+      <a href="../../assets/servo-driver-ne555/servo-driver-ne555-kicad.zip">Tüm proje (zip)</a>
     </p>
   </section>
 
   <section id="riskler">
     <h2><span class="no">11</span>Notlar ve kalan riskler</h2>
     <ul>
-      <li><b>Besleme akÄ±mÄ±:</b> J1 Ã¼zerinden servoyu da besliyorsanÄ±z tipik servo 100â€“250 mA, kilitlenmede 1 A Ã§eker. 0,4 mm iz â‰ˆ1 A taÅŸÄ±r; yÃ¼ksek torklu servo iÃ§in harici 5 V ve ortak GND Ã¶nerilir.</li>
-      <li><b>KonnektÃ¶r yÃ¶nÃ¼:</b> J1 sÄ±rasÄ± 1 = +5 V, 2 = sinyal, 3 = GND. Servo kablosunun kahverengi/siyah teli GND'ye (pin 3) gelmelidir.</li>
-      <li><b>Zamanlama toleransÄ±:</b> C3'Ã¼n toleransÄ± darbeyi doÄŸrudan etkiler. %5 film kondansatÃ¶r Ã¶nerilir; elektrolitik kullanÄ±lÄ±rsa R1 ile yeniden kalibre edilmelidir.</li>
-      <li><b>SÄ±caklÄ±k:</b> 555 astable frekansÄ± sÄ±caklÄ±kla birkaÃ§ % kayar; servo iÃ§in sorun deÄŸildir.</li>
-      <li><b>Panel potu:</b> R1, 1 kÎ© <em>doÄŸrusal (B)</em> tip olmalÄ±dÄ±r; logaritmik (A) pot aÃ§Ä±â€“darbe iliÅŸkisini bozar.</li>
-      <li><b>GND dolgusu:</b> Arka yÃ¼z dolgusu tek noktadan deÄŸil, tÃ¼m pad'lerden doÄŸrudan baÄŸlanÄ±r (termal rÃ¶lyef yerine tam baÄŸlantÄ±). Elle lehimde Ä±sÄ± yÃ¼kselir; Ã¼retimde fÄ±rÄ±n lehim Ã¶nerilir.</li>
+      <li><b>Besleme akımı:</b> J1 üzerinden servoyu da besliyorsanız tipik servo 100–250 mA, kilitlenmede 1 A çeker. 0,4 mm iz ≈1 A taşır; yüksek torklu servo için harici 5 V ve ortak GND önerilir.</li>
+      <li><b>Konnektör yönü:</b> J1 sırası 1 = +5 V, 2 = sinyal, 3 = GND. Servo kablosunun kahverengi/siyah teli GND'ye (pin 3) gelmelidir.</li>
+      <li><b>Zamanlama toleransı:</b> C3'ün toleransı darbeyi doğrudan etkiler. %5 film kondansatör önerilir; elektrolitik kullanılırsa R1 ile yeniden kalibre edilmelidir.</li>
+      <li><b>Sıcaklık:</b> 555 astable frekansı sıcaklıkla birkaç % kayar; servo için sorun değildir.</li>
+      <li><b>Panel potu:</b> R1, 1 kΩ <em>doğrusal (B)</em> tip olmalıdır; logaritmik (A) pot açı–darbe ilişkisini bozar.</li>
+      <li><b>GND dolgusu:</b> Arka yüz dolgusu tek noktadan değil, tüm pad'lerden doğrudan bağlanır (termal rölyef yerine tam bağlantı). Elle lehimde ısı yükselir; üretimde fırın lehim önerilir.</li>
     </ul>
     <div class="callout warn">
       <b>Kaynak dosyalar</b>
-      Orijinal proje (<code>â€¦\servo Driver Ne555li\</code>) ve kullanÄ±cÄ± sayfasÄ± <code>278.html</code>
-      hiÃ§ deÄŸiÅŸtirilmedi. TÃ¼m Ã§alÄ±ÅŸma <code>uretim/</code> klasÃ¶rÃ¼ndeki kopya Ã¼zerinde yapÄ±ldÄ±;
-      Ã¼retim dosyalarÄ± betiklerle (<code>design.py</code>, <code>gen_sch.py</code>, <code>gen_pcb.py</code>)
-      yeniden Ã¼retilebilir.
+      Orijinal proje (<code>…\servo Driver Ne555li\</code>) ve kullanıcı sayfası <code>278.html</code>
+      hiç değiştirilmedi. Tüm çalışma <code>uretim/</code> klasöründeki kopya üzerinde yapıldı;
+      üretim dosyaları betiklerle (<code>design.py</code>, <code>gen_sch.py</code>, <code>gen_pcb.py</code>)
+      yeniden üretilebilir.
     </div>
   </section>
 </div>
 </article>
-<p class="sub">Bu yayÄ±n Elektronik Akademi iÃ§in hazÄ±rlanmÄ±ÅŸ Ã¶zgÃ¼n bir projedir. KiCad ÅŸemasÄ±, PCB'si ve Ã¼retim dosyalarÄ± depo iÃ§inde birlikte yer alÄ±r. Orijinal projeye ve kullanÄ±cÄ± sayfasÄ±na dokunulmadÄ±.</p>
-<p><a href="https://github.com/kareas35/elec-n" target="_blank" rel="noopener noreferrer">Kaynak deposu</a> Â· <a href="../index.html">ArÅŸive dÃ¶n</a></p>
+<p class="sub">Bu yayın Elektronik Akademi için hazırlanmış özgün bir projedir. KiCad şeması, PCB'si ve üretim dosyaları depo içinde birlikte yer alır. Orijinal projeye ve kullanıcı sayfasına dokunulmadı.</p>
+<p><a href="https://github.com/kareas35/elec-n" target="_blank" rel="noopener noreferrer">Kaynak deposu</a> · <a href="../index.html">Arşive dön</a></p>
 </main>
-<footer>Elektronik Akademi Â· Dijital yayÄ±n arÅŸivi</footer>
+<footer>Elektronik Akademi · Dijital yayın arşivi</footer>
 <script src="../../assets/lightbox.js" defer></script>
 <script src="../../assets/archive-spacing.js" defer></script>
 <script>
@@ -692,7 +692,7 @@
     c.fillStyle = "#64748b";
     c.textAlign = "right";
     c.fillText("son 45 ms", P.l + pw - 2, P.t - 12);
-    c.fillText(nf(TT.frame, 2) + " ms Â· " + nf(TT.freq, 1) + " Hz", P.l + pw - 2, P.t + ph + 14);
+    c.fillText(nf(TT.frame, 2) + " ms · " + nf(TT.freq, 1) + " Hz", P.l + pw - 2, P.t + ph + 14);
     c.textAlign = "left";
     c.fillText(nf(TT.tl, 2) + " ms", 8, P.t + ph + 14);
   }
@@ -741,7 +741,7 @@
     c.fillText("SERVO", cx, by + 0.62 * s);
     c.font = Math.round(s * 0.10) + "px ui-monospace, Consolas, monospace";
     c.fillStyle = "#7c8fa3";
-    c.fillText("5 V Â· 50 Hz", cx, by + 0.86 * s);
+    c.fillText("5 V · 50 Hz", cx, by + 0.86 * s);
 
     /* aci yayi */
     var rad = 0.78 * s;
@@ -779,10 +779,10 @@
     c.textAlign = "left"; c.textBaseline = "alphabetic";
     c.fillStyle = "#e2e8f0";
     c.font = "800 30px ui-monospace, Consolas, monospace";
-    c.fillText(Math.round(ST.angle) + "Â°", 14, 40);
+    c.fillText(Math.round(ST.angle) + "°", 14, 40);
     c.fillStyle = "#64748b";
     c.font = MONO;
-    c.fillText("MÄ°L AÃ‡ISI", 14, 56);
+    c.fillText("MİL AÇISI", 14, 56);
 
     c.textAlign = "right";
     c.fillStyle = "#fbbf24";
@@ -817,7 +817,7 @@
     var TT = timing(ST.r1, ST.p1);
     var duty = TT.tl / TT.frame * 100;
     var vals = {
-      r1: nf(ST.r1, 0) + " Î©", p1: nf(ST.p1, 0) + " Î©",
+      r1: nf(ST.r1, 0) + " Ω", p1: nf(ST.p1, 0) + " Ω",
       pulse: nf(TT.tl, 2) + " ms", frame: nf(TT.frame, 2) + " ms",
       freq: nf(TT.freq, 1) + " Hz", duty: "%" + nf(duty, 1)
     };
