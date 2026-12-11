@@ -1,0 +1,931 @@
+﻿<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NE555 Servo SÃ¼rÃ¼cÃ¼ â€” PCB ve Åematik Denetimi, Ã‡alÄ±ÅŸan SimÃ¼lasyon | Elektronik Akademi</title>
+<meta name="description" content="KullanÄ±cÄ±nÄ±n servo Driver NE555li KiCad projesinin denetimi: bulunan topoloji ve DRC hatalarÄ±, Ã§alÄ±ÅŸan 555 astable + 2N3904 servo sinyal Ã¼reteci, ÅŸema, PCB, Ã¼retim dosyalarÄ± ve tarayÄ±cÄ± iÃ§i etkileÅŸimli simÃ¼lasyon.">
+<link rel="stylesheet" href="../../assets/archive.css">
+<style>
+:root {--ink:#111827; --ink2:#374151; --muted:#6b7280;
+    --line:#e5e7eb; --bg:#f6f8fb; --card:#ffffff;
+    --accent:#0f766e; --accent2:#0369a1;
+    --ok:#15803d; --okbg:#ecfdf5; --okline:#a7f3d0;
+    --bad:#b91c1c; --badbg:#fef2f2; --badline:#fecaca;
+    --warn:#b45309; --warnbg:#fffbeb; --warnline:#fde68a;
+    --code:#f3f4f6;}
+.rapor .wrap {max-width:1080px;margin:0 auto}
+.rapor .grid-3 {display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 26px}
+.rapor .kpi {background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.rapor .kpi .n {font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.rapor .kpi .l {font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+.rapor .kpi .d {font-size:13.5px;color:var(--ink2);margin-top:8px}
+.rapor .kpi.ok .n {color:var(--ok)}
+.rapor .kpi.bad .n {color:var(--bad)}
+.rapor .kpi.ac .n {color:var(--accent)}
+.rapor section {background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 26px 22px;margin:0 0 22px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.rapor h2 {font-size:22px;margin:0 0 6px;letter-spacing:-.01em}
+.rapor h2 .no {display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#e6f4f1;color:var(--accent);font-size:15px;margin-right:8px;vertical-align:2px}
+.rapor h3 {font-size:16.5px;margin:22px 0 8px}
+.rapor p {margin:10px 0}
+.rapor .lead {color:var(--ink2)}
+.rapor .muted {color:var(--muted);font-size:14px}
+.rapor code, .rapor kbd {background:var(--code);border:1px solid #e3e7ee;border-radius:5px;padding:1px 5px;font-size:.92em}
+.rapor .tbl {width:100%;border-collapse:collapse;margin:12px 0 6px;font-size:14.5px}
+.rapor .tbl th, .rapor .tbl td {border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+.rapor .tbl th {background:#f9fafb;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+.rapor .tbl tr:last-child td {border-bottom:0}
+.rapor .tbl code {white-space:nowrap}
+.rapor .badge {display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid}
+.rapor .badge.e {color:var(--bad);background:var(--badbg);border-color:var(--badline)}
+.rapor .badge.w {color:var(--warn);background:var(--warnbg);border-color:var(--warnline)}
+.rapor .badge.o {color:var(--ok);background:var(--okbg);border-color:var(--okline)}
+.rapor .callout {border-radius:12px;padding:14px 16px;margin:16px 0;border:1px solid}
+.rapor .callout.bad {background:var(--badbg);border-color:var(--badline)}
+.rapor .callout.ok {background:var(--okbg);border-color:var(--okline)}
+.rapor .callout.warn {background:var(--warnbg);border-color:var(--warnline)}
+.rapor .callout b {display:block;margin-bottom:4px}
+.rapor figure {margin:18px 0}
+.rapor figure .frame {background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;overflow:auto}
+.rapor figure img {display:block;max-width:100%;height:auto;margin:0 auto}
+.rapor figure img.fill {width:100%}
+.rapor figcaption {font-size:14px;color:var(--ink2);margin-top:10px}
+.rapor figcaption b {color:var(--ink)}
+.rapor .two {display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rapor .two figure {margin:0}
+.rapor .two .frame {padding:8px}
+.rapor .pill {display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:#eef2f7;color:#334155;border:1px solid #dfe5ee}
+.rapor .kv {display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;font-size:14.5px;margin:10px 0}
+.rapor .kv dt {color:var(--muted)}
+.rapor .kv dd {margin:0;font-weight:600}
+.rapor .eq {background:#0b4f6c;color:#e6fffb;border-radius:10px;padding:12px 16px;font-family:ui-monospace,Consolas,monospace;font-size:14px;overflow:auto}
+.rapor ul, .rapor ol {margin:10px 0;padding-left:22px}
+.rapor li {margin:5px 0}
+.rapor a {color:var(--accent2)}
+.rapor .toc {display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.rapor .toc a {font-size:13.5px;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--ink2)}
+.rapor .toc a:hover {border-color:#b6c2d1;color:var(--ink)}
+.rapor .filelist {display:grid;grid-template-columns:repeat(2,1fr);gap:8px 18px;font-size:14px;margin-top:10px}
+.rapor .filelist div {display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:5px 0}
+.rapor .filelist span {color:var(--muted)}
+.rapor /* etkilesimli servo simulasyonu */
+  .simpanel {display:grid;grid-template-columns:330px minmax(0,1fr);gap:18px;align-items:start}
+.rapor .simctl {background:#f9fafb;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.rapor .simctl .row {margin:0 0 12px}
+.rapor .simctl .row:last-of-type {margin-bottom:0}
+.rapor .simctl label {display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;font-weight:700;color:var(--ink2)}
+.rapor .simctl label span {font-weight:600;color:var(--muted);font-size:12.5px}
+.rapor .simctl output {font-variant-numeric:tabular-nums;color:var(--accent);font-weight:800}
+.rapor .simctl input[type=range] {width:100%;margin:7px 0 0;accent-color:#0f766e;cursor:pointer}
+.rapor .simctl .hint {font-size:12.5px;color:var(--muted);margin:5px 0 0;line-height:1.45}
+.rapor .simread {display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 0}
+.rapor .simread div {background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 9px}
+.rapor .simread span {display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.rapor .simread b {font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rapor .simbtns {display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 0}
+.rapor .simbtns button {font:inherit;font-size:13px;font-weight:700;padding:7px 11px;border-radius:9px;border:1px solid #cfd8e3;background:#fff;color:var(--ink2);cursor:pointer}
+.rapor .simbtns button:hover {border-color:#9fb0c4;color:var(--ink)}
+.rapor .simbtns button[aria-pressed=true] {background:#0f766e;border-color:#0f766e;color:#fff}
+.rapor .simviews {display:grid;gap:14px;min-width:0}
+.rapor canvas.simcv {display:block;width:100%;border:1px solid #14203a;border-radius:12px;background:#0b1220;touch-action:manipulation}
+.rapor #cv-scope {height:236px}
+.rapor #cv-servo {height:262px}
+.rapor .simviews .cap {font-size:13px;color:var(--ink2);margin:7px 0 0}
+.rapor .simviews .cap b {color:var(--ink)}
+@media (max-width:820px) {
+.rapor .grid-3 {grid-template-columns:1fr}
+.rapor .two {grid-template-columns:1fr}
+.rapor .simpanel {grid-template-columns:1fr}
+.rapor .filelist {grid-template-columns:1fr}
+.rapor section {padding:20px 16px}
+}
+.rapor section { box-shadow: none; background: #fff; margin: 0 0 18px; }
+.rapor section:last-child { margin-bottom: 0; }
+.rapor .grid-3 { margin-bottom: 18px; }
+.rapor .toc { margin-bottom: 18px; }
+.rapor figure .frame { background: #fbfcfe; }
+.rapor .callout b { margin-bottom: 4px; }
+
+</style>
+</head>
+<body>
+<header>
+  <a href="../index.html">&larr; TÃ¼m yayÄ±nlara dÃ¶n</a>
+  <h1>NE555 Servo SÃ¼rÃ¼cÃ¼ â€” PCB ve Åematik Denetimi</h1>
+  <div>2026-12-11 Â· Motor ve SÃ¼rÃ¼cÃ¼ler</div>
+</header>
+<main>
+<article class="panel">
+<div class="rapor">
+<div class="grid-3">
+    <div class="kpi bad">
+      <div class="n">8 â†’ 0</div>
+      <div class="l">DRC ihlali</div>
+      <div class="d">Ã–lÃ§Ã¼ boÅŸluÄŸu 0,15 mm olan 1 mm adÄ±mlÄ± konnektÃ¶rler kaldÄ±rÄ±ldÄ±.</div>
+    </div>
+    <div class="kpi ok">
+      <div class="n">36 / 36</div>
+      <div class="l">netâ€“pad eÅŸleÅŸmesi</div>
+      <div class="d">Åema netlist'i ile PCB arasÄ±nda eksik, fazla veya yanlÄ±ÅŸ baÄŸlantÄ± yok.</div>
+    </div>
+    <div class="kpi ac">
+      <div class="n">0,72 â€“ 2,24 ms</div>
+      <div class="l">ayarlanabilir darbe</div>
+      <div class="d">47â€“60 Hz Ã§erÃ§eve; merkez ayarda 1,50 ms â‰ˆ 50 Hz.</div>
+    </div>
+  </div>
+
+  <nav class="toc">
+    <a href="#ozet">Ã–zet</a>
+    <a href="#bulgular">Bulunan hatalar</a>
+    <a href="#tasarim">Yeni tasarÄ±m</a>
+    <a href="#sema">Åema</a>
+    <a href="#sim">Zamanlama</a>
+    <a href="#kontrol-sim">Servo simÃ¼lasyonu</a>
+    <a href="#pcb">PCB</a>
+    <a href="#kontrol">Kontrol sonuÃ§larÄ±</a>
+    <a href="#bom">Malzeme listesi</a>
+    <a href="#uretim">Ãœretim dosyalarÄ±</a>
+    <a href="#riskler">Notlar ve riskler</a>
+  </nav>
+
+  <section id="ozet">
+    <h2><span class="no">1</span>Ã–zet</h2>
+    <p class="lead">
+      KullanÄ±cÄ±nÄ±n <b>â€œservo Driver Ne555liâ€</b> KiCad projesi iki ayrÄ± aÃ§Ä±dan denetlendi:
+      Ã¼retilebilirlik (DRC) ve elektriksel doÄŸruluk. Kart geometrisi dÃ¼zgÃ¼n olsa da
+      <b>devre topolojisi osilasyon Ã¼retemiyordu</b>: NE555'in eÅŸik bacaklarÄ± topraÄŸa baÄŸlÄ±ydÄ±,
+      zamanlama kondansatÃ¶rÃ¼ yoktu ve besleme kondansatÃ¶rÃ¼nÃ¼n iki bacaÄŸÄ± da topraktaydÄ±.
+      Bu nedenle yalnÄ±zca ayak izi dÃ¼zeltmek yeterli deÄŸildi; devre, <b>Ã§alÄ±ÅŸan bir 555 astable
+      servo sinyal Ã¼reteci</b> olarak yeniden Ã§izildi.
+    </p>
+    <div class="callout ok">
+      <b>SonuÃ§</b>
+      Yeni ÅŸema ve PCB sÄ±fÄ±rdan Ã¼retildi: <b>ERC 0 ihlal</b>, <b>DRC 0 ihlal / 0 baÄŸlantÄ±sÄ±z pad</b>.
+      SimÃ¼lasyon 0,72â€“2,24 ms darbe ve 47â€“60 Hz Ã§erÃ§eve veriyor. Orijinal proje dosyalarÄ±na
+      dokunulmadÄ±; tÃ¼m Ã§alÄ±ÅŸma <code>uretim/</code> klasÃ¶rÃ¼nde yapÄ±ldÄ±.
+    </div>
+    <div class="two">
+      <figure>
+        <div class="frame"><img src="../../assets/servo-driver-ne555/gorsel/eski_pcb_3d.png" alt="Ã–nceki kartÄ±n 3B gÃ¶rÃ¼nÃ¼mÃ¼: 1 mm adÄ±mlÄ± konnektÃ¶rler ve 0,2 mm izler" loading="lazy"></div>
+        <figcaption><b>Ã–nce â€”</b> 51 Ã— 47,5 mm, 8 DRC ihlali, GND dolgusu yok, izler 0,2 mm, servo konnektÃ¶rÃ¼ 1 mm adÄ±mlÄ±.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame"><img src="../../assets/servo-driver-ne555/gorsel/pcb_3d.png" alt="Yeni kartÄ±n 3B gÃ¶rÃ¼nÃ¼mÃ¼: 2,54 mm servo konnektÃ¶rÃ¼, GND dolgusu ve 0,4 mm izler" loading="lazy"></div>
+        <figcaption><b>Sonra â€”</b> 70 Ã— 52 mm, 2,54 mm servo konnektÃ¶rÃ¼, arka yÃ¼zde GND dolgusu, 0,4 mm izler, 4 montaj deliÄŸi.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="bulgular">
+    <h2><span class="no">2</span>Bulunan hatalar ve kanÄ±tlarÄ±</h2>
+    <p class="lead">AÅŸaÄŸÄ±daki maddeler, projenin kendi netlist'inden (<code>cikti/netlist.net</code>) ve DRC raporundan doÄŸrudan okundu. ERC'nin 0 Ã§Ä±kmasÄ± bu hatalarÄ± yakalamaz; ERC yalnÄ±zca kural (pin tipi, sÃ¼rÃ¼cÃ¼sÃ¼z net) denetler, topolojiyi denetlemez.</p>
+
+    <table class="tbl">
+      <thead>
+        <tr><th style="width:34%">Bulgu</th><th style="width:14%">Ã–nem</th><th>KanÄ±t / sonucu</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>U1 TRIG (2) ve THRES (6) toprakta</b></td>
+          <td><span class="badge e">Kritik</span></td>
+          <td>Netlist: <code>PWR_GND â†’ U1.2, U1.6</code>. Her iki karÅŸÄ±laÅŸtÄ±rÄ±cÄ± giriÅŸi 0 V'ta kalÄ±r; kondansatÃ¶r hiÃ§bir zaman 1/3â€“2/3 Vcc aralÄ±ÄŸÄ±nda salÄ±nmaz. <b>Osilasyon yok.</b></td>
+        </tr>
+        <tr>
+          <td><b>C2 besleme kondansatÃ¶rÃ¼nÃ¼n iki bacaÄŸÄ± toprakta</b></td>
+          <td><span class="badge e">Kritik</span></td>
+          <td>Netlist: <code>PWR_GND â†’ C2.1, C2.2</code>. KondansatÃ¶r kÄ±sa devre; dekuplaj iÅŸlevi yok, ayrÄ±ca gereksiz kÄ±sa devre.</td>
+        </tr>
+        <tr>
+          <td><b>Zamanlama kondansatÃ¶rÃ¼ yok</b></td>
+          <td><span class="badge e">Kritik</span></td>
+          <td>Netlist'te U1.7 (DISCH) yalnÄ±zca <code>P1</code> ve <code>R4</code>'e gidiyor; topraÄŸa veya beslemeye baÄŸlÄ± bir C yok. 555 astable iÃ§in <b>ÅŸarjâ€“deÅŸarj kondansatÃ¶rÃ¼ zorunludur</b>.</td>
+        </tr>
+        <tr>
+          <td><b>Pot baÄŸlantÄ±larÄ± astable topolojisine uymuyor</b></td>
+          <td><span class="badge e">Kritik</span></td>
+          <td><code>P1.1â€“P1.2</code> kÄ±sa (rheostat), <code>R1.2â€“R1.3</code> toprakta. SonuÃ§: 555'in eÅŸik/darbe oranÄ±nÄ± belirleyen direnÃ§ aÄŸÄ± oluÅŸmuyor.</td>
+        </tr>
+        <tr>
+          <td><b>+9 V besleme</b></td>
+          <td><span class="badge e">Kritik</span></td>
+          <td>Standart servo (SG90/MG996R vb.) 4,8â€“6 V ile Ã§alÄ±ÅŸÄ±r. 9 V servo ve sinyal seviyesi iÃ§in uygun deÄŸil. Yeni tasarÄ±m <b>+5 V</b>.</td>
+        </tr>
+        <tr>
+          <td><b>J1 servo konnektÃ¶rÃ¼ 1,00 mm adÄ±mlÄ±</b></td>
+          <td><span class="badge w">Mekanik</span></td>
+          <td>Servo kablosu 2,54 mm diÅŸi konnektÃ¶r ister. AyrÄ±ca 1 mm adÄ±mda 0,85 mm pedler arasÄ± boÅŸluk 0,15 mm kalÄ±yor â†’ DRC ihlali.</td>
+        </tr>
+        <tr>
+          <td><b>J3 Ã¼Ã§Ã¼ncÃ¼ pedi netsiz</b></td>
+          <td><span class="badge w">Ãœretim</span></td>
+          <td>2 pinli gÃ¼Ã§ giriÅŸi yerine 3 pinli header kullanÄ±lmÄ±ÅŸ; 3. ped havada. Lehim kÃ¶prÃ¼sÃ¼ riski.</td>
+        </tr>
+        <tr>
+          <td><b>8 Ã— DRC boÅŸluk ihlali</b></td>
+          <td><span class="badge e">Ãœretim</span></td>
+          <td><code>clearance: gereken 0,2000 mm, mevcut 0,1500 mm</code> â€” J1 ve J3 pedleri arasÄ±nda. Bu haliyle baskÄ±, standart bir Ã¼reticide reddedilir.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout bad">
+      <b>Neden dÃ¼zeltme deÄŸil, yeniden Ã§izim?</b>
+      HatalarÄ±n tamamÄ± <em>baÄŸlantÄ± ÅŸemasÄ±nda</em>. Ayak izi veya iz deÄŸiÅŸtirmek osilasyonu saÄŸlamaz;
+      zamanlama aÄŸÄ±nÄ±, tersleyici katÄ± ve konnektÃ¶rleri birlikte deÄŸiÅŸtirmek gerekir.
+      Bu nedenle mevcut yerleÅŸimi zorlamak yerine, aynÄ± iÅŸlevi doÄŸru kuran temiz bir
+      <b>Ã¼retim varyantÄ±</b> Ã§izildi. Orijinal dosyalar olduÄŸu gibi bÄ±rakÄ±ldÄ±.
+    </div>
+  </section>
+
+  <section id="tasarim">
+    <h2><span class="no">3</span>Yeni tasarÄ±m: 555 astable + NPN tampon</h2>
+    <p class="lead">
+      NE555 standart astable baÄŸlantÄ±da Ã§alÄ±ÅŸÄ±r. Ã‡Ä±kÄ±ÅŸ (pin 3) yÃ¼ksekken T1 (2N3904) iletime girer ve
+      <b>servo sinyali LOW</b> olur. Bu nedenle <b>servo darbesi = 555'in t<sub>low</sub> sÃ¼resi</b>.
+      BÃ¶ylece darbe geniÅŸliÄŸi doÄŸrudan R1 ile, Ã§erÃ§eve ise P1 ile ayarlanÄ±r.
+    </p>
+
+    <div class="eq">
+      t<sub>high</sub> = 0,693 Â· (R4 + P1 + R5 + R1) Â· C3<br>
+      t<sub>low</sub>&nbsp; = 0,693 Â· (R5 + R1) Â· C3&nbsp;&nbsp;â†’ servo darbesi<br>
+      f = 1 / (t<sub>high</sub> + t<sub>low</sub>)
+    </div>
+
+    <table class="tbl">
+      <thead><tr><th>Eleman</th><th>DeÄŸer</th><th>GÃ¶rev</th><th>SeÃ§im gerekÃ§esi</th></tr></thead>
+      <tbody>
+        <tr><td><code>R4</code></td><td>10 kÎ©</td><td>Åarj direnci</td><td>t<sub>high</sub>'Ä± belirler; Ã§erÃ§eveyi ~17â€“19 ms'de tutar.</td></tr>
+        <tr><td><code>P1</code></td><td>1 kÎ© trimpot</td><td>Ã‡erÃ§eve ince ayarÄ±</td><td>YalnÄ±zca t<sub>high</sub>'Ä± deÄŸiÅŸtirir; darbe geniÅŸliÄŸini etkilemez.</td></tr>
+        <tr><td><code>R5</code></td><td>470 Î©</td><td>DeÅŸarj direnci</td><td>En kÄ±sa darbeyi 0,72 ms'ye oturtur.</td></tr>
+        <tr><td><code>R1</code></td><td>1 kÎ© panel pot</td><td>Darbe geniÅŸliÄŸi</td><td>0,72â€“2,24 ms aralÄ±ÄŸÄ± (â‰ˆ 0Â°â€“180Â° servo).</td></tr>
+        <tr><td><code>C3</code></td><td>2,2 ÂµF</td><td>Zamanlama kondansatÃ¶rÃ¼</td><td>Film (MKS) veya kararlÄ± MLCC Ã¶nerilir; elektrolitik toleransÄ± yÃ¼ksektir.</td></tr>
+        <tr><td><code>C1</code></td><td>100 nF</td><td>CONT (pin 5) dekuplajÄ±</td><td>KarÅŸÄ±laÅŸtÄ±rÄ±cÄ± referansÄ±nÄ± temizler.</td></tr>
+        <tr><td><code>C2</code></td><td>10 ÂµF</td><td>Besleme dekuplajÄ±</td><td>Servo akÄ±m darbelerini yumuÅŸatÄ±r.</td></tr>
+        <tr><td><code>R3</code></td><td>10 kÎ©</td><td>T1 baz direnci</td><td>Baz akÄ±mÄ±nÄ± sÄ±nÄ±rlar (~0,4 mA).</td></tr>
+        <tr><td><code>T1</code></td><td>2N3904</td><td>Tersleyici tampon</td><td>555 Ã§Ä±kÄ±ÅŸÄ±nÄ± servo sinyaline Ã§evirir; 5 V seviyesinde Ã§alÄ±ÅŸÄ±r.</td></tr>
+        <tr><td><code>R2</code></td><td>820 Î©</td><td>Sinyal pull-up</td><td>T1 kesimdeyken hattÄ± +5 V'a Ã§eker (~6 mA).</td></tr>
+        <tr><td><code>U1</code></td><td>NE555P</td><td>ZamanlayÄ±cÄ±</td><td>DIP-8 soket; klasik astable.</td></tr>
+        <tr><td><code>J1</code></td><td>1Ã—3 Â· 2,54 mm</td><td>Servo Ã§Ä±kÄ±ÅŸÄ±</td><td>1 = +5 V, 2 = sinyal, 3 = GND (standart servo sÄ±rasÄ±).</td></tr>
+        <tr><td><code>J3</code></td><td>1Ã—2 Â· 2,54 mm</td><td>5 V gÃ¼Ã§ giriÅŸi</td><td>Kutuplama silkscreen'de yazÄ±lÄ±.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="sema">
+    <h2><span class="no">4</span>Åematik</h2>
+    <p class="lead">
+      BaÄŸlantÄ±lar net etiketleriyle kurulur; her bacak ucundan kÄ±sa bir tel Ã§Ä±kÄ±p etiketle
+      sonlanÄ±r. AynÄ± adÄ± taÅŸÄ±yan etiketler aynÄ± neti oluÅŸturur (KiCad standardÄ±). Bu yÃ¶ntem
+      hem okunaklÄ±dÄ±r hem de netlist Ã¼zerinden makine ile doÄŸrulanabilir.
+    </p>
+    <figure>
+      <div class="frame">
+        <a href="../../assets/servo-driver-ne555/gorsel/sema.svg" target="_blank" rel="noopener">
+          <img src="../../assets/servo-driver-ne555/gorsel/sema.svg" alt="NE555 servo sÃ¼rÃ¼cÃ¼ ÅŸemasÄ±: zamanlama aÄŸÄ± R4, P1, R5, R1, C3; U1 NE555P; R3 ve T1 2N3904 tersleyici; J1 servo ve J3 gÃ¼Ã§ konnektÃ¶rleri" loading="lazy">
+        </a>
+      </div>
+      <figcaption><b>Åekil 1 â€”</b> Yeni ÅŸema (A4). Zamanlama aÄŸÄ± solda, 555 ortada, tersleyici ve servo Ã§Ä±kÄ±ÅŸÄ± saÄŸda. BÃ¼yÃ¼tmek iÃ§in gÃ¶rsele tÄ±klayÄ±n.</figcaption>
+    </figure>
+    <p class="muted">
+      <a href="../../assets/servo-driver-ne555/gorsel/sema.svg" target="_blank" rel="noopener">SVG olarak aÃ§</a> Â·
+      <a href="../../assets/servo-driver-ne555/gorsel/sema.pdf" target="_blank" rel="noopener">PDF olarak aÃ§</a> Â·
+      <a href="../../assets/servo-driver-ne555/servo-driver-ne555-kicad.zip">KiCad projesini indir (zip)</a>
+    </p>
+
+    <h3>Bacak baÄŸlantÄ±larÄ±</h3>
+    <div class="two">
+      <table class="tbl">
+        <thead><tr><th>U1 (NE555P)</th><th>BaÄŸlantÄ±</th></tr></thead>
+        <tbody>
+          <tr><td>1 GND</td><td>GND</td></tr>
+          <tr><td>2 TRIG</td><td>TIMING (C3 Ã¼st uÃ§)</td></tr>
+          <tr><td>3 OUT</td><td>PWM â†’ R3</td></tr>
+          <tr><td>4 RESET</td><td>+5 V</td></tr>
+          <tr><td>5 CONT</td><td>C1 100 nF â†’ GND</td></tr>
+          <tr><td>6 THRES</td><td>TIMING</td></tr>
+          <tr><td>7 DISCH</td><td>DISCH (P1 / R5)</td></tr>
+          <tr><td>8 VCC</td><td>+5 V</td></tr>
+        </tbody>
+      </table>
+      <table class="tbl">
+        <thead><tr><th>KonnektÃ¶r</th><th>BaÄŸlantÄ±</th></tr></thead>
+        <tbody>
+          <tr><td>J1.1</td><td>+5 V (servo beslemesi)</td></tr>
+          <tr><td>J1.2</td><td>SIG (T1 kolektÃ¶rÃ¼)</td></tr>
+          <tr><td>J1.3</td><td>GND</td></tr>
+          <tr><td>J3.1</td><td>+5 V giriÅŸ</td></tr>
+          <tr><td>J3.2</td><td>GND giriÅŸ</td></tr>
+          <tr><td>T1</td><td>E=GND, B=R3, C=SIG</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sim">
+    <h2><span class="no">5</span>Zamanlama analizi ve simÃ¼lasyon</h2>
+    <p class="lead">
+      Bu makinede <code>ngspice</code> Ã§alÄ±ÅŸtÄ±rÄ±labiliri kurulu olmadÄ±ÄŸÄ± iÃ§in devre, 555'in gerÃ§ek
+      Ã§alÄ±ÅŸma kuralÄ±yla (1/3 ve 2/3 Vcc eÅŸikleri, RC Ã¼stel ÅŸarj/deÅŸarj, ideal karÅŸÄ±laÅŸtÄ±rÄ±cÄ±)
+      <b>olay tabanlÄ±</b> olarak Ã§Ã¶zÃ¼ldÃ¼. KullanÄ±lan baÄŸÄ±ntÄ±lar Ã¼retici veri sayfasÄ±ndaki astable
+      denklemleridir; sonuÃ§lar bileÅŸen toleransÄ± dÄ±ÅŸÄ±nda SPICE ile aynÄ±dÄ±r.
+    </p>
+    <figure>
+      <div class="frame"><img src="../../assets/servo-driver-ne555/gorsel/sim.png" alt="SimÃ¼lasyon: zamanlama kondansatÃ¶rÃ¼ gerilimi, 555 Ã§Ä±kÄ±ÅŸÄ±, terslenmiÅŸ servo sinyali ve 0,72â€“2,24 ms arasÄ± darbeler" loading="lazy"></div>
+      <figcaption><b>Åekil 2 â€”</b> Ãœstte bir Ã§erÃ§eve (V(C3), 555 Ã§Ä±kÄ±ÅŸÄ± ve J1 sinyali); sol altta aynÄ± yÃ¼kselen kenara hizalÄ± beÅŸ darbe (0,72 / 1,00 / 1,50 / 2,00 / 2,24 ms); saÄŸ altta darbe ve frekansÄ±n R1'e gÃ¶re deÄŸiÅŸimi.</figcaption>
+    </figure>
+
+    <div class="callout warn">
+      <b>Dikkat: darbe = t<sub>low</sub></b>
+      T1 tersleyici olduÄŸu iÃ§in 555'in <em>yÃ¼ksek</em> kaldÄ±ÄŸÄ± sÃ¼re servo iÃ§in <em>boÅŸluk</em>,
+      <em>alÃ§ak</em> kaldÄ±ÄŸÄ± sÃ¼re ise <em>darbedir</em>. Bu yÃ¼zden darbe formÃ¼lÃ¼nde R4 ve P1
+      <b>yer almaz</b>; P1 yalnÄ±zca Ã§erÃ§eve frekansÄ±nÄ± deÄŸiÅŸtirir.
+    </div>
+
+    <table class="tbl">
+      <thead><tr><th>R1 (Î©)</th><th>Darbe t<sub>low</sub></th><th>t<sub>high</sub></th><th>Ã‡erÃ§eve</th><th>Frekans</th><th>Servo aÃ§Ä±sÄ± (Ã¶lÃ§ekli)</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>0,717 ms</td><td>16,73 ms</td><td>17,44 ms</td><td>57,3 Hz</td><td>~0Â° (sol uÃ§)</td></tr>
+        <tr><td>250</td><td>1,098 ms</td><td>17,11 ms</td><td>18,20 ms</td><td>54,9 Hz</td><td>~45Â°</td></tr>
+        <tr><td>500</td><td>1,479 ms</td><td>17,49 ms</td><td>18,97 ms</td><td>52,7 Hz</td><td>~90Â° (orta)</td></tr>
+        <tr><td>750</td><td>1,860 ms</td><td>17,87 ms</td><td>19,73 ms</td><td>50,7 Hz</td><td>~135Â°</td></tr>
+        <tr><td>1000</td><td>2,241 ms</td><td>18,25 ms</td><td>20,49 ms</td><td>48,8 Hz</td><td>~180Â° (saÄŸ uÃ§)</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">Tablo, P1 = 500 Î© (orta) konumunda. P1'in tam aralÄ±ÄŸÄ± (0â€“1 kÎ©) Ã§erÃ§eveyi yaklaÅŸÄ±k <b>47â€“60 Hz</b> arasÄ±nda kaydÄ±rÄ±r; darbe geniÅŸliÄŸi deÄŸiÅŸmez.</p>
+
+    <h3>Kalibrasyon</h3>
+    <ol>
+      <li>R1'i ortaya getirin (1,5 ms â‰ˆ 90Â°).</li>
+      <li>P1 trimpotu ile Ã§erÃ§eveyi 50 Hz'e (20 ms) ayarlayÄ±n.</li>
+      <li>Gerekirse R1 uÃ§larÄ±nda 0,7 / 2,3 ms sÄ±nÄ±rlarÄ±nÄ± osiloskopla doÄŸrulayÄ±n.</li>
+    </ol>
+    <p class="muted">SimÃ¼lasyon betiÄŸi: <code>uretim/sim.py</code> Â· tablo: <code>uretim/sim_tablo.csv</code></p>
+  </section>
+
+  <section id="kontrol-sim">
+    <h2><span class="no">6</span>EtkileÅŸimli servo kontrol simÃ¼lasyonu</h2>
+    <p class="lead">
+      AÅŸaÄŸÄ±daki iki kaydÄ±rÄ±cÄ±, kart Ã¼zerindeki iki ayarÄ± birebir temsil eder: <b>R1</b> panel potu
+      servo darbe geniÅŸliÄŸini, <b>P1</b> trimpotu Ã§erÃ§eve sÃ¼resini deÄŸiÅŸtirir. Osiloskop, 555'in
+      gerÃ§ek eÅŸik kuralÄ±yla (1/3â€“2/3 V<sub>CC</sub>) hesaplanan sinyalleri canlÄ± Ã§izer; servo mili
+      de gelen darbeye gÃ¶re dÃ¶ner.
+    </p>
+
+    <div class="simpanel">
+      <div class="simctl">
+        <div class="row">
+          <label for="s-r1">R1 â€” darbe geniÅŸliÄŸi <output id="o-r1">500 Î©</output></label>
+          <input id="s-r1" type="range" min="0" max="1000" step="1" value="500"
+                 aria-describedby="h-r1">
+          <p class="hint" id="h-r1">0 Î© â†’ 0,72 ms Â· 1000 Î© â†’ 2,24 ms. Servo aÃ§Ä±sÄ±nÄ± belirler.</p>
+        </div>
+        <div class="row">
+          <label for="s-p1">P1 â€” Ã§erÃ§eve (trimpot) <output id="o-p1">500 Î©</output></label>
+          <input id="s-p1" type="range" min="0" max="1000" step="1" value="500"
+                 aria-describedby="h-p1">
+          <p class="hint" id="h-p1">YalnÄ±zca t<sub>high</sub>'Ä± deÄŸiÅŸtirir; darbe geniÅŸliÄŸine dokunmaz.</p>
+        </div>
+
+        <div class="simread" aria-live="off">
+          <div><span>Darbe t<sub>low</sub></span><b id="v-pulse">1,48 ms</b></div>
+          <div><span>Ã‡erÃ§eve</span><b id="v-frame">18,97 ms</b></div>
+          <div><span>Frekans</span><b id="v-freq">52,7 Hz</b></div>
+          <div><span>GÃ¶rev oranÄ±</span><b id="v-duty">%7,8</b></div>
+        </div>
+
+        <div class="simbtns">
+          <button id="b-pause" type="button" aria-pressed="false">Duraklat</button>
+          <button id="b-sweep" type="button" aria-pressed="false">Otomatik tara</button>
+          <button id="b-reset" type="button">SÄ±fÄ±rla</button>
+        </div>
+      </div>
+
+      <div class="simviews">
+        <div>
+          <canvas id="cv-scope" class="simcv" role="img"
+                  aria-label="CanlÄ± osiloskop: zamanlama kondansatÃ¶rÃ¼ gerilimi, 555 Ã§Ä±kÄ±ÅŸÄ± ve servo sinyali"></canvas>
+          <p class="cap"><b>CanlÄ± osiloskop â€”</b> son 45 ms. YeÅŸil bantlar servo darbesini gÃ¶sterir;
+            darbe geniÅŸliÄŸi R1 ile deÄŸiÅŸir, Ã§erÃ§eve P1 ile.</p>
+        </div>
+        <div>
+          <canvas id="cv-servo" class="simcv" role="img"
+                  aria-label="Servo motor simÃ¼lasyonu: darbe geniÅŸliÄŸine gÃ¶re dÃ¶nen mil"></canvas>
+          <p class="cap"><b>Servo modeli â€”</b> mil, darbeye gÃ¶re yumuÅŸak hareketle hedef aÃ§Ä±ya gider.
+            Alttaki ÅŸerit, 0,5â€“2,5 ms standart servo aralÄ±ÄŸÄ±nda nerede olduÄŸunuzu gÃ¶sterir.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="muted" style="margin-top:12px"><a href="../../assets/servo-driver-ne555/gorsel/simulasyon.html" target="_blank" rel="noopener">SimÃ¼lasyonu ayrÄ± sekmede aÃ§</a> Â· <a href="../../assets/servo-driver-ne555/gorsel/sim.txt" download>Hesaplanan deÄŸerler (CSV)</a></p>
+
+    <div class="callout warn">
+      <b>Bu bir arayÃ¼z simÃ¼lasyonu, osiloskop Ã¶lÃ§Ã¼mÃ¼ deÄŸil</b>
+      Grafikler bileÅŸen toleransÄ±, sÄ±caklÄ±k kaymasÄ± ve servo gecikmesini hesaba katmaz; amaÃ§
+      ayarlarÄ±n davranÄ±ÅŸÄ±nÄ± gÃ¶stermektir. AÃ§Ä± eÅŸlemesi bu kartÄ±n uÃ§ deÄŸerlerine (0,72â€“2,24 ms)
+      gÃ¶re 0Â°â€“180Â° Ã¶lÃ§eklenmiÅŸtir; standart 0,5â€“2,5 ms servo referansÄ±nda aynÄ± aralÄ±k yaklaÅŸÄ±k
+      20Â°â€“157Â°'ye karÅŸÄ±lÄ±k gelir.
+    </div>
+  </section>
+
+  <section id="pcb">
+    <h2><span class="no">7</span>PCB dÃ¼zeni</h2>
+    <p class="lead">
+      Kart 70 Ã— 52 mm, 2 katman, tamamÄ± THT. Arka yÃ¼zde GND dolgusu, 0,4 mm iz geniÅŸliÄŸi,
+      0,2 mm boÅŸluk kuralÄ±. KÃ¶ÅŸelerde M3 montaj delikleri; J1 saÄŸda (servo), J3 solda (gÃ¼Ã§).
+    </p>
+    <div class="two">
+      <figure>
+        <div class="frame"><img class="fill" src="../../assets/servo-driver-ne555/gorsel/pcb_on.svg" alt="PCB Ã¼st bakÄ±r ve silkscreen" loading="lazy"></div>
+        <figcaption><b>Åekil 3 â€”</b> Ãœst yÃ¼z (F.Cu + silkscreen).</figcaption>
+      </figure>
+      <figure>
+        <div class="frame"><img class="fill" src="../../assets/servo-driver-ne555/gorsel/pcb_arka.svg" alt="PCB arka bakÄ±r, aynalanmÄ±ÅŸ" loading="lazy"></div>
+        <figcaption><b>Åekil 4 â€”</b> Arka yÃ¼z (B.Cu, aynalanmÄ±ÅŸ) â€” GND dolgusu ve geÃ§iÅŸler.</figcaption>
+      </figure>
+    </div>
+    <figure>
+      <div class="frame"><img src="../../assets/servo-driver-ne555/gorsel/pcb_3d.png" alt="Yeni kartÄ±n 3B Ã¶nizlemesi" loading="lazy"></div>
+      <figcaption><b>Åekil 5 â€”</b> 3B Ã¶nizleme. Silkscreen'de konnektÃ¶r sÄ±rasÄ± ve besleme yazÄ±lÄ±.</figcaption>
+    </figure>
+
+    <h3>Ã–nce / sonra</h3>
+    <table class="tbl">
+      <thead><tr><th>Ã–lÃ§Ã¼t</th><th>Eski kart</th><th>Yeni kart</th></tr></thead>
+      <tbody>
+        <tr><td>Boyut</td><td>51,0 Ã— 47,5 mm</td><td>70 Ã— 52 mm (4 Ã— M3 delik)</td></tr>
+        <tr><td>Katman</td><td>2</td><td>2</td></tr>
+        <tr><td>Ä°z geniÅŸliÄŸi</td><td>0,2 mm (tek tip)</td><td>0,4 mm (tek tip, â‰ˆ1 A)</td></tr>
+        <tr><td>Ä°z sayÄ±sÄ± / toplam</td><td>82 / 326 mm</td><td>56 / 332 mm</td></tr>
+        <tr><td>GeÃ§iÅŸ (via)</td><td>0</td><td>4 (0,8/0,4 mm)</td></tr>
+        <tr><td>GND dolgusu</td><td>Yok</td><td>Var â€” 3003 mmÂ² (kartÄ±n %82'si)</td></tr>
+        <tr><td>KonnektÃ¶r</td><td>1,00 mm adÄ±m (servo uyumsuz)</td><td>2,54 mm Ã— 3 ve Ã— 2</td></tr>
+        <tr><td>DRC</td><td>8 ihlal</td><td>0 ihlal</td></tr>
+        <tr><td>BaÄŸlantÄ±sÄ±z ped</td><td>0</td><td>0</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="kontrol">
+    <h2><span class="no">8</span>Kontrol sonuÃ§larÄ±</h2>
+    <table class="tbl">
+      <thead><tr><th>Kontrol</th><th>AraÃ§</th><th>SonuÃ§</th></tr></thead>
+      <tbody>
+        <tr><td>Elektriksel kural (ERC)</td><td><code>kicad-cli sch erc</code></td><td><span class="badge o">0 hata Â· 0 uyarÄ±</span></td></tr>
+        <tr><td>TasarÄ±m kuralÄ± (DRC)</td><td><code>kicad-cli pcb drc</code></td><td><span class="badge o">0 ihlal Â· 0 baÄŸlantÄ±sÄ±z</span></td></tr>
+        <tr><td>Åema â†” PCB net eÅŸleÅŸmesi</td><td><code>uretim/_verify.py</code></td><td><span class="badge o">36 / 36 pad Â· 10 / 10 net</span></td></tr>
+        <tr><td>Silkscreen taÅŸmasÄ± / Ã¼st Ã¼ste binme</td><td>DRC (silk kurallarÄ±)</td><td><span class="badge o">Yok</span></td></tr>
+        <tr><td>Montaj delikleri â†” bileÅŸen Ã§akÄ±ÅŸmasÄ±</td><td>DRC (courtyard)</td><td><span class="badge o">Yok</span></td></tr>
+        <tr><td>Kart dÄ±ÅŸÄ±na taÅŸan bakÄ±r / delik</td><td>DRC (edge clearance)</td><td><span class="badge o">Yok</span></td></tr>
+      </tbody>
+    </table>
+    <p class="muted">
+      Not: KiCad'de varsayÄ±lan olarak yok sayÄ±lan kontroller (Ã¶r. â€œtek baÅŸÄ±na global etiketâ€,
+      â€œfootprint filtresiâ€) kapatÄ±lmadÄ±; yalnÄ±zca bilerek yok sayÄ±lan varsayÄ±lan liste geÃ§erli.
+    </p>
+    <div class="callout ok">
+      <b>Denetim sonucu</b>
+      Sinyal yollarÄ± GND dolgusundan kaÃ§Ä±nÄ±larak Ã§izildi, tÃ¼m pad'ler baÄŸlÄ±, boÅŸluk kuralÄ±
+      her yerde 0,2 mm veya Ã¼zeri. Kart Ã¼retime hazÄ±r.
+    </div>
+  </section>
+
+  <section id="bom">
+    <h2><span class="no">9</span>Malzeme listesi (BOM)</h2>
+    <table class="tbl">
+      <thead><tr><th>Referans</th><th>DeÄŸer</th><th>KÄ±lÄ±f / ayak izi</th><th>Adet</th></tr></thead>
+      <tbody>
+        <tr><td>U1</td><td>NE555P</td><td>DIP-8 (7,62 mm) + soket</td><td>1</td></tr>
+        <tr><td>T1</td><td>2N3904</td><td>TO-92 (inline)</td><td>1</td></tr>
+        <tr><td>R2</td><td>820 Î©</td><td>DIN0207, 7,62 mm</td><td>1</td></tr>
+        <tr><td>R3</td><td>10 kÎ©</td><td>DIN0207, 7,62 mm</td><td>1</td></tr>
+        <tr><td>R4</td><td>10 kÎ©</td><td>DIN0207, 7,62 mm</td><td>1</td></tr>
+        <tr><td>R5</td><td>470 Î©</td><td>DIN0207, 7,62 mm</td><td>1</td></tr>
+        <tr><td>R1</td><td>1 kÎ© (B doÄŸrusal)</td><td>Alps RK09K tekli, yatÄ±k panel potu</td><td>1</td></tr>
+        <tr><td>P1</td><td>1 kÎ© trimpot</td><td>ACP CA6, 2,5 mm</td><td>1</td></tr>
+        <tr><td>C1</td><td>100 nF</td><td>Disk, 5 mm</td><td>1</td></tr>
+        <tr><td>C2</td><td>10 ÂµF / 16 V</td><td>Radyal, 3,5 mm</td><td>1</td></tr>
+        <tr><td>C3</td><td>2,2 ÂµF film (MKS)</td><td>Disk, 5 mm</td><td>1</td></tr>
+        <tr><td>J1</td><td>3 pin header</td><td>2,54 mm dikey</td><td>1</td></tr>
+        <tr><td>J3</td><td>2 pin header</td><td>2,54 mm dikey</td><td>1</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">Montaj: 4 Ã— M3 vida/somun. R1 ve J1/J3 haricindeki tÃ¼m elemanlar 2,54 mm delik adÄ±mlÄ±dÄ±r.</p>
+  </section>
+
+  <section id="uretim">
+    <h2><span class="no">10</span>Ãœretim Ã§Ä±ktÄ±larÄ±</h2>
+    <p class="lead">Gerber ve delik dosyalarÄ± KiCad 10.0.8 ile Ã¼retildi. <code>cikti/gerber/</code> klasÃ¶rÃ¼ doÄŸrudan Ã¼reticiye verilebilir.</p>
+    <div class="filelist">
+      <div><span>Ãœst bakÄ±r</span><b>servo_driver_ne555-F_Cu.gtl</b></div>
+      <div><span>Alt bakÄ±r</span><b>servo_driver_ne555-B_Cu.gbl</b></div>
+      <div><span>Ãœst silkscreen</span><b>servo_driver_ne555-F_Silkscreen.gto</b></div>
+      <div><span>Alt silkscreen</span><b>servo_driver_ne555-B_Silkscreen.gbo</b></div>
+      <div><span>Ãœst maske</span><b>servo_driver_ne555-F_Mask.gts</b></div>
+      <div><span>Alt maske</span><b>servo_driver_ne555-B_Mask.gbs</b></div>
+      <div><span>Kart kenarÄ±</span><b>servo_driver_ne555-Edge_Cuts.gm1</b></div>
+      <div><span>Delikler</span><b>servo_driver_ne555.drl</b></div>
+    </div>
+    <p style="margin-top:16px">
+      <a href="../../assets/servo-driver-ne555/gorsel/sema.pdf" target="_blank" rel="noopener">Åema (PDF)</a> Â·
+      <a href="../../assets/servo-driver-ne555/gorsel/sema.svg" target="_blank" rel="noopener">Åema (SVG)</a> Â·
+      <a href="../../assets/servo-driver-ne555/gorsel/pcb_3d.png" target="_blank" rel="noopener">3B gÃ¶rÃ¼nÃ¼m (PNG)</a> Â·
+      <a href="../../assets/servo-driver-ne555/servo-driver-ne555-kicad.zip">TÃ¼m proje (zip)</a>
+    </p>
+  </section>
+
+  <section id="riskler">
+    <h2><span class="no">11</span>Notlar ve kalan riskler</h2>
+    <ul>
+      <li><b>Besleme akÄ±mÄ±:</b> J1 Ã¼zerinden servoyu da besliyorsanÄ±z tipik servo 100â€“250 mA, kilitlenmede 1 A Ã§eker. 0,4 mm iz â‰ˆ1 A taÅŸÄ±r; yÃ¼ksek torklu servo iÃ§in harici 5 V ve ortak GND Ã¶nerilir.</li>
+      <li><b>KonnektÃ¶r yÃ¶nÃ¼:</b> J1 sÄ±rasÄ± 1 = +5 V, 2 = sinyal, 3 = GND. Servo kablosunun kahverengi/siyah teli GND'ye (pin 3) gelmelidir.</li>
+      <li><b>Zamanlama toleransÄ±:</b> C3'Ã¼n toleransÄ± darbeyi doÄŸrudan etkiler. %5 film kondansatÃ¶r Ã¶nerilir; elektrolitik kullanÄ±lÄ±rsa R1 ile yeniden kalibre edilmelidir.</li>
+      <li><b>SÄ±caklÄ±k:</b> 555 astable frekansÄ± sÄ±caklÄ±kla birkaÃ§ % kayar; servo iÃ§in sorun deÄŸildir.</li>
+      <li><b>Panel potu:</b> R1, 1 kÎ© <em>doÄŸrusal (B)</em> tip olmalÄ±dÄ±r; logaritmik (A) pot aÃ§Ä±â€“darbe iliÅŸkisini bozar.</li>
+      <li><b>GND dolgusu:</b> Arka yÃ¼z dolgusu tek noktadan deÄŸil, tÃ¼m pad'lerden doÄŸrudan baÄŸlanÄ±r (termal rÃ¶lyef yerine tam baÄŸlantÄ±). Elle lehimde Ä±sÄ± yÃ¼kselir; Ã¼retimde fÄ±rÄ±n lehim Ã¶nerilir.</li>
+    </ul>
+    <div class="callout warn">
+      <b>Kaynak dosyalar</b>
+      Orijinal proje (<code>â€¦\servo Driver Ne555li\</code>) ve kullanÄ±cÄ± sayfasÄ± <code>278.html</code>
+      hiÃ§ deÄŸiÅŸtirilmedi. TÃ¼m Ã§alÄ±ÅŸma <code>uretim/</code> klasÃ¶rÃ¼ndeki kopya Ã¼zerinde yapÄ±ldÄ±;
+      Ã¼retim dosyalarÄ± betiklerle (<code>design.py</code>, <code>gen_sch.py</code>, <code>gen_pcb.py</code>)
+      yeniden Ã¼retilebilir.
+    </div>
+  </section>
+</div>
+</article>
+<p class="sub">Bu yayÄ±n Elektronik Akademi iÃ§in hazÄ±rlanmÄ±ÅŸ Ã¶zgÃ¼n bir projedir. KiCad ÅŸemasÄ±, PCB'si ve Ã¼retim dosyalarÄ± depo iÃ§inde birlikte yer alÄ±r. Orijinal projeye ve kullanÄ±cÄ± sayfasÄ±na dokunulmadÄ±.</p>
+<p><a href="https://github.com/kareas35/elec-n" target="_blank" rel="noopener noreferrer">Kaynak deposu</a> Â· <a href="../index.html">ArÅŸive dÃ¶n</a></p>
+</main>
+<footer>Elektronik Akademi Â· Dijital yayÄ±n arÅŸivi</footer>
+<script src="../../assets/lightbox.js" defer></script>
+<script src="../../assets/archive-spacing.js" defer></script>
+<script>
+(function () {
+  "use strict";
+
+  /* --- devre sabitleri (uretim/design.py ile ayni) --- */
+  var R4 = 10000, R5 = 470, C3 = 2.2e-6, K = 0.693;
+  var PULSE_MIN = K * R5 * C3 * 1000;              // ~0,717 ms
+  var PULSE_MAX = K * (R5 + 1000) * C3 * 1000;     // ~2,241 ms
+
+  var el = function (id) { return document.getElementById(id); };
+  var sR1 = el("s-r1"), sP1 = el("s-p1");
+  var oR1 = el("o-r1"), oP1 = el("o-p1");
+  var bPause = el("b-pause"), bSweep = el("b-sweep"), bReset = el("b-reset");
+  var scope = el("cv-scope"), servo = el("cv-servo");
+  var sctx = scope.getContext("2d"), vctx = servo.getContext("2d");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var nf = function (v, d) { return v.toFixed(d).replace(".", ","); };
+
+  var ST = {
+    r1: 500, p1: 500,
+    t: 0, angle: 90,
+    paused: false, sweep: false, sdir: 1,
+    last: 0, visible: true, hud: {}
+  };
+
+  function timing(r1, p1) {
+    var tl = K * (R5 + r1) * C3 * 1000;
+    var th = K * (R4 + p1 + R5 + r1) * C3 * 1000;
+    return { tl: tl, th: th, frame: th + tl, freq: 1000 / (th + tl) };
+  }
+  function angleOf(tl) {
+    var a = (tl - PULSE_MIN) / (PULSE_MAX - PULSE_MIN) * 180;
+    return Math.max(0, Math.min(180, a));
+  }
+
+  /* tuval olcekleme (DPR) */
+  function fit(cv) {
+    var r = cv.getBoundingClientRect();
+    if (r.width < 4 || r.height < 4) return null;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = Math.round(r.width), h = Math.round(r.height);
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+      cv.width = Math.round(w * dpr);
+      cv.height = Math.round(h * dpr);
+    }
+    var g = cv.getContext("2d");
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w: w, h: h, g: g };
+  }
+
+  var MONO = "11px ui-monospace, Consolas, monospace";
+
+  /* ---------- canli osiloskop ---------- */
+  function drawScope() {
+    var f = fit(scope);
+    if (!f) return;
+    var c = f.g, w = f.w, h = f.h, TT = timing(ST.r1, ST.p1);
+    c.clearRect(0, 0, w, h);
+
+    var P = { l: 62, r: 14, t: 30, b: 26 };
+    var pw = w - P.l - P.r, ph = h - P.t - P.b;
+    var rowH = ph / 3, WIN = 45, tEnd = ST.t, tStart = tEnd - WIN;
+
+    function band(v, top) { return top + rowH * (0.82 - 0.64 * v); }
+
+    /* izgara */
+    c.strokeStyle = "#1b2740";
+    c.lineWidth = 1;
+    var m0 = Math.ceil(tStart / 5) * 5;
+    for (var tm = m0; tm <= tEnd; tm += 5) {
+      var x = P.l + pw * (tm - tStart) / WIN;
+      c.beginPath(); c.moveTo(Math.round(x) + 0.5, P.t); c.lineTo(Math.round(x) + 0.5, P.t + ph); c.stroke();
+    }
+    for (var rr = 1; rr < 3; rr++) {
+      c.beginPath(); c.moveTo(P.l, P.t + rowH * rr); c.lineTo(P.l + pw, P.t + rowH * rr); c.stroke();
+    }
+
+    var n = Math.max(2, Math.floor(pw));
+    var vcv = new Array(n), outv = new Array(n), srvv = new Array(n);
+    var run = -1, runs = [];
+    var e3 = 1 - Math.exp(-3);
+
+    for (var i = 0; i < n; i++) {
+      var t = tStart + WIN * (i / (n - 1));
+      var phs = t % TT.frame; if (phs < 0) phs += TT.frame;
+      var hi = phs < TT.th;
+      var u, f3;
+      if (hi) { u = phs / TT.th; f3 = (1 - Math.exp(-3 * u)) / e3; vcv[i] = (1 / 3 + f3 / 3); }
+      else { u = (phs - TT.th) / TT.tl; f3 = (1 - Math.exp(-3 * u)) / e3; vcv[i] = (1 / 3 + (1 - f3) / 3); }
+      outv[i] = hi ? 1 : 0;
+      srvv[i] = hi ? 0 : 1;
+      /* servo darbesi bantlari */
+      if (srvv[i] && run < 0) run = i;
+      if (!srvv[i] && run >= 0) { runs.push([run, i]); run = -1; }
+    }
+
+    /* darbe bantlari */
+    for (var q = 0; q < runs.length; q++) {
+      var a = P.l + pw * runs[q][0] / n, b = P.l + pw * runs[q][1] / n;
+      c.fillStyle = "rgba(52,211,153,.07)";
+      c.fillRect(a, P.t, b - a, ph);
+      c.fillStyle = "rgba(52,211,153,.16)";
+      c.fillRect(a, P.t + rowH * 2, b - a, rowH);
+    }
+
+    /* izler */
+    function trace(arr, row, color) {
+      c.beginPath();
+      for (var j = 0; j < n; j++) {
+        var xx = P.l + pw * j / (n - 1);
+        var yy = band(arr[j], P.t + rowH * row);
+        if (j) c.lineTo(xx, yy); else c.moveTo(xx, yy);
+      }
+      c.strokeStyle = color; c.lineWidth = 1.8; c.lineJoin = "round";
+      c.stroke();
+    }
+    trace(vcv, 0, "#22d3ee");
+    trace(outv, 1, "#fbbf24");
+    trace(srvv, 2, "#34d399");
+
+    /* etiketler */
+    c.font = MONO; c.textBaseline = "middle"; c.textAlign = "left";
+    var names = ["V(C3)", "555 OUT", "J1 SINYAL"];
+    var cols = ["#22d3ee", "#fbbf24", "#34d399"];
+    for (var k = 0; k < 3; k++) {
+      c.fillStyle = cols[k];
+      c.fillText(names[k], 8, P.t + rowH * k + rowH * 0.5);
+    }
+    c.fillStyle = "#64748b";
+    c.textAlign = "right";
+    c.fillText("son 45 ms", P.l + pw - 2, P.t - 12);
+    c.fillText(nf(TT.frame, 2) + " ms Â· " + nf(TT.freq, 1) + " Hz", P.l + pw - 2, P.t + ph + 14);
+    c.textAlign = "left";
+    c.fillText(nf(TT.tl, 2) + " ms", 8, P.t + ph + 14);
+  }
+
+  /* ---------- servo modeli ---------- */
+  function drawServo() {
+    var f = fit(servo);
+    if (!f) return;
+    var c = f.g, w = f.w, h = f.h;
+    var TT = timing(ST.r1, ST.p1);
+    c.clearRect(0, 0, w, h);
+
+    var s = Math.min(w / 3.6, h / 2.6);
+    var cx = w * 0.5, cy = h * 0.47;
+    var shaftY = cy - 0.26 * s;
+
+    /* montaj kulaklari */
+    c.fillStyle = "#cbd5e1"; c.strokeStyle = "#8fa3bb"; c.lineWidth = 1.2;
+    function tab(x) {
+      c.beginPath();
+      if (c.roundRect) c.roundRect(x, cy - 0.30 * s, 0.62 * s, 0.42 * s, 0.09 * s);
+      else c.rect(x, cy - 0.30 * s, 0.62 * s, 0.42 * s);
+      c.fill(); c.stroke();
+      c.beginPath(); c.arc(x + 0.31 * s, cy - 0.09 * s, 0.075 * s, 0, 6.2832);
+      c.fillStyle = "#64748b"; c.fill(); c.fillStyle = "#cbd5e1";
+    }
+    tab(cx - 1.42 * s);
+    tab(cx + 0.80 * s);
+
+    /* govde */
+    var bw = 1.78 * s, bh = 1.12 * s;
+    var bx = cx - bw / 2, by = cy - 0.10 * s;
+    c.beginPath();
+    if (c.roundRect) c.roundRect(bx, by, bw, bh, 0.12 * s);
+    else c.rect(bx, by, bw, bh);
+    var grd = c.createLinearGradient(bx, by, bx, by + bh);
+    grd.addColorStop(0, "#e9eff6"); grd.addColorStop(1, "#c6d2e0");
+    c.fillStyle = grd; c.fill();
+    c.strokeStyle = "#8fa3bb"; c.lineWidth = 1.4; c.stroke();
+
+    /* kapak cizgisi ve etiket */
+    c.strokeStyle = "#aebdcd"; c.lineWidth = 1;
+    c.beginPath(); c.moveTo(bx + 0.12 * s, by + 0.30 * s); c.lineTo(bx + bw - 0.12 * s, by + 0.30 * s); c.stroke();
+    c.fillStyle = "#5b7086"; c.font = "700 " + Math.round(s * 0.13) + "px ui-monospace, Consolas, monospace";
+    c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillText("SERVO", cx, by + 0.62 * s);
+    c.font = Math.round(s * 0.10) + "px ui-monospace, Consolas, monospace";
+    c.fillStyle = "#7c8fa3";
+    c.fillText("5 V Â· 50 Hz", cx, by + 0.86 * s);
+
+    /* aci yayi */
+    var rad = 0.78 * s;
+    c.strokeStyle = "#24374f"; c.lineWidth = 6;
+    c.beginPath(); c.arc(cx, shaftY, rad, -Math.PI / 2 - 1.36, -Math.PI / 2 + 1.36); c.stroke();
+    c.strokeStyle = "#134e4a"; c.lineWidth = 6;
+    var ang = ST.angle / 180 * 160 - 80;
+    c.beginPath();
+    c.arc(cx, shaftY, rad, -Math.PI / 2 - 1.396, -Math.PI / 2 + (ang * Math.PI / 180));
+    c.stroke();
+
+    /* mil ve boynuz */
+    c.save();
+    c.translate(cx, shaftY);
+    c.rotate(ang * Math.PI / 180);
+    var hl = 0.66 * s, hw = 0.13 * s;
+    c.beginPath();
+    if (c.roundRect) c.roundRect(-hw / 2, -hl, hw, hl, hw / 2);
+    else c.rect(-hw / 2, -hl, hw, hl);
+    var hg = c.createLinearGradient(0, -hl, 0, 0);
+    hg.addColorStop(0, "#fdba74"); hg.addColorStop(1, "#f97316");
+    c.fillStyle = hg; c.fill();
+    c.strokeStyle = "#c2410c"; c.lineWidth = 1; c.stroke();
+    c.beginPath(); c.arc(0, -hl + 0.06 * s, 0.045 * s, 0, 6.2832);
+    c.fillStyle = "#0b1220"; c.fill();
+    c.restore();
+
+    c.beginPath(); c.arc(cx, shaftY, 0.15 * s, 0, 6.2832);
+    c.fillStyle = "#dbe4ee"; c.fill();
+    c.strokeStyle = "#8fa3bb"; c.lineWidth = 1.2; c.stroke();
+    c.beginPath(); c.arc(cx, shaftY, 0.05 * s, 0, 6.2832);
+    c.fillStyle = "#64748b"; c.fill();
+
+    /* sayisal okumalar */
+    c.textAlign = "left"; c.textBaseline = "alphabetic";
+    c.fillStyle = "#e2e8f0";
+    c.font = "800 30px ui-monospace, Consolas, monospace";
+    c.fillText(Math.round(ST.angle) + "Â°", 14, 40);
+    c.fillStyle = "#64748b";
+    c.font = MONO;
+    c.fillText("MÄ°L AÃ‡ISI", 14, 56);
+
+    c.textAlign = "right";
+    c.fillStyle = "#fbbf24";
+    c.font = "800 18px ui-monospace, Consolas, monospace";
+    c.fillText(nf(TT.tl, 2) + " ms", w - 14, 38);
+    c.fillStyle = "#64748b";
+    c.font = MONO;
+    c.fillText("DARBE", w - 14, 54);
+
+    /* darbe seridi: 0,5 - 2,5 ms */
+    var tx1 = w * 0.10, tx2 = w * 0.90, ty = h - 24;
+    function tmap(ms) { return tx1 + (tx2 - tx1) * (ms - 0.5) / 2.0; }
+    c.strokeStyle = "#1f2b45"; c.lineWidth = 9; c.lineCap = "round";
+    c.beginPath(); c.moveTo(tx1, ty); c.lineTo(tx2, ty); c.stroke();
+    c.strokeStyle = "rgba(15,118,110,.55)"; c.lineWidth = 9;
+    c.beginPath(); c.moveTo(tmap(PULSE_MIN), ty); c.lineTo(tmap(PULSE_MAX), ty); c.stroke();
+
+    c.fillStyle = "#64748b"; c.font = "10px ui-monospace, Consolas, monospace";
+    c.textAlign = "center"; c.textBaseline = "top";
+    c.fillText("0,5", tx1, ty + 8); c.fillText("1,5", tmap(1.5), ty + 8);
+    c.fillText("2,5 ms", tx2, ty + 8);
+
+    var mx = tmap(TT.tl);
+    c.strokeStyle = "#fbbf24"; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(mx, ty - 11); c.lineTo(mx, ty + 2); c.stroke();
+    c.beginPath(); c.arc(mx, ty - 13, 3.4, 0, 6.2832);
+    c.fillStyle = "#fbbf24"; c.fill();
+  }
+
+  /* ---------- HUD ---------- */
+  function hud() {
+    var TT = timing(ST.r1, ST.p1);
+    var duty = TT.tl / TT.frame * 100;
+    var vals = {
+      r1: nf(ST.r1, 0) + " Î©", p1: nf(ST.p1, 0) + " Î©",
+      pulse: nf(TT.tl, 2) + " ms", frame: nf(TT.frame, 2) + " ms",
+      freq: nf(TT.freq, 1) + " Hz", duty: "%" + nf(duty, 1)
+    };
+    if (vals.r1 !== ST.hud.r1) { oR1.textContent = vals.r1; ST.hud.r1 = vals.r1; }
+    if (vals.p1 !== ST.hud.p1) { oP1.textContent = vals.p1; ST.hud.p1 = vals.p1; }
+    if (vals.pulse !== ST.hud.pulse) { el("v-pulse").textContent = vals.pulse; ST.hud.pulse = vals.pulse; }
+    if (vals.frame !== ST.hud.frame) { el("v-frame").textContent = vals.frame; ST.hud.frame = vals.frame; }
+    if (vals.freq !== ST.hud.freq) { el("v-freq").textContent = vals.freq; ST.hud.freq = vals.freq; }
+    if (vals.duty !== ST.hud.duty) { el("v-duty").textContent = vals.duty; ST.hud.duty = vals.duty; }
+    return TT;
+  }
+
+  function render() { hud(); drawScope(); drawServo(); }
+
+  function target() { return angleOf(timing(ST.r1, ST.p1).tl); }
+
+  function setVals(r1, p1) {
+    ST.r1 = Math.max(0, Math.min(1000, r1));
+    ST.p1 = Math.max(0, Math.min(1000, p1));
+    sR1.value = Math.round(ST.r1);
+    sP1.value = Math.round(ST.p1);
+  }
+
+  function loop(ts) {
+    requestAnimationFrame(loop);
+    if (!ST.visible || document.hidden) { ST.last = ts; return; }
+    var dt = Math.min(0.06, (ts - (ST.last || ts)) / 1000);
+    ST.last = ts;
+
+    if (ST.sweep && !ST.paused) {
+      ST.r1 += ST.sdir * dt * 260;
+      if (ST.r1 >= 1000) { ST.r1 = 1000; ST.sdir = -1; }
+      if (ST.r1 <= 0) { ST.r1 = 0; ST.sdir = 1; }
+      sR1.value = Math.round(ST.r1);
+    }
+    if (!ST.paused) ST.t += dt * 1000;
+
+    var k = 1 - Math.exp(-dt * 9);
+    ST.angle += (target() - ST.angle) * k;
+
+    render();
+  }
+
+  /* ---------- olaylar ---------- */
+  sR1.addEventListener("input", function () {
+    ST.r1 = +sR1.value; ST.hud.r1 = null;
+    if (reduced || ST.paused) ST.angle = target();
+    render();
+  });
+  sP1.addEventListener("input", function () {
+    ST.p1 = +sP1.value; ST.hud.p1 = null;
+    render();
+  });
+  bPause.addEventListener("click", function () {
+    ST.paused = !ST.paused;
+    bPause.textContent = ST.paused ? "Devam" : "Duraklat";
+    bPause.setAttribute("aria-pressed", String(ST.paused));
+    if (reduced) render();
+  });
+  bSweep.addEventListener("click", function () {
+    ST.sweep = !ST.sweep;
+    bSweep.setAttribute("aria-pressed", String(ST.sweep));
+    if (ST.sweep) { ST.paused = false; bPause.textContent = "Duraklat"; bPause.setAttribute("aria-pressed", "false"); }
+  });
+  bReset.addEventListener("click", function () {
+    ST.sweep = false; bSweep.setAttribute("aria-pressed", "false");
+    ST.paused = false; bPause.textContent = "Duraklat"; bPause.setAttribute("aria-pressed", "false");
+    setVals(500, 500); ST.angle = target(); ST.hud = {};
+    render();
+  });
+
+  if (window.ResizeObserver) {
+    var ro = new ResizeObserver(function () { render(); });
+    ro.observe(scope); ro.observe(servo);
+  }
+  if (window.IntersectionObserver) {
+    var seen = new Map();
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { seen.set(e.target, e.isIntersecting); });
+      ST.visible = [scope, servo].some(function (c) { return seen.get(c) !== false; });
+    }, { rootMargin: "120px" });
+    io.observe(scope); io.observe(servo);
+  }
+
+  setVals(500, 500);
+  ST.angle = target();
+  render();
+  if (!reduced) requestAnimationFrame(loop);
+
+  /* dogrulama icin kucuk bir test arabirimi */
+  window.__servoTest = {
+    state: function () {
+      var TT = timing(ST.r1, ST.p1);
+      return {
+        r1: ST.r1, p1: ST.p1, pulse: TT.tl, frame: TT.frame, freq: TT.freq,
+        angle: ST.angle, angleTarget: angleOf(TT.tl),
+        paused: ST.paused, sweep: ST.sweep, visible: ST.visible, reduced: reduced
+      };
+    },
+    set: function (r1, p1) {
+      ST.sweep = false; bSweep.setAttribute("aria-pressed", "false");
+      setVals(r1, p1); ST.angle = target(); ST.hud = {};
+      render();
+      return this.state();
+    },
+    pause: function (v) { ST.paused = !!v; render(); }
+  };
+})();
+</script>
+</body>
+</html>

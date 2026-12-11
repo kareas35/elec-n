@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Servo Kontrol Simulasyonu - NE555 | Elektronik Akademi</title>
+<style>
+  :root{
+    --ink:#111827; --ink2:#374151; --muted:#6b7280; --line:#e5e7eb;
+    --card:#ffffff; --bg:#f6f8fb; --accent:#0f766e; --accent2:#0369a1;
+    --code:#f3f4f6;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    padding:18px 16px 26px;
+  }
+  .simhead{max-width:1180px;margin:0 auto 14px}
+  .simhead .eyebrow{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--accent)}
+  .simhead h1{margin:2px 0 6px;font-size:clamp(19px,2.6vw,26px);letter-spacing:-.01em}
+  .simhead p{margin:0;color:var(--ink2);font-size:14px;max-width:70ch}
+  .simwrap{max-width:1180px;margin:0 auto}
+  .callout{border-radius:12px;padding:13px 15px;margin:16px 0 0;border:1px solid;font-size:14px}
+  .callout.warn{background:#fffbeb;border-color:#fde68a}
+  .callout b{display:block;margin-bottom:3px}
+  .simctl .row label{font-size:13.5px}
+  .cap{font-size:12.5px;line-height:1.45}
+  @media (max-width:820px){
+    body{padding:12px 10px 20px}
+    #cv-scope{height:220px}
+    #cv-servo{height:250px}
+  }
+/* etkilesimli servo simulasyonu */
+  .simpanel{display:grid;grid-template-columns:330px minmax(0,1fr);gap:18px;align-items:start}
+  .simctl{background:#f9fafb;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .simctl .row{margin:0 0 12px}
+  .simctl .row:last-of-type{margin-bottom:0}
+  .simctl label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;font-weight:700;color:var(--ink2)}
+  .simctl label span{font-weight:600;color:var(--muted);font-size:12.5px}
+  .simctl output{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:800}
+  .simctl input[type=range]{width:100%;margin:7px 0 0;accent-color:#0f766e;cursor:pointer}
+  .simctl .hint{font-size:12.5px;color:var(--muted);margin:5px 0 0;line-height:1.45}
+  .simread{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 0}
+  .simread div{background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 9px}
+  .simread span{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .simread b{font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .simbtns{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 0}
+  .simbtns button{font:inherit;font-size:13px;font-weight:700;padding:7px 11px;border-radius:9px;border:1px solid #cfd8e3;background:#fff;color:var(--ink2);cursor:pointer}
+  .simbtns button:hover{border-color:#9fb0c4;color:var(--ink)}
+  .simbtns button[aria-pressed=true]{background:#0f766e;border-color:#0f766e;color:#fff}
+  .simviews{display:grid;gap:14px;min-width:0}
+  canvas.simcv{display:block;width:100%;border:1px solid #14203a;border-radius:12px;background:#0b1220;touch-action:manipulation}
+  #cv-scope{height:236px}
+  #cv-servo{height:262px}
+  .simviews .cap{font-size:13px;color:var(--ink2);margin:7px 0 0}
+  .simviews .cap b{color:var(--ink)}
+  </style>
+</head>
+<body>
+<div class="simhead">
+  <div class="eyebrow">SERVO SÜRÜCÜ · NE555 · 5 V</div>
+  <h1>Servo kontrol simülasyonu</h1>
+  <p>R1 panel potu darbe genişliğini (0,72–2,24 ms), P1 trimpotu çerçeve süresini ayarlar.
+     Osiloskop, 555'in 1/3–2/3 V<sub>CC</sub> eşik kuralıyla hesaplanan sinyalleri canlı çizer;
+     servo mili gelen darbeye göre döner.</p>
+</div>
+<div class="simwrap">
+<div class="simpanel">
+      <div class="simctl">
+        <div class="row">
+          <label for="s-r1">R1 — darbe genişliği <output id="o-r1">500 Ω</output></label>
+          <input id="s-r1" type="range" min="0" max="1000" step="1" value="500"
+                 aria-describedby="h-r1">
+          <p class="hint" id="h-r1">0 Ω → 0,72 ms · 1000 Ω → 2,24 ms. Servo açısını belirler.</p>
+        </div>
+        <div class="row">
+          <label for="s-p1">P1 — çerçeve (trimpot) <output id="o-p1">500 Ω</output></label>
+          <input id="s-p1" type="range" min="0" max="1000" step="1" value="500"
+                 aria-describedby="h-p1">
+          <p class="hint" id="h-p1">Yalnızca t<sub>high</sub>'ı değiştirir; darbe genişliğine dokunmaz.</p>
+        </div>
+
+        <div class="simread" aria-live="off">
+          <div><span>Darbe t<sub>low</sub></span><b id="v-pulse">1,48 ms</b></div>
+          <div><span>Çerçeve</span><b id="v-frame">18,97 ms</b></div>
+          <div><span>Frekans</span><b id="v-freq">52,7 Hz</b></div>
+          <div><span>Görev oranı</span><b id="v-duty">%7,8</b></div>
+        </div>
+
+        <div class="simbtns">
+          <button id="b-pause" type="button" aria-pressed="false">Duraklat</button>
+          <button id="b-sweep" type="button" aria-pressed="false">Otomatik tara</button>
+          <button id="b-reset" type="button">Sıfırla</button>
+        </div>
+      </div>
+
+      <div class="simviews">
+        <div>
+          <canvas id="cv-scope" class="simcv" role="img"
+                  aria-label="Canlı osiloskop: zamanlama kondansatörü gerilimi, 555 çıkışı ve servo sinyali"></canvas>
+          <p class="cap"><b>Canlı osiloskop —</b> son 45 ms. Yeşil bantlar servo darbesini gösterir;
+            darbe genişliği R1 ile değişir, çerçeve P1 ile.</p>
+        </div>
+        <div>
+          <canvas id="cv-servo" class="simcv" role="img"
+                  aria-label="Servo motor simülasyonu: darbe genişliğine göre dönen mil"></canvas>
+          <p class="cap"><b>Servo modeli —</b> mil, darbeye göre yumuşak hareketle hedef açıya gider.
+            Alttaki şerit, 0,5–2,5 ms standart servo aralığında nerede olduğunuzu gösterir.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <b>Bu bir arayüz simülasyonu, osiloskop ölçümü değil</b>
+      Grafikler bileşen toleransı, sıcaklık kayması ve servo gecikmesini hesaba katmaz; amaç
+      ayarların davranışını göstermektir. Açı eşlemesi bu kartın uç değerlerine (0,72–2,24 ms)
+      göre 0°–180° ölçeklenmiştir; standart 0,5–2,5 ms servo referansında aynı aralık yaklaşık
+      20°–157°'ye karşılık gelir.
+    </div>
+  
+</div>
+<script>
+
+(function () {
+  "use strict";
+
+  /* --- devre sabitleri (uretim/design.py ile ayni) --- */
+  var R4 = 10000, R5 = 470, C3 = 2.2e-6, K = 0.693;
+  var PULSE_MIN = K * R5 * C3 * 1000;              // ~0,717 ms
+  var PULSE_MAX = K * (R5 + 1000) * C3 * 1000;     // ~2,241 ms
+
+  var el = function (id) { return document.getElementById(id); };
+  var sR1 = el("s-r1"), sP1 = el("s-p1");
+  var oR1 = el("o-r1"), oP1 = el("o-p1");
+  var bPause = el("b-pause"), bSweep = el("b-sweep"), bReset = el("b-reset");
+  var scope = el("cv-scope"), servo = el("cv-servo");
+  var sctx = scope.getContext("2d"), vctx = servo.getContext("2d");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var nf = function (v, d) { return v.toFixed(d).replace(".", ","); };
+
+  var ST = {
+    r1: 500, p1: 500,
+    t: 0, angle: 90,
+    paused: false, sweep: false, sdir: 1,
+    last: 0, visible: true, hud: {}
+  };
+
+  function timing(r1, p1) {
+    var tl = K * (R5 + r1) * C3 * 1000;
+    var th = K * (R4 + p1 + R5 + r1) * C3 * 1000;
+    return { tl: tl, th: th, frame: th + tl, freq: 1000 / (th + tl) };
+  }
+  function angleOf(tl) {
+    var a = (tl - PULSE_MIN) / (PULSE_MAX - PULSE_MIN) * 180;
+    return Math.max(0, Math.min(180, a));
+  }
+
+  /* tuval olcekleme (DPR) */
+  function fit(cv) {
+    var r = cv.getBoundingClientRect();
+    if (r.width < 4 || r.height < 4) return null;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = Math.round(r.width), h = Math.round(r.height);
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+      cv.width = Math.round(w * dpr);
+      cv.height = Math.round(h * dpr);
+    }
+    var g = cv.getContext("2d");
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w: w, h: h, g: g };
+  }
+
+  var MONO = "11px ui-monospace, Consolas, monospace";
+
+  /* ---------- canli osiloskop ---------- */
+  function drawScope() {
+    var f = fit(scope);
+    if (!f) return;
+    var c = f.g, w = f.w, h = f.h, TT = timing(ST.r1, ST.p1);
+    c.clearRect(0, 0, w, h);
+
+    var P = { l: 62, r: 14, t: 30, b: 26 };
+    var pw = w - P.l - P.r, ph = h - P.t - P.b;
+    var rowH = ph / 3, WIN = 45, tEnd = ST.t, tStart = tEnd - WIN;
+
+    function band(v, top) { return top + rowH * (0.82 - 0.64 * v); }
+
+    /* izgara */
+    c.strokeStyle = "#1b2740";
+    c.lineWidth = 1;
+    var m0 = Math.ceil(tStart / 5) * 5;
+    for (var tm = m0; tm <= tEnd; tm += 5) {
+      var x = P.l + pw * (tm - tStart) / WIN;
+      c.beginPath(); c.moveTo(Math.round(x) + 0.5, P.t); c.lineTo(Math.round(x) + 0.5, P.t + ph); c.stroke();
+    }
+    for (var rr = 1; rr < 3; rr++) {
+      c.beginPath(); c.moveTo(P.l, P.t + rowH * rr); c.lineTo(P.l + pw, P.t + rowH * rr); c.stroke();
+    }
+
+    var n = Math.max(2, Math.floor(pw));
+    var vcv = new Array(n), outv = new Array(n), srvv = new Array(n);
+    var run = -1, runs = [];
+    var e3 = 1 - Math.exp(-3);
+
+    for (var i = 0; i < n; i++) {
+      var t = tStart + WIN * (i / (n - 1));
+      var phs = t % TT.frame; if (phs < 0) phs += TT.frame;
+      var hi = phs < TT.th;
+      var u, f3;
+      if (hi) { u = phs / TT.th; f3 = (1 - Math.exp(-3 * u)) / e3; vcv[i] = (1 / 3 + f3 / 3); }
+      else { u = (phs - TT.th) / TT.tl; f3 = (1 - Math.exp(-3 * u)) / e3; vcv[i] = (1 / 3 + (1 - f3) / 3); }
+      outv[i] = hi ? 1 : 0;
+      srvv[i] = hi ? 0 : 1;
+      /* servo darbesi bantlari */
+      if (srvv[i] && run < 0) run = i;
+      if (!srvv[i] && run >= 0) { runs.push([run, i]); run = -1; }
+    }
+
+    /* darbe bantlari */
+    for (var q = 0; q < runs.length; q++) {
+      var a = P.l + pw * runs[q][0] / n, b = P.l + pw * runs[q][1] / n;
+      c.fillStyle = "rgba(52,211,153,.07)";
+      c.fillRect(a, P.t, b - a, ph);
+      c.fillStyle = "rgba(52,211,153,.16)";
+      c.fillRect(a, P.t + rowH * 2, b - a, rowH);
+    }
+
+    /* izler */
+    function trace(arr, row, color) {
+      c.beginPath();
+      for (var j = 0; j < n; j++) {
+        var xx = P.l + pw * j / (n - 1);
+        var yy = band(arr[j], P.t + rowH * row);
+        if (j) c.lineTo(xx, yy); else c.moveTo(xx, yy);
+      }
+      c.strokeStyle = color; c.lineWidth = 1.8; c.lineJoin = "round";
+      c.stroke();
+    }
+    trace(vcv, 0, "#22d3ee");
+    trace(outv, 1, "#fbbf24");
+    trace(srvv, 2, "#34d399");
+
+    /* etiketler */
+    c.font = MONO; c.textBaseline = "middle"; c.textAlign = "left";
+    var names = ["V(C3)", "555 OUT", "J1 SINYAL"];
+    var cols = ["#22d3ee", "#fbbf24", "#34d399"];
+    for (var k = 0; k < 3; k++) {
+      c.fillStyle = cols[k];
+      c.fillText(names[k], 8, P.t + rowH * k + rowH * 0.5);
+    }
+    c.fillStyle = "#64748b";
+    c.textAlign = "right";
+    c.fillText("son 45 ms", P.l + pw - 2, P.t - 12);
+    c.fillText(nf(TT.frame, 2) + " ms · " + nf(TT.freq, 1) + " Hz", P.l + pw - 2, P.t + ph + 14);
+    c.textAlign = "left";
+    c.fillText(nf(TT.tl, 2) + " ms", 8, P.t + ph + 14);
+  }
+
+  /* ---------- servo modeli ---------- */
+  function drawServo() {
+    var f = fit(servo);
+    if (!f) return;
+    var c = f.g, w = f.w, h = f.h;
+    var TT = timing(ST.r1, ST.p1);
+    c.clearRect(0, 0, w, h);
+
+    var s = Math.min(w / 3.6, h / 2.6);
+    var cx = w * 0.5, cy = h * 0.47;
+    var shaftY = cy - 0.26 * s;
+
+    /* montaj kulaklari */
+    c.fillStyle = "#cbd5e1"; c.strokeStyle = "#8fa3bb"; c.lineWidth = 1.2;
+    function tab(x) {
+      c.beginPath();
+      if (c.roundRect) c.roundRect(x, cy - 0.30 * s, 0.62 * s, 0.42 * s, 0.09 * s);
+      else c.rect(x, cy - 0.30 * s, 0.62 * s, 0.42 * s);
+      c.fill(); c.stroke();
+      c.beginPath(); c.arc(x + 0.31 * s, cy - 0.09 * s, 0.075 * s, 0, 6.2832);
+      c.fillStyle = "#64748b"; c.fill(); c.fillStyle = "#cbd5e1";
+    }
+    tab(cx - 1.42 * s);
+    tab(cx + 0.80 * s);
+
+    /* govde */
+    var bw = 1.78 * s, bh = 1.12 * s;
+    var bx = cx - bw / 2, by = cy - 0.10 * s;
+    c.beginPath();
+    if (c.roundRect) c.roundRect(bx, by, bw, bh, 0.12 * s);
+    else c.rect(bx, by, bw, bh);
+    var grd = c.createLinearGradient(bx, by, bx, by + bh);
+    grd.addColorStop(0, "#e9eff6"); grd.addColorStop(1, "#c6d2e0");
+    c.fillStyle = grd; c.fill();
+    c.strokeStyle = "#8fa3bb"; c.lineWidth = 1.4; c.stroke();
+
+    /* kapak cizgisi ve etiket */
+    c.strokeStyle = "#aebdcd"; c.lineWidth = 1;
+    c.beginPath(); c.moveTo(bx + 0.12 * s, by + 0.30 * s); c.lineTo(bx + bw - 0.12 * s, by + 0.30 * s); c.stroke();
+    c.fillStyle = "#5b7086"; c.font = "700 " + Math.round(s * 0.13) + "px ui-monospace, Consolas, monospace";
+    c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillText("SERVO", cx, by + 0.62 * s);
+    c.font = Math.round(s * 0.10) + "px ui-monospace, Consolas, monospace";
+    c.fillStyle = "#7c8fa3";
+    c.fillText("5 V · 50 Hz", cx, by + 0.86 * s);
+
+    /* aci yayi */
+    var rad = 0.78 * s;
+    c.strokeStyle = "#24374f"; c.lineWidth = 6;
+    c.beginPath(); c.arc(cx, shaftY, rad, -Math.PI / 2 - 1.36, -Math.PI / 2 + 1.36); c.stroke();
+    c.strokeStyle = "#134e4a"; c.lineWidth = 6;
+    var ang = ST.angle / 180 * 160 - 80;
+    c.beginPath();
+    c.arc(cx, shaftY, rad, -Math.PI / 2 - 1.396, -Math.PI / 2 + (ang * Math.PI / 180));
+    c.stroke();
+
+    /* mil ve boynuz */
+    c.save();
+    c.translate(cx, shaftY);
+    c.rotate(ang * Math.PI / 180);
+    var hl = 0.66 * s, hw = 0.13 * s;
+    c.beginPath();
+    if (c.roundRect) c.roundRect(-hw / 2, -hl, hw, hl, hw / 2);
+    else c.rect(-hw / 2, -hl, hw, hl);
+    var hg = c.createLinearGradient(0, -hl, 0, 0);
+    hg.addColorStop(0, "#fdba74"); hg.addColorStop(1, "#f97316");
+    c.fillStyle = hg; c.fill();
+    c.strokeStyle = "#c2410c"; c.lineWidth = 1; c.stroke();
+    c.beginPath(); c.arc(0, -hl + 0.06 * s, 0.045 * s, 0, 6.2832);
+    c.fillStyle = "#0b1220"; c.fill();
+    c.restore();
+
+    c.beginPath(); c.arc(cx, shaftY, 0.15 * s, 0, 6.2832);
+    c.fillStyle = "#dbe4ee"; c.fill();
+    c.strokeStyle = "#8fa3bb"; c.lineWidth = 1.2; c.stroke();
+    c.beginPath(); c.arc(cx, shaftY, 0.05 * s, 0, 6.2832);
+    c.fillStyle = "#64748b"; c.fill();
+
+    /* sayisal okumalar */
+    c.textAlign = "left"; c.textBaseline = "alphabetic";
+    c.fillStyle = "#e2e8f0";
+    c.font = "800 30px ui-monospace, Consolas, monospace";
+    c.fillText(Math.round(ST.angle) + "°", 14, 40);
+    c.fillStyle = "#64748b";
+    c.font = MONO;
+    c.fillText("MİL AÇISI", 14, 56);
+
+    c.textAlign = "right";
+    c.fillStyle = "#fbbf24";
+    c.font = "800 18px ui-monospace, Consolas, monospace";
+    c.fillText(nf(TT.tl, 2) + " ms", w - 14, 38);
+    c.fillStyle = "#64748b";
+    c.font = MONO;
+    c.fillText("DARBE", w - 14, 54);
+
+    /* darbe seridi: 0,5 - 2,5 ms */
+    var tx1 = w * 0.10, tx2 = w * 0.90, ty = h - 24;
+    function tmap(ms) { return tx1 + (tx2 - tx1) * (ms - 0.5) / 2.0; }
+    c.strokeStyle = "#1f2b45"; c.lineWidth = 9; c.lineCap = "round";
+    c.beginPath(); c.moveTo(tx1, ty); c.lineTo(tx2, ty); c.stroke();
+    c.strokeStyle = "rgba(15,118,110,.55)"; c.lineWidth = 9;
+    c.beginPath(); c.moveTo(tmap(PULSE_MIN), ty); c.lineTo(tmap(PULSE_MAX), ty); c.stroke();
+
+    c.fillStyle = "#64748b"; c.font = "10px ui-monospace, Consolas, monospace";
+    c.textAlign = "center"; c.textBaseline = "top";
+    c.fillText("0,5", tx1, ty + 8); c.fillText("1,5", tmap(1.5), ty + 8);
+    c.fillText("2,5 ms", tx2, ty + 8);
+
+    var mx = tmap(TT.tl);
+    c.strokeStyle = "#fbbf24"; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(mx, ty - 11); c.lineTo(mx, ty + 2); c.stroke();
+    c.beginPath(); c.arc(mx, ty - 13, 3.4, 0, 6.2832);
+    c.fillStyle = "#fbbf24"; c.fill();
+  }
+
+  /* ---------- HUD ---------- */
+  function hud() {
+    var TT = timing(ST.r1, ST.p1);
+    var duty = TT.tl / TT.frame * 100;
+    var vals = {
+      r1: nf(ST.r1, 0) + " Ω", p1: nf(ST.p1, 0) + " Ω",
+      pulse: nf(TT.tl, 2) + " ms", frame: nf(TT.frame, 2) + " ms",
+      freq: nf(TT.freq, 1) + " Hz", duty: "%" + nf(duty, 1)
+    };
+    if (vals.r1 !== ST.hud.r1) { oR1.textContent = vals.r1; ST.hud.r1 = vals.r1; }
+    if (vals.p1 !== ST.hud.p1) { oP1.textContent = vals.p1; ST.hud.p1 = vals.p1; }
+    if (vals.pulse !== ST.hud.pulse) { el("v-pulse").textContent = vals.pulse; ST.hud.pulse = vals.pulse; }
+    if (vals.frame !== ST.hud.frame) { el("v-frame").textContent = vals.frame; ST.hud.frame = vals.frame; }
+    if (vals.freq !== ST.hud.freq) { el("v-freq").textContent = vals.freq; ST.hud.freq = vals.freq; }
+    if (vals.duty !== ST.hud.duty) { el("v-duty").textContent = vals.duty; ST.hud.duty = vals.duty; }
+    return TT;
+  }
+
+  function render() { hud(); drawScope(); drawServo(); }
+
+  function target() { return angleOf(timing(ST.r1, ST.p1).tl); }
+
+  function setVals(r1, p1) {
+    ST.r1 = Math.max(0, Math.min(1000, r1));
+    ST.p1 = Math.max(0, Math.min(1000, p1));
+    sR1.value = Math.round(ST.r1);
+    sP1.value = Math.round(ST.p1);
+  }
+
+  function loop(ts) {
+    requestAnimationFrame(loop);
+    if (!ST.visible || document.hidden) { ST.last = ts; return; }
+    var dt = Math.min(0.06, (ts - (ST.last || ts)) / 1000);
+    ST.last = ts;
+
+    if (ST.sweep && !ST.paused) {
+      ST.r1 += ST.sdir * dt * 260;
+      if (ST.r1 >= 1000) { ST.r1 = 1000; ST.sdir = -1; }
+      if (ST.r1 <= 0) { ST.r1 = 0; ST.sdir = 1; }
+      sR1.value = Math.round(ST.r1);
+    }
+    if (!ST.paused) ST.t += dt * 1000;
+
+    var k = 1 - Math.exp(-dt * 9);
+    ST.angle += (target() - ST.angle) * k;
+
+    render();
+  }
+
+  /* ---------- olaylar ---------- */
+  sR1.addEventListener("input", function () {
+    ST.r1 = +sR1.value; ST.hud.r1 = null;
+    if (reduced || ST.paused) ST.angle = target();
+    render();
+  });
+  sP1.addEventListener("input", function () {
+    ST.p1 = +sP1.value; ST.hud.p1 = null;
+    render();
+  });
+  bPause.addEventListener("click", function () {
+    ST.paused = !ST.paused;
+    bPause.textContent = ST.paused ? "Devam" : "Duraklat";
+    bPause.setAttribute("aria-pressed", String(ST.paused));
+    if (reduced) render();
+  });
+  bSweep.addEventListener("click", function () {
+    ST.sweep = !ST.sweep;
+    bSweep.setAttribute("aria-pressed", String(ST.sweep));
+    if (ST.sweep) { ST.paused = false; bPause.textContent = "Duraklat"; bPause.setAttribute("aria-pressed", "false"); }
+  });
+  bReset.addEventListener("click", function () {
+    ST.sweep = false; bSweep.setAttribute("aria-pressed", "false");
+    ST.paused = false; bPause.textContent = "Duraklat"; bPause.setAttribute("aria-pressed", "false");
+    setVals(500, 500); ST.angle = target(); ST.hud = {};
+    render();
+  });
+
+  if (window.ResizeObserver) {
+    var ro = new ResizeObserver(function () { render(); });
+    ro.observe(scope); ro.observe(servo);
+  }
+  if (window.IntersectionObserver) {
+    var seen = new Map();
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { seen.set(e.target, e.isIntersecting); });
+      ST.visible = [scope, servo].some(function (c) { return seen.get(c) !== false; });
+    }, { rootMargin: "120px" });
+    io.observe(scope); io.observe(servo);
+  }
+
+  setVals(500, 500);
+  ST.angle = target();
+  render();
+  if (!reduced) requestAnimationFrame(loop);
+
+  /* dogrulama icin kucuk bir test arabirimi */
+  window.__servoTest = {
+    state: function () {
+      var TT = timing(ST.r1, ST.p1);
+      return {
+        r1: ST.r1, p1: ST.p1, pulse: TT.tl, frame: TT.frame, freq: TT.freq,
+        angle: ST.angle, angleTarget: angleOf(TT.tl),
+        paused: ST.paused, sweep: ST.sweep, visible: ST.visible, reduced: reduced
+      };
+    },
+    set: function (r1, p1) {
+      ST.sweep = false; bSweep.setAttribute("aria-pressed", "false");
+      setVals(r1, p1); ST.angle = target(); ST.hud = {};
+      render();
+      return this.state();
+    },
+    pause: function (v) { ST.paused = !!v; render(); }
+  };
+})();
+
+</script>
+</body>
+</html>

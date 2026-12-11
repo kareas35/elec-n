@@ -1,5 +1,29 @@
 [
   {
+    "title": "NE555 Servo Sürücü — PCB ve Şematik Denetimi, Çalışan Simülasyon",
+    "date": "2026-12-11",
+    "category": "Motor ve Sürücüler",
+    "labels": [
+      "NE555",
+      "Servo",
+      "PCB",
+      "KiCad",
+      "Simülasyon",
+      "Gerber"
+    ],
+    "url": "yayinlar/411.html",
+    "source": "https://github.com/kareas35/elec-n/tree/index.html/Projeler/servo-driver-ne555",
+    "summary": "servo Driver NE555li KiCad projesinin denetimi: çalışan 555 astable + 2N3904 servo sinyal üretici topolojisi, ERC/DRC doğrulaması, şema ve PCB çıktıları, üretim dosyaları ile tarayıcı içi etkileşimli simülasyon (R1/P1 ile canlı osiloskop ve servo mili).",
+    "content_type": "project",
+    "technical_tags": [
+      "NE555",
+      "Servo",
+      "PCB",
+      "KiCad",
+      "Simülasyon"
+    ]
+  },
+  {
     "title": "Nokta Kaynak Kontrol Kartı — 555 Darbe ve 7812 ile JLCPCB Baskı Paketi",
     "date": "2026-12-07",
     "category": "Güç ve Besleme",
