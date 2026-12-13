@@ -107,6 +107,23 @@ uç kütlesi, sensör konumu ve kayıplar değişeceği için bu değerler başl
 varsa **ve** uç PE'ye bağlıysa. Ucun gövdeye/şebekeye kaçak yaptığı bir havyada termokupl, MAX6675 ve
 Uno üzerinden şebeke gerilimi taşır. Emin değilseniz termokuplu hiç bağlamayın; açık çevrim kullanın.
 
+**Termokuplun uca bağlanması** ayrı bir belgede adım adım anlatılır: [`TERMOKUPL.md`](TERMOKUPL.md)
+ve `termokupl_montaj.png`. Özet:
+
+1. **Ölç:** fiş çekikken uç ↔ L/N **OL**, uç ↔ ısıtıcı **≥ 100 MΩ**, uç ↔ PE **0 Ω**. Üçü de
+   tamamsa devam; değilse termokupl yok.
+2. **Boncuk:** ucun tabanındaki paslanmaz kılıfın altına yaylı kelepçe ile bastırın (ilk deneme).
+   Alternatif: 1,6 mm delik + setskur veya 1200 °C seramik yapıştırıcı. Boncuk ısıtıcı sargısına
+   değil, **ucun kendisine** temas etmeli.
+3. **Kablo:** K tipi bükümlü çift, 200 °C fiberglas kılıf içinde; 220 V kablosundan ayrı,
+   tutamakta gerilme boşaltmalı. Ekran varsa yalnız MAX6675 GND'sinde.
+4. **Bağla:** MAX6675 VCC **5 V**, GND **sinyal GND**, SCK **D13**, CS **D10**, SO **D12**;
+   K tipi **+ sarı**, **− kırmızı**.
+5. **Kalibre:** 300 °C'de uç sıcaklığını dış termometreyle ölç; sapma = gerçek − ekran. Hedefi sapma
+   kadar kaydır veya koda `TC_OFFSET_C` ekle. Tipik montaj sapması 5–30 °C'dir.
+
+![Termokupl montajı: üç yöntem, MAX6675 bağlantısı, izolasyon ölçümü ve kalibrasyon](termokupl_montaj.png)
+
 ## Kullanım
 
 | İşlem | Sonuç |
@@ -132,7 +149,8 @@ Hata kodları: `HATA TC` (termokupl açık/kopuk veya 60 s'de 10 °C yükselmeme
   GND'si PE'ye **bağlanmaz** (tek nokta değil, tamamen ayrı).
 - Görseller: `pcb/pcb_ust.png` (üstten yerleşim + net etiketleri), `pcb/pcb_monte.png` (aynı
   yerleşime gerçek parçaların çizildiği montaj görünümü), `pcb/baglanti.png`
-  (Uno, HLK, TRIAC, havya, OLED ve enkoder bağlantıları).
+  (Uno, HLK, TRIAC, havya, OLED ve enkoder bağlantıları), `termokupl_montaj.png` (uca termokupl
+  bağlama yöntemleri, MAX6675 bağlantısı, izolasyon ölçümü ve kalibrasyon).
 - Üretim dosyası (Gerber) bu projede yoktur; görsel yerleşim ve şema elle çizilmiştir.
   PCB'yi bastırmadan önce kendi DRC/creepage kontrolünüzü yapın.
 
@@ -175,6 +193,9 @@ Kalem kalem liste: [`bom.csv`](bom.csv). Fiyatlar tek adet, perakende ve kargo h
 | `pcb/baglanti.png` | Sistem bağlantı/bağlama şeması |
 | `pcb/pcb_yerlesim.py` | PCB ve bağlantı görsellerini üretir; `--check` metin çakışması raporu |
 | `pcb/pcb_monte.py` | Gerçek malzeme montaj görünümünü üretir; `--check` etiket çakışması raporu |
+| `TERMOKUPL.md` | Termokuplun uca bağlanması: izolasyon ölçümü, üç montaj yöntemi, kablolama, MAX6675, kalibrasyon, sorun giderme |
+| `termokupl_montaj.png` | Termokupl montaj/bağlantı/ölçüm/kalibrasyon görseli |
+| `termokupl_ciz.py` | `termokupl_montaj.png` üretir; `--check` etiket çakışması raporu |
 | `sim/sim_havya.py` | İki düğümlü termal model, PID, kalibrasyon; PNG + `sonuc.json` |
 | `sim/simulasyon.html` | Tarayıcıda interaktif simülasyon (kaydırıcı, mod, PID, burst dalgası) |
 | `sim/cikti/` | Simülasyon çıktıları |
@@ -204,6 +225,7 @@ python sema_uret.py                 # sema.svg (metin kontrolü ile)
 python svg2png.py                   # sema.png
 python pcb\pcb_yerlesim.py --check  # pcb_ust.png + baglanti.png + çakışma raporu
 python pcb\pcb_monte.py --check      # pcb_monte.png + etiket çakışma raporu
+python termokupl_ciz.py --check     # termokupl_montaj.png + etiket çakışma raporu
 python sim\sim_havya.py             # sim/cikti/*.png + sonuc.json
 arduino-cli compile --fqbn arduino:avr:uno yazilim\havya_kontrol.ino
 ```
@@ -216,6 +238,7 @@ Gerekli kütüphaneler: Adafruit SSD1306 2.5.18, Adafruit GFX 2.0.1, Adafruit Bu
 - Şema: 1920 × 1200, 221 metin, **0 çakışma / 0 taşma**.
 - PCB: 115 metin, **0 çakışma**; bağlantı görseli: 56 metin, **0 çakışma**.
 - Montaj render'ı: 2584 × 1425, 90 etiket, **0 çakışma**; BOM'daki tüm parçalar yerleşim noktalarında.
+- Termokupl görseli: 2584 × 1710, 87 etiket, **0 çakışma**; üç montaj yöntemi + MAX6675 bağlantısı.
 - Firmware: `arduino:avr:uno` için hatasız derleme.
 - Model: 320 °C PI kontrolü, aşım ≈ 0 °C, ±%2 bant yerleşme 187 s; kalibrasyon tablosu `sonuc.json`.
 - İnteraktif simülasyon: tarayıcı konsolunda hata yok; güç ve PID modları, burst penceresi ve

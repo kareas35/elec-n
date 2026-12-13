@@ -137,6 +137,48 @@ Parça seçimi BOM ile aynıdır; ölçü ve renkler temsilîdir. Görsele tıkl
 pin 4 → 360 Ω → GATE, MT1 → havyanın anahtarlanan ucu, havyanın diğer ucu → N.</p>
 </div>
 
+<div class="card" style="margin-bottom:16px">
+<h2>3b — Termokuplun uca bağlanması (K tipi + MAX6675)</h2>
+<div class="media"><a href="varliklar/termokupl_montaj.png" target="_blank" rel="noopener">
+<img src="varliklar/termokupl_montaj.png" alt="Havya ucuna termokupl bağlama: yaylı kelepçe, delik + setskur ve seramik yapıştırma yöntemleri; MAX6675 → Uno bağlantısı; uç izolasyonu ölçümü ve kalibrasyon">
+</a></div>
+<p class="cap">Boncuk <b>ucun kendisine</b> temas etmeli; ısıtıcı sargısına değil. Görsel dört bölüm:
+A) üç montaj yöntemi, B) MAX6675 → Uno bağlantısı, C) uç izolasyonu ölçümü, D) boncuk konumuna göre
+sapma ve kalibrasyon. Görsele tıklayarak tam boyut açın.</p>
+
+<table>
+<tr><th>Yöntem</th><th>Tipik sapma</th><th>Tepki</th><th>Sökülebilir</th><th>Not</th></tr>
+<tr><td>Yaylı kelepçe (uç tabanı)</td><td>10–25 °C</td><td>iyi</td><td>evet</td><td>İlk deneme için önerilir; kelepçe tellere baskı yapmasın</td></tr>
+<tr><td>1,6 mm delik + setskur</td><td>15–30 °C</td><td>iyi</td><td>zor</td><td>Ucun çalışma ucundan en az 8–10 mm geride delin</td></tr>
+<tr><td>1200 °C seramik yapıştırma</td><td>5–15 °C</td><td>iyi</td><td>hayır</td><td>Uç omzuna ince tabaka; kademeli kurutun</td></tr>
+<tr><td>Uçtan ≥10 mm geride</td><td>30–60 °C</td><td>yavaş</td><td>—</td><td>Önerilmez; hedef sıcaklığı şişirir</td></tr>
+</table>
+
+<p><b>Bağlamadan önce üç ölçüm</b> (havya fişten çekik ve soğuk): uç ↔ L ve uç ↔ N <b>OL/sonsuz</b>;
+uç ↔ ısıtıcı uçları <b>≥ 100 MΩ</b> (500 V megohmmetre, en az 10 MΩ); uç ↔ PE <b>0 Ω</b>. Üçü de
+tamam değilse termokupl bağlanmaz; açık çevrim % güç modunda kalınır. İlk enerji 30 mA RCD + seri
+lamba ile verilir.</p>
+
+<table>
+<tr><th>MAX6675</th><th>Uno</th><th>Not</th></tr>
+<tr><td>VCC</td><td>5 V</td><td>HLK-PM01 beslemesi; VIN değil</td></tr>
+<tr><td>GND</td><td>GND (sinyal)</td><td>PE'ye bağlanmaz; sinyal GND yüzer</td></tr>
+<tr><td>SCK / CS / SO</td><td>D13 / D10 / D12</td><td>SPI; D13 onboard LED ile ortak</td></tr>
+<tr><td>Klemens + / −</td><td>K tipi + / −</td><td>+ sarı (kromel), − kırmızı (alumel); ters bağlanırsa ısınınca okuma düşer</td></tr>
+</table>
+
+<p><b>Kablo:</b> K tipi bükümlü çift, 200 °C fiberglas kılıf içinde; 220 V kablosundan ayrı, tutamakta
+gerilme boşaltmalı. Ekran varsa yalnız MAX6675 GND'sine bağlanır; uca veya PE'ye köprülenmez.
+MAX6675'in yanına 100 nF dekuplaj kondansatörü konur.</p>
+
+<p><b>Kalibrasyon:</b> 300 °C'de uç sıcaklığını bağımsız termometreyle ölçün; <b>sapma = gerçek − ekran</b>.
+Hedefi sapma kadar kaydırın (örnek: ekran 295 °C, gerçek 320 °C → hedef 325 °C) veya koda
+<code>TC_OFFSET_C</code> ekleyin. Aynı kontrolü 250 / 320 / 380 °C'de tekrarlayın.</p>
+
+<p class="cap">Adım adım montaj, kablolama, yazılım ve sorun giderme:
+<a href="varliklar/TERMOKUPL.md" target="_blank" rel="noopener">TERMOKUPL.md</a></p>
+</div>
+
 <h2 style="font-size:16px;margin:22px 0 10px">4 — Termal model ve PID simülasyonu</h2>
 <div class="grid">
 <div class="card">
@@ -277,7 +319,7 @@ Kalibrasyon tablosuyla yaklaşık sıcaklık elde edilir. Ucu izole olmayan havy
 <h2>Görseller</h2>
 <p><a href="varliklar/sema.png" target="_blank" rel="noopener">sema.png</a> · <a href="varliklar/sema.svg" target="_blank" rel="noopener">sema.svg</a><br>
 <a href="varliklar/pcb_ust.png" target="_blank" rel="noopener">pcb_ust.png</a> · <a href="varliklar/pcb_monte.png" target="_blank" rel="noopener">pcb_monte.png</a> · <a href="varliklar/baglanti.png" target="_blank" rel="noopener">baglanti.png</a><br>
-<a href="varliklar/acik_cevrim.png" target="_blank" rel="noopener">acik_cevrim.png</a> · <a href="varliklar/pid_yanit.png" target="_blank" rel="noopener">pid_yanit.png</a><br>
+<a href="varliklar/termokupl_montaj.png" target="_blank" rel="noopener">termokupl_montaj.png</a> · <a href="varliklar/acik_cevrim.png" target="_blank" rel="noopener">acik_cevrim.png</a> · <a href="varliklar/pid_yanit.png" target="_blank" rel="noopener">pid_yanit.png</a><br>
 <a href="varliklar/burst.png" target="_blank" rel="noopener">burst.png</a> · <a href="varliklar/kalibrasyon.png" target="_blank" rel="noopener">kalibrasyon.png</a></p>
 </div>
 <div class="card">
@@ -290,8 +332,9 @@ Kalibrasyon tablosuyla yaklaşık sıcaklık elde edilir. Ucu izole olmayan havy
 <div class="card">
 <h2>Belgeler</h2>
 <p><a href="../README.md">README.md</a> — kurulum, güvenlik, maliyet<br>
+<a href="varliklar/TERMOKUPL.md" target="_blank" rel="noopener">TERMOKUPL.md</a> — uca termokupl bağlama<br>
 <a href="../KONU_NOTU.md">KONU_NOTU.md</a> — karar günlüğü<br>
-<a href="../sema_uret.py" download>sema_uret.py</a> · <a href="../pcb/pcb_yerlesim.py" download>pcb_yerlesim.py</a><br>
+<a href="../sema_uret.py" download>sema_uret.py</a> · <a href="../pcb/pcb_yerlesim.py" download>pcb_yerlesim.py</a> · <a href="../termokupl_ciz.py" download>termokupl_ciz.py</a><br>
 <span class="tag">Gerber / DRC yok</span> <span class="tag">CE/UL yok</span></p>
 </div>
 </div>

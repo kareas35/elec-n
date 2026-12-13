@@ -20,6 +20,7 @@ ile kapalı çevrim sıcaklık kontrolü eklemek.
 | Uno kart üzerinde değil | 150 × 100 mm kartta yer ve yalıtım mesafesi; J6 2×7 şerit kablo |
 | Varsayılan açık çevrim | Topraksız/izole olmayan uçta termokupl tehlikeli; güç yüzdesi güvenli varsayılan |
 | MAX6675 + K tipi opsiyonel | Hazır modül, SPI, soğuk uç telafili; PID için yeterli çözünürlük |
+| Termokupl uç montajı: kelepçe / delik / seramik | Uç değişmeden geri dönüşü kolay yöntem önce; boncuk uç omzuna, sıcaklık sapması 5–30 °C, kalibrasyonla düzeltilir |
 | Yalıtım yuvası + 6 mm creepage | Şebeke ve sinyal bölgesini ayırır; kart üzerinde 220 V canlı |
 | Snubber 100 Ω + 100 nF X2 | Endüktif kablo ve dV/dt için; sıfır geçişli optotriakla birlikte |
 
@@ -36,6 +37,8 @@ A4/A5 OLED I2C · 5V HLK (D1 üzerinden) · GND ortak · D0/D1 boş.
 | PCB üst görünüm | 115 metin, 0 çakışma (150 × 100 mm) |
 | Bağlantı görseli | 56 metin, 0 çakışma |
 | Montaj render'ı | 2584 × 1425, 90 etiket, 0 çakışma; BOM parçaları yerleşimde |
+| Termokupl görseli | 2584 × 1710, 87 etiket, 0 çakışma; 3 montaj yöntemi + MAX6675 bağlantısı |
+| Termokupl kılavuzu | `TERMOKUPL.md`: izolasyon ölçümü, 3 yöntem, kablolama, kalibrasyon, sorun giderme |
 | Firmware derleme | `arduino:avr:uno`, 21.584 B (%66) flash, 717 B (%35) RAM |
 | Termal model | τ ≈ 119 s; 150→%32, 250→%57,7, 320→%75,6, 400→%96,1 |
 | PID 320 °C | PI (0,30 / 0,003 / 0); aşım ≈ 0 °C, ±%2 bant yerleşme 187 s |
