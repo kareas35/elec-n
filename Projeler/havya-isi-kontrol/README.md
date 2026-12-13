@@ -244,6 +244,49 @@ Gerekli kütüphaneler: Adafruit SSD1306 2.5.18, Adafruit GFX 2.0.1, Adafruit Bu
 - İnteraktif simülasyon: tarayıcı konsolunda hata yok; güç ve PID modları, burst penceresi ve
   göstergeler çalışıyor.
 
+## Kalite değerlendirmesi — kabul edilebilir mi?
+
+**Kısa hüküm: hobi/atölye kullanımı için şartlı evet; profesyonel/üretim için hayır.**
+
+- **Açık çevrim (% güç)** bir sıcaklık kontrolü değildir: şebeke %5 değişince uç sıcaklığı
+  ±20–30 °C kayar, ortam 10 °C soğursa uç ~10 °C düşer. Bu mod yalnızca güç ayarıdır.
+- **Kapalı çevrim (K tipi + PI)** boncuğu düzgün sabitler; ama boncuk uç tabanında olduğu için
+  ekrandaki değer ile lehim yüzeyi arasında **10–30 °C** fark kalır. **Kararlılık ≠ doğruluk:**
+  kalibrasyon yapılmazsa "çok stabil ama yanlış" bir istasyon olur.
+
+| Ölçüt | Bu istasyon (beklenen) | Giriş seviyesi ticari | Sonuç |
+|---|---|---|---|
+| Boşta kararlılık | ±2–5 °C | ±1–2 °C | Hobi için kabul, sınırda |
+| Setpoint doğruluğu | Kalibrasyonsuz 10–30 °C; kalibreli ±5 °C | ±2–5 °C | **Kalibrasyon zorunlu** |
+| Küçük THT eklemde düşme | 10–30 °C | 5–10 °C | Kabul edilebilir |
+| Büyük pad / ground plane | 50–100+ °C, %100'de bile zorlanır | 10–20 °C | **Yetersiz** |
+| Toparlanma | 20–60 s | 2–5 s | **Zayıf** |
+| Isınma (25 → 320 °C) | 2–4 dk | 30–60 s | Hobi için sorun değil |
+| Yüksek sıcaklık marjı | 380 °C'de %9 | Bol | Düşük şebekede riskli |
+| Tekrarlanabilirlik | Her uç değişiminde kalibrasyon | Fabrika | Zayıf |
+| Güvenlik | PE + RCD + izolasyon ölçümü şartıyla | Sertifikalı | **Deneysel**; CE/UL yok |
+
+Modelden çıkan sayılar: 320 °C'de güç ihtiyacı **%76** (7,3 W marj), 380 °C'de **%91** (2,7 W).
+%1 güç adımı 0,3 W → kararlı hâlde **≈3,9 °C** kuantalama. 220 → 207 V'ta cihaz 380 °C'ye çıkamaz
+(tavan ≈370 °C). Modelde yerleşme 187 s; gerçekte sensör gecikmesiyle **2–4 dk**.
+
+**Kabul için üç ölçüm** (dış termometre/termokupl ile):
+
+1. **Boşta kararlılık:** 320 °C'de 10 dk bekle; max−min **≤ 5 °C**.
+2. **Doğruluk:** 250 / 320 / 380 °C'de sapma **≤ ±10 °C** (kalibrasyon sonrası).
+3. **Yük:** 10 × 10 mm, 1,5 mm² bakır plakaya 3 s lehim; düşme **≤ 40 °C**, **60 s** içinde dönüş.
+
+**Kaliteyi yükseltecek değişiklikler (etki sırasıyla):**
+
+1. 50–65 W ısıtıcı (veya 24 V DC kalem) — toparlanma ve tavan marjı.
+2. Boncuğu uç yüzeyine yaklaştırmak (seramik yapıştırma / ince uç tipi TC).
+3. Pencereyi 1 s → 100 ms veya faz kontrolü — kuantalama ve burst ripple'ı.
+4. İki noktalı kalibrasyon (offset + kazanç); tek offset her aralıkta tutmaz.
+5. Donanımsal termal sigorta + EMC filtresi + kapalı kutu.
+
+Sonuç: **hobi/öğrenme için 6,5/10; profesyonel kullanım için 3/10.** Kurşunsuz lehim, toprak düzlemi,
+SMD rework ve seri üretim bu tasarımın dışındadır.
+
 ## Bilinen sınırlar
 
 - Termal model temsilîdir; gerçek havyanın ısınma eğrisi ölçülerek katsayılar güncellenmelidir.

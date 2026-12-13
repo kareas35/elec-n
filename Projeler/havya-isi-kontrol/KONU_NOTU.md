@@ -45,6 +45,19 @@ A4/A5 OLED I2C · 5V HLK (D1 üzerinden) · GND ortak · D0/D1 boş.
 | İnteraktif sim | Konsol hatası yok; güç/PID, burst ve göstergeler çalışıyor |
 | Maliyet | 880 TL (termokuplsuz) / 1030 TL (termokupl dahil) |
 
+## Kalite sınıfı
+
+- **Hobi/atölye: şartlı kabul (6,5/10).** Kapalı çevrimde boşta ±2–5 °C, küçük THT eklemlerde
+  10–30 °C düşme; kalibrasyon ve izolasyon ölçümü şartıyla kullanılabilir.
+- **Profesyonel/üretim: uygun değil (3/10).** 30 W'ta 320 °C'de %76, 380 °C'de %91 güç gerekir;
+  büyük pad/ground plane ve kurşunsuz lehimde toparlanma 20–60 s'ye çıkar.
+- Açık çevrim yalnızca güç ayarıdır; şebeke %5 değişince uç ±20–30 °C kayar.
+- "Kararlı ama yanlış" olmamak için boncuk konumu kalibrasyonu zorunlu: uç tabanındaki ölçüm,
+  lehim yüzeyinden 10–30 °C sapabilir.
+- Kabul kriterleri: boşta 10 dk max−min ≤5 °C; 250/320/380 °C'de sapma ≤±10 °C; 10×10 mm
+  1,5 mm² plakada düşme ≤40 °C ve 60 s içinde dönüş.
+- Ayrıntılı tablo ve iyileştirme sırası: [`README.md`](README.md#kalite-değerlendirmesi--kabul-edilebilir-mi).
+
 ## Bilinçli sınırlar
 
 - Termal model temsilî; gerçek havyanın katsayıları ölçülmedi.

@@ -339,6 +339,59 @@ Kalibrasyon tablosuyla yaklaşık sıcaklık elde edilir. Ucu izole olmayan havy
 </div>
 </div>
 
+<h2 style="font-size:16px;margin:24px 0 10px">9 — Kalite değerlendirmesi: kabul edilebilir mi?</h2>
+<div class="card warn" style="margin-bottom:16px">
+<h2>Kısa hüküm: hobi/atölye için şartlı evet, profesyonel için hayır</h2>
+<p><b>Açık çevrim (% güç)</b> bir sıcaklık kontrolü değildir: şebeke %5 değişince uç sıcaklığı
+±20–30 °C kayar, ortam 10 °C soğursa uç ~10 °C düşer. <b>Kapalı çevrim (K tipi + PI)</b> boncuğu
+düzgün sabitler; ama boncuk uç tabanında olduğu için ekran ile lehim yüzeyi arasında <b>10–30 °C</b>
+fark kalır. <b>Kararlılık ≠ doğruluk:</b> kalibrasyon yapılmazsa "çok stabil ama yanlış" bir istasyon
+olur.</p>
+<table>
+<tr><th>Ölçüt</th><th>Bu istasyon (beklenen)</th><th>Giriş seviyesi ticari</th><th>Sonuç</th></tr>
+<tr><td>Boşta kararlılık</td><td>±2–5 °C</td><td>±1–2 °C</td><td>Hobi için kabul, sınırda</td></tr>
+<tr><td>Setpoint doğruluğu</td><td>Kalibrasyonsuz 10–30 °C; kalibreli ±5 °C</td><td>±2–5 °C</td><td><b>Kalibrasyon zorunlu</b></td></tr>
+<tr><td>Küçük THT eklemde düşme</td><td>10–30 °C</td><td>5–10 °C</td><td>Kabul edilebilir</td></tr>
+<tr><td>Büyük pad / ground plane</td><td>50–100+ °C, %100'de bile zorlanır</td><td>10–20 °C</td><td><b>Yetersiz</b></td></tr>
+<tr><td>Toparlanma</td><td>20–60 s</td><td>2–5 s</td><td><b>Zayıf</b></td></tr>
+<tr><td>Isınma (25 → 320 °C)</td><td>2–4 dk</td><td>30–60 s</td><td>Hobi için sorun değil</td></tr>
+<tr><td>Yüksek sıcaklık marjı</td><td>380 °C'de %9</td><td>Bol</td><td>Düşük şebekede riskli</td></tr>
+<tr><td>Tekrarlanabilirlik</td><td>Her uç değişiminde kalibrasyon</td><td>Fabrika</td><td>Zayıf</td></tr>
+<tr><td>Güvenlik</td><td>PE + RCD + izolasyon ölçümü şartıyla</td><td>Sertifikalı</td><td><b>Deneysel</b>; CE/UL yok</td></tr>
+</table>
+<p class="cap">Modelden: 320 °C'de güç ihtiyacı <b>%76</b> (7,3 W marj), 380 °C'de <b>%91</b> (2,7 W).
+%1 güç adımı 0,3 W → kararlı hâlde <b>≈3,9 °C</b> kuantalama. 220 → 207 V'ta cihaz 380 °C'ye çıkamaz
+(tavan ≈370 °C). Modelde yerleşme 187 s; gerçekte sensör gecikmesiyle <b>2–4 dk</b>.</p>
+</div>
+
+<div class="grid" style="margin-top:16px">
+<div class="card ok">
+<h2>Kabul için üç ölçüm</h2>
+<p>Dış termometre/termokupl ile, kalibrasyon sonrası:</p>
+<ul>
+<li><b>1. Boşta kararlılık:</b> hedef 320 °C, 10 dk bekle; max−min <b>≤ 5 °C</b>.</li>
+<li><b>2. Doğruluk:</b> 250 / 320 / 380 °C'de sapma <b>≤ ±10 °C</b>.</li>
+<li><b>3. Yük:</b> 10 × 10 mm, 1,5 mm² bakır plakaya 3 s lehim; düşme <b>≤ 40 °C</b>,
+<b>60 s</b> içinde hedefe dönüş.</li>
+</ul>
+<p class="cap">Bu üçünü geçmiyorsa cihaz "lehim istasyonu" değil, "ayarlı ısıtıcı"dır.</p>
+</div>
+<div class="card">
+<h2>Kaliteyi yükseltecek 5 değişiklik</h2>
+<ol>
+<li><b>50–65 W ısıtıcı</b> (veya 24 V DC kalem) — toparlanma ve tavan marjı.</li>
+<li><b>Boncuğu uç yüzeyine yaklaştırmak</b> (seramik yapıştırma / ince uç tipi TC).</li>
+<li><b>Pencereyi 1 s → 100 ms</b> veya faz kontrolü — kuantalama ve burst ripple'ı.</li>
+<li><b>İki noktalı kalibrasyon</b> (offset + kazanç); tek offset her aralıkta tutmaz.</li>
+<li><b>Donanımsal termal sigorta + EMC filtresi + kapalı kutu.</b></li>
+</ol>
+<p class="cap">Sonuç: <b>hobi/öğrenme 6,5/10; profesyonel 3/10.</b> Kurşunsuz lehim, toprak düzlemi,
+SMD rework ve seri üretim kapsam dışıdır.</p>
+</div>
+</div>
+<p class="cap">Değerlendirme, iki düğümlü termal model + tipik atölye deneyimine dayanır; kesin sonuç
+için yukarıdaki üç ölçüm yapılmalıdır.</p>
+
 <div class="card warn" style="margin-top:16px">
 <h2>Bilinen sınırlar</h2>
 <ul>
