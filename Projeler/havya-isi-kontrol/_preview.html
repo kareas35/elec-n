@@ -1,0 +1,494 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#fff}</style><svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1200" viewBox="0 0 1920 1200"><rect x="0" y="0" width="1920" height="1200" fill="#ffffff"/>
+<text x="48.0" y="56.0" font-family="Segoe UI, Arial, sans-serif" font-size="31" fill="#111827" text-anchor="start" font-weight="800" dominant-baseline="central" opacity="1.0">220 V / 30 W HAVYA — ARDUINO ISI KONTROL MODÜLÜ</text>
+<text x="50.0" y="94.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">BTA16 TRIAC + MOC3063 sıfır-geçiş optokuplör + Arduino Uno + K-tipi termokupl (opsiyonel). Açık çevrim güç kontrolü veya kapalı çevrim PID.</text>
+<text x="50.0" y="118.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.8" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">Bağlantı şeması — net etiketleri aynı isimli noktaları birbirine bağlar. Renk: kırmızı = 220 V AC, mavi = 5 V DC, yeşil = sinyal/net.</text>
+<rect x="40.0" y="150.0" width="430.0" height="300.0" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+<rect x="40.0" y="150.0" width="430.0" height="34" rx="10" fill="#b91c1c" opacity="0.10"/>
+<rect x="40.0" y="150.0" width="8" height="34" rx="3" fill="#b91c1c"/>
+<text x="60.0" y="167.0" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" fill="#111827" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">1 · 220 V GİRİŞ + KORUMA</text>
+<rect x="60.0" y="210.0" width="90.0" height="150.0" rx="8" fill="#ffffff" stroke="#111827" stroke-width="1.8"/>
+<text x="105.0" y="224.0" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#111827" text-anchor="middle" font-weight="700" dominant-baseline="central" opacity="1.0">J1</text>
+<text x="105.0" y="240.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">220 V AC</text>
+<text x="78.0" y="255.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">L</text>
+<line x1="120.0" y1="255.0" x2="150.0" y2="255.0" stroke="#b91c1c" stroke-width="3.2" stroke-linecap="round"/>
+<circle cx="150" cy="255" r="4.2" fill="#b91c1c"/>
+<text x="78.0" y="290.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">N</text>
+<line x1="120.0" y1="290.0" x2="150.0" y2="290.0" stroke="#b91c1c" stroke-width="3.2" stroke-linecap="round"/>
+<circle cx="150" cy="290" r="4.2" fill="#b91c1c"/>
+<text x="78.0" y="325.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">PE</text>
+<line x1="120.0" y1="325.0" x2="150.0" y2="325.0" stroke="#15803d" stroke-width="3.2" stroke-linecap="round"/>
+<circle cx="150" cy="325" r="4.2" fill="#15803d"/>
+<text x="105.0" y="348.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">3 telli</text>
+<line x1="150.0" y1="255.0" x2="173.0" y2="255.0" stroke="#b91c1c" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="217.0" y1="255.0" x2="240.0" y2="255.0" stroke="#b91c1c" stroke-width="3.2" stroke-linecap="round"/>
+<rect x="173.0" y="246.0" width="44.0" height="18.0" rx="2" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+<line x1="173.0" y1="255.0" x2="217.0" y2="255.0" stroke="#111827" stroke-width="1.4" stroke-linecap="round"/>
+<text x="195.0" y="237.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">F1</text>
+<text x="195.0" y="278.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">500 mA (T)</text>
+<circle cx="240.0" cy="255.0" r="3.6" fill="#b91c1c"/>
+<line x1="240.0" y1="255.0" x2="300.0" y2="255.0" stroke="#b91c1c" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="150.0" y1="290.0" x2="420.0" y2="290.0" stroke="#b91c1c" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="300.0" y1="255.0" x2="300.0" y2="258.5" stroke="#b91c1c" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="300.0" y1="286.5" x2="300.0" y2="290.0" stroke="#b91c1c" stroke-width="3.2" stroke-linecap="round"/>
+<rect x="289.0" y="258.5" width="22.0" height="28.0" rx="2" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+<line x1="293.0" y1="282.5" x2="307.0" y2="262.5" stroke="#111827" stroke-width="1.4" stroke-linecap="round"/>
+<text x="318.0" y="265.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">MOV1</text>
+<text x="318.0" y="281.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">275 V</text>
+<circle cx="300.0" cy="255.0" r="3.6" fill="#b91c1c"/>
+<circle cx="300.0" cy="290.0" r="3.6" fill="#b91c1c"/>
+<line x1="370.0" y1="255.0" x2="370.0" y2="266.5" stroke="#b91c1c" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="370.0" y1="278.5" x2="370.0" y2="290.0" stroke="#b91c1c" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="356.0" y1="266.5" x2="384.0" y2="266.5" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="356.0" y1="278.5" x2="384.0" y2="278.5" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/>
+<text x="390.0" y="265.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">C1</text>
+<text x="390.0" y="281.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">100 nF X2</text>
+<circle cx="370.0" cy="255.0" r="3.6" fill="#b91c1c"/>
+<circle cx="370.0" cy="290.0" r="3.6" fill="#b91c1c"/>
+<line x1="420.0" y1="255.0" x2="433.0" y2="255.0" stroke="#b91c1c" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="433.0" y="243.0" width="40.0" height="24.0" rx="5" fill="#ffffff" stroke="#b91c1c" stroke-width="1.4"/>
+<text x="453.0" y="255.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#b91c1c" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">L_F</text>
+<line x1="420.0" y1="290.0" x2="433.0" y2="290.0" stroke="#b91c1c" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="433.0" y="278.0" width="30.0" height="24.0" rx="5" fill="#ffffff" stroke="#b91c1c" stroke-width="1.4"/>
+<text x="448.0" y="290.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#b91c1c" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">N</text>
+<line x1="420.0" y1="325.0" x2="433.0" y2="325.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="433.0" y="313.0" width="32.0" height="24.0" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="449.0" y="325.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">PE</text>
+<line x1="150.0" y1="325.0" x2="240.0" y2="325.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="240.0" y1="325.0" x2="240.0" y2="341.0" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="229.0" y1="341.0" x2="251.0" y2="341.0" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="233.0" y1="347.0" x2="247.0" y2="347.0" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="236.5" y1="353.0" x2="243.5" y2="353.0" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/>
+<text x="256.0" y="345.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">PE</text>
+<line x1="240.0" y1="325.0" x2="420.0" y2="325.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<circle cx="240.0" cy="325.0" r="3.6" fill="#15803d"/>
+<text x="60.0" y="392.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">Sigorta daima L hattında; nötr anahtarlanmaz.</text>
+<text x="60.0" y="412.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">MOV + X2: şebeke darbesi ve EMI bastırma.</text>
+<text x="60.0" y="432.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">PE → metal kutu ve havya ucu (3 telli ise).</text>
+<rect x="490.0" y="150.0" width="350.0" height="340.0" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+<rect x="490.0" y="150.0" width="350.0" height="34" rx="10" fill="#1d4ed8" opacity="0.10"/>
+<rect x="490.0" y="150.0" width="8" height="34" rx="3" fill="#1d4ed8"/>
+<text x="510.0" y="167.0" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" fill="#111827" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">2 · 5 V BESLEME (HLK-PM01)</text>
+<rect x="520.0" y="250.0" width="180.0" height="118.0" rx="10" fill="#ffffff" stroke="#111827" stroke-width="1.8"/>
+<text x="610.0" y="270.0" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#111827" text-anchor="middle" font-weight="700" dominant-baseline="central" opacity="1.0">HLK-PM01</text>
+<text x="610.0" y="291.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">AC 90–264 V</text>
+<text x="610.0" y="309.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">5 V / 0,6 A</text>
+<text x="610.0" y="327.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">izole çıkış</text>
+<text x="610.0" y="347.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">3 W</text>
+<line x1="560.0" y1="250.0" x2="560.0" y2="235.0" stroke="#b91c1c" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="560.0" y1="235.0" x2="560.0" y2="222.0" stroke="#b91c1c" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="540.0" y="198.0" width="40.0" height="24.0" rx="5" fill="#ffffff" stroke="#b91c1c" stroke-width="1.4"/>
+<text x="560.0" y="210.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#b91c1c" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">L_F</text>
+<line x1="640.0" y1="250.0" x2="640.0" y2="235.0" stroke="#b91c1c" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="640.0" y1="235.0" x2="640.0" y2="222.0" stroke="#b91c1c" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="625.0" y="198.0" width="30.0" height="24.0" rx="5" fill="#ffffff" stroke="#b91c1c" stroke-width="1.4"/>
+<text x="640.0" y="210.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#b91c1c" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">N</text>
+<line x1="620.0" y1="368.0" x2="620.0" y2="400.0" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="620.0" y1="400.0" x2="650.0" y2="400.0" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round"/>
+<polyline points="650.0,391.0 650.0,409.0 668.0,400.0 650.0,391.0" fill="#ffffff" stroke="#111827" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="668.0" y1="391.0" x2="668.0" y2="409.0" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="668.0" y1="400.0" x2="800.0" y2="400.0" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round"/>
+<text x="668.0" y="382.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">D1  1N5819</text>
+<line x1="540.0" y1="368.0" x2="540.0" y2="440.0" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="540.0" y1="440.0" x2="800.0" y2="440.0" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="720.0" y1="400.0" x2="720.0" y2="414.0" stroke="#1d4ed8" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="720.0" y1="426.0" x2="720.0" y2="440.0" stroke="#1d4ed8" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="706.0" y1="414.0" x2="734.0" y2="414.0" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="706.0" y1="426.0" x2="734.0" y2="426.0" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/>
+<text x="720.0" y="456.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">C2</text>
+<text x="720.0" y="470.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">470 µF</text>
+<line x1="770.0" y1="400.0" x2="770.0" y2="414.0" stroke="#1d4ed8" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="770.0" y1="426.0" x2="770.0" y2="440.0" stroke="#1d4ed8" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="756.0" y1="414.0" x2="784.0" y2="414.0" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="756.0" y1="426.0" x2="784.0" y2="426.0" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/>
+<text x="770.0" y="456.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">C3</text>
+<text x="770.0" y="470.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">100 nF</text>
+<circle cx="720.0" cy="400.0" r="3.6" fill="#1d4ed8"/>
+<circle cx="720.0" cy="440.0" r="3.6" fill="#111827"/>
+<circle cx="770.0" cy="400.0" r="3.6" fill="#1d4ed8"/>
+<circle cx="770.0" cy="440.0" r="3.6" fill="#111827"/>
+<line x1="800.0" y1="400.0" x2="800.0" y2="387.0" stroke="#1d4ed8" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="780.0" y="363.0" width="40.0" height="24.0" rx="5" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.4"/>
+<text x="800.0" y="375.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1d4ed8" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">+5V</text>
+<line x1="800.0" y1="440.0" x2="800.0" y2="427.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="780.0" y="403.0" width="40.0" height="24.0" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="800.0" y="415.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">GND</text>
+<text x="505.0" y="484.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">D1: USB beslemesini OR'lar.</text>
+<rect x="850.0" y="150.0" width="550.0" height="490.0" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+<rect x="850.0" y="150.0" width="550.0" height="34" rx="10" fill="#c2410c" opacity="0.10"/>
+<rect x="850.0" y="150.0" width="8" height="34" rx="3" fill="#c2410c"/>
+<text x="870.0" y="167.0" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" fill="#111827" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">3 · TRIAC GÜÇ KATI + HAVYA SOKETİ</text>
+<rect x="890.0" y="257.0" width="135.0" height="126.0" rx="10" fill="#ffffff" stroke="#111827" stroke-width="1.8"/>
+<text x="957.0" y="287.0" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#111827" text-anchor="middle" font-weight="700" dominant-baseline="central" opacity="1.0">BTA16-600B</text>
+<text x="957.0" y="309.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">16 A / 600 V</text>
+<text x="957.0" y="331.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">TRIAC</text>
+<text x="957.0" y="356.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#111827" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">MT2 ↑ / MT1 ↓</text>
+<line x1="957.0" y1="257.0" x2="957.0" y2="232.0" stroke="#c2410c" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="957.0" y1="232.0" x2="957.0" y2="219.0" stroke="#b91c1c" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="937.0" y="195.0" width="40.0" height="24.0" rx="5" fill="#ffffff" stroke="#b91c1c" stroke-width="1.4"/>
+<text x="957.0" y="207.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#b91c1c" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">L_F</text>
+<line x1="957.0" y1="383.0" x2="957.0" y2="408.0" stroke="#c2410c" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="957.0" y1="408.0" x2="957.0" y2="421.0" stroke="#c2410c" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="933.0" y="421.0" width="48.0" height="24.0" rx="5" fill="#ffffff" stroke="#c2410c" stroke-width="1.4"/>
+<text x="957.0" y="433.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#c2410c" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">J2_L</text>
+<line x1="1025.0" y1="320.0" x2="1055.0" y2="320.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="1055.0" y1="320.0" x2="1055.0" y2="400.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="1055.0" y1="405.0" x2="1055.0" y2="418.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="1031.0" y="418.0" width="48.0" height="24.0" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="1055.0" y="430.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">GATE</text>
+<rect x="1150.0" y="210.0" width="170.0" height="190.0" rx="10" fill="#ffffff" stroke="#111827" stroke-width="1.8"/>
+<text x="1235.0" y="234.0" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#111827" text-anchor="middle" font-weight="700" dominant-baseline="central" opacity="1.0">J2 · HAVYA</text>
+<text x="1235.0" y="253.0" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#111827" text-anchor="middle" font-weight="700" dominant-baseline="central" opacity="1.0">SOKETİ</text>
+<text x="1162.0" y="285.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#111827" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">1  L (anahtarlı)</text>
+<line x1="1150.0" y1="285.0" x2="1135.0" y2="285.0" stroke="#c2410c" stroke-width="1.9" stroke-linecap="round"/>
+<text x="1162.0" y="315.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#111827" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">2  N</text>
+<line x1="1150.0" y1="315.0" x2="1135.0" y2="315.0" stroke="#c2410c" stroke-width="1.9" stroke-linecap="round"/>
+<text x="1162.0" y="345.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#111827" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">3  PE</text>
+<line x1="1150.0" y1="345.0" x2="1135.0" y2="345.0" stroke="#c2410c" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="1135.0" y1="285.0" x2="1122.0" y2="285.0" stroke="#c2410c" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="1074.0" y="273.0" width="48.0" height="24.0" rx="5" fill="#ffffff" stroke="#c2410c" stroke-width="1.4"/>
+<text x="1098.0" y="285.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#c2410c" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">J2_L</text>
+<line x1="1135.0" y1="315.0" x2="1122.0" y2="315.0" stroke="#b91c1c" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="1092.0" y="303.0" width="30.0" height="24.0" rx="5" fill="#ffffff" stroke="#b91c1c" stroke-width="1.4"/>
+<text x="1107.0" y="315.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#b91c1c" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">N</text>
+<line x1="1135.0" y1="345.0" x2="1122.0" y2="345.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="1090.0" y="333.0" width="32.0" height="24.0" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="1106.0" y="345.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">PE</text>
+<text x="1235.0" y="375.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">220 V / 30 W</text>
+<rect x="980.0" y="452.0" width="140.0" height="120.0" rx="10" fill="#ffffff" stroke="#111827" stroke-width="1.8"/>
+<text x="1050.0" y="474.0" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#111827" text-anchor="middle" font-weight="700" dominant-baseline="central" opacity="1.0">MOC3063</text>
+<text x="1050.0" y="493.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">sıfır-geçiş</text>
+<text x="1050.0" y="510.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">optotriak</text>
+<text x="1050.0" y="534.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#111827" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">1 ←   → 4</text>
+<text x="1050.0" y="554.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#111827" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">2 ←   → 6</text>
+<line x1="980.0" y1="480.0" x2="958.0" y2="480.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="918.0" y1="480.0" x2="912.0" y2="480.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="964.0" y1="480.0" x2="958.0" y2="480.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="912.0" y="470.0" width="52.0" height="20.0" rx="2" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+<text x="938.0" y="460.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">R1  330 Ω</text>
+<line x1="918.0" y1="480.0" x2="905.0" y2="480.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="873.0" y="468.0" width="32.0" height="24.0" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="889.0" y="480.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">D5</text>
+<line x1="980.0" y1="540.0" x2="952.0" y2="540.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="952.0" y1="540.0" x2="939.0" y2="540.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="899.0" y="528.0" width="40.0" height="24.0" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="919.0" y="540.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">GND</text>
+<line x1="1120.0" y1="480.0" x2="1145.0" y2="480.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="1145.0" y1="480.0" x2="1140.5" y2="480.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="1192.5" y1="480.0" x2="1188.0" y2="480.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="1140.5" y="470.0" width="52.0" height="20.0" rx="2" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+<text x="1166.5" y="460.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">R2  360 Ω</text>
+<line x1="1188.0" y1="480.0" x2="1201.0" y2="480.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="1201.0" y="468.0" width="48.0" height="24.0" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="1225.0" y="480.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">GATE</text>
+<line x1="1120.0" y1="540.0" x2="1142.0" y2="540.0" stroke="#c2410c" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="1142.0" y1="540.0" x2="1155.0" y2="540.0" stroke="#b91c1c" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="1155.0" y="528.0" width="40.0" height="24.0" rx="5" fill="#ffffff" stroke="#b91c1c" stroke-width="1.4"/>
+<text x="1175.0" y="540.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#b91c1c" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">L_F</text>
+<line x1="1295.0" y1="450.0" x2="1295.0" y2="437.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="1271.0" y="413.0" width="48.0" height="24.0" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="1295.0" y="425.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">GATE</text>
+<line x1="1295.0" y1="462.0" x2="1295.0" y2="456.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="1295.0" y1="508.0" x2="1295.0" y2="502.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="1285.0" y="456.0" width="20.0" height="52.0" rx="2" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+<text x="1279.0" y="475.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal" dominant-baseline="central" opacity="1.0">R4</text>
+<text x="1279.0" y="491.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal" dominant-baseline="central" opacity="1.0">1 kΩ</text>
+<line x1="1295.0" y1="516.0" x2="1295.0" y2="529.0" stroke="#c2410c" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="1271.0" y="529.0" width="48.0" height="24.0" rx="5" fill="#ffffff" stroke="#c2410c" stroke-width="1.4"/>
+<text x="1295.0" y="541.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#c2410c" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">J2_L</text>
+<line x1="1340.0" y1="450.0" x2="1340.0" y2="437.0" stroke="#b91c1c" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="1320.0" y="413.0" width="40.0" height="24.0" rx="5" fill="#ffffff" stroke="#b91c1c" stroke-width="1.4"/>
+<text x="1340.0" y="425.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#b91c1c" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">L_F</text>
+<line x1="1340.0" y1="462.0" x2="1340.0" y2="456.0" stroke="#c2410c" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="1340.0" y1="508.0" x2="1340.0" y2="502.0" stroke="#c2410c" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="1330.0" y="456.0" width="20.0" height="52.0" rx="2" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+<text x="1356.0" y="475.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">R3</text>
+<text x="1356.0" y="491.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">100 Ω</text>
+<line x1="1340.0" y1="514.0" x2="1340.0" y2="528.0" stroke="#c2410c" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="1340.0" y1="540.0" x2="1340.0" y2="554.0" stroke="#c2410c" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="1326.0" y1="528.0" x2="1354.0" y2="528.0" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="1326.0" y1="540.0" x2="1354.0" y2="540.0" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/>
+<text x="1360.0" y="527.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">C4</text>
+<text x="1360.0" y="543.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">100 nF</text>
+<line x1="1340.0" y1="568.0" x2="1340.0" y2="581.0" stroke="#c2410c" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="1316.0" y="581.0" width="48.0" height="24.0" rx="5" fill="#ffffff" stroke="#c2410c" stroke-width="1.4"/>
+<text x="1340.0" y="593.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#c2410c" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">J2_L</text>
+<text x="870.0" y="600.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#b91c1c" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">⚠ 220 V CANLI — fişi çekmeden dokunma. 30 W için soğutucu gerekmez.</text>
+<rect x="40.0" y="620.0" width="430.0" height="400.0" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+<rect x="40.0" y="620.0" width="430.0" height="34" rx="10" fill="#1d4ed8" opacity="0.10"/>
+<rect x="40.0" y="620.0" width="8" height="34" rx="3" fill="#1d4ed8"/>
+<text x="60.0" y="637.0" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" fill="#111827" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">4 · ARDUINO UNO KONTROLCÜ</text>
+<rect x="120.0" y="700.0" width="240.0" height="250.0" rx="12" fill="#ffffff" stroke="#111827" stroke-width="1.9"/>
+<text x="240.0" y="724.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#111827" text-anchor="middle" font-weight="700" dominant-baseline="central" opacity="1.0">ARDUINO UNO R3</text>
+<text x="240.0" y="744.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">ATmega328P · 16 MHz</text>
+<text x="240.0" y="762.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">USB-B / ICSP</text>
+<text x="130.0" y="792.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">D2</text>
+<line x1="120.0" y1="792.0" x2="100.0" y2="792.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="100.0" y1="792.0" x2="87.0" y2="792.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="55.0" y="780.0" width="32.0" height="24.0" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="71.0" y="792.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">D2</text>
+<text x="130.0" y="820.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">D3</text>
+<line x1="120.0" y1="820.0" x2="100.0" y2="820.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="100.0" y1="820.0" x2="87.0" y2="820.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="55.0" y="808.0" width="32.0" height="24.0" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="71.0" y="820.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">D3</text>
+<text x="130.0" y="848.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">D4</text>
+<line x1="120.0" y1="848.0" x2="100.0" y2="848.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="100.0" y1="848.0" x2="87.0" y2="848.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="55.0" y="836.0" width="32.0" height="24.0" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="71.0" y="848.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">D4</text>
+<text x="130.0" y="876.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">D5</text>
+<line x1="120.0" y1="876.0" x2="100.0" y2="876.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="100.0" y1="876.0" x2="87.0" y2="876.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="55.0" y="864.0" width="32.0" height="24.0" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="71.0" y="876.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">D5</text>
+<text x="130.0" y="904.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">D6</text>
+<line x1="120.0" y1="904.0" x2="100.0" y2="904.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="100.0" y1="904.0" x2="87.0" y2="904.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="55.0" y="892.0" width="32.0" height="24.0" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="71.0" y="904.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">D6</text>
+<text x="130.0" y="932.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">D7</text>
+<line x1="120.0" y1="932.0" x2="100.0" y2="932.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="100.0" y1="932.0" x2="87.0" y2="932.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="55.0" y="920.0" width="32.0" height="24.0" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="71.0" y="932.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">D7</text>
+<text x="350.0" y="792.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="end" font-weight="700" dominant-baseline="central" opacity="1.0">D10</text>
+<line x1="360.0" y1="792.0" x2="380.0" y2="792.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="380.0" y1="792.0" x2="393.0" y2="792.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="393.0" y="780.0" width="40.0" height="24.0" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="413.0" y="792.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">D10</text>
+<text x="350.0" y="820.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="end" font-weight="700" dominant-baseline="central" opacity="1.0">D12</text>
+<line x1="360.0" y1="820.0" x2="380.0" y2="820.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="380.0" y1="820.0" x2="393.0" y2="820.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="393.0" y="808.0" width="40.0" height="24.0" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="413.0" y="820.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">D12</text>
+<text x="350.0" y="848.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="end" font-weight="700" dominant-baseline="central" opacity="1.0">D13</text>
+<line x1="360.0" y1="848.0" x2="380.0" y2="848.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="380.0" y1="848.0" x2="393.0" y2="848.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="393.0" y="836.0" width="40.0" height="24.0" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="413.0" y="848.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">D13</text>
+<text x="350.0" y="876.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="end" font-weight="700" dominant-baseline="central" opacity="1.0">A4</text>
+<line x1="360.0" y1="876.0" x2="380.0" y2="876.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="380.0" y1="876.0" x2="393.0" y2="876.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="393.0" y="864.0" width="32.0" height="24.0" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="409.0" y="876.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">A4</text>
+<text x="350.0" y="904.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="end" font-weight="700" dominant-baseline="central" opacity="1.0">A5</text>
+<line x1="360.0" y1="904.0" x2="380.0" y2="904.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="380.0" y1="904.0" x2="393.0" y2="904.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="393.0" y="892.0" width="32.0" height="24.0" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="409.0" y="904.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">A5</text>
+<line x1="200.0" y1="950.0" x2="200.0" y2="972.0" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="200.0" y1="972.0" x2="200.0" y2="985.0" stroke="#1d4ed8" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="180.0" y="985.0" width="40.0" height="24.0" rx="5" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.4"/>
+<text x="200.0" y="997.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1d4ed8" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">+5V</text>
+<line x1="280.0" y1="950.0" x2="280.0" y2="972.0" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="280.0" y1="972.0" x2="280.0" y2="985.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="260.0" y="985.0" width="40.0" height="24.0" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="280.0" y="997.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">GND</text>
+<text x="62.0" y="968.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">Uno 5 V pinine HLK +5V (VIN değil); D0/D1 boş.</text>
+<rect x="490.0" y="620.0" width="450.0" height="540.0" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+<rect x="490.0" y="620.0" width="450.0" height="34" rx="10" fill="#6d28d9" opacity="0.10"/>
+<rect x="490.0" y="620.0" width="8" height="34" rx="3" fill="#6d28d9"/>
+<text x="510.0" y="637.0" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" fill="#111827" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">5 · KULLANICI ARAYÜZÜ</text>
+<rect x="520.0" y="700.0" width="170.0" height="160.0" rx="10" fill="#ffffff" stroke="#111827" stroke-width="1.8"/>
+<text x="605.0" y="722.0" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#111827" text-anchor="middle" font-weight="700" dominant-baseline="central" opacity="1.0">KY-040</text>
+<text x="605.0" y="740.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">döner enkoder</text>
+<text x="530.0" y="768.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">CLK</text>
+<line x1="690.0" y1="768.0" x2="712.0" y2="768.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="712.0" y1="768.0" x2="725.0" y2="768.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="725.0" y="756.0" width="32.0" height="24.0" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="741.0" y="768.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">D2</text>
+<text x="530.0" y="796.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">DT</text>
+<line x1="690.0" y1="796.0" x2="712.0" y2="796.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="712.0" y1="796.0" x2="725.0" y2="796.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="725.0" y="784.0" width="32.0" height="24.0" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="741.0" y="796.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">D3</text>
+<text x="530.0" y="824.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">SW</text>
+<line x1="690.0" y1="824.0" x2="712.0" y2="824.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="712.0" y1="824.0" x2="725.0" y2="824.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="725.0" y="812.0" width="32.0" height="24.0" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="741.0" y="824.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">D4</text>
+<text x="530.0" y="852.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">+</text>
+<line x1="690.0" y1="852.0" x2="712.0" y2="852.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="712.0" y1="852.0" x2="725.0" y2="852.0" stroke="#1d4ed8" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="725.0" y="840.0" width="40.0" height="24.0" rx="5" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.4"/>
+<text x="745.0" y="852.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1d4ed8" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">+5V</text>
+<text x="530.0" y="880.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">GND</text>
+<line x1="690.0" y1="880.0" x2="712.0" y2="880.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="712.0" y1="880.0" x2="725.0" y2="880.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="725.0" y="868.0" width="40.0" height="24.0" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="745.0" y="880.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">GND</text>
+<rect x="520.0" y="930.0" width="170.0" height="150.0" rx="10" fill="#ffffff" stroke="#111827" stroke-width="1.8"/>
+<text x="605.0" y="952.0" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#111827" text-anchor="middle" font-weight="700" dominant-baseline="central" opacity="1.0">SSD1306</text>
+<text x="605.0" y="970.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">0,96" OLED I2C</text>
+<text x="530.0" y="998.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">SDA</text>
+<line x1="690.0" y1="998.0" x2="712.0" y2="998.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="712.0" y1="998.0" x2="725.0" y2="998.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="725.0" y="986.0" width="32.0" height="24.0" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="741.0" y="998.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">A4</text>
+<text x="530.0" y="1024.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">SCL</text>
+<line x1="690.0" y1="1024.0" x2="712.0" y2="1024.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="712.0" y1="1024.0" x2="725.0" y2="1024.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="725.0" y="1012.0" width="32.0" height="24.0" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="741.0" y="1024.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">A5</text>
+<text x="530.0" y="1050.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">VCC</text>
+<line x1="690.0" y1="1050.0" x2="712.0" y2="1050.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="712.0" y1="1050.0" x2="725.0" y2="1050.0" stroke="#1d4ed8" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="725.0" y="1038.0" width="40.0" height="24.0" rx="5" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.4"/>
+<text x="745.0" y="1050.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1d4ed8" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">+5V</text>
+<text x="530.0" y="1076.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">GND</text>
+<line x1="690.0" y1="1076.0" x2="712.0" y2="1076.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="712.0" y1="1076.0" x2="725.0" y2="1076.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="725.0" y="1064.0" width="40.0" height="24.0" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="745.0" y="1076.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">GND</text>
+<line x1="748.0" y1="760.0" x2="735.0" y2="760.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="703.0" y="748.0" width="32.0" height="24.0" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="719.0" y="760.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">D7</text>
+<line x1="761.0" y1="760.0" x2="778.0" y2="760.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="778.0" y1="760.0" x2="772.0" y2="760.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="824.0" y1="760.0" x2="818.0" y2="760.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="772.0" y="750.0" width="52.0" height="20.0" rx="2" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+<text x="798.0" y="740.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">R5  1 kΩ</text>
+<line x1="818.0" y1="760.0" x2="840.0" y2="760.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<polyline points="840.0,752.0 856.0,768.0 840.0,768.0 840.0,752.0" fill="#15803d" stroke="#15803d" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="856.0" y1="752.0" x2="856.0" y2="768.0" stroke="#15803d" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="856.0" y1="760.0" x2="900.0" y2="760.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="900.0" y1="760.0" x2="900.0" y2="800.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="900.0" y1="804.0" x2="900.0" y2="817.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="880.0" y="817.0" width="40.0" height="24.0" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="900.0" y="829.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">GND</text>
+<text x="878.0" y="726.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">LED</text>
+<line x1="748.0" y1="900.0" x2="735.0" y2="900.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="703.0" y="888.0" width="32.0" height="24.0" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="719.0" y="900.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">D6</text>
+<line x1="761.0" y1="900.0" x2="800.0" y2="900.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<circle cx="812" cy="900" r="12" fill="#ffffff" stroke="#111827" stroke-width="1.8"/>
+<path d="M806 894 A 9 9 0 0 1 818 894" fill="none" stroke="#111827" stroke-width="1.6"/>
+<line x1="824.0" y1="900.0" x2="900.0" y2="900.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="900.0" y1="900.0" x2="900.0" y2="936.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="900.0" y1="940.0" x2="900.0" y2="953.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="880.0" y="953.0" width="40.0" height="24.0" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="900.0" y="965.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">GND</text>
+<text x="812.0" y="872.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">BZ1</text>
+<rect x="980.0" y="620.0" width="430.0" height="380.0" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+<rect x="980.0" y="620.0" width="430.0" height="34" rx="10" fill="#15803d" opacity="0.10"/>
+<rect x="980.0" y="620.0" width="8" height="34" rx="3" fill="#15803d"/>
+<text x="1000.0" y="637.0" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" fill="#111827" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">6 · TERMOKUPL (OPSİYONEL)</text>
+<rect x="1060.0" y="700.0" width="180.0" height="190.0" rx="10" fill="#ffffff" stroke="#111827" stroke-width="1.8"/>
+<text x="1150.0" y="722.0" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#111827" text-anchor="middle" font-weight="700" dominant-baseline="central" opacity="1.0">MAX6675</text>
+<text x="1150.0" y="740.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">K-tipi amplifikatör</text>
+<text x="1072.0" y="772.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">VCC</text>
+<line x1="1060.0" y1="772.0" x2="1038.0" y2="772.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="1038.0" y1="772.0" x2="1025.0" y2="772.0" stroke="#1d4ed8" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="985.0" y="760.0" width="40.0" height="24.0" rx="5" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.4"/>
+<text x="1005.0" y="772.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1d4ed8" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">+5V</text>
+<text x="1072.0" y="800.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">GND</text>
+<line x1="1060.0" y1="800.0" x2="1038.0" y2="800.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="1038.0" y1="800.0" x2="1025.0" y2="800.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="985.0" y="788.0" width="40.0" height="24.0" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="1005.0" y="800.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">GND</text>
+<text x="1072.0" y="828.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">SCK</text>
+<line x1="1060.0" y1="828.0" x2="1038.0" y2="828.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="1038.0" y1="828.0" x2="1025.0" y2="828.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="985.0" y="816.0" width="40.0" height="24.0" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="1005.0" y="828.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">D13</text>
+<text x="1072.0" y="856.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">CS</text>
+<line x1="1060.0" y1="856.0" x2="1038.0" y2="856.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="1038.0" y1="856.0" x2="1025.0" y2="856.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="985.0" y="844.0" width="40.0" height="24.0" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="1005.0" y="856.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">D10</text>
+<text x="1072.0" y="884.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">SO</text>
+<line x1="1060.0" y1="884.0" x2="1038.0" y2="884.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="1038.0" y1="884.0" x2="1025.0" y2="884.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="985.0" y="872.0" width="40.0" height="24.0" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="1005.0" y="884.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">D12</text>
+<line x1="1240.0" y1="772.0" x2="1275.0" y2="772.0" stroke="#c2410c" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="1240.0" y1="828.0" x2="1275.0" y2="828.0" stroke="#c2410c" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="1275.0" y1="772.0" x2="1300.0" y2="800.0" stroke="#c2410c" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="1275.0" y1="828.0" x2="1300.0" y2="800.0" stroke="#c2410c" stroke-width="1.9" stroke-linecap="round"/>
+<circle cx="1300.0" cy="800.0" r="4" fill="#c2410c"/>
+<text x="1306.0" y="800.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">K tipi</text>
+<text x="1240.0" y="748.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#111827" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">T+</text>
+<text x="1240.0" y="852.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#111827" text-anchor="middle" font-weight="normal" dominant-baseline="central" opacity="1.0">T−</text>
+<text x="1000.0" y="918.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#b91c1c" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">Yalnız ucu izole ve topraklı havyada!</text>
+<text x="1000.0" y="940.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">Aksi halde MAX6675 ve Arduino şebeke</text>
+<text x="1000.0" y="958.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">potansiyeline gelir → ölümcül risk.</text>
+<text x="1000.0" y="980.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">Termokupl yoksa: açık çevrim (güç %) modu.</text>
+<rect x="1430.0" y="150.0" width="450.0" height="1010.0" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+<rect x="1430.0" y="150.0" width="450.0" height="34" rx="10" fill="#b91c1c" opacity="0.10"/>
+<rect x="1430.0" y="150.0" width="8" height="34" rx="3" fill="#b91c1c"/>
+<text x="1450.0" y="167.0" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" fill="#111827" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">7 · GÜVENLİK / ÖZET / MALİYET</text>
+<text x="1452.0" y="200.0" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#b91c1c" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">GÜVENLİK</text>
+<circle cx="1455.0" cy="224.0" r="2.7" fill="#b91c1c"/>
+<text x="1466.0" y="224.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.4" fill="#111827" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">220 V ölümcüldür. Fişi çek, deşarj et.</text>
+<circle cx="1455.0" cy="244.0" r="2.7" fill="#b91c1c"/>
+<text x="1466.0" y="244.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.4" fill="#111827" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">RCD + izolasyon trafosu ile ilk test.</text>
+<circle cx="1455.0" cy="264.0" r="2.7" fill="#b91c1c"/>
+<text x="1466.0" y="264.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.4" fill="#111827" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">Şebeke–5 V arası ≥ 6 mm mesafe.</text>
+<circle cx="1455.0" cy="284.0" r="2.7" fill="#b91c1c"/>
+<text x="1466.0" y="284.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.4" fill="#111827" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">PE → metal kutu ve havya ucu.</text>
+<circle cx="1455.0" cy="304.0" r="2.7" fill="#b91c1c"/>
+<text x="1466.0" y="304.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.4" fill="#111827" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">Sigorta L'de; nötr anahtarlanmaz.</text>
+<circle cx="1455.0" cy="324.0" r="2.7" fill="#b91c1c"/>
+<text x="1466.0" y="324.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.4" fill="#111827" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">İlk açılış: seri 60 W ampul.</text>
+<circle cx="1455.0" cy="344.0" r="2.7" fill="#b91c1c"/>
+<text x="1466.0" y="344.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.4" fill="#111827" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">Termokupl ucu izole değilse bağlama.</text>
+<circle cx="1455.0" cy="364.0" r="2.7" fill="#b91c1c"/>
+<text x="1466.0" y="364.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.4" fill="#111827" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">Kart üzerinde 220 V bölgesi kapalı olsun.</text>
+<text x="1452.0" y="412.0" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1d4ed8" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">BAĞLANTI ÖZETİ</text>
+<text x="1452.0" y="438.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#111827" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">D2</text>
+<text x="1508.0" y="438.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">enkoder CLK</text>
+<text x="1452.0" y="458.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#111827" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">D3</text>
+<text x="1508.0" y="458.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">enkoder DT</text>
+<text x="1452.0" y="478.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#111827" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">D4</text>
+<text x="1508.0" y="478.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">enkoder SW</text>
+<text x="1452.0" y="498.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#111827" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">D5</text>
+<text x="1508.0" y="498.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">MOC3063 (TRIAC)</text>
+<text x="1452.0" y="518.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#111827" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">D6</text>
+<text x="1508.0" y="518.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">buzzer</text>
+<text x="1452.0" y="538.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#111827" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">D7</text>
+<text x="1508.0" y="538.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">durum LED</text>
+<text x="1452.0" y="558.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#111827" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">D10</text>
+<text x="1508.0" y="558.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">MAX6675 CS</text>
+<text x="1452.0" y="578.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#111827" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">D12</text>
+<text x="1508.0" y="578.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">MAX6675 SO</text>
+<text x="1452.0" y="598.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#111827" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">D13</text>
+<text x="1508.0" y="598.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">MAX6675 SCK</text>
+<text x="1452.0" y="618.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#111827" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">A4</text>
+<text x="1508.0" y="618.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">OLED SDA</text>
+<text x="1452.0" y="638.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#111827" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">A5</text>
+<text x="1508.0" y="638.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">OLED SCL</text>
+<text x="1452.0" y="688.0" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#15803d" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">NET ETİKETLERİ</text>
+<text x="1452.0" y="714.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#15803d" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">L_F</text>
+<text x="1508.0" y="714.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">sigortalı faz (220 V)</text>
+<text x="1452.0" y="734.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#15803d" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">N</text>
+<text x="1508.0" y="734.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">nötr</text>
+<text x="1452.0" y="754.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#15803d" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">PE</text>
+<text x="1508.0" y="754.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">toprak</text>
+<text x="1452.0" y="774.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#15803d" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">J2_L</text>
+<text x="1508.0" y="774.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">TRIAC çıkışı / havya L</text>
+<text x="1452.0" y="794.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#15803d" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">GATE</text>
+<text x="1508.0" y="794.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">TRIAC kapı</text>
+<text x="1452.0" y="814.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#15803d" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">+5V</text>
+<text x="1508.0" y="814.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">HLK 5 V</text>
+<text x="1452.0" y="834.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#15803d" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">GND</text>
+<text x="1508.0" y="834.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">ortak 0 V</text>
+<text x="1452.0" y="872.0" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#c2410c" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">MALİYET (yaklaşık)</text>
+<text x="1452.0" y="896.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#111827" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">Uno + güç katı + PCB:   ~ 640 TL</text>
+<text x="1452.0" y="916.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#111827" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">Termokupl + MAX6675:     ~ 150 TL</text>
+<text x="1452.0" y="936.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#111827" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">OLED + enkoder:          ~ 100 TL</text>
+<text x="1452.0" y="956.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#111827" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">Kutu + kablaj:           ~ 140 TL</text>
+<text x="1452.0" y="980.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" fill="#111827" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">Toplam (havya hariç):   ~ 1030 TL</text>
+<text x="1452.0" y="1020.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">NOT: Bu deneysel eğitim projesidir;</text>
+<text x="1452.0" y="1040.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">CE/UL sertifikası veya üretim onayı yoktur.</text>
+<text x="1452.0" y="1060.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">Ticari bir ısı kontrollü havya daha güvenli</text>
+<text x="1452.0" y="1080.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">ve genelde daha ucuz olabilir.</text>
+<text x="1452.0" y="1114.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">REV A · 2026-12-12 · Elektronik Akademi</text>
+<line x1="48.0" y1="1148.0" x2="1872.0" y2="1148.0" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+<text x="48.0" y="1170.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="start" font-weight="700" dominant-baseline="central" opacity="1.0">Lejant:</text>
+<line x1="112.0" y1="1170.0" x2="142.0" y2="1170.0" stroke="#b91c1c" stroke-width="3.2" stroke-linecap="round"/>
+<text x="148.0" y="1170.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">220 V AC</text>
+<line x1="240.0" y1="1170.0" x2="270.0" y2="1170.0" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round"/>
+<text x="276.0" y="1170.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">5 V DC</text>
+<line x1="360.0" y1="1170.0" x2="390.0" y2="1170.0" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+<text x="396.0" y="1170.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">sinyal / net</text>
+<text x="520.0" y="1170.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" dominant-baseline="central" opacity="1.0">Aynı isimli net etiketi = aynı elektriksel nokta.</text></svg>
