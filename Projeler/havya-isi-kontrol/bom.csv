@@ -1,0 +1,38 @@
+Grup,Ref,Parca,Deger,Kilif,Adet,BirimTL,ToplamTL,Not
+Kontrol,U1,Arduino Uno R3 (klon),ATmega328P,DIP-28 modül,1,260,260,USB kablo dahil; 5 V hattı HLK-PM01'den beslenir
+Güç,Q1,TRIAC,BTA16-600B,TO-220,1,48,48,16 A / 600 V; 30 W yük için bol marj
+Güç,U2,Optotriak,MOC3063,DIP-6,1,22,22,"Zero-cross; pin 6 → MT2, pin 4 → 360 R → GATE"
+Güç,HS1,Soğutucu,TO-220 alüminyum,-,1,12,12,İzoleli pul ile PCB'ye; şaseye bağlanmaz
+Güç,R2,Direnç,360R 1W,0207,1,2,2,MOC3063 pin 4 → TRIAC gate
+Güç,R4,Direnç,1k,0207,1,1,1,GATE → MT1 (yanlış tetiklemeyi önler)
+Güç,R3,Direnç,100R 1W,0207,1,1,1,Snubber seri direnci
+Güç,C4,Kondansatör,100nF / 275V X2,RM15,1,6,6,TRIAC snubber; MT2 ↔ R3
+Güç,R1,Direnç,330R,0207,1,1,1,D5 → MOC3063 LED (yaklaşık 10 mA)
+Güç,D1,Schottky,1N5819,DO-41,1,2,2,USB 5 V ile HLK 5 V OR'lama
+Güç,"J1,J2",Klemens,5.08 mm 2P,-,2,6,12,Şebeke L/N ve havya çıkışı
+Güç,F1,Sigorta,250 mA T + yuva,5x20,1,12,12,Şebeke girişi; cam sigorta
+Güç,RV1,Varistör,S14K275,-,1,10,10,275 VAC; gerilim darbesi koruması
+Güç,-,Sarf malzeme,Lehim / tel / boru,-,1,16,16,Isı büzüşmeli boru ve montaj teli
+Besleme,PS1,AC-DC modül,HLK-PM01,5 V / 0.6 A,1,120,120,5 V → Uno 5V pin; VIN kullanılmaz
+Besleme,F2,Sigorta,250 mA T,5x20,2,2,4,HLK girişi ve yedek
+Besleme,FH2,Sigorta yuvası,5x20 PCB,-,1,8,8,
+Besleme,C5,Kondansatör,100nF X2,RM10,1,6,6,HLK giriş filtreleme
+Besleme,J3,Klemens,5.08 mm 2P,-,1,6,6,AC giriş
+Besleme,-,Kordon ve fiş,3x0.75 mm² / topraklı,-,1,15,15,Topraklı schuko fiş
+Besleme,-,Kablo pabucu,Y uçlu / 4.8 mm,-,1,6,6,PE ve L/N bağlantıları
+Arayüz,DS1,OLED,0.96 inç 128x64 I2C,SSD1306,1,58,58,A4 SDA / A5 SCL
+Arayüz,ENC1,Enkoder,EC11 (24 detent),- ,1,22,22,D2 CLK / D3 DT / D4 SW
+Arayüz,BZ1,Buzzer,Aktif 5 V,12 mm,1,5,5,"D6; kısa bip = tuş, uzun = hata"
+Arayüz,LED1,LED,3 mm yeşil,-,1,3,3,D7 + 330R; ısıtma göstergesi
+Arayüz,-,Pin header ve kablo,2.54 mm / 20 cm,-,1,12,12,J6 şerit kablo ve modül bağlantıları
+Arayüz,-,Direnç seti,330R / 4k7 / 10k,-,1,10,10,"LED, I2C pull-up ve filtre"
+Sensör,U3,MAX6675 modülü,SPI + K tipi,modül,1,60,60,D10 CS / D12 SO / D13 SCK
+Sensör,TC1,Termokupl,K tipi topraklı,1 m,1,80,80,Yalnızca ucu izole/topraklı havyada
+Sensör,-,Termokupl konektörü,Mini K tipi,-,1,10,10,Termokupl + / -; polarite önemli
+Montaj,-,Kutu,ABS 200x120x75,IP54,1,55,55,220 V bölümü kapalı ve topraklı
+Montaj,-,Kablo rakoru,PG7 / PG9,-,2,8,16,Şebeke ve havya kablosu girişleri
+Montaj,-,Klemens / vida seti,2.5 mm²,-,1,8,8,Topraklama ve mekanik montaj
+Montaj,-,Şebeke kablosu,3x0.75 mm²,-,1,12,12,Havya ve AC giriş kabloları
+Montaj,-,Etiket / ayak / cırt,-,-,1,9,9,Canlı bölüm uyarıları
+Montaj,-,İşçilik,-,-,1,40,40,"Kesme, delme, lehim ve test"
+PCB,PCB1,Baskı devre,150x100 mm 2 katman,FR-4 1.6 mm,1,60,60,Uno kart üzerinde değil; 14 telli şerit ile bağlanır

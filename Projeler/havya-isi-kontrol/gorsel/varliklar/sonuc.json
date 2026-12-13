@@ -1,0 +1,75 @@
+{
+  "model": {
+    "P_nom_W": 30.0,
+    "Ta_C": 25.0,
+    "Ch_J_K": 1.5,
+    "Ct_J_K": 9.0,
+    "k_ht_W_K": 1.2,
+    "k_ha_W_K": 0.018,
+    "k_ta_W_K": 0.058,
+    "tau_isinma_s": 119.0
+  },
+  "kalibrasyon": [
+    {
+      "hedef_C": 150,
+      "guc_pct": 32.0,
+      "kararli_C": 150.0
+    },
+    {
+      "hedef_C": 200,
+      "guc_pct": 44.8,
+      "kararli_C": 200.0
+    },
+    {
+      "hedef_C": 250,
+      "guc_pct": 57.7,
+      "kararli_C": 250.0
+    },
+    {
+      "hedef_C": 300,
+      "guc_pct": 70.5,
+      "kararli_C": 300.0
+    },
+    {
+      "hedef_C": 320,
+      "guc_pct": 75.6,
+      "kararli_C": 320.0
+    },
+    {
+      "hedef_C": 350,
+      "guc_pct": 83.3,
+      "kararli_C": 350.0
+    },
+    {
+      "hedef_C": 380,
+      "guc_pct": 91.0,
+      "kararli_C": 380.0
+    },
+    {
+      "hedef_C": 400,
+      "guc_pct": 96.1,
+      "kararli_C": 400.0
+    }
+  ],
+  "pid": {
+    "kp": 0.3,
+    "ki": 0.003,
+    "kd": 0.0,
+    "overshoot_C": 0.0,
+    "settle_2pct_s": 187.0,
+    "reach_s": 193.0,
+    "peak_C": 320.0
+  },
+  "maliyet_TL": {
+    "Arduino Uno R3 (klon) + USB kablo": 260,
+    "TRIAC + optotriak + pasifler": 145,
+    "HLK-PM01 5 V + sigorta/MOV/X2": 165,
+    "OLED + enkoder + buzzer + LED": 110,
+    "Termokupl + MAX6675 (opsiyonel)": 150,
+    "Kutu, klemens, kablo, işçilik": 140,
+    "PCB (2 katman, 150×100 mm)": 60
+  },
+  "toplam_TL": 1030,
+  "toplam_termokuplsuz_TL": 880,
+  "not": "Termal model temsilidir; gerçek havyanın ısınma eğrisi ölçülerek katsayılar güncellenmelidir."
+}

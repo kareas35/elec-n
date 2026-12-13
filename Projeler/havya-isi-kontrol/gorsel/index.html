@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>220 V / 30 W Havya Isı Kontrolü — Arduino Uno + TRIAC | Elektronik Akademi</title>
+<meta name="description" content="30 W / 220 V havya için Arduino Uno R3, MOC3063 ve BTA16-600B ile %1 çözünürlüklü burst-fire ısı kontrolü: şema, PCB yerleşimi, tam bağlantı görseli, BOM, firmware ve çalışan interaktif simülasyon.">
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--txt:#e6edf3;--mut:#8b949e;--blue:#58a6ff;--red:#f85149;--green:#3fb950;--yellow:#d29922;--purple:#bc8cff;--orange:#f0883e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.55 "Segoe UI",Arial,sans-serif}
+header{padding:22px 26px;border-bottom:1px solid var(--line);background:#11161d}
+header a.bc{color:var(--mut);text-decoration:none;font-size:12px}
+h1{margin:5px 0 6px;font-size:22px;line-height:1.25}
+h1 small{display:block;color:var(--mut);font-size:13px;font-weight:400;margin-top:5px}
+main{max-width:1240px;margin:auto;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.card h2{margin:0 0 10px;font-size:15px;color:var(--blue)}
+.card h3{margin:14px 0 6px;font-size:13px;color:var(--txt)}
+.card p{margin:8px 0 0;color:var(--mut);font-size:12.3px}
+a{color:var(--blue)}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+th{color:var(--blue);background:#11161d}
+.kritik{border-color:#7d3b1f;background:#2b1a12}
+.kritik h2{color:#ffb37c}
+.ok{border-color:#265c38;background:#10241a}
+.ok h2{color:#8ee0a8}
+.warn{border-color:#6b551c;background:#241f10}
+.warn h2{color:#e3b341}
+a.btn{display:inline-block;margin:6px 6px 0 0;padding:7px 11px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--txt);background:#0f141a;font-size:12px}
+a.btn:hover{border-color:var(--blue);color:var(--blue)}
+a.btn.primary{background:#1f6feb;border-color:#1f6feb;color:#fff}
+code{color:#79c0ff}
+pre{background:#0b0f14;border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;font-size:12px;color:#c9d1d9;line-height:1.45}
+img{width:100%;height:auto;border-radius:6px;background:#fff;display:block}
+.media{background:#fff;border-radius:6px;padding:6px}
+.media a{display:block}
+.cap{color:var(--mut);font-size:11.5px;margin-top:6px}
+.spec{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.spec span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:11.5px;color:var(--mut)}
+.kpi{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.kpi span{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}
+.kpi .g{color:var(--green)}.kpi .o{color:var(--orange)}.kpi .b{color:var(--blue)}.kpi .y{color:var(--yellow)}.kpi .p{color:var(--purple)}
+ul{margin:8px 0 0 18px;padding:0;color:var(--mut);font-size:12.3px}
+li{margin:5px 0}
+.sep{height:1px;background:var(--line);margin:14px 0}
+.simwrap{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0d1117}
+iframe{display:block;width:100%;height:1020px;border:0;background:#0d1117}
+.small{font-size:11.5px;color:var(--mut)}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-size:10.5px;color:var(--mut)}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:12px;padding:18px 26px;margin-top:22px}
+@media(max-width:1000px){.grid,.grid3{grid-template-columns:1fr}.kpi{grid-template-columns:repeat(3,1fr)}iframe{height:900px}}
+@media(max-width:640px){.kpi{grid-template-columns:repeat(2,1fr)}main{padding:12px}header{padding:16px}}
+</style>
+</head>
+<body>
+<header>
+<a class="bc" href="../../../index.html#projeler">← Elektronik Akademi / Uygulama Projeleri</a>
+<h1>220 V / 30 W Havya Isı Kontrolü
+<small>Arduino Uno R3 · MOC3063 sıfır geçiş optotriyaki · BTA16-600B · 1 s burst-fire · açık çevrim güç / opsiyonel PID</small></h1>
+<div class="spec">
+<span>30 W · 220 V AC</span><span>%1 güç çözünürlüğü</span><span>1 s burst penceresi</span>
+<span>Uno R3</span><span>0,96" OLED + enkoder</span><span>MAX6675 + K tipi (opsiyonel)</span><span>150 × 100 mm PCB</span>
+</div>
+</header>
+
+<main>
+
+<div class="card kritik">
+<h2>⚠ ÖNEMLİ: 220 V ÖLÜMCÜLDÜR — DENEY/GELİŞTİRME PROJESİ</h2>
+<p>Bu tasarımın CE/UL sertifikası, laboratuvar testi veya fiziksel prototip onayı <b>yoktur</b>.
+Şebeke gerilimiyle çalışan bir devrede hata payı yoktur. Kart kapalı, topraklı bir kutuya alınmadan,
+sigorta ve PE bağlantısı doğrulanmadan, seri lamba veya RCD olmadan fişe takmayın.
+<b>Fiş takılıyken karta ve havyaya dokunmayın.</b></p>
+<table>
+<tr><th>Kural</th><th>Açıklama</th></tr>
+<tr><td>Sigorta ve PE</td><td>L hattında 250 mA T sigorta; metal kutu ve varsa havya toprağı <b>PE</b>'ye. Sinyal GND'si PE'ye bağlanmaz.</td></tr>
+<tr><td>Yalıtım</td><td>Şebeke ve düşük gerilim arasında en az <b>6 mm</b> yüzey mesafesi; PCB'de freze yalıtım yuvası.</td></tr>
+<tr><td>Termokupl</td><td>Yalnızca ucu <b>izole ve topraklı</b> havyada. Topraksız/kaçak uçta MAX6675 ve Uno şebeke gerilimi taşır.</td></tr>
+<tr><td>İlk test</td><td>Havya yerine ampul, seri lamba/RCD; önce yalnızca USB ile 5 V ve I2C kontrolü.</td></tr>
+<tr><td>Kutu</td><td>Kapalı ABS/metal kutu, kablo rakoru, canlı bölüm etiketi; açık kartla kullanım yok.</td></tr>
+</table>
+</div>
+
+<div class="kpi">
+<div><span>Havya</span><b class="o">30 W</b></div>
+<div><span>Şebeke</span><b class="b">220 V</b></div>
+<div><span>Güç adımı</span><b class="g">%1</b></div>
+<div><span>PID yerleşme</span><b class="y">187 s</b></div>
+<div><span>Maliyet</span><b class="p">880–1030 TL</b></div>
+</div>
+
+<div class="card" style="margin-bottom:16px">
+<h2>1 — Elektronik şema (7 panel)</h2>
+<div class="media"><a href="varliklar/sema.png" target="_blank" rel="noopener">
+<img src="varliklar/sema.png" alt="220 V havya ısı kontrolü elektronik şeması: güç girişi, HLK-PM01 besleme, Arduino Uno, TRIAC katı, OLED, termokupl ve maliyet panelleri">
+</a></div>
+<p class="cap">Büyütmek için görsele tıklayın. Paneller: 1) AC giriş + sigorta/MOV, 2) HLK-PM01 5 V besleme,
+3) BTA16 + MOC3063 + havya soketi, 4) Arduino Uno R3 pinleri, 5) OLED/enkoder, 6) MAX6675 + K tipi termokupl,
+7) malzeme maliyeti. Vektör: <a href="varliklar/sema.svg" target="_blank" rel="noopener">sema.svg</a>.</p>
+</div>
+
+<div class="card" style="margin-bottom:16px">
+<h2>2 — PCB üstten yerleşim (150 × 100 mm)</h2>
+<div class="media"><a href="varliklar/pcb_ust.png" target="_blank" rel="noopener">
+<img src="varliklar/pcb_ust.png" alt="150 × 100 mm havya kontrol PCB üstten yerleşim: şebeke bölgesi, TRIAC, HLK-PM01, J6 14 telli Uno bağlantısı, OLED ve enkoder">
+</a></div>
+<p class="cap">Kart <b>Uno'suz</b> taşıyıcıdır: Uno ayrı monte edilir, J6 (2×7) üzerinden 14 telli şerit kablo ile
+bağlanır. Kırmızı kesikli çerçeve 220 V canlı bölgedir; aradaki dar yarık freze yalıtım yuvasıdır;
+mavi/turuncu bayraklar net adlarını gösterir. Görsele tıklayarak tam boyut açın.</p>
+</div>
+
+<div class="card" style="margin-bottom:16px">
+<h2>2b — Gerçek malzeme montaj görünümü (temsilî render)</h2>
+<div class="media"><a href="varliklar/pcb_monte.png" target="_blank" rel="noopener">
+<img src="varliklar/pcb_monte.png" alt="150 × 100 mm havya kontrol kartının gerçek malzemelerle üstten montaj görünümü: klemensler, cam sigorta, MOV, X2 filtre, HLK-PM01, soğutuculu BTA16, MOC3063, dirençler, elektrolitik, buzzer, LED ve 2×7 şerit başlık">
+</a></div>
+<p class="cap">Üst görünümdeki yerleşim noktalarına <b>gerçek parçaların</b> çizildiği montaj görünümü:
+3× klemens (J1, J2), 5×20 cam sigorta 250 mA T, 275 V MOV, 100 nF X2 filtre, HLK-PM01, soğutuculu
+BTA16-600B, MOC3063 DIP-6, eksenel dirençler (330 Ω / 360 Ω / 100 Ω / 1 kΩ), 470 µF elektrolitik,
+100 nF seramik, 5 V buzzer, 3 mm LED, 2×7 2,54 mm şerit başlık ve enkoder / OLED / MAX6675 başlıkları.
+Parça seçimi BOM ile aynıdır; ölçü ve renkler temsilîdir. Görsele tıklayarak tam boyut açın.</p>
+</div>
+
+<div class="card" style="margin-bottom:16px">
+<h2>3 — Tam bağlantı: Uno, HLK, TRIAC, havya, OLED, enkoder</h2>
+<div class="media"><a href="varliklar/baglanti.png" target="_blank" rel="noopener">
+<img src="varliklar/baglanti.png" alt="Havya ısı kontrolü tam sistem bağlantı şeması: 220 V giriş, sigorta, HLK-PM01, Arduino Uno R3, MOC3063, BTA16, havya, OLED, enkoder ve MAX6675">
+</a></div>
+<p class="cap">Bu görsel, parçaların birbirine <b>hangi kabloyla</b> bağlandığını tek resimde gösterir.
+Özellikle: HLK 5 V çıkışı D1 üzerinden Uno <b>5V</b> pinine (VIN'e değil), MOC3063 pin 6 → L_F/MT2,
+pin 4 → 360 Ω → GATE, MT1 → havyanın anahtarlanan ucu, havyanın diğer ucu → N.</p>
+</div>
+
+<h2 style="font-size:16px;margin:22px 0 10px">4 — Termal model ve PID simülasyonu</h2>
+<div class="grid">
+<div class="card">
+<h2>Açık çevrim ısınma</h2>
+<div class="media"><a href="varliklar/acik_cevrim.png" target="_blank" rel="noopener">
+<img src="varliklar/acik_cevrim.png" alt="Farklı güç yüzdelerinde uç sıcaklığının zamanla değişimi"></a></div>
+<p>Sabit %25–%100 güçte uç sıcaklığı. Termal zaman sabiti ≈ 119 s; %50 güçte kararlı hâl ≈ 276 °C.</p>
+</div>
+<div class="card">
+<h2>Kalibrasyon tablosu</h2>
+<div class="media"><a href="varliklar/kalibrasyon.png" target="_blank" rel="noopener">
+<img src="varliklar/kalibrasyon.png" alt="Hedef sıcaklık ile gereken güç yüzdesi kalibrasyon doğrusu"></a></div>
+<p>150 °C → %32, 250 °C → %57,7, 320 °C → %75,6, 400 °C → %96,1. Gerçek havyanızda ölçerek güncelleyin.</p>
+</div>
+<div class="card">
+<h2>PID yanıtı (320 °C)</h2>
+<div class="media"><a href="varliklar/pid_yanit.png" target="_blank" rel="noopener">
+<img src="varliklar/pid_yanit.png" alt="320 °C hedef için PID sıcaklık yanıtı ve çıkış gücü"></a></div>
+<p>PI: Kp 0,30 · Ki 0,003 · Kd 0; aşım ≈ 0 °C, ±%2 banda yerleşme 187 s, kararlı hâlde ~%76 güç. Model temsilîdir.</p>
+</div>
+<div class="card">
+<h2>1 s burst penceresi</h2>
+<div class="media"><a href="varliklar/burst.png" target="_blank" rel="noopener">
+<img src="varliklar/burst.png" alt="1 s burst penceresinde triac iletim yarım dalgaları"></a></div>
+<p>50 Hz'de 100 yarım dalga; %1 = 1 yarım dalga. MOC3063 sıfır geçişte tetikler, DC bileşen oluşmaz.</p>
+</div>
+</div>
+
+<div class="grid" style="margin-top:16px">
+<div class="card">
+<h2>Maliyet dağılımı</h2>
+<div class="media"><a href="varliklar/maliyet.png" target="_blank" rel="noopener">
+<img src="varliklar/maliyet.png" alt="Proje maliyet dağılım grafiği"></a></div>
+<p>Termokuplsuz ≈ <b>880 TL</b>, termokupl + MAX6675 dahil ≈ <b>1030 TL</b> (tek adet, kargo hariç).</p>
+</div>
+<div class="card">
+<h2>Maliyet özeti</h2>
+<table>
+<tr><th>Grup</th><th style="text-align:right">TL</th></tr>
+<tr><td>Arduino Uno R3 + USB</td><td style="text-align:right">260</td></tr>
+<tr><td>TRIAC + optotriak + pasifler</td><td style="text-align:right">145</td></tr>
+<tr><td>HLK-PM01 + sigorta/filtre/kordon</td><td style="text-align:right">165</td></tr>
+<tr><td>OLED + enkoder + buzzer + LED</td><td style="text-align:right">110</td></tr>
+<tr><td>MAX6675 + K tipi termokupl</td><td style="text-align:right">150</td></tr>
+<tr><td>Kutu, klemens, kablo, işçilik</td><td style="text-align:right">140</td></tr>
+<tr><td>PCB (150 × 100, 2 katman)</td><td style="text-align:right">60</td></tr>
+<tr><th>Toplam</th><th style="text-align:right">1030</th></tr>
+</table>
+<a class="btn" href="varliklar/bom.csv" download>BOM'u indir (CSV, 37 kalem) →</a>
+</div>
+</div>
+
+<h2 style="font-size:16px;margin:24px 0 10px">5 — Çalışan interaktif simülasyon</h2>
+<div class="card" style="margin-bottom:10px">
+<p style="margin-top:0">Aşağıdaki simülasyon tarayıcıda gerçek zamanlı çalışır: mod (güç / PID), hedef, ortam sıcaklığı,
+simülasyon hızı ve PID kazançları değiştirilebilir. Grafikler uç sıcaklığını, çıkış gücünü, 1 s burst penceresini
+ve havyanın ısınmasını gösterir. Sayfa tek dosyadır, sunucu gerektirmez.</p>
+<a class="btn primary" href="../sim/simulasyon.html" target="_blank" rel="noopener">Simülasyonu tam ekran aç →</a>
+<a class="btn" href="../README.md">README (kurulum + güvenlik) →</a>
+</div>
+<div class="card" style="margin-top:10px">
+<div class="grid">
+<div>
+<h2 style="margin-top:0">Neler değiştirilebilir?</h2>
+<ul>
+<li><b>Mod:</b> açık çevrim güç (%) veya kapalı çevrim PID.</li>
+<li><b>Hedef:</b> %0–100 güç ya da 100–420 °C sıcaklık.</li>
+<li><b>Ortam:</b> 15–35 °C; soğuk başlatma ve ısınma süresi.</li>
+<li><b>Hız:</b> 1×–20×; 187 s'lik yerleşmeyi hızlı izleme.</li>
+<li><b>PID:</b> dengeli / hızlı / yumuşak kazanç setleri.</li>
+<li>Hazır kalibrasyon çipleri: 150 °C %32, 250 °C %58, 320 °C %76, 380 °C %91.</li>
+</ul>
+</div>
+<div>
+<h2 style="margin-top:0">Grafikler</h2>
+<ul>
+<li>Uç ve rezistans teli sıcaklığı (iki düğümlü model).</li>
+<li>Ölçülen sıcaklık (0,8 s sensör gecikmesi) ve hata.</li>
+<li>1 s burst penceresinde 100 yarım dalga; anlık iletim.</li>
+<li>Havya görünümü: uç rengi ve ısı parıltısı sıcaklıkla değişir.</li>
+<li>Aşım, ±%2 bant yerleşme süresi ve durum göstergesi.</li>
+</ul>
+<p class="small">Simülasyon tek HTML dosyasıdır; internet veya sunucu gerektirmez. Donanımdan bağımsız çalışır,
+gerçek havyanın ölçümü değildir.</p>
+</div>
+</div>
+</div>
+
+<h2 style="font-size:16px;margin:24px 0 10px">6 — Pin haritası ve çalışma</h2>
+<div class="grid">
+<div class="card">
+<h2>Arduino Uno R3 pinleri</h2>
+<table>
+<tr><th>Pin</th><th>Görev</th><th>Not</th></tr>
+<tr><td>D2 / D3 / D4</td><td>Enkoder CLK / DT / SW</td><td>4 geçiş = 1 tık; kısa basış mod, 0,9 s kaydet</td></tr>
+<tr><td>D5</td><td>MOC3063 LED</td><td>330 Ω, ≈10 mA</td></tr>
+<tr><td>D6</td><td>Buzzer</td><td>Aktif 5 V</td></tr>
+<tr><td>D7</td><td>Durum LED</td><td>330 Ω; ısıtma / hazır / hata</td></tr>
+<tr><td>D10 / D12 / D13</td><td>MAX6675 CS / SO / SCK</td><td>SPI; D13 onboard LED ile ortak</td></tr>
+<tr><td>A4 / A5</td><td>OLED SDA / SCL</td><td>I2C 400 kHz, 0x3C</td></tr>
+<tr><td>5V</td><td>HLK-PM01 +5 V</td><td>D1 1N5819 üzerinden; VIN kullanılmaz</td></tr>
+<tr><td>GND</td><td>Ortak 0 V</td><td>OLED, enkoder, MAX6675, HLK</td></tr>
+<tr><td>D0 / D1</td><td>Boş</td><td>USB seri haberleşme</td></tr>
+</table>
+</div>
+<div class="card">
+<h2>Çalışma modları</h2>
+<h3>Açık çevrim (varsayılan)</h3>
+<p>Termokupl gerekmez. Enkoder %0–100 arası güç seçer; 1 s pencerede %1 = 1 yarım dalga.
+Kalibrasyon tablosuyla yaklaşık sıcaklık elde edilir. Ucu izole olmayan havyada <b>tek güvenli mod</b> budur.</p>
+<h3>Kapalı çevrim PID</h3>
+<p>MAX6675 + K tipi termokupl takılıysa kısa basışla geçilir; hedef 100–420 °C. Yalnızca ucu izole
+<b>ve</b> topraklı havyada kullanın. Hata durumunda TRIAC kapalıdır, LED hızlı yanıp söner.</p>
+<h3>Koruma ve uyku</h3>
+<p>&gt;420 °C aşırı sıcaklık hatası; termokupl kopukluğu veya 60 s'de 10 °C yükselmeme hatası;
+30 dk etkileşimsizlikte uyku. Ayarlar EEPROM'da tutulur, watchdog açıktır.</p>
+</div>
+</div>
+
+<h2 style="font-size:16px;margin:24px 0 10px">7 — İlk enerji verme sırası</h2>
+<div class="card ok">
+<h2>Adım adım kontrol listesi</h2>
+<ul>
+<li><b>1.</b> Yalnızca USB (220 V fişi çekili): 5 V rayı, OLED ve enkoder çalışıyor mu?</li>
+<li><b>2.</b> Multimetre: L–N, L–PE ve N–PE kısa devre değil; PE ile sinyal GND'si ayrı.</li>
+<li><b>3.</b> Havya yerine 60–100 W ampul; seri lamba/RCD ile %10 ve %100'de parlaklık farkı.</li>
+<li><b>4.</b> Havya bağlı, açık çevrim %10: 1–2 dakikada ısınma; TRIAC ve klemens ısınması normal mi?</li>
+<li><b>5.</b> Kutu kapalı, rakorlar takılı, PE bağlı; son topraklama süreklilik testi.</li>
+<li><b>6.</b> En son termokupl: izolasyonu doğrulandıktan sonra PID, hedef 150 °C, ölçüm makul mü?</li>
+</ul>
+<p><b>Havya ucunun izolasyonunu megohmmetre ile doğrulamadan termokupl bağlamayın.</b> Kaçak varsa
+ölçüm hattı üzerinden şebeke gerilimi Arduino'ya ve dokunduğunuz her yere gelir.</p>
+</div>
+
+<h2 style="font-size:16px;margin:24px 0 10px">8 — Tasarım dosyaları</h2>
+<div class="grid grid3">
+<div class="card">
+<h2>Görseller</h2>
+<p><a href="varliklar/sema.png" target="_blank" rel="noopener">sema.png</a> · <a href="varliklar/sema.svg" target="_blank" rel="noopener">sema.svg</a><br>
+<a href="varliklar/pcb_ust.png" target="_blank" rel="noopener">pcb_ust.png</a> · <a href="varliklar/pcb_monte.png" target="_blank" rel="noopener">pcb_monte.png</a> · <a href="varliklar/baglanti.png" target="_blank" rel="noopener">baglanti.png</a><br>
+<a href="varliklar/acik_cevrim.png" target="_blank" rel="noopener">acik_cevrim.png</a> · <a href="varliklar/pid_yanit.png" target="_blank" rel="noopener">pid_yanit.png</a><br>
+<a href="varliklar/burst.png" target="_blank" rel="noopener">burst.png</a> · <a href="varliklar/kalibrasyon.png" target="_blank" rel="noopener">kalibrasyon.png</a></p>
+</div>
+<div class="card">
+<h2>Üretim / kod</h2>
+<p><a href="varliklar/havya_kontrol.ino" download>havya_kontrol.ino</a> — Uno firmware'i<br>
+<a href="varliklar/bom.csv" download>bom.csv</a> — 37 kalem malzeme<br>
+<a href="varliklar/sonuc.json" target="_blank" rel="noopener">sonuc.json</a> — model ve kalibrasyon<br>
+<a href="../sim/sim_havya.py" download>sim_havya.py</a> — Python modeli</p>
+</div>
+<div class="card">
+<h2>Belgeler</h2>
+<p><a href="../README.md">README.md</a> — kurulum, güvenlik, maliyet<br>
+<a href="../KONU_NOTU.md">KONU_NOTU.md</a> — karar günlüğü<br>
+<a href="../sema_uret.py" download>sema_uret.py</a> · <a href="../pcb/pcb_yerlesim.py" download>pcb_yerlesim.py</a><br>
+<span class="tag">Gerber / DRC yok</span> <span class="tag">CE/UL yok</span></p>
+</div>
+</div>
+
+<div class="card warn" style="margin-top:16px">
+<h2>Bilinen sınırlar</h2>
+<ul>
+<li>Termal model temsilîdir; gerçek havyanın ısınma eğrisi ölçülerek katsayılar güncellenmelidir.</li>
+<li>Açık çevrimde şebeke gerilimi düşerse güç de düşer; % değeri kalibre edilmiş sabit sıcaklık değildir.</li>
+<li>Faz açısı kontrolü, gerçek RMS ölçümü, akım koruması ve izolasyon transformatörü yoktur.</li>
+<li>PCB taşıyıcıdır; Uno ve modüller ayrı monte edilir. Gerber, DRC, 3B kutu ve EMI testi kapsam dışıdır.</li>
+<li>30 W'dan büyük havya, 16 A'dan büyük yük ve 400 °C üzeri kullanım bu tasarımın kapsamı dışındadır.</li>
+</ul>
+</div>
+
+</main>
+
+<footer>
+<p>Elektronik Akademi · 220 V / 30 W Havya Isı Kontrolü · 2026<br>
+Eğitim amaçlı, garanti yok. Şebeke gerilimi üzerinde çalışma ve güvenlik sorumluluğu kullanıcıdadır.</p>
+</footer>
+</body>
+</html>

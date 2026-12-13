@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Havya Isı Kontrolü — İnteraktif Simülasyon | Elektronik Akademi</title>
+<meta name="description" content="220 V / 30 W havya için Arduino Uno + MOC3063 + BTA16 burst-fire ısı kontrolü: tarayıcıda çalışan interaktif termal + PID simülasyonu.">
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--txt:#e6edf3;--mut:#8b949e;
+      --blue:#58a6ff;--red:#f85149;--green:#3fb950;--yellow:#d29922;--purple:#bc8cff;--orange:#f0883e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.55 "Segoe UI",Arial,sans-serif}
+header{padding:18px 26px;border-bottom:1px solid var(--line);background:#11161d}
+header a.bc{color:var(--mut);text-decoration:none;font-size:12px}
+h1{margin:4px 0 6px;font-size:20px}
+h1 small{display:block;color:var(--mut);font-size:12.5px;font-weight:400;margin-top:3px}
+.spec{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.spec span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:11.5px;color:var(--mut)}
+main{max-width:1320px;margin:auto;padding:16px}
+.layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:14px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px}
+.card h2{margin:0 0 10px;font-size:13px;color:var(--blue);letter-spacing:.3px;text-transform:uppercase}
+label.blk{display:block;font-size:12px;color:var(--mut);margin:12px 0 4px}
+label.blk b{color:var(--txt);font-size:14px}
+input[type=range]{width:100%;accent-color:var(--blue);margin:2px 0 0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:#0f141a;color:var(--mut);border:0;padding:9px 6px;font:600 12px "Segoe UI";cursor:pointer}
+.seg button.on{background:#1f6feb22;color:var(--blue);box-shadow:inset 0 -2px 0 var(--blue)}
+.row{display:flex;gap:8px;margin-top:12px}
+.row button{flex:1;padding:9px;border-radius:8px;border:1px solid var(--line);background:#0f141a;color:var(--txt);font:600 12px "Segoe UI";cursor:pointer}
+.row button.primary{background:#1f6feb;border-color:#1f6feb;color:#fff}
+.row button:active{transform:translateY(1px)}
+select{width:100%;background:#0f141a;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px;font:12px "Segoe UI"}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{background:#0f141a;border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:4px 9px;font:11px "Segoe UI";cursor:pointer}
+.chips button:hover{color:var(--blue);border-color:var(--blue)}
+.stage{display:grid;gap:14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px}
+canvas{display:block;width:100%;height:auto;border-radius:6px}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stat .k{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}
+.stat .v{font-size:22px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.stat .u{font-size:11px;color:var(--mut);font-weight:400}
+.stat.hot .v{color:var(--orange)} .stat.ok .v{color:var(--green)} .stat.warn .v{color:var(--yellow)} .stat.info .v{color:var(--blue)}
+.note{margin-top:14px}
+.note p{margin:6px 0 0;color:var(--mut);font-size:12.4px}
+.note b{color:var(--txt)}
+.kv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.kv div{background:#0f141a;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:11.5px;color:var(--mut)}
+.kv b{display:block;color:var(--txt);font-size:13px;font-variant-numeric:tabular-nums}
+.warnbox{border-color:#6b551c;background:#241f10}
+.warnbox h2{color:var(--yellow)}
+.warnbox p{color:#d6c68a}
+@media(max-width:1080px){.layout{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.kv{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <a class="bc" href="../gorsel/index.html">← Havya Isı Kontrolü projesi</a>
+  <h1>İnteraktif Çalışma Simülasyonu
+    <small>220 V / 30 W havya · Arduino Uno + MOC3063 + BTA16 · 1 s burst-fire · açık çevrim ve PID</small></h1>
+  <div class="spec">
+    <span>30 W rezistans</span><span>50 Hz → 100 yarım dalga/s</span><span>%1 güç çözünürlüğü</span>
+    <span>iki düğümlü termal model</span><span>MAX6675 + K tipi (opsiyonel)</span>
+  </div>
+</header>
+
+<main>
+<div class="layout">
+
+  <!-- ---------------------------------------------------------- kontroller -->
+  <aside class="card">
+    <h2>Kontrol</h2>
+
+    <label class="blk">Çalışma modu</label>
+    <div class="seg" id="segMod">
+      <button data-mode="power" class="on">Açık çevrim (%)</button>
+      <button data-mode="pid">Kapalı çevrim PID</button>
+    </div>
+
+    <label class="blk" id="lblTarget">Hedef güç: <b><span id="valTarget">50</span> %</b></label>
+    <input type="range" id="rngTarget" min="0" max="100" step="1" value="50">
+
+    <label class="blk">Ortam sıcaklığı: <b><span id="valAmb">25</span> °C</b></label>
+    <input type="range" id="rngAmb" min="15" max="35" step="1" value="25">
+
+    <label class="blk">Simülasyon hızı</label>
+    <select id="selSpeed">
+      <option value="1">1× — gerçek zaman</option>
+      <option value="2">2×</option>
+      <option value="5" selected>5× — önerilen</option>
+      <option value="10">10×</option>
+      <option value="20">20× — hızlı</option>
+    </select>
+
+    <label class="blk">PID ayarı</label>
+    <select id="selPid">
+      <option value="0.3,0.003,0" selected>Dengeli — Kp 0,30 · Ki 0,003 · Kd 0 (PI)</option>
+      <option value="0.6,0.006,0.5">Sert — Kp 0,60 · Ki 0,006 · Kd 0,5</option>
+      <option value="0.15,0.002,0">Yumuşak — Kp 0,15 · Ki 0,002 · Kd 0</option>
+    </select>
+
+    <div class="row">
+      <button id="btnRun" class="primary">Duraklat</button>
+      <button id="btnReset">Soğuk başlat</button>
+    </div>
+
+    <label class="blk">Hazır kalibrasyon (% güç)</label>
+    <div class="chips" id="chips">
+      <button data-p="32">150 °C · %32</button>
+      <button data-p="58">250 °C · %58</button>
+      <button data-p="76">320 °C · %76</button>
+      <button data-p="91">380 °C · %91</button>
+    </div>
+
+    <div class="kv">
+      <div>Kp<b id="kvKp">0,30</b></div>
+      <div>Ki<b id="kvKi">0,003</b></div>
+      <div>Kd<b id="kvKd">0</b></div>
+      <div>Model<b>2 düğüm</b></div>
+    </div>
+  </aside>
+
+  <!-- ------------------------------------------------------------- sahne -->
+  <section class="stage">
+    <div class="card">
+      <h2>Uç sıcaklığı — zaman</h2>
+      <canvas id="cvTemp" width="900" height="330"></canvas>
+      <canvas id="cvPwr" width="900" height="84" style="margin-top:6px"></canvas>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h2>Burst-fire anahtarlama</h2>
+        <canvas id="cvBurst" width="560" height="190"></canvas>
+      </div>
+      <div class="card">
+        <h2>Havya ve uç</h2>
+        <canvas id="cvIron" width="520" height="190"></canvas>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ------------------------------------------------------------- göstergeler -->
+<div class="stats">
+  <div class="stat hot"><div class="k">Uç sıcaklığı</div><div class="v"><span id="stTip">25</span><span class="u"> °C</span></div></div>
+  <div class="stat info"><div class="k">Ölçülen (termokupl)</div><div class="v"><span id="stMeas">25</span><span class="u"> °C</span></div></div>
+  <div class="stat"><div class="k">Çıkış gücü (1 s ort.)</div><div class="v"><span id="stPwr">0</span><span class="u"> %</span></div></div>
+  <div class="stat"><div class="k">Hata</div><div class="v"><span id="stErr">—</span><span class="u"> °C</span></div></div>
+  <div class="stat warn"><div class="k">Durum</div><div class="v" id="stState" style="font-size:16px">BEKLEME</div></div>
+  <div class="stat ok"><div class="k">Aşım / yerleşme</div><div class="v" style="font-size:17px"><span id="stOver">0</span><span class="u"> °C</span> · <span id="stSettle">—</span><span class="u"> s</span></div></div>
+</div>
+
+<div class="card note">
+  <h2>Model ve sınırlar</h2>
+  <p><b>Termal model:</b> rezistans teli (Ch = 1,5 J/K) ile uç (Ct = 9,0 J/K) arasında iki düğümlü doğrusal ağ; k_ht = 1,20 W/K, k_ha = 0,018 W/K, k_ta = 0,058 W/K. Zaman sabiti ≈ 119 s. PID, gerçek MAX6675 gecikmesini taklit eden 0,8 s'lik birinci mertebe sensör filtresiyle çalışır. Varsayılan ayar <b>PI</b>'dir (Kp 0,30 · Ki 0,003 · Kd 0); 1 s burst penceresi nedeniyle türev gürültüyü büyüttüğü için kapalıdır.</p>
+  <p><b>Burst-fire:</b> 1 s'lik pencerede %1 = 1 yarım dalga. MOC3063 sıfır geçişte tetiklediği için anahtarlama gürültüsü ve DC bileşen oluşmaz. Grafikteki her çubuk 10 ms'lik bir yarım dalgadır (50 Hz).</p>
+  <p><b>Gerçek havya:</b> Bu eğriler temsilîdir. Kendi havyada katsayıları ölçmek için sabit %50 güçte 10 dakika ısıt, sıcaklık-zaman eğrisini kaydet ve modeli güncelle. 220 V tarafında <b>izolasyon, sigorta, topraklama ve kapalı kutu</b> şarttır; uç izole/topraklı değilse termokuplu bağlamayın, yalnızca açık çevrim kullanın.</p>
+</div>
+
+<div class="card warnbox note">
+  <h2>⚠ 220 V ölümcüldür</h2>
+  <p>Bu sayfa yalnızca davranış simülasyonudur; donanımı enerjiliyken kurcalamayın. İlk denemede seri lamba / RCD kullanın, kartı kapalı ve topraklı metal kutuya alın. Şebeke gerilimi ile Arduino/OLED arasında en az 6 mm yalıtım mesafesi bırakın.</p>
+</div>
+</main>
+
+<script>
+"use strict";
+
+/* ============================================================ sabitler */
+const P_NOM = 30, CH = 1.5, CT = 9.0, KHT = 1.2, KHA = 0.018, KTA = 0.058;
+const DT = 0.02;              // termal integrasyon adımı (s)
+const CTRL = 0.1;             // PID kontrol periyodu (s)
+const SENS_TAU = 0.8;         // MAX6675 + termokupl gecikmesi (s)
+const TEMP_MIN = 100, TEMP_MAX = 420, TEMP_DEF = 320, PWR_DEF = 50;
+const HIST_T = 0.1;           // grafik örnekleme (s)
+const WIN = 300;              // grafik penceresi (s)
+
+const C = {
+  bg: "#0d1117", panel: "#11161d", grid: "#21262d", line: "#30363d",
+  txt: "#e6edf3", mut: "#8b949e", blue: "#58a6ff", red: "#f85149",
+  green: "#3fb950", yellow: "#d29922", orange: "#f0883e", purple: "#bc8cff"
+};
+
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+
+/* ============================================================== durum */
+let mode = "power";
+let targetP = PWR_DEF, targetT = TEMP_DEF;
+let amb = 25, speed = 5;
+let kp = 0.3, ki = 0.003, kd = 0;
+let running = true;
+let S = null;
+
+function fresh() {
+  S = {
+    t: 0, Th: amb, Tt: amb, meas: amb, u: 0, uAvg: 0, uWin: [],
+    pidI: 0, pidD: 0, pidPrev: null, acc: 0,
+    peak: amb, settle: null, reached: false,
+    hist: [], histAcc: 0
+  };
+}
+
+function setpoint() { return mode === "pid" ? targetT : null; }
+function targetNow() { return mode === "pid" ? targetT : targetP; }
+
+/* ================================================================ PID */
+function pidStep(sp, meas, dt) {
+  const err = sp - meas;
+  S.pidI = clamp(S.pidI + ki * err * dt, 0, 1);
+  const dRaw = S.pidPrev === null ? 0 : -(meas - S.pidPrev) / dt;
+  S.pidPrev = meas;
+  const a = dt / (2.0 + dt);
+  S.pidD += a * (dRaw - S.pidD);
+  let u = kp * err + S.pidI + kd * S.pidD;
+  u = clamp(u, 0, 1);
+  if ((u >= 1 && err > 0) || (u <= 0 && err < 0)) S.pidI = clamp(S.pidI - ki * err * dt, 0, 1);
+  return u;
+}
+
+/* ============================================================== adım */
+function step(dt) {
+  S.t += dt;
+
+  // --- kontrol çıkışı (PID 0,1 s'de bir, firmware'deki gibi)
+  if (mode === "power") {
+    S.u = targetP / 100;
+  } else {
+    S.acc += dt;
+    if (S.acc >= CTRL) {
+      S.acc -= CTRL;
+      S.u = pidStep(targetT, S.meas, CTRL);
+    }
+  }
+
+  // --- 1 s burst penceresinin teslim ettiği ortalama güç
+  S.uWin.push({ t: S.t, u: S.u });
+  while (S.uWin.length && S.uWin[0].t < S.t - 1.0) S.uWin.shift();
+  let sum = 0;
+  for (const w of S.uWin) sum += w.u;
+  S.uAvg = sum / S.uWin.length;
+
+  // --- iki düğümlü termal ağ
+  const p = S.uAvg * P_NOM;
+  const dTh = (p - KHT * (S.Th - S.Tt) - KHA * (S.Th - amb)) / CH;
+  const dTt = (KHT * (S.Th - S.Tt) - KTA * (S.Tt - amb)) / CT;
+  S.Th += dTh * dt;
+  S.Tt += dTt * dt;
+
+  // --- sensör (1. mertebe gecikme)
+  S.meas += (S.Tt - S.meas) * dt / SENS_TAU;
+
+  // --- metrikler
+  S.peak = Math.max(S.peak, S.Tt);
+  if (mode === "pid") {
+    const band = 0.02 * targetT;
+    // yerleşme = hedefin ±%2 bandının en son terk edildiği an (uç sıcaklığı)
+    if (Math.abs(S.Tt - targetT) > band) S.settle = S.t;
+  }
+
+  // --- grafik örnekleme
+  S.histAcc += dt;
+  if (S.histAcc >= HIST_T) {
+    S.histAcc = 0;
+    S.hist.push({ t: S.t, tip: S.Tt, wire: S.Th, meas: S.meas, u: S.uAvg });
+    if (S.hist.length > 12000) S.hist.splice(0, 2000);
+  }
+}
+
+/* ============================================================ çizim */
+function fit(cv) {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const r = cv.getBoundingClientRect();
+  const w = Math.max(320, Math.round(r.width));
+  const h = Math.round(cv.height / cv.width * w) || cv.height;
+  if (cv.width !== Math.round(w * dpr)) {
+    cv.width = Math.round(w * dpr);
+    cv.height = Math.round(h * dpr);
+  }
+  const g = cv.getContext("2d");
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { g, w, h: h };
+}
+
+function fmt(v, d = 0) { return v.toLocaleString("tr-TR", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+
+function axisText(g, s, x, y, color = C.mut, size = 11, align = "left") {
+  g.fillStyle = color;
+  g.font = size + "px Segoe UI, Arial";
+  g.textAlign = align;
+  g.textBaseline = "middle";
+  g.fillText(s, x, y);
+}
+
+function drawTemp() {
+  const { g, w, h } = fit($("cvTemp"));
+  g.clearRect(0, 0, w, h);
+  g.fillStyle = C.panel; g.fillRect(0, 0, w, h);
+
+  const L = 44, R = 12, T = 12, B = 24;
+  const pw = w - L - R, ph = h - T - B;
+  const x1 = Math.max(WIN, S.t), x0 = x1 - WIN;
+  const yMin = 20, yMax = 450;
+  const X = t => L + (t - x0) / (x1 - x0) * pw;
+  const Y = v => T + (yMax - v) / (yMax - yMin) * ph;
+
+  // ızgara + eksen
+  g.strokeStyle = C.grid; g.lineWidth = 1;
+  for (let v = 50; v <= 450; v += 50) {
+    g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(w - R, Y(v)); g.stroke();
+    axisText(g, v + "°", L - 7, Y(v), C.mut, 10.5, "right");
+  }
+  for (let t = Math.ceil(x0 / 60) * 60; t <= x1; t += 60) {
+    g.beginPath(); g.moveTo(X(t), T); g.lineTo(X(t), h - B); g.stroke();
+    axisText(g, t + " s", X(t), h - B + 12, C.mut, 10.5, "center");
+  }
+
+  // ±%2 bandı (PID)
+  if (mode === "pid") {
+    const sp = targetT, b = sp * 0.02;
+    g.fillStyle = "rgba(63,185,80,.09)";
+    g.fillRect(L, Y(sp + b), pw, Y(sp - b) - Y(sp + b));
+    g.setLineDash([6, 5]); g.strokeStyle = "rgba(230,237,243,.55)"; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(L, Y(sp)); g.lineTo(w - R, Y(sp)); g.stroke();
+    g.setLineDash([]);
+    axisText(g, "hedef " + fmt(sp) + " °C", w - R - 4, Y(sp) - 9, C.mut, 10.5, "right");
+  }
+
+  // eğriler
+  const hist = S.hist;
+  if (hist.length > 1) {
+    // rezistans teli (soluk)
+    g.lineWidth = 1.1; g.strokeStyle = "rgba(240,136,62,.35)";
+    g.beginPath();
+    let started = false;
+    for (const p of hist) {
+      if (p.t < x0) continue;
+      const px = X(p.t), py = Y(clamp(p.wire, yMin, yMax));
+      if (!started) { g.moveTo(px, py); started = true; } else g.lineTo(px, py);
+    }
+    g.stroke();
+
+    g.lineWidth = 2.6; g.strokeStyle = C.orange; g.beginPath();
+    started = false;
+    for (const p of hist) {
+      if (p.t < x0) continue;
+      const px = X(p.t), py = Y(clamp(p.tip, yMin, yMax));
+      if (!started) { g.moveTo(px, py); started = true; } else g.lineTo(px, py);
+    }
+    g.stroke();
+
+    g.lineWidth = 1.4; g.strokeStyle = C.blue; g.globalAlpha = .85; g.beginPath();
+    started = false;
+    for (const p of hist) {
+      if (p.t < x0) continue;
+      const px = X(p.t), py = Y(clamp(p.meas, yMin, yMax));
+      if (!started) { g.moveTo(px, py); started = true; } else g.lineTo(px, py);
+    }
+    g.stroke(); g.globalAlpha = 1;
+
+    // güncel nokta
+    const last = hist[hist.length - 1];
+    g.fillStyle = C.orange; g.beginPath(); g.arc(X(last.t), Y(clamp(last.tip, yMin, yMax)), 3.4, 0, 7); g.fill();
+  }
+
+  // lejant
+  g.fillStyle = C.orange; g.fillRect(w - 250, 12, 14, 3);
+  axisText(g, "uç", w - 232, 13.5, C.mut, 10.5);
+  g.fillStyle = "rgba(240,136,62,.45)"; g.fillRect(w - 205, 12, 14, 3);
+  axisText(g, "rezistans teli", w - 187, 13.5, C.mut, 10.5);
+  g.fillStyle = C.blue; g.fillRect(w - 88, 12, 14, 3);
+  axisText(g, "ölçülen", w - 70, 13.5, C.mut, 10.5);
+}
+
+function drawPower() {
+  const { g, w, h } = fit($("cvPwr"));
+  g.clearRect(0, 0, w, h);
+  g.fillStyle = C.panel; g.fillRect(0, 0, w, h);
+  const L = 44, R = 12, T = 8, B = 8;
+  const pw = w - L - R, ph = h - T - B;
+  const x1 = Math.max(WIN, S.t), x0 = x1 - WIN;
+  const X = t => L + (t - x0) / (x1 - x0) * pw;
+
+  g.strokeStyle = C.grid;
+  for (let p = 25; p <= 100; p += 25) {
+    const y = T + (1 - p / 100) * ph;
+    g.beginPath(); g.moveTo(L, y); g.lineTo(w - R, y); g.stroke();
+    axisText(g, p + "%", L - 7, y, C.mut, 10, "right");
+  }
+  const hist = S.hist;
+  if (hist.length > 1) {
+    g.beginPath();
+    let started = false;
+    for (const p of hist) {
+      if (p.t < x0) continue;
+      const px = X(p.t), py = T + (1 - p.u) * ph;
+      if (!started) { g.moveTo(px, T + ph); g.lineTo(px, py); started = true; }
+      else g.lineTo(px, py);
+    }
+    g.lineTo(X(hist[hist.length - 1].t), T + ph);
+    g.closePath();
+    g.fillStyle = "rgba(63,185,80,.24)"; g.fill();
+    g.strokeStyle = C.green; g.lineWidth = 1.3; g.stroke();
+  }
+  axisText(g, "çıkış gücü", w - R - 4, 12, C.mut, 10.5, "right");
+}
+
+function drawBurst() {
+  const { g, w, h } = fit($("cvBurst"));
+  g.clearRect(0, 0, w, h);
+  g.fillStyle = C.panel; g.fillRect(0, 0, w, h);
+
+  const L = 12, R = 12, T = 26, B = 30;
+  const pw = w - L - R, ph = h - T - B;
+  const n = 200;                    // 2 s = 200 yarım dalga
+  const bw = pw / n;
+  const phase = S.t % 1;            // 1 s pencere içindeki konum
+  const onCount = Math.round(S.uAvg * 100);
+
+  // iki pencere: geçmiş 1 s + şimdiki 1 s
+  for (let i = 0; i < n; i++) {
+    const inWin = i % 100;
+    const on = inWin < onCount;
+    const isNow = i >= 100;
+    let alpha = isNow ? 1 : 0.38;
+    const x = L + i * bw;
+    const bh = ph * (0.25 + 0.75 * Math.abs(Math.sin(Math.PI * (inWin + 0.5) / 100)));
+    g.globalAlpha = alpha;
+    g.fillStyle = on ? C.red : "#243040";
+    g.fillRect(x + 0.5, T + ph - bh, Math.max(1.5, bw - 1), bh);
+  }
+  g.globalAlpha = 1;
+
+  // şimdiki konum çizgisi
+  const cx = L + (100 + phase) * bw;
+  g.strokeStyle = C.yellow; g.lineWidth = 1.4;
+  g.beginPath(); g.moveTo(cx, T - 6); g.lineTo(cx, T + ph + 4); g.stroke();
+  g.fillStyle = C.yellow; g.beginPath(); g.arc(cx, T - 8, 2.6, 0, 7); g.fill();
+
+  axisText(g, "%" + Math.round(S.uAvg * 100) + " → " + onCount + "/100 yarım dalga açık", L, 12, C.txt, 12);
+  axisText(g, "1 s burst penceresi · her çubuk 10 ms (50 Hz) · sıfır geçişte tetikleme", L, 25, C.mut, 10.5);
+  axisText(g, "şimdi", clamp(cx, L + 16, w - R - 14), T + ph + 16, C.yellow, 10, "center");
+
+  // efsane
+  g.fillStyle = C.red; g.fillRect(w - 118, 8, 10, 8);
+  axisText(g, "triac iletim", w - 104, 12, C.mut, 10);
+  g.fillStyle = "#243040"; g.fillRect(w - 118, 20, 10, 8);
+  axisText(g, "kapalı", w - 104, 24, C.mut, 10);
+}
+
+function tempColor(t) {
+  const stops = [
+    [25,  [100, 116, 139]],
+    [120, [146, 64, 14]],
+    [220, [185, 28, 28]],
+    [320, [240, 136, 62]],
+    [420, [253, 224, 71]]
+  ];
+  if (t <= stops[0][0]) return `rgb(${stops[0][1].join(",")})`;
+  for (let i = 1; i < stops.length; i++) {
+    if (t <= stops[i][0]) {
+      const [t0, c0] = stops[i - 1], [t1, c1] = stops[i];
+      const f = (t - t0) / (t1 - t0);
+      const r = Math.round(c0[0] + (c1[0] - c0[0]) * f);
+      const gg = Math.round(c0[1] + (c1[1] - c0[1]) * f);
+      const b = Math.round(c0[2] + (c1[2] - c0[2]) * f);
+      return `rgb(${r},${gg},${b})`;
+    }
+  }
+  return `rgb(${stops[stops.length - 1][1].join(",")})`;
+}
+
+function drawIron() {
+  const { g, w, h } = fit($("cvIron"));
+  g.clearRect(0, 0, w, h);
+  g.fillStyle = C.panel; g.fillRect(0, 0, w, h);
+
+  const T = S.Tt;
+  const cy = h * 0.56;
+  const col = tempColor(T);
+  const hot = clamp((T - 25) / 395, 0, 1);
+
+  // kablo
+  g.strokeStyle = "#0b0f14"; g.lineWidth = 7; g.lineCap = "round";
+  g.beginPath(); g.moveTo(8, cy + 26);
+  g.bezierCurveTo(46, cy + 26, 44, cy + 6, 78, cy + 6);
+  g.stroke();
+  g.strokeStyle = "#1f2937"; g.lineWidth = 4;
+  g.beginPath(); g.moveTo(8, cy + 26);
+  g.bezierCurveTo(46, cy + 26, 44, cy + 6, 78, cy + 6);
+  g.stroke();
+
+  // sap
+  const hx = 74, hw = Math.min(190, w * 0.36), hh = 44;
+  const hg = g.createLinearGradient(0, cy - hh / 2, 0, cy + hh / 2);
+  hg.addColorStop(0, "#374151"); hg.addColorStop(0.45, "#1f2937"); hg.addColorStop(1, "#111827");
+  g.fillStyle = hg;
+  g.beginPath();
+  if (g.roundRect) g.roundRect(hx, cy - hh / 2, hw, hh, 12);
+  else g.rect(hx, cy - hh / 2, hw, hh);
+  g.fill();
+  g.strokeStyle = "#0b0f14"; g.lineWidth = 1.5; g.stroke();
+
+  // tutuş çizgileri
+  g.strokeStyle = "#111827"; g.lineWidth = 3;
+  for (let i = 0; i < 4; i++) {
+    const x = hx + 20 + i * 14;
+    g.beginPath(); g.moveTo(x, cy - 14); g.lineTo(x + 6, cy + 14); g.stroke();
+  }
+
+  // çalışma LED'i
+  const ledOn = (S.uAvg > 0.001) && ((S.t % 1) < S.uAvg);
+  g.fillStyle = ledOn ? C.green : "#14351f";
+  g.beginPath(); g.arc(hx + hw - 16, cy, 5, 0, 7); g.fill();
+  g.strokeStyle = "#0b0f14"; g.stroke();
+
+  // mil
+  const sx = hx + hw, sw = Math.min(96, w * 0.18);
+  const sg = g.createLinearGradient(0, cy - 12, 0, cy + 12);
+  sg.addColorStop(0, "#cfd8e3"); sg.addColorStop(0.5, "#8b949e"); sg.addColorStop(1, "#4b5563");
+  g.fillStyle = sg;
+  g.fillRect(sx, cy - 11, sw, 22);
+
+  // uç (konik)
+  const tx = sx + sw, tw = Math.min(120, w * 0.22);
+  const tg = g.createLinearGradient(tx, 0, tx + tw, 0);
+  tg.addColorStop(0, "#6b7280");
+  tg.addColorStop(0.45, col);
+  tg.addColorStop(1, col);
+  g.fillStyle = tg;
+  g.beginPath();
+  g.moveTo(tx, cy - 11);
+  g.lineTo(tx + tw * 0.72, cy - 6);
+  g.lineTo(tx + tw, cy - 1.5);
+  g.lineTo(tx + tw, cy + 1.5);
+  g.lineTo(tx + tw * 0.72, cy + 6);
+  g.lineTo(tx, cy + 11);
+  g.closePath();
+  g.fill();
+
+  // sıcaklık parıltısı
+  if (hot > 0.02) {
+    const gx = tx + tw * 0.82, gy = cy;
+    const rad = 26 + 54 * hot;
+    const rg = g.createRadialGradient(gx, gy, 2, gx, gy, rad);
+    rg.addColorStop(0, `rgba(255,190,90,${0.42 * hot})`);
+    rg.addColorStop(0.5, `rgba(240,90,30,${0.18 * hot})`);
+    rg.addColorStop(1, "rgba(240,90,30,0)");
+    g.fillStyle = rg;
+    g.beginPath(); g.arc(gx, gy, rad, 0, 7); g.fill();
+  }
+
+  // etiketler
+  axisText(g, "uç " + fmt(T) + " °C", tx + tw * 0.1, cy - 30, col, 13);
+  axisText(g, hot > 0.55 ? "sıcak" : hot > 0.15 ? "ısınıyor" : "soğuk",
+           tx + tw * 0.1, cy + 32, C.mut, 11);
+}
+
+/* ============================================================ panel */
+function syncLabels() {
+  const isP = mode === "power";
+  $("lblTarget").innerHTML = (isP ? "Hedef güç: <b>" : "Hedef sıcaklık: <b>") +
+    "<span id='valTarget'>" + (isP ? targetP + " %" : targetT + " °C") + "</span></b>";
+  const r = $("rngTarget");
+  r.min = isP ? 0 : TEMP_MIN;
+  r.max = isP ? 100 : TEMP_MAX;
+  r.step = isP ? 1 : 5;
+  r.value = isP ? targetP : targetT;
+  $("selPid").disabled = isP;
+  $("kvKp").textContent = fmt(kp, 2);
+  $("kvKi").textContent = fmt(ki, 3);
+  $("kvKd").textContent = fmt(kd, 1);
+  document.querySelectorAll("#segMod button").forEach(b =>
+    b.classList.toggle("on", b.dataset.mode === mode));
+}
+
+function updateStats() {
+  const t = S.Tt, m = S.meas, u = S.uAvg;
+  $("stTip").textContent = fmt(t);
+  $("stMeas").textContent = fmt(m);
+  $("stPwr").textContent = fmt(u * 100);
+  if (mode === "pid") {
+    $("stErr").textContent = fmt(targetT - m, 1);
+    $("stOver").textContent = fmt(Math.max(0, S.peak - targetT), 1);
+    $("stSettle").textContent = S.settle === null ? "—" : fmt(S.settle);
+  } else {
+    $("stErr").textContent = "—";
+    $("stOver").textContent = "0";
+    $("stSettle").textContent = "—";
+  }
+  let state = "BEKLEME", cls = "warn";
+  if (u <= 0.0001) { state = "KAPALI"; cls = ""; }
+  else if (mode === "pid" && Math.abs(m - targetT) <= 5) { state = "HAZIR"; cls = "ok"; }
+  else if (m > 420) { state = "AŞIRI SICAK"; cls = "warn"; }
+  else if (t < (mode === "pid" ? targetT : 25 + u * 390) - 5) { state = "ISITIYOR"; cls = "hot"; }
+  else { state = "KARARLI"; cls = "ok"; }
+  const el = $("stState");
+  el.textContent = state;
+  el.style.color = cls === "ok" ? C.green : cls === "hot" ? C.orange : cls === "warn" ? C.yellow : C.mut;
+}
+
+/* ============================================================ döngü */
+let last = null;
+function frame(now) {
+  if (last === null) last = now;
+  let dt = (now - last) / 1000;
+  last = now;
+  dt = Math.min(dt, 0.12);
+
+  if (running) {
+    let sim = dt * speed;
+    sim = Math.min(sim, 0.6);
+    while (sim > 1e-9) {
+      const s = Math.min(DT, sim);
+      step(s);
+      sim -= s;
+    }
+  }
+
+  drawTemp(); drawPower(); drawBurst(); drawIron();
+  updateStats();
+  requestAnimationFrame(frame);
+}
+
+/* ============================================================ olaylar */
+$("segMod").addEventListener("click", e => {
+  const b = e.target.closest("button[data-mode]");
+  if (!b) return;
+  mode = b.dataset.mode;
+  // moda geçerken hedefi yumuşakça ayarla
+  if (mode === "pid") {
+    targetT = clamp(Math.round(25 + targetP * 3.9), TEMP_MIN, TEMP_MAX);
+  } else {
+    targetP = clamp(Math.round((targetT - 25) / 3.9), 0, 100);
+  }
+  resetSim();
+  syncLabels();
+});
+
+$("rngTarget").addEventListener("input", e => {
+  const v = +e.target.value;
+  if (mode === "power") targetP = v; else targetT = v;
+  S.peak = Math.min(S.meas, mode === "pid" ? targetT : S.meas);
+  S.settle = null; S.reached = false;
+  $("valTarget").textContent = mode === "power" ? v + " %" : v + " °C";
+});
+
+$("rngAmb").addEventListener("input", e => {
+  amb = +e.target.value;
+  $("valAmb").textContent = amb;
+  resetSim();
+});
+
+$("selSpeed").addEventListener("change", e => { speed = +e.target.value; });
+
+$("selPid").addEventListener("change", e => {
+  const [a, b, c] = e.target.value.split(",").map(Number);
+  kp = a; ki = b; kd = c;
+  S.pidI = 0; S.pidD = 0; S.pidPrev = null;
+  $("kvKp").textContent = fmt(kp, 2);
+  $("kvKi").textContent = fmt(ki, 3);
+  $("kvKd").textContent = fmt(kd, 1);
+});
+
+$("btnRun").addEventListener("click", () => {
+  running = !running;
+  $("btnRun").textContent = running ? "Duraklat" : "Devam";
+  last = null;
+});
+
+$("btnReset").addEventListener("click", () => { resetSim(); });
+
+$("chips").addEventListener("click", e => {
+  const b = e.target.closest("button[data-p]");
+  if (!b) return;
+  const p = +b.dataset.p;
+  if (mode !== "power") { mode = "power"; }
+  targetP = p;
+  resetSim();
+  syncLabels();
+});
+
+function resetSim() {
+  fresh();
+  $("btnRun").textContent = running ? "Duraklat" : "Devam";
+}
+
+window.addEventListener("resize", () => { /* fit her karede */ });
+
+/* test kancası */
+window.__sim = {
+  get state() { return S; },
+  get cfg() { return { mode, targetP, targetT, amb, speed, kp, ki, kd, running }; },
+  step: (sec) => { let r = sec; while (r > 1e-9) { const s = Math.min(DT, r); step(s); r -= s; } },
+  reset: () => resetSim(),
+  setMode: (m) => { mode = m; syncLabels(); },
+  setTarget: (v) => { if (mode === "power") targetP = v; else targetT = v; },
+  setPid: (a, b, c) => { kp = a; ki = b; kd = c; }
+};
+
+resetSim();
+syncLabels();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
