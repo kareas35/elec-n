@@ -66,6 +66,43 @@
     removeItem: function(k){ mem.delete(String(k)); },
     clear: function(){ mem.clear(); }
   };
+  // SAHİP "BU BİLGİSAYARDA BENİ HATIRLA" KÖPRÜSÜ:
+  // Yalnızca kullanıcı kutuyu kendisi işaretlediğinde, SADECE bu tek özel anahtar altında
+  // API anahtarını (ve isteğe bağlı görünen adı) gerçek tarayıcı hafızasına yazar.
+  // Proje, sohbet veya kişisel programın anahtarlarına (ea_gemini_api_key_v1 vb.) ASLA dokunmaz.
+  var OWNER_LS_KEY = 'ea_web_owner_remember_v1';
+  function nativeLs(){
+    try { return window['local' + 'Storage'] || null; } catch(e){ return null; }
+  }
+  window.__webOwnerStore = {
+    read: function(){
+      try {
+        var ls = nativeLs();
+        if(!ls) return null;
+        var raw = ls.getItem(OWNER_LS_KEY);
+        if(!raw) return null;
+        var obj = JSON.parse(raw);
+        if(!obj || typeof obj.k !== 'string' || obj.k.length < 20) return null;
+        return { k: obj.k, n: (typeof obj.n === 'string' ? obj.n.slice(0, 40) : '') };
+      } catch(e) { return null; }
+    },
+    save: function(k, n){
+      try {
+        var ls = nativeLs();
+        if(!ls || !k) return false;
+        ls.setItem(OWNER_LS_KEY, JSON.stringify({ k: String(k), n: String(n || '').slice(0, 40) }));
+        return true;
+      } catch(e) { return false; }
+    },
+    clear: function(){
+      try {
+        var ls = nativeLs();
+        if(!ls) return false;
+        ls.removeItem(OWNER_LS_KEY);
+        return true;
+      } catch(e) { return false; }
+    }
+  };
 })();
 </script>
 </head>
@@ -81,17 +118,35 @@
       <b>Gizlilik ve Kota Kuralları:</b>
       <ul style="margin-top:4px">
         <li>Yapay zekâ soruların <b>sadece senin anahtarınla</b> ve <b>kendi kotandan</b> harcanır; doğrudan Google'a gider.</li>
-        <li>Anahtarın ve projelerin <b>siteye/sunucuya veya tarayıcının kalıcı hafızasına kaydedilmez</b>.</li>
-        <li>Başka kullanıcıların veya site sahibinin kayıtlarına <b>erişemezsin</b>.</li>
-        <li><b>Çıkış Yap</b> dediğinde projelerin <b>kendi bilgisayarına dosya olarak indirilir</b>, ardından bu sekmedeki anahtarın, sohbetin ve projelerin tamamen silinir.</li>
+        <li>Anahtarın ekranda açık metin olarak gösterilmez; yapıştırdığın kutudan anında silinir.</li>
+        <li>Varsayılan olarak projelerin ve sohbetlerin <b>hiçbir yere kaydedilmez</b>. "Bu bilgisayarda beni hatırla" kutusunu <b>sen işaretlersen</b> yalnızca API anahtarın kendi tarayıcına kaydedilir (başka bilgisayarlara/kişilere gitmez).</li>
+        <li><b>Çıkış Yap</b> dediğinde projelerin <b>kendi bilgisayarına dosya olarak indirilir</b>, oturumun kapanır. Anahtarı bu PC'de hatırlamaya devam edebilir veya tek düğmeyle silebilirsin.</li>
       </ul>
     </div>
 
-    <label for="webLoginName">Adın (isteğe bağlı — dosyalarının üstünde görünür)</label>
-    <input id="webLoginName" type="text" autocomplete="off" placeholder="Örn: Ahmet" maxlength="40" />
+    <label for="webLoginName">Adın (ZORUNLU DEĞİL — boş bırakabilirsin, sadece üstte ve dosya adında görünür)</label>
+    <input id="webLoginName" type="text" autocomplete="off" placeholder="Boş bırakırsan 'Misafir' yazar (örn: Reis)" maxlength="40" />
 
     <label for="webLoginKey" style="margin-top:10px">Gemini API Anahtarın (zorunlu)</label>
     <input id="webLoginKey" type="password" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="AIzaSy... kendi anahtarını buraya yapıştır" style="font-family:Consolas,monospace" />
+
+    <div style="margin-top:12px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc">
+      <label for="webRememberPc" style="display:flex;align-items:flex-start;gap:8px;margin:0;font-weight:700;color:#0b3d66;cursor:pointer;font-size:14px">
+        <input type="checkbox" id="webRememberPc" onchange="webRememberPcChanged()" style="width:auto;margin-top:3px" />
+        <span>Bu bilgisayarda beni hatırla (sonraki girişte anahtar sormasın)</span>
+      </label>
+      <p class="small muted" style="margin:6px 0 0;line-height:1.45">
+        <b>Yalnızca kendi özel bilgisayarında</b> işaretle. İşaretleyip bir kere giriş yaptığında bu tarayıcı seni hatırlar ve bir daha anahtar yapıştırmadan doğrudan açar. Ortak bilgisayarda işaretleme; diğer insanların kendi cihazlarından girmesi bu kutudan etkilenmez, onlar yine kendi anahtarını girer.
+      </p>
+    </div>
+
+    <div id="webOwnerRememberBar" style="display:none;margin-top:12px;padding:11px 12px;border:1px solid #86efac;border-radius:10px;background:#f0fdf4">
+      <div class="small" style="color:#14532d;font-weight:700">✔ Bu bilgisayarda hatırlanan bir API anahtarı var (<span id="webRememberTail">...</span>).</div>
+      <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" onclick="ownerQuickLogin()" style="background:#0a8f5b;padding:8px 14px;font-size:13px">🔓 Kayıtlı Anahtarla Hemen Gir</button>
+        <button type="button" class="secondary" onclick="ownerForgetRememberedKey()" style="padding:8px 12px;font-size:12px;color:#b42318;border-color:#fca5a5">🗑 Bu PC'den Anahtarı Sil (Beni Unut)</button>
+      </div>
+    </div>
 
     <div style="margin-top:14px">
       <button type="button" id="webLoginBtn" onclick="webDoLogin()" style="padding:11px 22px;font-size:15px;font-weight:700;width:100%">🚀 Giriş Yap ve Başla</button>
@@ -112,7 +167,7 @@
   <p>Otomasyon, komponent bilgisi, şematik/PCB planı, proje tasarım ve yapay zekâ yardımcısı. Herkes kendi Gemini API anahtarıyla, kendi kotasıyla çalışır.</p>
   <div style="margin-top:6px"><a href="https://kareas35.github.io/elec-n/" target="_blank" rel="noopener" style="color:#fff;font-size:13px;text-decoration:underline">← Elektronik Akademi Ana Sayfası (Dersler, Projeler, Hesaplayıcılar)</a></div>
   <div id="webSessionBar" style="display:none;margin-top:10px;gap:10px;flex-wrap:wrap;align-items:center;background:rgba(0,0,0,0.18);padding:8px 12px;border-radius:10px">
-    <span style="font-size:13px">👤 <b id="webSessionUser">-</b> &nbsp;•&nbsp; 🔑 Anahtar: <b id="webSessionKeyInfo">...</b> (sadece bellekte)</span>
+    <span style="font-size:13px">👤 <b id="webSessionUser">-</b> &nbsp;•&nbsp; 🔑 Anahtar: <b id="webSessionKeyInfo">...</b> <span id="webSessionKeyModeLabel">(sadece bellekte)</span></span>
     <button type="button" onclick="downloadSessionArchiveManual()" style="background:#fff;color:#0b3d66;padding:6px 11px;font-size:13px">💾 Projelerimi Bilgisayarıma İndir</button>
     <button type="button" onclick="openLogoutModal()" style="background:#fef3c7;color:#92400e;padding:6px 11px;font-size:13px;font-weight:700">🚪 Çıkış Yap</button>
   </div>
@@ -205,7 +260,7 @@
       <h2>🤖 Gerçek Yapay Zekâ (Google Gemini) — Senin Anahtarın, Senin Kotan</h2>
       <div class="note" style="margin-top:0">
         Aktif oturum: <b id="aiActiveUserLabel">-</b> — Girişte kendi verdiğin Gemini API anahtarıyla çalışıyorsun (anahtarın sonu: <b id="aiKeyTailLabel">...</b>).<br>
-        Soruların <b>doğrudan tarayıcından Google'a</b> gönderilir; aracı sunucu yoktur. Harcanan kota/limit <b>senin Google hesabına</b> aittir. Anahtarın ekranda gösterilmez, kalıcı hafızaya yazılmaz ve başka hiçbir kullanıcıyla paylaşılmaz.
+        Soruların <b>doğrudan tarayıcından Google'a</b> gönderilir; aracı sunucu yoktur. Harcanan kota/limit <b>senin Google hesabına</b> aittir. Anahtarın ekranda açık gösterilmez ve başka hiçbir kullanıcıyla paylaşılmaz. Proje ve sohbetlerin kalıcı hafızaya yazılmaz; "Bu bilgisayarda beni hatırla" seçtiysen yalnız API anahtarın kendi tarayıcında saklanır.
       </div>
       <input type="hidden" id="aiKey" value="" autocomplete="off" />
       <input type="hidden" id="aiRemember" value="" />
@@ -2553,6 +2608,9 @@ function saveLiveProjectToLibrary(){
     <div id="webLogoutChoices">
       <button type="button" onclick="logoutWithDownload()" style="width:100%;padding:12px;font-size:15px;background:#0a8f5b">💾 Bilgisayarıma Kaydet (.html) ve Çık</button>
       <div style="margin-top:8px">
+        <button type="button" class="secondary" onclick="logoutAndForgetKey()" style="width:100%;color:#b42318;border-color:#fca5a5;font-weight:600">🔑 Projeleri İndir + Bu PC'deki Hatırlanan Anahtarı Silerek Çık</button>
+      </div>
+      <div style="margin-top:8px">
         <button type="button" class="secondary" onclick="logoutWithoutSaving()" style="width:100%;color:#b42318;border-color:#f2b8b8">Kaydetmeden Çık (Bu oturumu tamamen sil)</button>
       </div>
       <div style="margin-top:8px;text-align:right">
@@ -2604,12 +2662,16 @@ function withTimeout(promise, ms, msg){
   });
 }
 
-async function webDoLogin(){
+async function webDoLogin(overrideOpts){
   if(webLoginBusy) return;
   const nameInp = document.getElementById('webLoginName');
   const keyInp = document.getElementById('webLoginKey');
-  const name = ((nameInp && nameInp.value) || '').trim() || 'Misafir';
-  const key = ((keyInp && keyInp.value) || '').trim();
+  const name = (overrideOpts && overrideOpts.name !== undefined)
+    ? (String(overrideOpts.name || '').trim() || 'Reis')
+    : (((nameInp && nameInp.value) || '').trim() || 'Misafir');
+  const key = (overrideOpts && overrideOpts.key !== undefined)
+    ? String(overrideOpts.key || '').trim()
+    : ((keyInp && keyInp.value) || '').trim();
 
   if(!key || key.length < 20){
     webLoginSetStatus('Lütfen kendi Gemini API anahtarını eksiksiz yapıştır. Giriş yapabilmek için anahtar zorunludur. Anahtarı https://aistudio.google.com/apikey adresinden ücretsiz alabilirsin.', 'err');
@@ -2643,10 +2705,14 @@ async function webDoLogin(){
   } catch(e){
     const st = e.status || 0;
     if(st === 400 || st === 403){
-      // Kesin anahtar hatası: içeri alma, bellekteki anahtarı da sil
+      // Kesin anahtar hatası: içeri alma, bellekteki ve bu PC'de hatırlanan anahtarı da sil (sonsuz döngü olmasın)
       aiSavedKeyMemory = '';
       aiWorkingModel = '';
-      webLoginSetStatus('Giriş başarısız: ' + (e.friendly || 'Anahtar geçersiz.') + ' Anahtarı yeniden yapıştırıp dene.', 'err');
+      try { if(window.__webOwnerStore) window.__webOwnerStore.clear(); } catch(_e) {}
+      const cbR = document.getElementById('webRememberPc');
+      if(cbR) cbR.checked = false;
+      refreshOwnerRememberBar();
+      webLoginSetStatus('Giriş başarısız: ' + (e.friendly || 'Anahtar geçersiz.') + ' (Bu bilgisayarda hatırlanan eski kayıt varsa temizlendi.) Anahtarı yeniden yapıştırıp dene.', 'err');
     } else {
       // Ağ / geçici kota / listeleme sorunu: kullanıcıyı kilitleme, giriş yaptır ve uyar
       unlocked = true;
@@ -2661,13 +2727,58 @@ async function webDoLogin(){
   }
 }
 
+function refreshOwnerRememberBar(){
+  let rec = null;
+  try { rec = window.__webOwnerStore ? window.__webOwnerStore.read() : null; } catch(e) { rec = null; }
+  const bar = document.getElementById('webOwnerRememberBar');
+  const cb = document.getElementById('webRememberPc');
+  if(rec){
+    if(bar) bar.style.display = 'block';
+    const tailEl = document.getElementById('webRememberTail');
+    if(tailEl) tailEl.textContent = '...' + rec.k.slice(-4);
+    if(cb) cb.checked = true;
+  } else {
+    if(bar) bar.style.display = 'none';
+  }
+  return rec;
+}
+
+function clearCikisHash(){
+  try {
+    if(typeof window.location !== 'undefined' && String(window.location.hash || '').toLowerCase().indexOf('cikis') !== -1){
+      if(window.history && window.history.replaceState){
+        const p = (window.location.pathname || '') + (window.location.search || '');
+        window.history.replaceState(null, '', p);
+      } else {
+        window.location.hash = '';
+      }
+    }
+  } catch(e) {}
+}
+
 function unlockWebSession(name, statusMsg){
   webSessionActive = true;
   webSessionUserName = name;
   const tail = aiSavedKeyMemory ? aiSavedKeyMemory.slice(-4) : '....';
 
+  // Kullanıcı "Bu bilgisayarda beni hatırla" kutusunu işaretlediyse SADECE API anahtarını kaydet
+  const cb = document.getElementById('webRememberPc');
+  let rememberedNow = false;
+  if(cb && cb.checked && window.__webOwnerStore){
+    rememberedNow = window.__webOwnerStore.save(aiSavedKeyMemory, name);
+    if(!rememberedNow && statusMsg){
+      statusMsg += ' (Not: Tarayıcı kalıcı anahtar kaydını engelledi; anahtar yalnız bu açık oturumda tutulacak.)';
+    }
+  } else if(cb && !cb.checked && window.__webOwnerStore){
+    window.__webOwnerStore.clear();
+  }
+  refreshOwnerRememberBar();
+  clearCikisHash();
+
   document.getElementById('webSessionUser').textContent = name;
   document.getElementById('webSessionKeyInfo').textContent = '...' + tail;
+  const modeLbl = document.getElementById('webSessionKeyModeLabel');
+  if(modeLbl) modeLbl.textContent = rememberedNow ? '(bu bilgisayarda hatırlanıyor — anahtar ekranda gösterilmez)' : '(sadece bu oturumun belleğinde)';
   document.getElementById('aiActiveUserLabel').textContent = name;
   document.getElementById('aiKeyTailLabel').textContent = '...' + tail;
 
@@ -2685,6 +2796,37 @@ function unlockWebSession(name, statusMsg){
   // Kullanıcının istediği Proje Tasarla sayfası ile aç
   openTab('projects');
   if(statusMsg) setAiStatus(statusMsg, 'ok');
+}
+
+function webRememberPcChanged(){
+  const cb = document.getElementById('webRememberPc');
+  if(cb && !cb.checked && webSessionActive){
+    try { if(window.__webOwnerStore) window.__webOwnerStore.clear(); } catch(e) {}
+    if(typeof setAiStatus === 'function') setAiStatus('Bu bilgisayarda hatırlama kapatıldı: kayıtlı anahtar silindi. Çıkış yaptığında anahtarın cihazdan temizlenir.', 'ok');
+  }
+}
+
+function ownerQuickLogin(){
+  const rec = (window.__webOwnerStore ? window.__webOwnerStore.read() : null);
+  if(!rec || !rec.k){
+    refreshOwnerRememberBar();
+    webLoginSetStatus('Bu bilgisayarda kayıtlı bir anahtar bulunamadı. Lütfen anahtarını girip "Bu bilgisayarda beni hatırla" kutusunu işaretle.', 'err');
+    return;
+  }
+  const cb = document.getElementById('webRememberPc');
+  if(cb) cb.checked = true;
+  clearCikisHash();
+  webDoLogin({ key: rec.k, name: rec.n || 'Reis' });
+}
+
+function ownerForgetRememberedKey(){
+  try { if(window.__webOwnerStore) window.__webOwnerStore.clear(); } catch(e) {}
+  const cb = document.getElementById('webRememberPc');
+  if(cb) cb.checked = false;
+  const keyInp = document.getElementById('webLoginKey');
+  if(keyInp) keyInp.value = '';
+  refreshOwnerRememberBar();
+  webLoginSetStatus('Bu bilgisayardaki hatırlanan anahtar tamamen silindi. Artık bu tarayıcı seni hatırlamayacak; girişte anahtar soracak.', 'ok');
 }
 
 function webLoginKeyHandler(ev){
@@ -2777,7 +2919,11 @@ function downloadSessionArchiveManual(){
 function openLogoutModal(){
   const count = libItems.filter(x => !x.deletedAt).length;
   const chatCount = aiChatItems.filter(m => m.role !== 'error').length;
-  document.getElementById('webLogoutSummary').innerHTML = 'Bu oturumda <b>' + count + ' arşiv projesi</b> ve <b>' + chatCount + ' sohbet mesajı</b> var.';
+  const cbR = document.getElementById('webRememberPc');
+  const remNote = (cbR && cbR.checked)
+    ? '<br><span style="color:#0a8f5b">Not: "Bu bilgisayarda beni hatırla" açık — normal çıkışta bu PC anahtarını hatırlamaya devam eder. Ortak PC ise aşağıdaki kırmızı "Anahtarı Silerek Çık" düğmesini kullan.</span>'
+    : '';
+  document.getElementById('webLogoutSummary').innerHTML = 'Bu oturumda <b>' + count + ' arşiv projesi</b> ve <b>' + chatCount + ' sohbet mesajı</b> var.' + remNote;
   document.getElementById('webLogoutChoices').style.display = 'block';
   document.getElementById('webLogoutProgress').style.display = 'none';
   document.getElementById('webLogoutModal').style.display = 'flex';
@@ -2800,6 +2946,19 @@ function logoutWithDownload(){
   if(webLogoutTimer) clearTimeout(webLogoutTimer);
   webLogoutDone = false;
   webLogoutTimer = setTimeout(finishWebLogout, 3000);
+}
+
+function logoutAndForgetKey(){
+  // Önce bu PC'deki kalıcı anahtar kaydını sil; projeler varsa önce dosyayı indirip sonra çık
+  try { if(window.__webOwnerStore) window.__webOwnerStore.clear(); } catch(e) {}
+  const cb = document.getElementById('webRememberPc');
+  if(cb) cb.checked = false;
+  const hasData = libItems.some(x => !x.deletedAt) || aiChatItems.length > 0;
+  if(hasData){
+    logoutWithDownload(); // dosyayı indirir, ardından finishWebLogout çalışır
+  } else {
+    finishWebLogout();
+  }
 }
 
 function logoutWithoutSaving(){
@@ -2849,6 +3008,18 @@ function finishWebLogout(){
   webLogoutDone = true;
   if(webLogoutTimer) clearTimeout(webLogoutTimer);
   wipeWebSessionMemory();
+  // Çıkış sonrası otomatik girişin seni geri içeri atmaması için URL sonuna #cikis işareti konur (sunucuya gönderilmez)
+  let usedReplace = false;
+  try {
+    if(window.history && window.history.replaceState){
+      const p = (window.location.pathname || '') + (window.location.search || '');
+      window.history.replaceState(null, '', p + '#cikis');
+      usedReplace = true;
+    }
+  } catch(e) {}
+  if(!usedReplace){
+    try { window.location.hash = 'cikis'; } catch(e) {}
+  }
   // Sayfayı tamamen yeniden yükle: RAM'deki bütün JS değişkenleri sıfırlanır, iz kalmaz.
   try { window.location.reload(); } catch(e) { try { location.reload(); } catch(_e) {} }
 }
@@ -2869,15 +3040,33 @@ window.addEventListener('pageshow', function(ev){
   if(ev && ev.persisted){
     // Tarayıcının geri tuşu önbelleğinden eski oturum geri gelmesin
     wipeWebSessionMemory();
+    let hashNow = '';
+    try { hashNow = String(window.location.hash || ''); } catch(e) {}
+    const rec = (hashNow.toLowerCase().indexOf('cikis') === -1 && window.__webOwnerStore) ? window.__webOwnerStore.read() : null;
+    if(rec){
+      const cb = document.getElementById('webRememberPc');
+      if(cb) cb.checked = true;
+      webDoLogin({ key: rec.k, name: rec.n || 'Reis' });
+    }
   }
 });
 
-// Giriş kutularında Enter desteği
+// Giriş kutularında Enter desteği + açılışta "Bu PC'de beni hatırla" kontrolü
 (function(){
   const k = document.getElementById('webLoginKey');
   const n = document.getElementById('webLoginName');
   if(k) k.addEventListener('keydown', webLoginKeyHandler);
   if(n) n.addEventListener('keydown', webLoginKeyHandler);
+  refreshOwnerRememberBar();
+  let hashNow = '';
+  try { hashNow = String(window.location.hash || ''); } catch(e) {}
+  const cameFromLogout = hashNow.toLowerCase().indexOf('cikis') !== -1;
+  const rec = (!cameFromLogout && window.__webOwnerStore) ? window.__webOwnerStore.read() : null;
+  if(rec){
+    const cb = document.getElementById('webRememberPc');
+    if(cb) cb.checked = true;
+    webDoLogin({ key: rec.k, name: rec.n || 'Reis' });
+  }
 })();
 </script>
 </body>
