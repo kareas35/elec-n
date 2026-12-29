@@ -89,3 +89,10 @@ Ilk 1 TL ugur parasi olarak saklanacak.
 - Giris ekranindaki "Bu bilgisayarda beni hatirla" kutusu varsayilan KAPALI; yalniz sahibi kendi PC'sinde isaretlerse API anahtarini o tarayiciya (`ea_web_owner_remember_v1`) kaydeder ve sonraki acilislarda anahtar sormadan iceri girer.
 - Projeler/sohbetler yine hicbir yerde saklanmaz; kisisel programin anahtar/arşiv kayitlarina (`ea_gemini_api_key_v1`, `ea_saved_projects_v1`) dokunulmaz. Ziyaretciler kendi cihazlarinda yine kendi anahtarlarini girer.
 - Cikis penceresine "Anahtari Silerek Cik", giris ekranina "Kayitli Anahtarla Hemen Gir" ve "Beni Unut" butonlari eklendi.
+
+## 30 Aralik 2026 — Elektronik Asistan: "Failed to fetch" ag dayanikliligi eklendi
+
+- Yayin dali `4d57977` commit'i ile guncellendi: https://kareas35.github.io/elec-n/elektronik-asistan/
+- Neden: Kullanici arsivdeki drone projesini AI'ya sorarken "Failed to fetch" aldi. Tanida DNS/HTTPS/CORS ve temiz Chrome'un Google API'ye ulastigi, hatanin tek seferlik fetch kopmasinda aninda pes edilmesinden (yeniden deneme ve zaman asimi yoktu) kaynaklandigi dogrulandi.
+- Cozum (hem kisisel Elektronik_Asistan.html hem web surumu): `fetchWithNetRetry` (ag kopmasinda 4 denemeye kadar otomatik yeniden deneme, 90 sn uretim / 25 sn model listesi zaman asimi, 400/403/404/429 HTTP hatalarinda bosuna tekrar yok), hata balonunda "🔄 Son Soruyu Tekrar Gonder" dugmesi (`retryLastAiMessage`, yazilan soruyu korur, aiHistory'yi kirletmez), "🩺 Ag Tanisi" dugmesi (`diagnoseAiNetwork`, Gemini API ile genel Google sunucusunu ayri ayri olcer).
+- Testler: Tum mevcut regresyon testleri + yeni `test_ea_netretry.js` (6 senaryo, hem kisisel hem web) gecti.
