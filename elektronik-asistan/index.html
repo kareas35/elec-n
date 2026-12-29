@@ -1561,6 +1561,70 @@ function geminiErrorMessage(status, data, rawText){
   return 'Beklenmeyen hata (' + status + '): ' + apiMsg;
 }
 
+function aiNetSleep(ms){
+  return new Promise(resolve => {
+    try { setTimeout(resolve, ms); } catch(e) { resolve(); }
+  });
+}
+
+function buildAiNetworkFailText(label, lastErr, timedOut, maxAttempts){
+  const offline = (typeof navigator !== 'undefined' && navigator.onLine === false);
+  const rawMsg = (lastErr && (lastErr.message || lastErr.name)) ? String(lastErr.message || lastErr.name) : 'Failed to fetch';
+  if(offline){
+    return 'Bilgisayarın şu an çevrimdışı (tarayıcı internete bağlı olmadığını bildiriyor). Wi-Fi bağlantın koptu — Wi-Fi simgesine tıklayıp ağa yeniden bağlan, internet gelince hata mesajının altındaki "🔄 Son Soruyu Tekrar Gönder" düğmesine bas (yazdığın soru korunuyor, yeniden yazmana gerek yok).';
+  }
+  return label + ' Google Gemini sunucusuna ulaştırılamadı (' + maxAttempts + ' deneme de başarısız oldu; hata: "' + rawMsg.replace(/"/g, '') + '"' + (timedOut ? ', zaman aşımı' : '') + ').\n\n' +
+    'Bu hata modelden veya API anahtarından değil, tarayıcının Google API adresine kurduğu ağ bağlantısından gelir. Sırayla şunları yap:\n' +
+    '1) Kısa süreli Wi-Fi takılması en sık sebep: Wi-Fi\'yi kapatıp 5 saniye sonra aç, ardından hata balonundaki "🔄 Son Soruyu Tekrar Gönder" düğmesine bas.\n' +
+    '2) Chrome\'da AdBlock uzantısı yüklü: AdBlock simgesine tıklayıp bu sayfa için "Duraklat" de (veya Gizli Pencere / Ctrl+Shift+N ile dene — uzantılar kapalı gelir).\n' +
+    '3) Bağlantının açık olup olmadığını yukarıdaki "🩺 Ağ Tanısı" düğmesiyle kontrol et (hangi Google adresinin engellendiğini söyler).\n' +
+    '4) İnternete girip YouTube\'un açıldığını doğrula; açılıyorsa Windows Güvenlik Duvarı veya modem/operatör DNS\'i (1.1.1.1 veya 8.8.8.8 denenebilir) Gemini API adresini engelliyor olabilir.\n\n' +
+    'Not: API anahtarın ve sorun kaybolmadı; yeniden yapıştırmana gerek yok.';
+}
+
+async function fetchWithNetRetry(url, opts, label, timeoutMs){
+  const MAX_ATTEMPTS = 4;
+  const waits = [700, 1500, 2500];
+  let lastErr = null;
+  let lastTimedOut = false;
+
+  for(let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++){
+    if(typeof navigator !== 'undefined' && navigator.onLine === false){
+      throw { status: 0, friendly: buildAiNetworkFailText(label, lastErr || new Error('offline'), false, attempt) };
+    }
+    let ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    let timer = null;
+    let timedOut = false;
+    const fetchOpts = Object.assign({}, opts || {});
+    if(ctrl){
+      fetchOpts.signal = ctrl.signal;
+      if(typeof clearTimeout === 'function'){
+        timer = setTimeout(() => {
+          timedOut = true;
+          try { ctrl.abort(); } catch(e) {}
+        }, timeoutMs || 90000);
+      }
+    }
+    try {
+      const res = await fetch(url, fetchOpts);
+      if(timer) clearTimeout(timer);
+      return res;
+    } catch(netErr){
+      if(timer) clearTimeout(timer);
+      lastErr = netErr;
+      lastTimedOut = timedOut;
+      // Gerçek HTTP cevabı dönmediyse (ağ hatası / zaman aşımı) tekrar dene
+      if(attempt < MAX_ATTEMPTS){
+        if(typeof setAiStatus === 'function'){
+          setAiStatus(label + ': bağlantı koptu veya yanıt gelmedi; otomatik yeniden deneniyor (' + attempt + '/' + MAX_ATTEMPTS + ')...', 'warn');
+        }
+        await aiNetSleep(waits[attempt - 1] || 1500);
+      }
+    }
+  }
+  throw { status: 0, friendly: buildAiNetworkFailText(label, lastErr, lastTimedOut, MAX_ATTEMPTS) };
+}
+
 async function geminiRequest(model, bodyObj){
   const key = getAiKey();
   if(!key){
@@ -1569,16 +1633,11 @@ async function geminiRequest(model, bodyObj){
   persistAiKey(false);
   const cleanModel = (model || getAiModel()).trim().replace(/^models\//, '');
   const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(cleanModel) + ':generateContent';
-  let res;
-  try {
-    res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify(bodyObj)
-    });
-  } catch(netErr){
-    throw { status: 0, friendly: 'İnternete bağlanılamadı ("Failed to fetch"). İnternet bağlantını kontrol et; antivirüs/güvenlik duvarı tarayıcının Google API adresine erişimini engelliyor olabilir.' };
-  }
+  const res = await fetchWithNetRetry(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+    body: JSON.stringify(bodyObj)
+  }, 'Cevap isteği', 90000);
   const rawText = await res.text();
   let data = null;
   try { data = JSON.parse(rawText); } catch(e) {}
@@ -1607,15 +1666,10 @@ async function fetchModelsListRaw(){
   const key = getAiKey();
   if(!key) throw { status: 0, friendly: 'Önce API anahtarını kutuya yapıştır.' };
   persistAiKey(false);
-  let res;
-  try {
-    res = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', {
-      method: 'GET',
-      headers: { 'x-goog-api-key': key }
-    });
-  } catch(netErr){
-    throw { status: 0, friendly: 'Model listesi alınamadı: İnternet bağlantısını kontrol et.' };
-  }
+  const res = await fetchWithNetRetry('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', {
+    method: 'GET',
+    headers: { 'x-goog-api-key': key }
+  }, 'Model listesi isteği', 25000);
   const rawText = await res.text();
   let data = null;
   try { data = JSON.parse(rawText); } catch(e) {}
@@ -1800,15 +1854,82 @@ function renderAiChat(){
     log.innerHTML = '<div class="muted" style="text-align:center;padding:30px 10px">Henüz mesaj yok.<br>Sol alttaki hazır örnek butonlardan birine basabilir veya aşağıya kendi sorunu yazabilirsin.<br><span class="small">Örnek: "12V solenoid vana ile musluğu 5 saniye açan devreyi ESP32 ile tasarla."</span></div>';
     return;
   }
+  const hasUserMsg = aiChatItems.some(x => x.role === 'user');
   log.innerHTML = aiChatItems.map((m, idx) => {
     const cls = m.role === 'user' ? 'chat-user' : m.role === 'error' ? 'chat-err' : 'chat-ai';
     const who = m.role === 'user' ? 'Sen' : m.role === 'error' ? '⚠️ Hata / Uyarı' : '🤖 Elektronik Asistan';
     const isTemp = m.text === '⏳ Gemini düşünüyor...';
     const saveBtn = (m.role === 'ai' && !isTemp)
       ? `<div style="margin-top:8px"><button class="secondary lib-btn-sm" onclick="saveAiBubbleToLibrary(${idx})">💾 Bu cevabı projeye kaydet</button></div>` : '';
-    return `<div class="chat-bubble ${cls}"><div class="small muted" style="margin-bottom:4px;font-weight:700">${who}</div><div>${formatAiMarkdown(m.text)}</div>${saveBtn}</div>`;
+    const retryBtn = (m.role === 'error' && hasUserMsg)
+      ? `<div style="margin-top:8px"><button type="button" class="secondary lib-btn-sm" onclick="retryLastAiMessage()" ${aiBusy ? 'disabled' : ''}>🔄 Son Soruyu Tekrar Gönder</button></div>` : '';
+    return `<div class="chat-bubble ${cls}"><div class="small muted" style="margin-bottom:4px;font-weight:700">${who}</div><div>${formatAiMarkdown(m.text)}</div>${saveBtn}${retryBtn}</div>`;
   }).join('');
   log.scrollTop = log.scrollHeight;
+}
+
+async function retryLastAiMessage(){
+  if(aiBusy) return;
+  let lastUserIdx = -1;
+  for(let i = aiChatItems.length - 1; i >= 0; i--){
+    if(aiChatItems[i].role === 'user'){ lastUserIdx = i; break; }
+  }
+  if(lastUserIdx === -1){
+    setAiStatus('Tekrar gönderilecek bir soru bulunamadı. Mesaj kutusuna sorunu yazıp Gönder\'e bas.', 'warn');
+    return;
+  }
+  const lastText = aiChatItems[lastUserIdx].text;
+  // Başarısız soru ve ardından gelen hata balonlarını kaldır; temiz şekilde yeniden gönder
+  aiChatItems.splice(lastUserIdx);
+  const inp = document.getElementById('aiPrompt');
+  inp.value = lastText;
+  renderAiChat();
+  await sendAiMessage();
+}
+
+async function diagnoseAiNetwork(){
+  if(typeof setAiStatus !== 'function') return;
+  setAiStatus('🩺 Ağ tanısı çalışıyor: internet, Google genel sunucusu ve Gemini API adresi ayrı ayrı test ediliyor (birkaç saniye sürer)...', 'warn');
+  const lines = [];
+  const online = (typeof navigator !== 'undefined' ? navigator.onLine : true);
+  lines.push(online ? '✔ Tarayıcı internete bağlı görünüyor (navigator.onLine = true).' : '✖ Tarayıcı ÇEVRİMDIŞI (Wi-Fi kopmuş olabilir).');
+
+  async function testUrl(url, label, opts, ms){
+    let ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    let t = null;
+    const o = Object.assign({}, opts || {});
+    if(ctrl){
+      o.signal = ctrl.signal;
+      if(typeof clearTimeout === 'function') t = setTimeout(() => { try { ctrl.abort(); } catch(e){} }, ms || 10000);
+    }
+    const t0 = Date.now();
+    try {
+      const r = await fetch(url, o);
+      if(t) clearTimeout(t);
+      lines.push('✔ ' + label + ': ERİŞİLDİ (HTTP ' + r.status + ', ' + (Date.now() - t0) + ' ms). HTTP 400/403 normaldir — sunucuya ulaşıldığını kanıtlar.');
+      return true;
+    } catch(e) {
+      if(t) clearTimeout(t);
+      lines.push('✖ ' + label + ': ULAŞILAMADI ("' + (e.message || e.name) + '").');
+      return false;
+    }
+  }
+
+  const genOk = await testUrl('https://generativelanguage.googleapis.com/v1beta/models', 'Gemini API adresi (generativelanguage.googleapis.com)', { method: 'GET' }, 12000);
+  const gstaticOk = await testUrl('https://www.gstatic.com/generate_204', 'Google genel sunucusu (gstatic.com)', { method: 'GET', mode: 'no-cors' }, 8000);
+
+  let sonuc = '';
+  if(genOk){
+    sonuc = 'SONUÇ: Gemini API sunucusuna şu an ULAŞILIYOR. Önceki "Failed to fetch" hatası geçici bir Wi-Fi/DNS takılmasıymış. "🔄 Son Soruyu Tekrar Gönder" düğmesine basarak kaldığın yerden devam edebilirsin (anahtarın geçersizse ayrıca açıkça belirtilir).';
+  } else if(gstaticOk){
+    sonuc = 'SONUÇ: Google\'a genel bağlantı VAR ama özellikle Gemini API adresi (generativelanguage.googleapis.com) engelleniyor. Büyük olasılıkla: AdBlock gibi bir uzantının filtre kuralı, modem/operatör DNS engeli veya Güvenlik Duvarı kuralı. AdBlock\'u bu sayfa için duraklat; düzelmezse bilgisayar DNS\'ini 1.1.1.1 / 8.8.8.8 yap.';
+  } else {
+    sonuc = 'SONUÇ: Google sunucularının hiçbirine ulaşılamıyor. İnternet bağlantın koptu (Wi-Fi\'yi kapat-aç) veya tarayıcında tüm bağlantıları engelleyen bir VPN/uzantı/güvenlik duvarı ayarı var.';
+  }
+  const full = '🩺 AĞ TANI SONUCU\n\n' + lines.join('\n') + '\n\n' + sonuc;
+  setAiStatus(sonuc, genOk ? 'ok' : 'err');
+  aiChatItems.push({ role: 'error', text: full });
+  renderAiChat();
 }
 
 function aiPromptKey(ev){
