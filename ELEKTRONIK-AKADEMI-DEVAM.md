@@ -75,3 +75,10 @@ Ilk 1 TL ugur parasi olarak saklanacak.
 - Şema PDF/SVG/PNG, PCB SVG/PNG ve iki 3B render üretildi. `kicad/cikti/gerber/` içinde Gerber + Excellon drill + drill haritası + Gerber job + `flipflop_9v_GERBER.zip` + `FAB.txt` hazır.
 - ESP32 projesi için de aynı fabrikasyon paketi üretildi: ERC=0, DRC=0, `esp32_role_servo_lcd_GERBER.zip` ve `FAB.txt`. Galeri sayfasına indirme bağlantıları eklendi.
 - Ders sayfasındaki sıkı dikey boşluk standardı korundu; üretim bölümü aynı aralık kurallarına göre eklendi. Her iki proje sayfası ve README'ler üretim durumu, görseller ve güvenlik sınırıyla güncellendi. Yalnızca 9 V DC / harici 5 V; şebeke yok. Fiziksel güvenlik onayı yerine geçmez.
+
+## 30 Aralık 2026 — Elektronik Asistan Web Sürümü canlı yayında
+
+- Elektronik Asistan Web Sürümü (`index.html`) yayın dalına (`index.html`) `1cc1f66` commit'iyle eklendi ve GitHub Pages'te yayınlandı: https://kareas35.github.io/elec-n/elektronik-asistan/
+- Ana sayfada (`https://kareas35.github.io/elec-n/`) üst menüye ("Ana Sayfa" yanına) "🤖 Elektronik Asistan" bağlantısı, hero alanında "Hesaplayıcılara Git" yanına yeşil buton ve tanıtım kartı eklendi. Mevcut dersler, projeler ve menü öğeleri korundu.
+- Sayfa kalıcı tarayıcı hafızası kullanmaz; ziyaretçi kendi Gemini API anahtarıyla ve kendi kotasıyla giriş yapar, çıkışta projelerini `.html` olarak kendi bilgisayarına indirir ve oturum belleği sıfırlanır.
+- Açık iş (değişmedi): Flip-flop 9 V DC fiziksel prototip ölçümleri ve fiziksel güvenlik onayı (tasarım/KiCad/Gerber paketi `8c839c3` ile yayında). Sohbet uzadığında "Reis, seyir defterini güncelleyip yeni sohbette devam edelim" kuralı geçerli.
