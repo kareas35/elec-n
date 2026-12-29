@@ -1,0 +1,2884 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Elektronik Asistan — Web (Kendi API Anahtarınla)</title>
+  <style>
+    :root { --bg:#f6f8fb; --card:#fff; --ink:#17212b; --muted:#5a6875; --line:#d9e2ec; --accent:#0b6bcb; --accent2:#0a8f5b; --warn:#b45309; --danger:#b42318; }
+    *{box-sizing:border-box} body{margin:0;font:15px/1.45 system-ui,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+    header{padding:18px 20px;background:linear-gradient(120deg,#0b3d66,#0b6bcb);color:#fff}
+    header h1{margin:0 0 4px;font-size:24px} header p{margin:0;opacity:.92}
+    .wrap{max-width:1280px;margin:0 auto;padding:16px}
+    .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+    .tab{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 12px;border-radius:10px;cursor:pointer}
+    .tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .tab.ai-tab{border-color:#0a8f5b;color:#0a8f5b;font-weight:600}
+    .tab.ai-tab.active{background:#0a8f5b;color:#fff}
+    .chat-bubble{padding:10px 13px;border-radius:12px;margin:8px 0;line-height:1.5;word-break:break-word}
+    .chat-user{background:#e3f2fd;border:1px solid #bbdefb;margin-left:40px}
+    .chat-ai{background:#ffffff;border:1px solid #d9e2ec;margin-right:40px}
+    .chat-err{background:#fff1f1;border:1px solid #f2b8b8;color:#7a271a;margin-right:20px}
+    .tab.lib-tab{border-color:#d97706;color:#92400e;font-weight:600}
+    .tab.lib-tab.active{background:#d97706;color:#fff;border-color:#d97706}
+    .tab.live-tab{border-color:#0e7490;color:#0e7490;font-weight:600}
+    .tab.live-tab.active{background:#0e7490;color:#fff;border-color:#0e7490}
+    a.live-link-btn{display:inline-block;background:#0e7490;color:#fff;text-decoration:none;padding:9px 13px;border-radius:8px;font-weight:600;font-size:14px;margin:4px 6px 4px 0}
+    a.live-link-btn.alt{background:#eef4fb;color:#0b3d66;border:1px solid #c7dbeF}
+    .lib-card{border:1px solid #e2e8f0;border-left:5px solid #d97706;border-radius:10px;padding:12px;margin-bottom:10px;background:#fff}
+    .badge-cat{display:inline-block;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:12px;font-weight:600}
+    .lib-btn-sm{padding:5px 9px;font-size:12px;border-radius:6px}
+    .panel{display:none}.panel.active{display:block}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+    .card h2,.card h3{margin:0 0 10px} h2{font-size:20px} h3{font-size:17px}
+    .muted{color:var(--muted)} .small{font-size:13px}
+    label{display:block;margin:8px 0 4px;font-weight:600}
+    input,select,textarea{width:100%;padding:9px 10px;border:1px solid #c7d5e3;border-radius:8px;font:inherit;background:#fff}
+    textarea{min-height:90px;resize:vertical}
+    button{background:var(--accent);color:#fff;border:0;padding:9px 12px;border-radius:8px;cursor:pointer;font:inherit}
+    button.secondary{background:#eef4fb;color:#0b3d66;border:1px solid #c7dbeF}
+    button + button{margin-left:6px}
+    .row{display:flex;gap:10px;flex-wrap:wrap}.row > div{flex:1;min-width:160px}
+    table{width:100%;border-collapse:collapse} th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+    th{background:#f3f7fb}
+    pre{background:#0f1720;color:#e7eef7;padding:12px;border-radius:10px;overflow:auto;white-space:pre-wrap}
+    .note{background:#fff8e8;border:1px solid #f2d28a;border-radius:10px;padding:10px;margin-top:10px}
+    .danger{background:#fff1f1;border:1px solid #f2b8b8;border-radius:10px;padding:10px;margin-top:10px}
+    .ok{background:#effaf4;border:1px solid #bde5cd;border-radius:10px;padding:10px;margin-top:10px}
+    ul{margin:6px 0 0 20px;padding:0} li{margin:4px 0}
+    .pill{display:inline-block;padding:2px 8px;border-radius:999px;background:#eef4fb;color:#0b3d66;font-size:12px;margin-right:4px}
+    svg{max-width:100%;height:auto;background:#fcfdfd;border:1px solid var(--line);border-radius:10px}
+    .kpi{font-size:22px;font-weight:700;color:#0b3d66}
+    .split{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+    @media (max-width:900px){.split{grid-template-columns:1fr}}
+    code.inline{background:#eef3f8;padding:1px 5px;border-radius:5px}
+  </style>
+<script>
+// WEB SÜRÜMÜ GİZLİLİK KALKANI: Bu sayfa kalıcı tarayıcı hafızasını hiç kullanmaz.
+// Aşağıdaki nesne sadece RAM'de yaşar; sekme kapanınca veya sayfa yenilenince yok olur.
+(function(){
+  const mem = new Map();
+  window.__webMemStorage = {
+    getItem: function(k){ k = String(k); return mem.has(k) ? mem.get(k) : null; },
+    setItem: function(k, v){ mem.set(String(k), String(v)); },
+    removeItem: function(k){ mem.delete(String(k)); },
+    clear: function(){ mem.clear(); }
+  };
+})();
+</script>
+</head>
+<body>
+
+<!-- ZORUNLU KULLANICI + KENDİ API ANAHTARI GİRİŞ EKRANI -->
+<div id="webLoginOverlay" style="position:fixed;left:0;top:0;right:0;bottom:0;background:linear-gradient(135deg,#0b3d66 0%,#0b6bcb 55%,#0a8f5b 100%);z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto">
+  <div class="card" style="max-width:540px;width:100%;margin:0;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,0.3)">
+    <h1 style="margin-top:0;font-size:23px;color:#0b3d66">🔧 Elektronik Asistan — Giriş</h1>
+    <p class="muted" style="margin-top:0">Elektronik, otomasyon, şematik/PCB ve proje tasarım yardımcısı. <b>Proje Tasarla</b> ve diğer bölümleri kullanmak için kendi Gemini API anahtarınla giriş yap.</p>
+
+    <div class="note" style="margin-top:0;font-size:13px;line-height:1.5">
+      <b>Gizlilik ve Kota Kuralları:</b>
+      <ul style="margin-top:4px">
+        <li>Yapay zekâ soruların <b>sadece senin anahtarınla</b> ve <b>kendi kotandan</b> harcanır; doğrudan Google'a gider.</li>
+        <li>Anahtarın ve projelerin <b>siteye/sunucuya veya tarayıcının kalıcı hafızasına kaydedilmez</b>.</li>
+        <li>Başka kullanıcıların veya site sahibinin kayıtlarına <b>erişemezsin</b>.</li>
+        <li><b>Çıkış Yap</b> dediğinde projelerin <b>kendi bilgisayarına dosya olarak indirilir</b>, ardından bu sekmedeki anahtarın, sohbetin ve projelerin tamamen silinir.</li>
+      </ul>
+    </div>
+
+    <label for="webLoginName">Adın (isteğe bağlı — dosyalarının üstünde görünür)</label>
+    <input id="webLoginName" type="text" autocomplete="off" placeholder="Örn: Ahmet" maxlength="40" />
+
+    <label for="webLoginKey" style="margin-top:10px">Gemini API Anahtarın (zorunlu)</label>
+    <input id="webLoginKey" type="password" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="AIzaSy... kendi anahtarını buraya yapıştır" style="font-family:Consolas,monospace" />
+
+    <div style="margin-top:14px">
+      <button type="button" id="webLoginBtn" onclick="webDoLogin()" style="padding:11px 22px;font-size:15px;font-weight:700;width:100%">🚀 Giriş Yap ve Başla</button>
+    </div>
+
+    <div id="webLoginStatus" class="small" style="margin-top:12px;line-height:1.45"></div>
+
+    <p class="small muted" style="margin-top:14px;margin-bottom:0;border-top:1px solid #e2e8f0;padding-top:10px">
+      Anahtarın yok mu? Google AI Studio'dan <b>ücretsiz</b> alabilirsin (2 dakika):<br>
+      <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" style="color:#0b6bcb;font-weight:700">https://aistudio.google.com/apikey</a> — "Create API key" butonuna bas, anahtarı kopyala ve yukarıya yapıştır.
+    </p>
+    <p class="small muted" style="margin-top:10px;margin-bottom:0;text-align:center"><a href="https://kareas35.github.io/elec-n/" target="_blank" rel="noopener" style="color:#475569">← Elektronik Akademi ana sayfasına dön (dersler, projeler, hesaplayıcılar)</a></p>
+  </div>
+</div>
+
+<header>
+  <h1>🔧 Elektronik Asistan — Web Sürümü</h1>
+  <p>Otomasyon, komponent bilgisi, şematik/PCB planı, proje tasarım ve yapay zekâ yardımcısı. Herkes kendi Gemini API anahtarıyla, kendi kotasıyla çalışır.</p>
+  <div style="margin-top:6px"><a href="https://kareas35.github.io/elec-n/" target="_blank" rel="noopener" style="color:#fff;font-size:13px;text-decoration:underline">← Elektronik Akademi Ana Sayfası (Dersler, Projeler, Hesaplayıcılar)</a></div>
+  <div id="webSessionBar" style="display:none;margin-top:10px;gap:10px;flex-wrap:wrap;align-items:center;background:rgba(0,0,0,0.18);padding:8px 12px;border-radius:10px">
+    <span style="font-size:13px">👤 <b id="webSessionUser">-</b> &nbsp;•&nbsp; 🔑 Anahtar: <b id="webSessionKeyInfo">...</b> (sadece bellekte)</span>
+    <button type="button" onclick="downloadSessionArchiveManual()" style="background:#fff;color:#0b3d66;padding:6px 11px;font-size:13px">💾 Projelerimi Bilgisayarıma İndir</button>
+    <button type="button" onclick="openLogoutModal()" style="background:#fef3c7;color:#92400e;padding:6px 11px;font-size:13px;font-weight:700">🚪 Çıkış Yap</button>
+  </div>
+</header>
+<div id="webAppShell" style="display:none">
+<div class="wrap">
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-tab="home">Başlangıç</button>
+    <button class="tab" data-tab="assistant">Asistan / Sihirbaz</button>
+    <button class="tab ai-tab" data-tab="ai">🤖 Yapay Zekâ (Gemini)</button>
+    <button class="tab lib-tab" data-tab="library">📚 Oturum Projelerim</button>
+    <button class="tab live-tab" data-tab="liveproject">🌐 Canlı Proje</button>
+    <button class="tab" data-tab="components">Komponentler</button>
+    <button class="tab" data-tab="automation">Otomasyon</button>
+    <button class="tab" data-tab="projects">Proje Tasarla</button>
+    <button class="tab" data-tab="pcb">Şematik / PCB / Lehim</button>
+    <button class="tab" data-tab="drone">Drone Tasarımı</button>
+    <button class="tab" data-tab="calc">Hesaplayıcılar</button>
+  </div>
+
+  <section class="panel active" id="home">
+    <div class="grid">
+      <div class="card">
+        <h2>Ne yapar?</h2>
+        <ul>
+          <li><b>Otomasyon:</b> röle, MOSFET, solenoid vana/kapı kilidi, sensör, zamanlayıcı, Arduino/ESP32 mantığı.</li>
+          <li><b>Komponent bilgisi:</b> ne işe yarar, nasıl seçilir, dikkat edilecekler.</li>
+          <li><b>Şematik/PCB:</b> basit devre şeması oluşturur, tek yüzeyli PCB/pertinaks planı ve evde üretim adımlarını verir.</li>
+          <li><b>Proje tasarımı:</b> “musluktan kontrollü su al”, “kapı aç” gibi isteklerden parça listesi + bağlantı + kod taslağı üretir.</li>
+          <li><b>Drone:</b> uçuş için gerekli parçalar, boyutlandırma, bağlantı mantığı, güvenlik ve yasal uyarılar.</li>
+          <li><b>Yapay Zekâ (Gemini):</b> İnternet varsa gerçek yapay zekâ ile serbest sohbet! Ücretsiz API anahtarıyla çalışır (üstteki yeşil sekmeye bak).</li>
+        </ul>
+        <div class="note"><b>Önemli:</b> Bu yerel bir rehber/asistan programıdır. Şebeke elektriği (220V), LiPo pil, basınçlı su ve dönen pervane risklidir. Emin değilsen önce düşük voltajla (5V/12V) dene, sigorta kullan, 220V işleri yetkili kişiye bırak.</div>
+      </div>
+      <div class="card">
+        <h2>Hızlı başlangıç</h2>
+        <p class="muted">Ne yapmak istediğini yaz; seni ilgili bölüme ve taslak çözüme yönlendireyim.</p>
+        <label>Sorun / hedef</label>
+        <textarea id="q" placeholder="Örn: 12V solenoid vana ile depodan belirli süre su akıtmak istiyorum. Hangi malzeme gerekir, devreyi nasıl kurarım?"></textarea>
+        <div style="margin-top:10px">
+          <button onclick="runAssistant()">Çözüm öner</button>
+          <button class="secondary" onclick="fillExample()">Örnek doldur</button>
+          <button class="secondary" onclick="sendHomeQuestionToAi(false)">🤖 Yapay zekâya sor</button>
+        </div>
+        <div id="homeResult" class="ok" style="display:none"></div>
+      </div>
+      <div class="card">
+        <h2>Güvenlik (saha)</h2>
+        <ul>
+          <li>Ölçmeden güç verme. Önce multimetreyle kısa devre/gerilim kontrol et.</li>
+          <li>Motor/valf/röle için <b>uçuş diyodu (flyback)</b> kullan.</li>
+          <li>Güç hattına uygun kalınlıkta kablo ve sigorta koy.</li>
+          <li>LiPo pili delme/şişmişse kullanma; yangın riski vardır.</li>
+          <li>Drone pervanesi ciddi yaralanma yapar; testte pervaneyi sök.</li>
+          <li>Şebeke (220V) ile düşük voltaj devresini optokuplör/röle modülüyle ayır; çıplak temas bırakma.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="assistant">
+    <div class="split">
+      <div class="card">
+        <h2>Asistan</h2>
+        <p class="muted">Sorunu yaz. Program anahtar kelimelere göre parçalar, devre yaklaşımı, test adımları ve ilgili projeyi önerir.</p>
+        <label>Ne yapmak istiyorsun?</label>
+        <textarea id="assistantInput" placeholder="Örn: Kapıyı telefondan/ butondan açmak istiyorum. 12V kilit var."></textarea>
+        <div style="margin-top:10px"><button onclick="runAssistant(true)">Analiz et</button> <button class="secondary" onclick="sendHomeQuestionToAi(true)">🤖 Yapay zekâya sor</button></div>
+        <div id="assistantOut" style="margin-top:12px"></div>
+      </div>
+      <div class="card">
+        <h2>Hızlı teşhis kontrol listesi</h2>
+        <label>Belirti seç</label>
+        <select id="symptom" onchange="showDiagnosis()">
+          <option value="">Seç...</option>
+          <option value="no_power">Devre hiç açılmıyor</option>
+          <option value="heats">Regülatör/MOSFET aşırı ısınıyor</option>
+          <option value="relay_click">Röle tıklıyor ama yük çalışmıyor</option>
+          <option value="arduino_reset">Motor/valf çalışınca Arduino resetleniyor</option>
+          <option value="no_switch">MOSFET/transistör yükü anahtarlamıyor</option>
+          <option value="wifi">ESP32/Wi-Fi kararsız</option>
+        </select>
+        <div id="diagOut" class="note" style="margin-top:10px">Bir belirti seçince adım adım kontrol listesi burada görünür.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="ai">
+    <div class="card" style="margin-bottom:14px">
+      <h2>🤖 Gerçek Yapay Zekâ (Google Gemini) — Senin Anahtarın, Senin Kotan</h2>
+      <div class="note" style="margin-top:0">
+        Aktif oturum: <b id="aiActiveUserLabel">-</b> — Girişte kendi verdiğin Gemini API anahtarıyla çalışıyorsun (anahtarın sonu: <b id="aiKeyTailLabel">...</b>).<br>
+        Soruların <b>doğrudan tarayıcından Google'a</b> gönderilir; aracı sunucu yoktur. Harcanan kota/limit <b>senin Google hesabına</b> aittir. Anahtarın ekranda gösterilmez, kalıcı hafızaya yazılmaz ve başka hiçbir kullanıcıyla paylaşılmaz.
+      </div>
+      <input type="hidden" id="aiKey" value="" autocomplete="off" />
+      <input type="hidden" id="aiRemember" value="" />
+      <div class="row" style="margin-top:8px">
+        <div>
+          <label>Kullanılacak Model (otomatik model bulucu aktif)</label>
+          <select id="aiModel" onchange="saveAiModel()">
+            <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+          </select>
+          <p class="small muted" style="margin-top:4px">Bir model 404 (kapalı) veya 429 (kota dolu) verirse program senin anahtarınla çalışan başka bir modeli otomatik dener.</p>
+        </div>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <div style="flex:2">
+          <button type="button" onclick="testGeminiConnection()">Bağlantıyı test et</button>
+          <button type="button" class="secondary" onclick="fetchGeminiModels()">Modelleri getir</button>
+          <button type="button" class="secondary" onclick="openLogoutModal()">Anahtarı Değiştir / Çıkış</button>
+        </div>
+      </div>
+      <div id="aiStatus" class="small muted" style="margin-top:8px">Durum: Oturum anahtarın hazır.</div>
+    </div>
+
+    <div class="card">
+      <h2>Elektronik Asistan ile Sohbet</h2>
+      <p class="small muted">Önceki mesajları hatırlar. Örn: ilk sorudan sonra "diyot hangisi olmalı?", "Arduino pinini 7 yap", "5V ile çalışsın" diye devam soruları sorabilirsin.</p>
+      <div style="margin-bottom:10px">
+        <button class="secondary" onclick="setAiPreset('su')">🚰 Musluk / vana</button>
+        <button class="secondary" onclick="setAiPreset('kapi')">🚪 Kapı kilidi</button>
+        <button class="secondary" onclick="setAiPreset('motor')">⚙️ Motor sürücü</button>
+        <button class="secondary" onclick="setAiPreset('ariza')">🔍 Arıza teşhisi</button>
+        <button class="secondary" onclick="setAiPreset('pcb')">🛠️ Şematik / PCB</button>
+        <button class="secondary" onclick="setAiPreset('drone')">🛸 Drone hesabı</button>
+      </div>
+      <div id="aiChatLog" style="max-height:480px;overflow-y:auto;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px"></div>
+      <label style="margin-top:10px">Mesajın</label>
+      <textarea id="aiPrompt" placeholder="Örn: Elimde 12V normalde kapalı solenoid vana var. ESP32 ile butona basınca 5 saniye açıp kapatsın. Malzeme listesi, pin pin bağlantısı ve kod yazar mısın?" style="min-height:85px" onkeydown="aiPromptKey(event)"></textarea>
+      <div style="margin-top:8px">
+        <label style="font-weight:normal;display:inline-block;margin-right:16px"><input type="checkbox" id="aiAttachProj" style="width:auto;margin-right:4px" /> "Proje Tasarla" sekmesindeki planı da bağlam olarak ekle</label>
+        <label style="font-weight:normal"><input type="checkbox" id="aiAskSchematic" checked style="width:auto;margin-right:4px" /> Pin-pin bağlantı tablosu ve şema (ASCII) ekle</label>
+      </div>
+      <div style="margin-top:10px">
+        <button id="aiSendBtn" onclick="sendAiMessage()">Gönder</button>
+        <button class="secondary" onclick="clearAiChat()">Sohbeti temizle</button>
+        <button type="button" onclick="saveWholeAiChatToLibrary()">💾 Oturum Projelerime Ekle</button>
+        <button class="secondary" onclick="exportAiChat()">Sohbeti .txt indir</button>
+        <span class="small muted" style="margin-left:8px">Ctrl+Enter: hızlı gönder</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="library">
+    <div class="card" style="margin-bottom:14px">
+      <h2>📚 Oturum Projelerim — Geçici Arşiv (Sadece Bu Oturum)</h2>
+      <p class="small muted" style="margin-top:0">
+        Buraya eklediğin projeler <b>yalnızca bu açık oturumun geçici belleğinde</b> durur. Siteye, sunucuya veya tarayıcının kalıcı hafızasına <b>kaydedilmez</b>. Başka kullanıcıların kayıtlarını göremezsin, onlar da seninkini göremez.<br>
+        Çıkış yaptığında buradakiler silinir! Kalıcı olarak saklamak için en üstteki <b>"💾 Projelerimi Bilgisayarıma İndir"</b> veya <b>"🚪 Çıkış Yap"</b> butonunu kullan (dosya senin bilgisayarına iner). Bilgisayarındaki <b>.txt</b> notları <b>".txt Dosyasından Yükle"</b> ile bu oturuma alabilirsin.
+      </p>
+      <div class="row" style="margin-top:8px">
+        <div style="flex:2">
+          <input id="libSearch" placeholder="Proje adında veya içeriğinde ara (örn: kilit, diyot, ESP32)..." oninput="renderLibrary()" />
+        </div>
+        <div>
+          <select id="libFilterCat" onchange="renderLibrary()">
+            <option value="">Tüm kategoriler</option>
+            <option value="Yapay Zekâ">Yapay Zekâ</option>
+            <option value="Otomasyon">Otomasyon (Su / Kapı / Motor)</option>
+            <option value="Şematik / PCB">Şematik / PCB</option>
+            <option value="Drone">Drone</option>
+            <option value="Not / Arşiv">Not / Arşiv</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:10px">
+        <button onclick="openLibEditor('')">+ Not / Proje Yaz</button>
+        <button class="secondary" onclick="document.getElementById('libImportTxt').click()">.txt Dosyasından Yükle</button>
+        <button class="secondary" onclick="document.getElementById('libImportJson').click()">Yedekten Geri Yükle</button>
+        <button class="secondary" onclick="exportLibraryJson()">Tümünü Yedekle (.json)</button>
+        <button class="secondary" onclick="exportLibraryHtml()">Katalog Oluştur (.html)</button>
+        <input type="file" id="libImportTxt" accept=".txt,text/plain" multiple style="display:none" onchange="importLibraryTxt(event)" />
+        <input type="file" id="libImportJson" accept=".json,application/json" style="display:none" onchange="importLibraryJson(event)" />
+      </div>
+      <div id="libInfoBar" class="ok" style="display:none"></div>
+    </div>
+
+    <div class="card" id="libEditorCard" style="display:none;margin-bottom:14px">
+      <h3 id="libEditorHeading">Proje / Not Düzenle</h3>
+      <input type="hidden" id="libEditorId" value="" />
+      <label>Proje Başlığı</label>
+      <input id="libEditorTitle" placeholder="Örn: 12V Kapı Kilidi ve Zamanlayıcı" />
+      <label style="margin-top:8px">Kategori</label>
+      <select id="libEditorCat">
+        <option value="Yapay Zekâ">Yapay Zekâ</option>
+        <option value="Otomasyon">Otomasyon (Su / Kapı / Motor)</option>
+        <option value="Şematik / PCB">Şematik / PCB</option>
+        <option value="Drone">Drone</option>
+        <option value="Not / Arşiv">Not / Arşiv</option>
+      </select>
+      <label style="margin-top:8px">Proje İçeriği (metin, bağlantı notları, kod — istediğini yaz/yapıştır)</label>
+      <textarea id="libEditorText" style="min-height:240px;font-family:Consolas,monospace;font-size:13px" placeholder="Bağlantı notlarını, kodu veya malzeme listesini buraya yazabilir veya yapıştırabilirsin."></textarea>
+      <div style="margin-top:10px">
+        <button onclick="saveLibEditor()">Kaydet</button>
+        <button class="secondary" onclick="closeLibEditor()">Vazgeç</button>
+        <span class="small muted" style="margin-left:8px">Not: Şeması kayıtlı projeler düzenlenirken şeması korunur.</span>
+      </div>
+    </div>
+
+    <div class="card" id="libDetailCard" style="display:none;margin-bottom:14px"></div>
+    <div id="libList"></div>
+
+    <div class="card" style="margin-top:14px">
+      <details>
+        <summary style="cursor:pointer;font-weight:600">🗑️ Arşiv Çöp Kutusu (<span id="libTrashCount">0</span> proje — yanlış silinenleri geri yükleyebilirsin)</summary>
+        <div id="libTrashList" style="margin-top:10px"></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="panel" id="liveproject">
+    <div class="card" style="margin-bottom:14px;border-left:5px solid #0e7490">
+      <h2>🌐 Canlı Proje Sayfası — Elektronik Akademi (Flip-Flop)</h2>
+      <p class="muted" style="margin-top:0">GitHub Pages üzerinde yayınlanan canlı proje sayfası, GitHub'daki ortak devam notu (<b>Seyir Defteri</b>) ve sıradaki iş takibi bu sayfada toplandı.</p>
+      <div style="margin-top:6px">
+        <a class="live-link-btn" href="https://kareas35.github.io/elec-n/Projeler/iki-transistorlu-led-flipflop/" target="_blank" rel="noopener noreferrer">🚀 Canlı Flip-Flop Sayfasını Aç ↗</a>
+        <a class="live-link-btn alt" href="https://kareas35.github.io/elec-n/" target="_blank" rel="noopener noreferrer">🏠 Elektronik Akademi Ana Sitesi ↗</a>
+        <a class="live-link-btn alt" href="https://github.com/kareas35/elec-n/blob/elektronik-akademi-v3.8-multistep/ELEKTRONIK-AKADEMI-DEVAM.md" target="_blank" rel="noopener noreferrer">📖 Seyir Defteri (GitHub) ↗</a>
+      </div>
+      <div id="liveLocalPcBox" class="small muted" style="margin-top:8px">Not: Proje dosyalarının bilgisayardaki yerel kopyası yalnızca proje sahibinin kendi PC'sinde açılır; yukarıdaki canlı site bağlantılarını herkes kullanabilir.</div>
+      <p class="small muted" style="margin-top:8px;margin-bottom:0">
+        Repo: <code class="inline">kareas35/elec-n</code> • Geliştirme dalı: <code class="inline">elektronik-akademi-v3.8-multistep</code> • Yayın dalı: <code class="inline">index.html</code>
+      </p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>📌 Referans Noktası: Commit <code class="inline">7dbb33b</code></h3>
+        <p class="small" style="margin-top:0">Ortak devam notuna seyir defteri kuralının ve sıradaki işin kaydedildiği commit (29 Kasım 2026, <code class="inline">7dbb33bc8d9f05a5690e7c21b18bff3aa8257f30</code>):</p>
+        <blockquote style="margin:8px 0;padding:10px 12px;border-left:4px solid #0b6bcb;background:#f3f8fd;border-radius:6px">
+          <b>Flip-flop PCB’si açık.</b> Sen PCB’yi hazırlamadığını söylemiştin, o iş bende. Önce transistör seçimini ve 9 V’ta gerilimleri doğrulayacağız. Ardından KiCad şemasını ve PCB’yi hazırlayacağım.
+        </blockquote>
+        <div style="margin-top:6px">
+          <a class="live-link-btn alt" href="https://github.com/kareas35/elec-n/commit/7dbb33bc8d9f05a5690e7c21b18bff3aa8257f30" target="_blank" rel="noopener noreferrer">7dbb33b Commit'ini GitHub'da Gör ↗</a>
+        </div>
+
+        <h3 style="margin-top:16px">✅ Sonrasında Yapılanlar (Seyir Defteri <code class="inline">8c839c3</code>)</h3>
+        <p class="small muted" style="margin-top:0">7dbb33b'den sonra aynı geliştirme dalına işlenen kayıtta tasarım tarafı tamamlandı; canlı sayfadaki üretim bölümü de buradan gelir:</p>
+        <ul class="small">
+          <li><b>Parça seçimi:</b> 2× <b>BC547B</b> NPN (TO-92, bacak sırası 1=C, 2=B, 3=E), 2× <b>1N4148</b> ters B–E kelepçesi (katot baza, anot GND), 2× <b>100 µF bipolar</b> C1/C2, 100 nF C3, 2× 330 Ω LED direnci, 2× 10 kΩ baz direnci.</li>
+          <li><b>9 V kritik kontrolü:</b> Kelepçesiz baz ≈ <b>−8,1 V</b>'a inip BC547B'nin 5 V ters B–E sınırını (V(BR)EBO) aşıyor; <b>1N4148 kelepçesi</b> bazı ≈ <b>−0,7 V</b>'ta tutuyor. Hesaplanan periyot: t½ = 0,156 sn, T = 0,312 sn, f ≈ 3,2 Hz.</li>
+          <li><b>KiCad 10 üretim paketi:</b> Şema ve PCB hazırlandı (100×70 mm, 2 katman, THT, arka GND dolgusu); <b>ERC = 0, DRC = 0</b>, 22/22 bağlantı, Gerber + Excellon ZIP ve 3B görseller canlı sayfada yayında.</li>
+          <li><b>Korunan kaynak:</b> Orijinal SimulIDE dosyası (<code class="inline">orijinal-devre.sim1</code>, diyotsuz/kelepçesiz) değiştirilmeden saklandı.</li>
+        </ul>
+        <a class="live-link-btn alt" href="https://github.com/kareas35/elec-n/commit/8c839c3" target="_blank" rel="noopener noreferrer">8c839c3 Commit'ini Gör ↗</a>
+
+        <div class="note" style="margin-top:12px">
+          <b>🔧 Hâlâ Açık Olan Sıradaki İş — Fiziksel 9 V Doğrulaması:</b>
+          <ul class="small" style="margin-top:4px">
+            <li>Tasarım/simülasyon doğrulandı; <b>prototip üzerinde gerçek ölçüm ve fiziksel güvenlik onayı henüz yapılmadı</b>.</li>
+            <li>9 V DC pil (yalnız düşük gerilim, şebeke/230 V kesinlikle yok) ile breadboard/perfboard üzerinde: besleme gerilimi, iletimdeki transistör <b>Vce</b> ve <b>Vbe</b>, kesimdeki transistör <b>V(B–E)</b> kelepçe gerilimi (≈ −0,6…−0,8 V beklenir; 5 V'u aşmamalı), C1/C2 uç gerilimleri, LED seri direnç akımları ve LED yanıp sönme periyodu ölçülecek.</li>
+            <li>Beklenenden farklı ölçümde (ör. LED hiç sönmüyor / sürekli yanıyor, kelepçesiz baz gerilimi, ısınan parça) enerjiyi kesip bağlantı ve BC547B bacak sırasını (1=C, 2=B, 3=E; satıcıya göre değişebilir!) kontrol et.</li>
+            <li><b>Yayın kuralı:</b> PCB fiziksel güvenlik onayı olmadan satılmayacak. Prototip ölçümleri tamamlanmadan seri üretim yapılmayacak.</li>
+            <li><b>Not:</b> Bu PC'deki yerel depoda (<code class="inline">yayin-guncel</code> dalı) başka oturumlardan kalan commit'lenmemiş dosya değişiklikleri var; bu panel onlara dokunmaz, işlem yapmaz.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🧭 Seyir Defteri Kuralı (Sohbet Geçişi)</h3>
+        <div style="background:#ecfeff;border:1px solid #67e8f9;border-left:5px solid #0e7490;padding:12px;border-radius:10px;font-size:16px;font-weight:700;color:#0b3d66">
+          “Reis, seyir defterini güncelleyip yeni sohbette devam edelim”
+        </div>
+        <ul class="small" style="margin-top:10px">
+          <li>Kesin sohbet sınırı görülemediği için uyarı, <b>sohbetin gidişine göre</b> (konu uzayıp dallandığında) verilir.</li>
+          <li>Geçişten önce <b>son commit, açık iş ve sıradaki adım</b> GitHub'daki ortak devam notuna (<code class="inline">ELEKTRONIK-AKADEMI-DEVAM.md</code>) yazılır.</li>
+          <li><b>Yeni sohbet ve OpenCode aynı kayıttan</b> (GitHub'daki bu dosyadan) devam eder.</li>
+          <li>Bu kural Elektronik Asistan'ın yapay zekâ sistem talimatına da eklendi; bu programdaki Gemini sohbetinde de aynı cümleyle hatırlatır.</li>
+        </ul>
+
+        <label for="seyirCommitInput" style="margin-top:10px">Son commit (devam notuna yazılacak)</label>
+        <input id="seyirCommitInput" type="text" value="8c839c3" placeholder="Örn: 8c839c3" />
+
+        <label for="seyirNoteInput">Açık iş / sıradaki adım notu</label>
+        <textarea id="seyirNoteInput" style="min-height:95px">Açık iş: Flip-flop 9 V DC fiziksel prototip ölçümleri (transistör Vce/Vbe, kelepçeli baz gerilimi ≈ −0,7 V, C1/C2 dalga biçimi, LED akımı ve periyot) ve fiziksel güvenlik onayı. Tasarım/KiCad/Gerber paketi 8c839c3 ile yayında.
+Sıradaki adım: Reis prototipi 9 V pil ile kurup multimetre/osiloskop ölçümlerini paylaşacak; ölçümler doğrulanıp seyir defterine işlenecek. Fiziksel güvenlik onayı olmadan satış/seri üretim yok. Orijinal .sim1 dosyası korunacak.</textarea>
+
+        <div style="margin-top:10px">
+          <button type="button" onclick="copySeyirRule()">📋 Kuralı Kopyala</button>
+          <button type="button" class="secondary" onclick="copySeyirNote()">📝 Devam Notu Bloğunu Kopyala</button>
+        </div>
+        <div style="margin-top:8px">
+          <button type="button" class="secondary" onclick="askAiSeyirDefteri()">🤖 Yapay Zekâ ile Seyir Özeti Hazırla</button>
+          <button type="button" class="secondary" onclick="saveLiveProjectToLibrary()">💾 Kayıtlı Projeler'e Kaydet</button>
+        </div>
+        <div id="liveProjStatus" class="small" style="margin-top:10px;color:#0a8f5b;font-weight:600"></div>
+        <p class="small muted" style="margin-top:8px;margin-bottom:0">"Devam Notu Bloğunu Kopyala" düğmesi yukarıdaki bilgilerle hazır bir Markdown bölümü üretir; GitHub'daki <code class="inline">ELEKTRONIK-AKADEMI-DEVAM.md</code> dosyasının sonuna yapıştırıp commit'leyebilirsin.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="components">
+    <div class="card">
+      <h2>Komponent Bilgi Bankası</h2>
+      <div class="row">
+        <div>
+          <label>Ara / seç</label>
+          <input id="compSearch" placeholder="örn: mosfet, röle, l298n, 7805..." oninput="renderComponents()" />
+        </div>
+        <div>
+          <label>Kategori</label>
+          <select id="compCat" onchange="renderComponents()">
+            <option value="all">Tümü</option>
+            <option value="pasif">Pasif</option>
+            <option value="yarıiletken">Yarı iletken</option>
+            <option value="anahtarlama">Anahtarlama/Güç</option>
+            <option value="kontrol">Kontrol/Modül</option>
+            <option value="sensör">Sensör</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div id="compList" class="grid" style="margin-top:14px"></div>
+  </section>
+  <section class="panel" id="automation">
+    <div class="grid">
+      <div class="card">
+        <h2>Otomasyon Temelleri</h2>
+        <h3>1) Yük anahtarlama seçimi</h3>
+        <table>
+          <tr><th>Yük</th><th>Önerilen sürücü</th><th>Neden</th></tr>
+          <tr><td>LED, küçük sinyal</td><td>Doğrudan MCU (akım yeterse) + direnç</td><td>Basit</td></tr>
+          <tr><td>5-12V röle modülü</td><td>Röle modülü (optolu tercih)</td><td>Kolay izolasyon</td></tr>
+          <tr><td>12V solenoid vana/kapı kilidi</td><td>Logic MOSFET (IRLZ44N) veya röle + flyback diyot</td><td>Yüksek akım</td></tr>
+          <tr><td>DC motor hız yön</td><td>MOSFET + PWM / L298N / BTS7960</td><td>Hız ve yön kontrolü</td></tr>
+          <tr><td>220V lamba/fan</td><td>Hazır röle modülü / SSR (dikkat)</td><td>Şebeke izolasyonu şart</td></tr>
+        </table>
+        <div class="danger"><b>220V uyarısı:</b> Ev şebekesi ölümcül olabilir. Mümkünse 12V DC yüklerle çalış. 220V gerekiyorsa kapalı kutu, sigorta, kaçak akım koruması ve yetkin kişi gerekir.</div>
+      </div>
+      <div class="card">
+        <h2>Otomasyon yapı taşları</h2>
+        <ul>
+          <li><b>Giriş:</b> buton, limit switch, float şamandıra, PIR, sıcaklık sensörü, toprak nemi.</li>
+          <li><b>Beyin:</b> Arduino Nano/UNO (basit), ESP32 (Wi-Fi/Bluetooth), röle zamanlayıcı modülü (kodsuz).</li>
+          <li><b>Çıkış:</b> röle, MOSFET, buzzer, servo, solenoid.</li>
+          <li><b>Güç:</b> 12V adaptör + 5V buck regülatör (LM2596/MP1584). Ortak GND şart.</li>
+          <li><b>Koruma:</b> sigorta, flyback diyot (1N4007/1N5819), TVS, optokuplör.</li>
+        </ul>
+        <h3>Tipik bağlantı mantığı</h3>
+        <pre>12V Adaptör + ----> Yük (+)
+12V Adaptör + ----> Buck 5V IN+  ---> Arduino/ESP32 5V
+12V Adaptör - ----> Ortak GND ----> Buck GND ----> MCU GND ----> MOSFET Source
+
+MCU GPIO ---- 220R ---- MOSFET Gate
+MOSFET Drain ---- Yük (-)
+Yük uçlarına paralel: flyback diyot (katot + tarafa)</pre>
+      </div>
+      <div class="card">
+        <h2>Musluk / vana otomasyonu mantığı</h2>
+        <p>Kontrollü su almak için en pratik yol: <span class="pill">12V solenoid vana</span> <span class="pill">MOSFET</span> <span class="pill">buton/süre</span>.</p>
+        <ul>
+          <li><b>Normalde kapalı (NC) vana</b> güvenlidir: elektrik gidince su kapanır.</li>
+          <li>Vanayı GPIO ile doğrudan sürme; akımı yüksek.</li>
+          <li>Debi ölçmek istersen akış sensörü (YF-S201) ekle.</li>
+          <li>Su taşmasını önlemek için üst seviye float switch ekle (güvenlik).</li>
+        </ul>
+        <div class="ok">Aşağıdaki “Proje Tasarla” sekmesinde vana/kapı projesi seçince otomatik parça listesi, şema ve Arduino kodu üretilir.</div>
+      </div>
+    </div>
+  </section>
+  <section class="panel" id="projects">
+    <div class="card">
+      <h2>Proje Tasarla (otomatik taslak üretir)</h2>
+      <div class="row">
+        <div>
+          <label>Proje tipi</label>
+          <select id="projType" onchange="generateProject()">
+            <option value="water">Musluk / tank kontrollü su alma</option>
+            <option value="door">Elektrikli kapı kilidi açma</option>
+            <option value="plant">Bitki sulama (toprak nemi + pompa)</option>
+            <option value="motor">DC motor hız ve yön kontrolü</option>
+            <option value="led">LED şerit / çakar ışık kontrolü</option>
+          </select>
+        </div>
+        <div>
+          <label>Besleme</label>
+          <select id="projVolt" onchange="generateProject()">
+            <option value="12">12V DC</option>
+            <option value="5">5V DC</option>
+            <option value="24">24V DC</option>
+          </select>
+        </div>
+        <div>
+          <label>Kontrol</label>
+          <select id="projCtrl" onchange="generateProject()">
+            <option value="arduino">Arduino UNO/Nano</option>
+            <option value="esp32">ESP32 (Wi-Fi)</option>
+            <option value="button">Butonlu (Arduino'suz)</option>
+          </select>
+        </div>
+        <div>
+          <label>Çalışma süresi / mod</label>
+          <input id="projRun" value="5" type="number" min="0" oninput="generateProject()" />
+        </div>
+      </div>
+      <p class="small muted">Saniye alanı: süreli çalışan projelerde (su/sulama) kullanılır.</p>
+    </div>
+    <div class="split" style="margin-top:14px">
+      <div class="card">
+        <h2>Üretilen plan</h2>
+        <div id="projOut"></div>
+      </div>
+      <div class="card">
+        <h2>Otomatik Şematik (SVG)</h2>
+        <div id="projSvg"></div>
+        <div style="margin-top:8px"><button class="secondary" onclick="downloadProjectSvg()">Şemayı SVG olarak indir</button> <button onclick="saveTemplateProjectToLibrary()">💾 Planı ve Şemayı Kaydet</button> <button type="button" class="secondary" onclick="improveCurrentPlanWithAi()">🤖 Bu taslağı API anahtarımla geliştir</button></div>
+        <p class="small muted">Bu çizim bağlantı mantığını gösterir. Profesyonel PCB için KiCad’de birebir netlist/footprint çizimi gerekir.</p>
+      </div>
+    </div>
+  </section>
+  <section class="panel" id="pcb">
+    <div class="grid">
+      <div class="card">
+        <h2>Basit Devre Çizici + Tek Yüz PCB Planı</h2>
+        <p class="small muted">Sürükleme gerekmez; parçaları sırayla dizip bağlantıları çizdiren basit araç. Ekranı PDF olarak yazdırabilirsin.</p>
+        <label>Şablon yükle</label>
+        <select id="pcbTpl" onchange="loadPcbTemplate()">
+          <option value="mosfet">12V MOSFET sürücü (vana/röle/motor)</option>
+          <option value="led">LED sürücü</option>
+          <option value="relay">Röle modülü bağlantısı</option>
+        </select>
+        <div id="pcbCanvasWrap"><svg id="pcbSvg" viewBox="0 0 760 520" style="width:100%;margin-top:10px"></svg></div>
+        <h3 style="margin-top:12px">Bağlantı (Net) Listesi</h3>
+        <pre id="pcbNetlist" style="max-height:180px;overflow:auto;font-size:13px"></pre>
+        <div class="row" style="margin-top:10px">
+          <div><label>Komponent</label><select id="pcbComp"><option>R</option><option>C</option><option>LED</option><option>D1N4007</option><option>MOSFET</option><option>NPN</option><option>MCU</option><option>RELAY</option><option>JACK</option></select></div>
+          <div><label>Etiket</label><input id="pcbLabel" value="R1" /></div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <div><label>X</label><input id="pcbX" type="number" value="120" /></div>
+          <div><label>Y</label><input id="pcbY" type="number" value="120" /></div>
+          <div style="align-self:end"><button onclick="addPart()">Parça ekle</button></div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <div><label>Bağlantı (örn: 1-2)</label><input id="pcbWire" placeholder="1-2" /></div>
+          <div style="align-self:end"><button onclick="addWire()">Bağlantı ekle</button></div>
+        </div>
+        <div style="margin-top:10px">
+          <button class="secondary" onclick="downloadSvg()">SVG indir</button>
+          <button onclick="savePcbToLibrary()">💾 Devreyi Kaydet</button>
+          <button class="secondary" onclick="window.print()">Yazdır / PDF</button>
+          <button class="secondary" onclick="clearBoard()">Temizle</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Evde Baskı / Lehim Yöntemleri</h2>
+        <h3>1) Delikli pertinaks / deneme kartı (en hızlı)</h3>
+        <ul>
+          <li>Şemayı önce kart üstünde parça yerleşimi olarak planla.</li>
+          <li>Tel bacaklarla veya lehim altı bağlantıları kur; güç hatlarında kalın tel kullan.</li>
+          <li>İlk açılışta seri ampul/akım sınırlı güç kaynağı kullan.</li>
+        </ul>
+        <h3>2) Toner transfer (evde PCB üretimi)</h3>
+        <ul>
+          <li>Devreyi KiCad ile çizip tek yüz PCB (bottom copper) olarak aynalanmış (mirror) çıktı al.</li>
+          <li>Bakır plakayı çelik yünüyle zımparala, tuvalet ispirtosuyla yağsız hale getir.</li>
+          <li>Gazete yerine faks/foto kağıdı + ütü (yüksek ısı, bastırarak) ile toner transfer yap.</li>
+          <li>Bakırı çözmek (etching) için hazır PCB solüsyonu (<b>FeCl3 / demir(III) klorür</b> veya hazır "PCB bakır çözücü") kullan. Ev yapımı asit/peroksit karışımları kontrolsüz ısınma ve zararlı duman üretebilir.</li>
+          <li>İşlem yaparken nitril eldiven ve gözlük tak, havalandırılmış yerde çalış.</li>
+          <li>Kullanılmış bakır çözücüyü <b>lavaboya/toprağa dökme</b> (bakır içerir); kapalı bir kavanozda biriktirip tehlikeli atık toplama noktasına ver.</li>
+        </ul>
+        <div class="note"><b>3D baskı (PLA/ABS) notu:</b> 3D yazıcıyla basılan plastik gövdeler lehim havyasının sıcaklığında (300°C+) erir ve duman çıkarır. Lehim işini <b>delikli pertinaks, stripboard veya bakır plaket</b> üzerinde yap; 3D baskıyı yalnızca devrenin konulacağı <b>kutu/şase</b> olarak kullan.</div>
+        <div class="note"><b>Alternatif:</b> Küçük devrelerde <b>kazıma kalem / Dremel</b> ile bakır yol ayırmak kimyasal gerektirmez. Toplu üretimde yerel PCB baskı servisleri (5-10 adet) çok ucuzdur.</div>
+        <h3>Lehim kuralları</h3>
+        <ul>
+          <li>Lehimleme temizleme ucuna yay lehimle tenekele, temiz tut.</li>
+          <li>Önce uçları ısıt (1-2 sn), lehimi uca değil temas noktasına dokundur.</li>
+          <li>MOSFET/MCU gibi ısı hassas parçaları kısa süre ısıt.</li>
+          <li>Flux kullan; lehim sonrası kaşifli fırça/izopropil alkolle temizle.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="panel" id="drone">
+    <div class="grid">
+      <div class="card">
+        <h2>Drone Tasarımı (kavramsal + boyutlandırma)</h2>
+        <p class="small muted">Burada uçan, konumunu koruyan gerçek bir drone için gereken temel donanım, itki hesabı ve devre bağlantıları özetlenir.</p>
+        <label>Tahmini toplam kalkış ağırlığı (g)</label>
+        <input id="droneWeight" type="number" value="1000" oninput="calcDrone()" />
+        <label>Motor sayısı</label>
+        <select id="droneMotors" onchange="calcDrone()"><option value="4">4 (Quad)</option><option value="6">6 (Hexa)</option><option value="8">8 (Octo)</option></select>
+        <label>Hedef itki/faktör (kalkış için en az 2 önerilir)</label>
+        <input id="droneRatio" type="number" step="0.1" value="2" oninput="calcDrone()" />
+        <div id="droneCalcOut" class="ok" style="margin-top:12px"></div>
+      </div>
+      <div class="card">
+        <h2>Zorunlu donanım listesi</h2>
+        <ul>
+          <li><b>Uçuş kontrol kartı (FC):</b> Betaflight/ArduPilot uyumlu (örn. F4/F7 tabanlı). Sensörleri (IMU/ivmeölçer/jiroskop) hazır gelir.</li>
+          <li><b>ESC:</b> 4’ü bir arada veya tek ESC. Motor akımına göre A değeri seçilir.</li>
+          <li><b>Motor:</b> Brushless (KV değeri pervane ve voltaja göre seçilir).</li>
+          <li><b>Pervane:</b> Motor konusunda belirtilen boyut, malzemesi kırılmaya dirençli.</li>
+          <li><b>Pil:</b> LiPo (4S/6S vb.). C değeri anlık akım ihtiyacını karşılamalı.</li>
+          <li><b>Kumanda + Alıcı (RX):</b> Fail-safe (sinyal gidince motoru kes / yere indir) ayarlı.</li>
+          <li><b>Şase (Frame) + Güç dağıtımı (PDB / FC içinde):</b></li>
+          <li><b>Güvenlik:</b> Voltaj uyarıcısı/buzzer, LifePO/LiPo çanta, ilk testte pervane takma.</li>
+        </ul>
+        <div class="danger">
+          <b>Kritik uyarılar:</b>
+          <ul>
+            <li>Drone tasarımında en tehlikeli aşama LiPo patlaması ve pervane yaralanmasıdır. İlk ayarlarda <b>pervaneleri sök</b>.</li>
+            <li>Ülkende drone kayıt/pilot kuralları, uçuş bölgeleri ve izinleri olabilir. Türkiye’de SİHA/İHA kurallarına (SHY-6 / SHGM yönergeleri) ve yerel yasaklara bak.</li>
+            <li>Buradan üretilen şey uçuş yazılımı değil, doğru donanımı kurmana yardımcı tasarım rehberidir. Uçuş algoritmasını kendin yazmaya çalışma; açık kaynaklı Betaflight/ArduPilot kullan.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Basit Quad Bağlantı Şeması</h2>
+        <svg viewBox="0 0 620 340">
+          <rect x="10" y="10" width="600" height="320" fill="#fcfdfd" stroke="#d9e2ec" rx="12"/>
+          <rect x="240" y="120" width="140" height="100" rx="10" fill="#e3f2fd" stroke="#0b6bcb"/>
+          <text x="310" y="155" text-anchor="middle" font-weight="bold">Uçuş Kontrol</text>
+          <text x="310" y="180" text-anchor="middle">FC (Betaflight)</text>
+          <rect x="40" y="30" width="120" height="50" rx="8" fill="#fff8e1" stroke="#b45309"/>
+          <text x="100" y="60" text-anchor="middle">LiPo Pil</text>
+          <rect x="250" y="30" width="120" height="50" rx="8" fill="#fff8e1" stroke="#b45309"/>
+          <text x="310" y="60" text-anchor="middle">ESC (4in1)</text>
+          <rect x="450" y="30" width="120" height="50" rx="8" fill="#eefaf4" stroke="#0a8f5b"/>
+          <text x="510" y="60" text-anchor="middle">RX Alıcı</text>
+          <line x1="100" y1="80" x2="100" y2="110" stroke="#b42318" stroke-width="4"/>
+          <line x1="100" y1="110" x2="250" y2="110" stroke="#b42318" stroke-width="4"/>
+          <line x1="310" y1="80" x2="310" y2="120" stroke="#333" stroke-width="4"/>
+          <line x1="510" y1="80" x2="510" y2="170" stroke="#333" stroke-width="2"/>
+          <line x1="510" y1="170" x2="380" y2="170" stroke="#333" stroke-width="2"/>
+          <text x="530" y="140" font-size="12">Sinyal (SBUS/CRSF)</text>
+          <line x1="270" y1="170" x2="140" y2="170" stroke="#0a8f5b" stroke-width="3"/>
+          <text x="145" y="160" font-size="12">Motor sinyalleri (DShot)</text>
+          <line x1="270" y1="200" x2="140" y2="200" stroke="#0a8f5b" stroke-width="2" stroke-dasharray="4"/>
+          <text x="145" y="222" font-size="12">+ Telemetri / OSD / GPS UART</text>
+          <rect x="20" y="255" width="580" height="60" rx="8" fill="#fff1f1"/>
+          <text x="310" y="280" text-anchor="middle" fill="#b42318" font-weight="bold">Motorları yalnızca FC kurulumu (gyro, motor sırası/yönü) tamamlanınca ve</text>
+          <text x="310" y="300" text-anchor="middle" fill="#b42318">pervaneler TAKILI DEĞİLKEN test et.</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+  <section class="panel" id="calc">
+    <div class="grid">
+      <div class="card">
+        <h2>Ohm Kanunu (V = I × R)</h2>
+        <div class="row">
+          <div><label>Gerilim V (Volt)</label><input id="ohmV" type="number" step="any" value="12" /></div>
+          <div><label>Akım I (mA)</label><input id="ohmI" type="number" step="any" value="200" /></div>
+        </div>
+        <div style="margin-top:10px"><button onclick="calcOhm()">Hesapla</button></div>
+        <div id="ohmOut" class="ok" style="margin-top:10px"></div>
+      </div>
+      <div class="card">
+        <h2>LED Seri Direnci</h2>
+        <label>Besleme (V)</label><input id="ledVs" type="number" value="12" step="any" />
+        <label>LED ileri gerilimi Vf (örn: kırmızı 2, beyaz 3.2)</label><input id="ledVf" type="number" value="3.2" step="any" />
+        <label>LED akımı (mA)</label><input id="ledI" type="number" value="20" step="any" />
+        <div style="margin-top:10px"><button onclick="calcLed()">Hesapla</button></div>
+        <div id="ledOut" class="ok" style="margin-top:10px"></div>
+      </div>
+      <div class="card">
+        <h2>Direnç Renk Kodu (4 bant)</h2>
+        <div class="row">
+          <div><label>1. Bant</label><select id="b1"><option value="0">Siyah</option><option value="1">Kahve</option><option value="2">Kırmızı</option><option value="3">Turuncu</option><option value="4">Sarı</option><option value="5">Yeşil</option><option value="6">Mavi</option><option value="7">Mor</option><option value="8">Gri</option><option value="9">Beyaz</option></select></div>
+          <div><label>2. Bant</label><select id="b2"><option value="0">Siyah</option><option value="1" selected>Kahve</option><option value="2">Kırmızı</option><option value="3">Turuncu</option><option value="4">Sarı</option><option value="5">Yeşil</option><option value="6">Mavi</option><option value="7">Mor</option><option value="8">Gri</option><option value="9">Beyaz</option></select></div>
+        </div>
+        <label>Çarpan (3. Bant)</label>
+        <select id="bm"><option value="1">Siyah ×1</option><option value="10">Kahve ×10</option><option value="100" selected>Kırmızı ×100</option><option value="1000">Turuncu ×1K</option><option value="10000">Sarı ×10K</option><option value="100000">Yeşil ×100K</option></select>
+        <div style="margin-top:10px"><button onclick="calcColor()">Hesapla</button></div>
+        <div id="colorOut" class="ok" style="margin-top:10px"></div>
+      </div>
+      <div class="card">
+        <h2>Pil / Batarya Tahmini Süre</h2>
+        <label>Pil kapasitesi (mAh)</label><input id="batCap" type="number" value="2200" />
+        <label>Yük akımı (mA)</label><input id="batLoad" type="number" value="400" />
+        <div style="margin-top:10px"><button onclick="calcBat()">Hesapla</button></div>
+        <div id="batOut" class="ok" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </section>
+</div>
+</div>
+
+<!-- Kütüphane Kaydetme / Yeniden Adlandırma Penceresi -->
+<div id="libSaveModal" style="display:none;position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(15,23,42,0.5);z-index:9999;align-items:center;justify-content:center;padding:20px">
+  <div class="card" style="max-width:500px;width:100%;margin:0;box-shadow:0 20px 50px rgba(0,0,0,0.25)">
+    <h2 id="libModalHeading">Projeyi Arşive Kaydet</h2>
+    <p class="small muted" id="libModalDesc">Proje, Elektronik Asistan'ın içindeki <b>"📚 Kayıtlı Projeler"</b> sekmesine kaydedilecek. İndirmek zorunda kalmadan her zaman oradan açabilirsin.</p>
+    <label>Proje Adı</label>
+    <input id="libModalTitle" placeholder="Örn: 12V Kapı Kilidi Açma Devresi" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmLibSave();}" />
+    <label style="margin-top:8px">Kategori</label>
+    <select id="libModalCat">
+      <option value="Yapay Zekâ">Yapay Zekâ</option>
+      <option value="Otomasyon">Otomasyon (Su / Kapı / Motor)</option>
+      <option value="Şematik / PCB">Şematik / PCB</option>
+      <option value="Drone">Drone</option>
+      <option value="Not / Arşiv">Not / Arşiv</option>
+    </select>
+    <div style="margin-top:14px">
+      <button onclick="confirmLibSave()">Arşive Kaydet</button>
+      <button class="secondary" onclick="closeLibModal()">Vazgeç</button>
+    </div>
+  </div>
+</div>
+<script>
+// Tabs
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    if(btn.dataset.tab === 'components') renderComponents();
+    if(btn.dataset.tab === 'projects') generateProject();
+    if(btn.dataset.tab === 'drone') calcDrone();
+    if(btn.dataset.tab === 'library' && typeof renderLibrary === 'function') renderLibrary();
+  });
+});
+function openTab(name){
+  const b = document.querySelector(`.tab[data-tab="${name}"]`);
+  if(b) b.click();
+}
+
+const COMPONENTS = [
+  {name:'Direnç (Resistor)', cat:'pasif', unit:'Ohm (Ω)', use:'Akım sınırlama, gerilim bölme, pull-up/pull-down. Gücü I²R ile ısınır.', tip:'LED ile mutlaka seri direnç. Sinyal uçlarına 4.7k–10k pull-up kullan.'},
+  {name:'Kondansatör (Capacitor)', cat:'pasif', unit:'Farad (µF, nF)', use:'Gerilim yumuşatma (besleme kondansatörü), filtreleme, AC bağlantı.', tip:'Elektrolitiklerde (+) kutup önemli. Valf/motor yanına 100nF + 470µF koymak resetleri azaltır.'},
+  {name:'Bobin / İndüktör', cat:'pasif', unit:'Henry (H, µH)', use:'DC akımı geçirip AC’yi zorlaştırır; regülatör devrelerinde enerji depolar.', tip:'Solenoid/valf tel bobinidir; kapatılırken yüksek ters voltaj üretir (flyback gerekir).'},
+  {name:'Diyot (1N4007 / 1N4148)', cat:'yarıiletken', unit:'Doğrultma diyotu', use:'Akımı tek yönlü geçirir. Röle/solenoid bobinine paralel ters gerilimi önler (flyback).', tip:'Flyback için 1N4007 (1A) veya Schottky 1N5819 (daha hızlı).'},
+  {name:'Schottky Diyot (1N5819)', cat:'yarıiletken', unit:'1A / 40V', use:'Düşük gerilim düşümü, hızlı anahtarlama.', tip:'Güç kaynağı girişinde ters polarite koruması için iyi.'},
+  {name:'NPN Transistör (BC547 / 2N2222)', cat:'yarıiletken', unit:'Küçük sinyal (~100-800mA)', use:'Küçük röle/LED sürme, sinyal tersleme.', tip:'Beyz (B) ucuna GPIO’den ~1kΩ direnç ile bağlanır. Toprak (GND) ortak olmalı.'},
+  {name:'Logic MOSFET (IRLZ44N / IRLZ34N)', cat:'yarıiletken', unit:'N-kanal mantık seviyesi', use:'Yüksek akımlı DC yükleri (12V vana, motor, LED şerit) PWM ile sürmek için.', tip:'Gate ucuna 220Ω seri direnç ve GND’ye 10kΩ çekme direnci koy. Isı emici kullan.'},
+  {name:'MOSFET (IRF540N - sıradan)', cat:'yarıiletken', unit:'N-kanal güç', use:'Güç anahtarlama.', tip:'IRF540, 5V GPIO ile tam açılmaz! Mantık seviyeli (IRLZ, AO3400, SI2302) tercih et.'},
+  {name:'BTS7960 Motor Sürücü', cat:'anahtarlama', unit:'Yüksek akım H-Köprü', use:'Büyük DC motorları ileri/geri ve hız kontrolü (PWM).', tip:'L298N’den çok daha güçlüdür. Soğutucu ve yeterli tel kalınlığı gerekir.'},
+  {name:'L298N Motor Sürücü', cat:'anahtarlama', unit:'Çift H-Köprü', use:'Küçük DC motorlar ve step motor sürme.', tip:'Isınır, voltaj düşümü fazladır (~2V). 12V küçük motor için uygun.'},
+  {name:'Röle Modülü (1/2/4/8 Kanal)', cat:'anahtarlama', unit:'5V / 12V tetikli', use:'DC veya AC yükleri elektriksel izole şekilde açıp kapatma.', tip:'Optokuplörlü ve VCC-JD-VCC ayrımlı modülleri tercih et. 220V’ta güvenlik şart.'},
+  {name:'Buck Regülatör (LM2596 / MP1584)', cat:'anahtarlama', unit:'DC-DC düşürücü', use:'12V’tan verimli şekilde 5V/3.3V üretir; lineer 7805’e göre az ısınır.', tip:'Giriş/çıkış uçlarını karıştırma. 7805 büyük akımda çok ısınır.'},
+  {name:'7805 Lineer Regülatör', cat:'anahtarlama', unit:'5V 1A (soğutucusuz daha az)', use:'Küçük akımlı 5V besleme.', tip:'(Vin-5)*I kadar güç ısı olarak atılır. 12V’tan 1A verirse çok ısınır.'},
+  {name:'Optokuplör (PC817)', cat:'yarıiletken', unit:'Galvanik izolasyon', use:'Kontrol devresi ile yüksek gerilim/parazitli taraf arasında elektriksel bağ olmadan sinyal aktarır.', tip:'LED tarafını akım sınırlayıcı dirençle sürmeyi unutma.'},
+  {name:'Arduino UNO / Nano', cat:'kontrol', unit:'ATmega328P 5V', use:'Basit otomasyon, röle, sensör, zamanlayıcı kontrolü.', tip:'Pin başına ~20mA önerilen (40mA mutlak max). VIN ile 12V verip 5V pini kullanma riskleri var.'},
+  {name:'ESP32 Geliştirme Kartı', cat:'kontrol', unit:'3.3V lojik, Wi-Fi+BT', use:'Kablosuz otomasyon, web arayüzü, uzaktan musluk/kapı kontrolü.', tip:'Pinleri 3.3V’tur, 5V toleranslı değildir. Wi-Fi için iyi akım veren 5V/3.3V regülatör gerekir.'},
+  {name:'Toprak Nemi Sensörü (kapasitif)', cat:'sensör', unit:'3.3V/5V analog', use:'Bitki sulamada toprağın nemini ölçer.', tip:'Ucuz dirençli sensörler toprakta korozyona uğrar; kapasitif olanı tercih et.'},
+  {name:'Float Switch (Seviye Şamandırası)', cat:'sensör', unit:'Mekanik kontak', use:'Tank su seviyesi dolunca/fazla olunca kontak açar/kapar. Taşma güvenliği.', tip:'Seri pull-up dirençle dijital pin okunur; arduino’da INPUT_PULLUP kullan.'},
+  {name:'Solenoid Su Vanası (NC)', cat:'anahtarlama', unit:'12V DC, Normalde Kapalı', use:'Elektrik verilince suyu geçirir, kesilince kapatır. Musluk projesinin kalbidir.', tip:'Açılma basıncı (min. 0.2 bar gibi) bazı vanalarda şarttır; yerçekimi basıncı için düşük basınç vanası seç.'},
+  {name:'Akış Sensörü (YF-S201)', cat:'sensör', unit:'Hall etkili', use:'Su geçiş hızını pulsları sayarak ölçer (L/dk veya Litre).', tip:'Çıkışı NPN açık kollektörlüdür; pull-up direnci ile 5V/3.3V’a çekilir.'}
+];
+
+function renderComponents(){
+  const q = (document.getElementById('compSearch').value || '').toLowerCase();
+  const cat = document.getElementById('compCat').value;
+  const list = COMPONENTS.filter(c => {
+    const okCat = cat === 'all' || c.cat === cat;
+    const okQ = !q || (c.name + ' ' + c.use + ' ' + c.tip).toLowerCase().includes(q);
+    return okCat && okQ;
+  });
+  document.getElementById('compList').innerHTML = list.map(c => `
+    <div class="card">
+      <span class="pill">${c.cat}</span>
+      <h3 style="margin-top:8px">${c.name}</h3>
+      <div class="muted small">${c.unit}</div>
+      <p><b>Ne işe yarar:</b> ${c.use}</p>
+      <p><b>İpucu:</b> ${c.tip}</p>
+    </div>`).join('') || '<p class="muted">Bulunamadı.</p>';
+}
+
+const DIAGNOSES = {
+  no_power: ['Besleme adaptörünün çıkışını multimetreyle ölç.', 'Polariteyi (artı/eksi) ve ortak GND’yi kontrol et.', 'Pil/şebeke girişi var mı, sigorta atık mı bak.', 'MCU’da 5V ve 3.3V pinlerinde gerilim ölç.'],
+  heats: ['Güç kaynağından çok büyük akım çekilip çekilmediğini kontrol et.', '7805 ise giriş-çıkış farkı yüksek olabilir → buck (LM2596) kullan.', 'MOSFET ısınıyorsa Gate gerilimi yetersiz (IRF540 yerine IRLZ44N dene) veya drain-source kısa devre kontrol et.', 'Doğrultma diyotlarının yönü ters olabilir.'],
+  relay_click: ['Röle modülüne verilen VCC/JD-VCC beslemesini ölç.', 'Çıkış kontaklarının NO (açık) / NC (kapalı) / COM bağlantılarını kontrol et.', 'Yük tarafındaki ayrı beslemeyi (örn. 12V adaptör) kontrol et.', 'Yük akımı röle kontak değerini aşıyor mu bak.'],
+  arduino_reset: ['Motor/valf ve Arduino’yu aynı küçük adaptörden besliyorsan gerilim çökmesi oluyor.', 'Yükler için ayrı 12V adaptör, MCU için ayrı 5V regülatör kullan (GND ortak).', 'Bobin uçlarına flyback diyot ve beslemeye 470µF kondansatör ekle.', 'Kablo kalınlığını ve klemens temasını artır.'],
+  no_switch: ['GPIO ucundan doğrudan yük akımı çekmeye çalışıyor olabilirsin.', 'MOSFET Gate’ine 220Ω direnç, GND’ye 10kΩ direnç ekle.', 'Yükün eksi ucu MOSFET Drain, Source GND’ye bağlı mı kontrol et.', 'Logic-level MOSFET kullandığından emin ol (3.3V’ta IRLZ44N bile sınırda olabilir; IRLZ34N/AO3400 düşün).'],
+  wifi: ['ESP32 Wi-Fi gönderirken anlık yüksek akım çeker; zayıf 5V/3.3V kaynak reset atar.', 'ESP32 beslemesini Arduino’nun küçük 5V pininden değil, harici iyi regülatörden ver.', 'Kodda ağır delay kullanma; non-blocking millis() yapısına geç.'],
+};
+
+function showDiagnosis(){
+  const k = document.getElementById('symptom').value;
+  const out = document.getElementById('diagOut');
+  if(!k || !DIAGNOSES[k]) { out.textContent = 'Bir belirti seçince adım adım kontrol listesi burada görünür.'; return; }
+  out.innerHTML = '<b>Kontrol sırası:</b><ol>' + DIAGNOSES[k].map(s => `<li>${s}</li>`).join('') + '</ol>';
+}
+</script>
+<script>
+function fillExample(){
+  document.getElementById('q').value = '12V solenoid vana ile depodan kontrollü su almak istiyorum. Butonla açıp belirli süre sonra kapatsın. Parçalar ve devre nasıl olmalı?';
+}
+function runAssistant(fromAssistant){
+  const txt = (document.getElementById(fromAssistant ? 'assistantInput' : 'q').value || '').toLowerCase().trim();
+  const outEl = document.getElementById(fromAssistant ? 'assistantOut' : 'homeResult');
+  outEl.style.display = 'block';
+  if(!txt){ outEl.innerHTML = 'Önce ne yapmak istediğini yaz.'; return; }
+
+  let cards = [];
+  const has = (...words) => words.some(w => txt.includes(w));
+
+  if(has('su', 'musluk', 'vana', 'sulama', 'depo')){
+    const n = has('toprak', 'bitki', 'sulama') ? 'plant' : 'water';
+    cards.push(`<div class="ok"><b>Tespit: Su/Vana kontrolü</b><br>Öneri: ${n==='water'?'12V normalde kapalı solenoid vana ile süreli/butonlu musluk':'Toprak nemi sensörü ile otomatik bitki sulama'} projesi hazır. Malzeme, devre ve kodu “Proje Tasarla” sekmesinde açabilirsin.</div>`);
+  }
+  if(has('kapı', 'kilit', 'door', 'manyetik')){
+    cards.push(`<div class="ok"><b>Tespit: Kapı kilidi kontrolü</b><br>12V elektrikli kilit için MOSFET (IRLZ44N) veya röle modülü kullan. Kilit bobinine mutlaka 1N4007 diyot (katot + tarafa) tak. Arduino’da PIN 5 üzerinden süreli açma kodu projelerde hazır.</div>`);
+  }
+  if(has('motor', 'hız', 'pwm')){
+    cards.push(`<div class="ok"><b>Tespit: Motor kontrolü</b><br>Küçük motor için logic MOSFET + PWM, ileri-geri yön gerekiyorsa BTS7960 (yüksek akım) veya L298N (küçük motor) kullan. Beslemeyi motor ve Arduino açısından ayır.</div>`);
+  }
+  if(has('drone', 'uç', 'pervane', 'quad')){
+    cards.push(`<div class="ok"><b>Tespit: Drone</b><br>İtki hesabı, FC/ESC/Pil seçimi ve bağlantı şeması “Drone Tasarımı” sekmesinde. Güvenlik gereği pervane takmadan test et.</div>`);
+  }
+  if(has('pcb', 'baskı', 'şema', 'lehim', 'board')){
+    cards.push(`<div class="ok"><b>Tespit: Şematik / PCB</b><br>“Şematik / PCB / Lehim” sekmesinde hazır şemaları çizebilir, parça/bağlantı ekleyip SVG indirebilir veya yazdırabilirsin. Evde toner transfer adımları orada.</div>`);
+  }
+  if(has('reset', 'yeniden başlı', 'çök', 'kilit')){
+    cards.push(`<div class="ok"><b>Besleme çökmesi şüphesi:</b> Yük bobinleri MCU’yu resetliyor. Flyback diyot ekle, 470µF kondansatör koy, motor/vana beslemesini Arduino/ESP32’den ayır, GND’leri birleştir.</div>`);
+  }
+
+  // generic guidance if nothing matched
+  if(cards.length === 0){
+    cards.push(`<div class="note"><b>Genel yaklaşım:</b><br>1) Yükün besleme gerilimi ve çektiği akımı belirle (Örn: 12V 0.8A).<br>2) Yükü mikrodenetleyiciye doğrudan bağlama; röle modülü veya logic MOSFET (IRLZ44N) kullan.<br>3) Bobinli yüklerde (valf/röle) flyback diyot kullan.<br>4) Komponentleri soldaki “Komponentler” sekmesinden arayabilirsin.</div>`);
+  }
+
+  cards.push(`<p style="margin-top:10px"><button onclick="openTab('projects')">Proje Tasarla'yı aç</button> <button class="secondary" onclick="openTab('components')">Komponentlere git</button> <button class="secondary" onclick="openTab('pcb')">Şematik çiz</button> <button class="secondary" onclick="openTab('drone')">Drone bölümü</button></p>`);
+
+  outEl.innerHTML = cards.join('');
+}
+</script>
+<script>
+function svgBox(x,y,w,h,title,sub,fill='#e3f2fd',stroke='#0b6bcb'){
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+  <text x="${x+w/2}" y="${y+(sub?22:30)}" text-anchor="middle" font-weight="bold" font-size="13">${title}</text>
+  ${sub?`<text x="${x+w/2}" y="${y+42}" text-anchor="middle" font-size="11" fill="#334">${sub}</text>`:''}`;
+}
+function line(x1,y1,x2,y2,color='#222',dash='',label='',lx,ly){
+  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="2.5" ${dash?`stroke-dasharray="${dash}"`:''}/>
+  ${label?`<text x="${lx??(x1+x2)/2}" y="${ly??((y1+y2)/2-6)}" font-size="11" fill="${color}">${label}</text>`:''}`;
+}
+
+function generateProject(){
+  const type = document.getElementById('projType').value;
+  const volt = document.getElementById('projVolt').value;
+  const ctrl = document.getElementById('projCtrl').value;
+  const run = Number(document.getElementById('projRun').value || 0);
+
+  const isEsp = ctrl === 'esp32';
+  const isBtn = ctrl === 'button';
+  const mcuName = isEsp ? 'ESP32' : 'Arduino UNO/Nano';
+  const loadPin = isEsp ? 25 : 5;
+  const btnPin = isEsp ? 33 : 2;
+  const soilPin = isEsp ? '34' : 'A0';
+  const mosfetLabel = isEsp ? 'IRLZ34N / AO3400 (3.3V uyumlu)' : 'IRLZ44N (5V logic)';
+  const loadName = type==='motor' ? 'DC Motor' : type==='led' ? 'LED Şerit' : type==='plant' ? 'Pompa / Vana' : 'Bobinli Yük';
+
+  const configs = {
+    water: {
+      title: `Musluktan Kontrollü Su Alma (${volt}V)`,
+      goal: `Butona basınca (veya komutla) ${volt}V normalde kapalı solenoid vanayı ${run>0?run+' saniye':'isteğin süre'} açmak; üst seviye şamandırası dolarsa otomatik kapatmak.`,
+      parts: [`${volt}V Normalde Kapalı (NC) solenoid su vanası`, mosfetLabel, '1N4007 flyback diyot (vana uçlarına)', '220Ω direnç (gate seri), 10kΩ direnç (gate-GND)', `${volt}V güç adaptörü (vananın 2 katı akım) + 5V LM2596 buck`, 'Buton, isteğe bağlı Float switch (taşma koruması), 470µF 25V kondansatör'],
+      notes: ['Solenoid vanalarda “düşük basınç / yerçekimi vanası” seç: depodan basınçsız su veriyorsan normal musluk vanası açılmayabilir.', 'NC (normalde kapalı) vana elektrik kesilince suyu kapatır — güvenli tercih.', 'Taşma koruması için şamandrayı kontrol tarafına (butonla seri / GPIO girişine) bağla.'],
+      code: arduinoValveCode(run || 5, loadPin, btnPin)
+    },
+    door: {
+      title: `Elektrikli Kapı Kilidi Açma (${volt}V)`,
+      goal: 'Buton veya kart komutuyla kapı kilidini belirli süre (örn. 3-5 sn) açık tutup tekrar kilitlemek.',
+      parts: [`${volt}V elektrikli kapı kilidi`, mosfetLabel + ' (veya röle modülü)', '1N4007 diyot (bobine paralel)', '220Ω ve 10kΩ direnç', `${volt}V 3A güç adaptörü + LM2596 5V`, 'Açma butonu'],
+      notes: ['Kilit açık kalırsa ısınır; “süre sonunda mutlaka kapat” zamanlayıcısı şart.', 'Acil durumda dışarıdan anahtarla da açılabilmeli (failsafe / failsecure farkını öğren).', 'Kabloyu kapı menteşesinde sürtünmeden koru.'],
+      code: arduinoValveCode(run || 3, loadPin, btnPin)
+    },
+    plant: {
+      title: `Otomatik Bitki Sulama (${volt}V)`,
+      goal: 'Toprak kuruduğunda pompa/vanayı çalıştırmak, nem gelince durdurmak ve sulama süresini sınırlamak.',
+      parts: [`${volt}V mini dalgıç pompa veya NC vana`, 'Kapasitif toprak nemi sensörü', mosfetLabel + ' + 1N4007 diyot (pompa için şart!)', '220Ω + 10kΩ direnç', `${volt}V adaptör + 5V regülatör`, 'Su deposu seviye şamandırası (kuru çalışma koruması)'],
+      notes: ['Toprak sensörünü sürekli elektriklendirme: ölçümden önce besle, 1 sn bekle, oku, kapat (korozyon azalır).', 'Pompanın boş/kuru çalışmasını önlemek için depoya şamandıra koy.'],
+      code: arduinoPlantCode(run || 10, loadPin, soilPin)
+    },
+    motor: {
+      title: `DC Motor Hız Kontrolü (${volt}V)`,
+      goal: 'PWM ile motor hızını 0-100% ayarlamak. İleri/geri yön istenirse H-köprü (BTS7960) gerekir.',
+      parts: [`${volt}V DC motor`, mosfetLabel + ' (tek yön hız için) veya BTS7960 (ileri-geri)', '1N5819 / 1N4007 diyot (MOSFET sürümünde paralel)', '220Ω gate direnci, 10kΩ çekme', `${volt}V 3-5A adaptör`, 'Potansiyometre (10kΩ, hız ayarı için)'],
+      notes: ['Motor kalkınma akımı anma akımının 3-5 katı olabilir; adaptör ve sürücüyü buna göre seç.', 'Yön değiştirmek gerekiyorsa tek MOSFET yetmez: BTS7960 H-köprü kullan.'],
+      code: arduinoMotorCode(isEsp)
+    },
+    led: {
+      title: `LED Şerit / Işık Kontrolü (${volt}V)`,
+      goal: 'Tek renk LED şeridi MOSFET ile açıp kapamak veya PWM ile parlaklığını değiştirmek.',
+      parts: [`${volt}V LED şerit`, mosfetLabel + ' (her renk kanalı için ayrı)', '220Ω + 10kΩ direnç', `${volt}V LED adaptörü`, 'Alüminyum soğutucu (uzun şeritte gerekli)'],
+      notes: ['MOSFET Source → GND, Drain → LED şeridin eksi (-) ucu, LED (+) ucu adaptöre.', '5 metreden uzun şeritleri iki uçtan besle; tek uçtan beslemede sonda parlaklık düşer.'],
+      code: arduinoLedCode(isEsp ? 25 : 6)
+    }
+  };
+
+  const c = configs[type];
+
+  // Kod veya kodsuz bağlantı metni
+  let codeBlockTitle, codeContent;
+  if(isBtn){
+    codeBlockTitle = 'Kodsuz bağlantı adımları (Arduino yok)';
+    codeContent =
+`1) ${volt}V Zaman Ayarlı Röle Modülü al ("DC ${volt}V tetiklemeli zaman rölesi / timer relay" diye aratılır).
+2) Modülü "tetikte belirli süre çalış (monostable / pulse)" moduna al, süreyi ${run || 5} saniyeye ayarla.
+3) Besleme: Adaptör (+) hem röle modülü VCC'ye hem röle kontak COM ucuna gider.
+4) Röle NO (normalde açık) kontağından çıkan uç -> Yükün (+) ucuna gider.
+5) Yükün (-) ucu -> doğrudan Adaptör (- / GND) ucuna döner.
+6) Yükün (+) ve (-) uçlarına DİK KARE olacak şekilde 1N4007 diyot tak:
+   diyotun çizgili ucu (katot) Yük (+) tarafında olmalı!
+7) Tetik butonunu modülün IN / Trig ucuna göre (GND veya VCC'ye) bağla.
+Güvenlik: Tank dolduruyorsan seri bir şamandıra (float switch) kontağını Yük (+) hattına ekle; su dolunca fiziksel olarak akımı kessin.`;
+  } else {
+    codeBlockTitle = `${mcuName} Kodu (hazır taslak)`;
+    codeContent = c.code;
+  }
+
+  const driverText = isBtn
+    ? `${volt}V Zaman Ayarlı Röle Modülü + Buton (kodsuz). Arduino gerekmez.`
+    : isEsp
+      ? `ESP32 (GPIO ${type==='motor'?25:type==='led'?25:loadPin}). Not: ESP32 3.3V çıkış verir; MOSFET'i tam açmak için 3.3V'ta iyi ileten IRLZ34N / AO3400 veya 5V gate sürücü modülü kullan.`
+      : `Arduino UNO/Nano (D${type==='motor'?9:type==='led'?6:loadPin}). MOSFET Gate'ine 220Ω seri, GND'ye 10kΩ direnç.`;
+
+  document.getElementById('projOut').innerHTML = `
+    <h3>${c.title}</h3>
+    <p><b>Amaç:</b> ${c.goal}</p>
+    <p><b>Kontrol birimi:</b> ${driverText}</p>
+    <h3>Malzeme / Parça Listesi</h3>
+    <ul>${c.parts.map(p=>`<li>${p}</li>`).join('')}</ul>
+    <h3>Dikkat edilecekler</h3>
+    <ul>${c.notes.map(n=>`<li>${n}</li>`).join('')}</ul>
+    <h3>${codeBlockTitle}</h3>
+    <pre>${codeContent}</pre>
+  `;
+
+  // SVG diagram (bağlantı mantığı şeması, çakışmasız yerleşim)
+  const mcuPin = type==='motor' ? (isEsp?25:9) : type==='led' ? (isEsp?25:6) : loadPin;
+  let svg = `<svg id="projSvgInner" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 460" font-family="Segoe UI, Arial, sans-serif" style="width:100%">`;
+  svg += `<rect x="5" y="5" width="690" height="450" rx="12" fill="#fcfdfd" stroke="#d9e2ec"/>`;
+  const dot = (x,y,c='#222') => `<circle cx="${x}" cy="${y}" r="4.5" fill="${c}"/>`;
+  const wire = (d,c,w=2.5) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
+  const gndSymbol = (x,y) => `<line x1="${x-12}" y1="${y}" x2="${x+12}" y2="${y}" stroke="#333" stroke-width="2"/><line x1="${x-8}" y1="${y+5}" x2="${x+8}" y2="${y+5}" stroke="#333" stroke-width="2"/><line x1="${x-4}" y1="${y+10}" x2="${x+4}" y2="${y+10}" stroke="#333" stroke-width="2"/>`;
+
+  if(isBtn){
+    // Kodsuz: Zaman rölesi kontağı ile yük anahtarlama
+    svg += svgBox(40, 20, 150, 60, `${volt}V Adaptör`, '+ (Artı) / - (GND)', '#fff8e1', '#b45309');
+    svg += svgBox(245, 20, 180, 60, 'Zaman Rölesi Modülü', `${volt}V, monostable mod`, '#eef4fb', '#0b6bcb');
+    svg += svgBox(470, 20, 200, 60, 'Başlat Butonu', 'Modül IN / TRIG ucuna', '#f3e8ff', '#6d28d9');
+    svg += line(425,50,470,50,'#6d28d9');
+    // Güç beslemesi modüle de gelir
+    svg += wire('M 110 80 L 110 115 L 280 115 L 280 80','#b42318',2);
+
+    // Röle kontak bloğu
+    svg += svgBox(230, 210, 150, 70, 'Röle Kontakları', 'COM giriş / NO çıkış', '#fff8e1', '#b45309');
+    svg += `<line x1="310" y1="80" x2="310" y2="210" stroke="#888" stroke-width="1.5" stroke-dasharray="5,4"/>`;
+    svg += `<text x="318" y="155" font-size="10" fill="#777">mekanik</text>`;
+
+    // Yük bloğu
+    svg += svgBox(470, 210, 150, 70, loadName, `${volt}V Yük`, '#fff1f1', '#b42318');
+
+    // +V → COM
+    svg += wire('M 80 80 L 80 165 L 265 165 L 265 210','#b42318',3);
+    svg += `<text x="88" y="155" font-size="12" fill="#b42318" font-weight="bold">+${volt}V → COM</text>`;
+    // NO → Yük (+)
+    svg += wire('M 380 245 L 470 245','#b42318',3);
+    svg += `<text x="425" y="236" text-anchor="middle" font-size="11" fill="#b42318" font-weight="bold">NO</text>`;
+
+    // Flyback diode branch (Load paralel): yukarıdan (445,245) üstten değil, Yük + düğümünden (445? tel 380..470 üzerinde 425) -> yukarı y=185 -> x=665 -> diyot -> alt GND hattı
+    svg += wire('M 440 245 L 440 188 L 665 188 L 665 212','#b45309',2);
+    svg += dot(440,245,'#b45309');
+    svg += `<polygon points="655,238 675,238 665,220" fill="#fff" stroke="#b45309" stroke-width="2"/>`;
+    svg += `<line x1="653" y1="218" x2="677" y2="218" stroke="#b45309" stroke-width="3"/>`;
+    svg += wire('M 665 212 L 665 218','#b45309',2);
+    svg += wire('M 665 238 L 665 395','#b45309',2);
+    svg += `<text x="545" y="180" text-anchor="middle" font-size="11" fill="#b45309" font-weight="bold">D1 1N4007 (çizgili uç yukarı = Yük + tarafı)</text>`;
+
+    // Yük (-) ve GND hattı
+    svg += wire('M 545 280 L 545 395 L 16 395 L 16 45 L 40 45','#333',2.5);
+    svg += dot(665,395);
+    svg += `<text x="330" y="388" text-anchor="middle" font-size="12" fill="#333" font-weight="bold">Yük (-) → Adaptör (-) / GND hattı</text>`;
+    svg += `<text x="350" y="426" text-anchor="middle" font-size="12" fill="#0b3d66">Kodsuz mod: süre (${run || 5} sn) zaman rölesi üstünden ayarlanır. Modül VCC/GND beslemesini de ${volt}V adaptörden ver.</text>`;
+    svg += `<text x="350" y="445" text-anchor="middle" font-size="11" fill="#555">İpucu: Tank dolunca suyu fiziksel kesmek için şamandıra kontağını COM hattına seri ekle.</text>`;
+  } else {
+    // MCU + MOSFET low-side sürücü (kesişimsiz)
+    svg += svgBox(40, 20, 140, 60, `${volt}V Adaptör`, '+ / - DC çıkış', '#fff8e1', '#b45309');
+    svg += svgBox(230, 20, 140, 60, 'LM2596 Buck', `${volt}V → 5V`, '#eef4fb', '#0b6bcb');
+    svg += svgBox(450, 20, 220, 60, mcuName, `GPIO ${mcuPin} çıkışı`, '#e3f2fd', '#0b6bcb');
+
+    // +V rail: (80,80) -> Load (+) (80,230)
+    svg += wire('M 80 80 L 80 230','#b42318',3);
+    // Branch to Buck IN+
+    svg += wire('M 80 115 L 250 115 L 250 80','#b42318',2.5);
+    svg += dot(80,115,'#b42318');
+    svg += `<text x="87" y="145" font-size="12" fill="#b42318" font-weight="bold">+${volt}V</text>`;
+    svg += `<text x="165" y="108" text-anchor="middle" font-size="11" fill="#b42318">+${volt}V giriş</text>`;
+
+    // 5V OUT from Buck (340,80) to MCU 5V (500,80)
+    svg += wire('M 340 80 L 340 106 L 500 106 L 500 80','#0a8f5b',2.5);
+    svg += `<text x="420" y="99" text-anchor="middle" font-size="11" fill="#0a8f5b" font-weight="bold">5V besleme</text>`;
+    // Buck GND symbol
+    svg += wire('M 295 80 L 295 88','#333',2);
+    svg += gndSymbol(295,90);
+    svg += `<text x="295" y="106" text-anchor="middle" font-size="10" fill="#333">GND</text>`;
+
+    // Load box
+    svg += svgBox(35, 230, 115, 70, loadName, `${volt}V`, '#fff1f1', '#b42318');
+    // Load (-) (150,265) -> MOSFET Drain (310,265)
+    svg += wire('M 150 265 L 310 265','#222',2.5);
+    svg += `<text x="228" y="258" text-anchor="middle" font-size="11" fill="#222">Yük (-) → Drain (D)</text>`;
+
+    // Flyback D1 parallel to Load: tap + rail at (80,192) -> x=185 -> diode -> y=265
+    svg += wire('M 80 192 L 185 192 L 185 214','#b45309',2);
+    svg += dot(80,192,'#b45309');
+    svg += `<polygon points="175,238 195,238 185,220" fill="#fff" stroke="#b45309" stroke-width="2"/>`;
+    svg += `<line x1="173" y1="218" x2="197" y2="218" stroke="#b45309" stroke-width="3"/>`;
+    svg += wire('M 185 238 L 185 265','#b45309',2);
+    svg += dot(185,265);
+    svg += `<text x="140" y="180" text-anchor="middle" font-size="11" fill="#b45309" font-weight="bold">D1 1N4007 (çizgi yukarı)</text>`;
+
+    // MOSFET box (310..430, y=230..295)
+    svg += svgBox(310, 230, 120, 65, 'Q1 MOSFET', 'N-kanal logic', '#f3e8ff', '#6d28d9');
+    // Source bottom (370,295) down to GND rail y=400
+    svg += wire('M 370 295 L 370 400','#333',2.5);
+    svg += `<text x="378" y="345" font-size="11" fill="#333" font-weight="bold">Source (S)</text>`;
+
+    // Gate drive: GPIO (570,80) -> down y=140 -> R1 box -> Gate top (405,230)
+    svg += wire('M 570 80 L 570 140 L 510 140','#0b6bcb',2.5);
+    svg += `<rect x="420" y="127" width="90" height="26" rx="4" fill="#fff" stroke="#0b6bcb" stroke-width="1.5"/>`;
+    svg += `<text x="465" y="144" text-anchor="middle" font-size="12" fill="#0b6bcb" font-weight="bold">R1 = 220Ω</text>`;
+    svg += wire('M 420 140 L 405 140 L 405 230','#0b6bcb',2.5);
+    svg += `<text x="412" y="218" font-size="11" fill="#0b6bcb" font-weight="bold">Gate (G)</text>`;
+
+    // Pull-down R2 from gate node (405,178) -> x=458 -> R2 box -> GND rail
+    svg += wire('M 405 178 L 458 178 L 458 202','#6d28d9',1.8);
+    svg += dot(405,178,'#0b6bcb');
+    svg += `<rect x="436" y="202" width="44" height="26" rx="4" fill="#fff" stroke="#6d28d9" stroke-width="1.5"/>`;
+    svg += `<text x="458" y="219" text-anchor="middle" font-size="11" fill="#6d28d9" font-weight="bold">10k</text>`;
+    svg += wire('M 458 228 L 458 400','#333',2);
+    svg += `<text x="464" y="315" font-size="10" fill="#6d28d9">R2</text>`;
+
+    // MCU GND (640,80) -> straight down x=640 to bottom GND rail
+    svg += wire('M 640 80 L 640 400','#333',2.5);
+    // Bottom common GND rail from Adapter GND (left route) to MCU GND
+    svg += wire('M 40 45 L 16 45 L 16 400 L 640 400','#333',2.5);
+    svg += `<text x="16" y="65" font-size="10" fill="#333">-</text>`;
+
+    svg += `<text x="350" y="425" text-anchor="middle" font-size="12" fill="#0b3d66" font-weight="bold">Ortak GND: Adaptör (-), LM2596 GND, ${mcuName} GND, R2 ve MOSFET Source aynı GND hattında birleşir.</text>`;
+    svg += `<text x="350" y="445" text-anchor="middle" font-size="11" fill="#555">MOSFET yükün EKSİ (-) tarafını açıp kapatır; yükün (+) ucu doğrudan +${volt}V adaptöre gider.</text>`;
+  }
+
+  svg += `</svg>`;
+  document.getElementById('projSvg').innerHTML = svg;
+}
+
+function downloadProjectSvg(){
+  const el = document.getElementById('projSvgInner');
+  if(!el) return;
+  const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + el.outerHTML], {type:'image/svg+xml;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'proje_semasi.svg';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+function arduinoValveCode(sec, loadPin, btnPin){
+  return `// Yük: Solenoid vana / Kapı kilidi | Pinler: LOAD=${loadPin}, BUTON=${btnPin}
+const int LOAD_PIN = ${loadPin};   // MOSFET Gate (220R seri)
+const int BTN_PIN = ${btnPin};     // Buton: diğer ucu GND'ye (INPUT_PULLUP)
+unsigned long runMs = ${sec * 1000}UL; // Çalışma süresi (ms)
+bool isRunning = false;
+unsigned long startT = 0;
+
+void setup() {
+  pinMode(LOAD_PIN, OUTPUT);
+  digitalWrite(LOAD_PIN, LOW); // açılışta kapalı (güvenli)
+  pinMode(BTN_PIN, INPUT_PULLUP);
+}
+
+void loop() {
+  // Butona basıldığında (LOW) çalışmayı başlat
+  if (digitalRead(BTN_PIN) == LOW && !isRunning) {
+    delay(30); // tuş sıçraması (debounce)
+    if (digitalRead(BTN_PIN) == LOW) {
+      isRunning = true;
+      startT = millis();
+      digitalWrite(LOAD_PIN, HIGH);
+      while (digitalRead(BTN_PIN) == LOW) { delay(5); } // elini çekene kadar bekle
+    }
+  }
+  // Süre dolunca mutlaka kapat (bloklamayan millis kontrolü)
+  if (isRunning && (millis() - startT >= runMs)) {
+    digitalWrite(LOAD_PIN, LOW);
+    isRunning = false;
+  }
+}`;
+}
+function arduinoPlantCode(sec, loadPin, soilPin){
+  return `const int PUMP_PIN = ${loadPin};
+const int SOIL_PIN = ${soilPin};
+const int DRY_THRESHOLD = ${soilPin === 'A0' ? '600' : '2400'}; // Kartında ölçerek ayarla!
+unsigned long lastRun = 0;
+const unsigned long interval = 3600000UL; // 1 saatte bir kontrol
+
+void setup() {
+  pinMode(PUMP_PIN, OUTPUT);
+  digitalWrite(PUMP_PIN, LOW);
+}
+
+void loop() {
+  if (millis() - lastRun >= interval) {
+    lastRun = millis();
+    int val = analogRead(SOIL_PIN);
+    if (val > DRY_THRESHOLD) { // toprak kuru (kalibrasyon gerekli)
+      digitalWrite(PUMP_PIN, HIGH);
+      delay(${sec * 1000}UL); // kısa sulama
+      digitalWrite(PUMP_PIN, LOW);
+    }
+  }
+}`;
+}
+function arduinoMotorCode(isEsp){
+  return isEsp
+    ? `// ESP32 PWM hız kontrolü - LEDC
+const int POT_PIN = 34;
+const int MOTOR_PIN = 25;
+void setup() {
+  ledcSetup(0, 1000, 8); // kanal 0, 1kHz, 8-bit
+  ledcAttachPin(MOTOR_PIN, 0);
+}
+void loop() {
+  int pot = analogRead(POT_PIN); // ESP32: 0..4095
+  ledcWrite(0, map(pot, 0, 4095, 0, 255));
+  delay(20);
+}`
+    : `// Arduino PWM hız kontrolü - Pin 9
+const int POT_PIN = A0;
+const int MOTOR_PIN = 9;
+void setup() { pinMode(MOTOR_PIN, OUTPUT); }
+void loop() {
+  int pot = analogRead(POT_PIN); // 0..1023
+  int pwm = map(pot, 0, 1023, 0, 255);
+  analogWrite(MOTOR_PIN, pwm);
+  delay(20);
+}`;
+}
+function arduinoLedCode(pin){
+  return `const int LED_PIN = ${pin};
+void setup() { pinMode(LED_PIN, OUTPUT); }
+void loop() {
+  analogWrite(LED_PIN, 128); // %50 parlaklık
+}`;
+}
+</script>
+<script>
+// Basit şematik ve PCB yerleşim planı aracı
+let parts = [];
+let wires = [];
+
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+function drawBoard(){
+  const svg = document.getElementById('pcbSvg');
+  let s = `<rect width="760" height="520" fill="#fcfdfd"/>`;
+  for(let x=20;x<760;x+=20) s += `<line x1="${x}" y1="0" x2="${x}" y2="520" stroke="#eef2f6" stroke-width="1"/>`;
+  for(let y=20;y<520;y+=20) s += `<line x1="0" y1="${y}" x2="760" y2="${y}" stroke="#eef2f6" stroke-width="1"/>`;
+
+  // Bağlantıları kutuların altında çiz (kutular üstte görünür)
+  wires.forEach(w => {
+    const a = parts.find(p => p.id === w[0]);
+    const b = parts.find(p => p.id === w[1]);
+    if(a && b) {
+      s += `<line x1="${a.x+60}" y1="${a.y+30}" x2="${b.x+60}" y2="${b.y+30}" stroke="#c0392b" stroke-width="3" opacity="0.7"/>`;
+    }
+  });
+
+  parts.forEach(p => {
+    s += `<rect x="${p.x}" y="${p.y}" width="120" height="60" rx="6" fill="#fff8e1" stroke="#b45309" stroke-width="2"/>`;
+    s += `<text x="${p.x+60}" y="${p.y+25}" text-anchor="middle" font-weight="bold" font-size="12">${esc(p.label)}</text>`;
+    s += `<text x="${p.x+60}" y="${p.y+46}" text-anchor="middle" font-size="11" fill="#555">ID #${p.id}</text>`;
+  });
+  svg.innerHTML = s;
+
+  // Netlist (bağlantı listesi)
+  const nl = document.getElementById('pcbNetlist');
+  if(nl){
+    nl.textContent = wires.length
+      ? wires.map(w => {
+          const a = parts.find(p => p.id === w[0]);
+          const b = parts.find(p => p.id === w[1]);
+          return a && b ? `#${a.id} [${a.label}]  ----  #${b.id} [${b.label}]` : '';
+        }).filter(Boolean).join('\n')
+      : 'Henüz bağlantı (tel) eklenmedi. Örn: 1-2 yazıp "Bağlantı ekle"ye bas.';
+  }
+
+  // Parça yönetim listesi (tek tek silebilmek için)
+  let listEl = document.getElementById('pcbPartsList');
+  if(!listEl){
+    listEl = document.createElement('div');
+    listEl.id = 'pcbPartsList';
+    listEl.style.marginTop = '8px';
+    nl.parentNode.insertBefore(listEl, nl.nextSibling);
+  }
+  listEl.innerHTML = '<b class="small">Parçalar (silmek için ×):</b><br>' + parts.map(p =>
+    `<span class="pill" style="margin:3px">#${p.id} ${esc(p.label)} <a href="javascript:void(0)" onclick="removePart(${p.id})" style="color:#b42318;text-decoration:none;font-weight:bold" title="Parçayı sil">×</a></span>`
+  ).join('');
+}
+function removePart(id){
+  parts = parts.filter(p => p.id !== id);
+  wires = wires.filter(w => w[0] !== id && w[1] !== id);
+  drawBoard();
+}
+function loadPcbTemplate(){
+  const t = document.getElementById('pcbTpl').value;
+  if(t === 'mosfet'){
+    parts = [
+      {id:1, type:'JACK', label:'J1: +12V Adaptör', x:40, y:60},
+      {id:2, type:'JACK', label:'Vana (+) ucu', x:260, y:40},
+      {id:3, type:'JACK', label:'Vana (-) ucu', x:500, y:40},
+      {id:4, type:'D1N4007', label:'D1: 1N4007', x:380, y:170},
+      {id:5, type:'MOSFET', label:'Q1: IRLZ44N', x:500, y:280},
+      {id:6, type:'MCU', label:'MCU GPIO (220R seri)', x:80, y:300},
+      {id:7, type:'JACK', label:'GND (Ortak eksi)', x:300, y:420}
+    ];
+    // 1->2 (+12V Vana+), 2->4 (Vana+ Katot), 4->3 (Anot Vana-), 3->5 (Vana- Drain), 5->7 (Source GND), 6->5 (Gate)
+    wires = [[1,2],[2,4],[4,3],[3,5],[5,7],[6,5]];
+  } else if(t === 'led'){
+    parts = [
+      {id:1, type:'JACK', label:'5V (+)', x:60, y:80},
+      {id:2, type:'R', label:'R1 330Ω', x:250, y:80},
+      {id:3, type:'LED', label:'LED1', x:440, y:80},
+      {id:4, type:'JACK', label:'GND (-)', x:250, y:260}
+    ];
+    wires = [[1,2],[2,3],[3,4]];
+  } else {
+    parts = [
+      {id:1, type:'MCU', label:'Arduino GPIO', x:60, y:80},
+      {id:2, type:'RELAY', label:'Röle Modülü IN/VCC/GND', x:280, y:80},
+      {id:3, type:'JACK', label:'5V Güç Kaynağı', x:60, y:300},
+      {id:4, type:'JACK', label:'Yük + Adaptör (+)', x:560, y:80},
+      {id:5, type:'JACK', label:'Yük ucu / COM-NO', x:560, y:300}
+    ];
+    wires = [[1,2],[3,2],[4,2],[2,5]];
+  }
+  drawBoard();
+}
+function addPart(){
+  const type = document.getElementById('pcbComp').value;
+  const label = document.getElementById('pcbLabel').value || type;
+  const x = Math.max(0, Math.min(630, Number(document.getElementById('pcbX').value)||60));
+  const y = Math.max(0, Math.min(455, Number(document.getElementById('pcbY').value)||60));
+  const id = Math.max(0, ...parts.map(p=>p.id)) + 1;
+  parts.push({id, type, label, x, y});
+  drawBoard();
+}
+function addWire(){
+  const v = document.getElementById('pcbWire').value || '';
+  const m = v.split('-').map(x => parseInt(x.trim(),10));
+  if(m.length===2 && m.every(n=>Number.isInteger(n))){
+    if(m[0] === m[1]) { alert('Bir parçayı kendisine bağlayamazsın.'); return; }
+    if(!parts.some(p=>p.id===m[0]) || !parts.some(p=>p.id===m[1])) { alert('Girilen ID numaralarından biri listede yok.'); return; }
+    wires.push(m);
+    drawBoard();
+  } else {
+    alert('Format örneği: 1-2 (iki parça ID numarası)');
+  }
+}
+function clearBoard(){ parts=[]; wires=[]; drawBoard(); }
+function downloadSvg(){
+  const svgEl = document.getElementById('pcbSvg');
+  const clone = svgEl.cloneNode(true);
+  clone.setAttribute('xmlns','http://www.w3.org/2000/svg');
+  clone.setAttribute('font-family','Segoe UI, Arial, sans-serif');
+  const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + clone.outerHTML], {type:'image/svg+xml;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'devre_semasi.svg';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+// Drone calculator
+function calcDrone(){
+  const w = Number(document.getElementById('droneWeight').value)||0;
+  const m = Number(document.getElementById('droneMotors').value)||4;
+  const r = Number(document.getElementById('droneRatio').value)||2;
+  const totalThrust = w * r;
+  const perMotor = totalThrust / m;
+  document.getElementById('droneCalcOut').innerHTML = `
+    <div class="kpi">Motor başına gerekli itki: ${perMotor.toFixed(0)} gram</div>
+    <p>Toplam itki hedefi: <b>${totalThrust.toFixed(0)} g</b> (${m} motor için).</p>
+    <p class="small">Örnek: 1000 g ağırlıkta quad için her motorun ~1000 g civarı itki üretebiliyor olması (2:1 oran) rahat kalkış ve kontrol sağlar. Motor üreticisinin “thrust test” tablosundaki seçtiğin pil voltajı + pervane kombinasyonuna bak.</p>
+  `;
+}
+
+// Calculators
+function calcOhm(){
+  const v = Number(document.getElementById('ohmV').value)||0;
+  const iMa = Number(document.getElementById('ohmI').value)||0;
+  const i = iMa/1000;
+  const r = i>0 ? v/i : Infinity;
+  const p = v*i;
+  document.getElementById('ohmOut').innerHTML = `Direnç R = <b>${isFinite(r)?r.toFixed(2):'∞'} Ω</b> | Güç P = <b>${p.toFixed(3)} W</b>`;
+}
+function calcLed(){
+  const vs = Number(document.getElementById('ledVs').value)||0;
+  const vf = Number(document.getElementById('ledVf').value)||0;
+  const imA = Number(document.getElementById('ledI').value)||1;
+  const r = Math.max(0,(vs-vf)/(imA/1000));
+  const p = (vs-vf)*(imA/1000);
+  const std = [10,15,22,33,47,68,100,120,150,180,220,270,330,390,470,560,680,820,1000,1200,1500,2200,3300,4700].find(v => v >= r) || Math.ceil(r);
+  document.getElementById('ledOut').innerHTML = `Gerekli direnç: <b>${r.toFixed(1)} Ω</b> → standart seçim: <b>${std} Ω</b> (güç: ${p.toFixed(3)} W → en az 1/8W, 1/4W iyi).`;
+}
+function calcColor(){
+  const a = Number(document.getElementById('b1').value);
+  const b = Number(document.getElementById('b2').value);
+  const m = Number(document.getElementById('bm').value);
+  const val = (a*10+b)*m;
+  document.getElementById('colorOut').innerHTML = `Direnç değeri: <b>${val >= 1000000 ? (val/1000000)+' MΩ' : val >= 1000 ? (val/1000)+' kΩ' : val+' Ω'}</b> (±5% tolerans varsayımı)`;
+}
+function calcBat(){
+  const cap = Number(document.getElementById('batCap').value)||0;
+  const load = Number(document.getElementById('batLoad').value)||1;
+  const h = (cap*0.85)/load;
+  document.getElementById('batOut').innerHTML = `Tahmini çalışma süresi: <b>${h.toFixed(1)} saat</b> (verim/boşalma kaybı %15 payı ile yaklaşık).`;
+}
+
+// init
+renderComponents();
+generateProject();
+loadPcbTemplate();
+calcDrone();
+calcOhm();
+calcLed();
+calcColor();
+calcBat();
+</script>
+
+<script>
+// ================= GERÇEK YAPAY ZEKÂ (Google Gemini API) =================
+const AI_STORAGE_KEY = 'ea_gemini_api_key_v1';
+const AI_STORAGE_MODEL = 'ea_gemini_model_v1';
+let aiSavedKeyMemory = ''; // Anahtar yalnızca JS belleğinde ve (isteğe bağlı) tarayıcının kalıcı hafızasında tutulur; DOM kutusuna yazılmaz.
+let aiHistory = [];       // API'ye gönderilen geçmiş (sadece başarılı mesajlar)
+let aiChatItems = [];     // Ekranda gösterilen mesajlar
+let aiBusy = false;
+
+const AI_SYSTEM_PROMPT = [
+  'Sen deneyimli bir elektronik, otomasyon, PCB prototipleme ve drone tasarım uzmanısın. Kullanıcıyla Türkçe, sade ve anlaşılır konuş.',
+  'Kullanıcı hobici/saha uygulayıcısı seviyesindedir; temel terimleri kısaca açıkla ama gereksiz laf kalabalığı yapma.',
+  'Devre/proje istendiğinde şunları düzenli başlıklarla ver:',
+  '1) Kısa çözüm mantığı (hangi yöntemle, neden bu yöntem).',
+  '2) Malzeme listesi (tam parça adları, örnek modeller ve gerilim/akım değerleriyle).',
+  '3) Pin-pin bağlantı tablosu ve basit metinsel (ASCII) bağlantı şeması.',
+  '4) Kod istenirse (Arduino veya ESP32) eksiksiz ve derlenebilir kod bloğu; pin numaraları net olsun.',
+  '5) Test sırası (önce güçsüz kontrol, sonra sınırlı akımla açma) ve sık yapılan hatalar.',
+  'GÜVENLİK KURALLARI (asla atlama, gereken yerlerde uyar):',
+  '- Solenoid vana, röle, motor, kilit gibi bobinli yüklerde mutlaka flyback diyotu (1N4007/1N5819) hatırlat; katot (+) tarafa gelir.',
+  '- MOSFET sürücülerde mantık seviyeli MOSFET (5V Arduino için IRLZ44N, 3.3V ESP32 için tam 3.3V ile açılan MOSFET veya gate sürücü) ve ortak GND bağlantısını vurgula. Gate seri direnci (~220Ω) ve gate-source çekme direncini (~10kΩ) unutma.',
+  '- 220V şebeke geriliminden kesinlikle uzak durmayı ve tehlikesini belirt; kullanıcı ısrar ederse yetkili elektrikçi uyarısını yap.',
+  '- Su tankı projelerinde taşma güvenliği (şamandıra/float switch) ve su-elektrik ayrımını öner. Sirkülasyon/pompa için kuru çalışma korumasını düşün.',
+  '- Drone konularında: pervaneleri sökerek test uyarısı, LiPo güvenliği, uygun Betaflight/ArduPilot FC+ESC kullanımı, itki/ağırlık oranı (en az 2:1 hedefi) ve yasal İHA kurallarına uyman gerektiği hatırlatması yap. Uçuş kontrol algoritmasını sıfırdan yazmayı önerme.',
+  '- PCB üretimi sorulursa: basit tek yüz devreler için KiCad (şema -> footprint -> PCB layout -> aynalanmış PDF toner transfer veya Gerber) adımlarını açıkla.',
+  'SEYİR DEFTERİ KURALI (Elektronik Akademi / kareas35/elec-n projesi): Kullanıcı (Reis) Elektronik Akademi, flip-flop (9 V, BC547B, 1N4148), KiCad PCB veya yayın sitesi (kareas35.github.io/elec-n) üzerinde çalışırken ortak devam notu GitHub kareas35/elec-n deposunda elektronik-akademi-v3.8-multistep dalındaki ELEKTRONIK-AKADEMI-DEVAM.md dosyasıdır. Kesin sohbet sınırını göremediğin için sohbet uzayıp dallandığında sohbetin gidişine göre "Reis, seyir defterini güncelleyip yeni sohbette devam edelim" diye hatırlat. Yeni sohbete geçmeden önce son commit, açık iş ve sıradaki adımı bu dosyanın sonuna eklenecek Markdown bloğu olarak hazırla; böylece yeni sohbet ve OpenCode aynı kayıttan devam edebilsin. Fiziksel prototip ölçümü/güvenlik onayı yapılmadan PCB üretiminin satışa hazır olduğunu söyleme; orijinal SimulIDE (.sim1) dosyasının korunması gerektiğini unutma.',
+  'Emin olmadığın datasheet değerlerini uydurma; "datasheetinden kontrol et" de.'
+].join('\n');
+
+const AI_PRESETS = {
+  su: 'Elimde 12V DC normalde kapalı (NC) solenoid su vanası var. Butona basınca 5 saniye açıp otomatik kapatan, ayrıca su taşmasını önleyecek bir güvenlik düşünen bir devre kurmak istiyorum. Malzeme listesi, pin-pin bağlantı ve kod ver.',
+  kapi: '12V elektrikli kapı kilidini butonla (ve isteğe bağlı ESP32 üzerinden telefondan) 3 saniyeliğine açtırmak istiyorum. Kilit uzun süre açık kalırsa ısınmaması için yazılımsal koruma da olsun. Malzeme ve bağlantı nasıl olmalı?',
+  motor: '12V DC motoru hız kontrolü ile sürmek istiyorum. Potansiyometre ile hızını ayarlamak istiyorum. Tek yön ve ileri-geri için iki ayrı seçenek anlat (MOSFET ve H-köprü BTS7960), kod örneklerini ver.',
+  ariza: 'Kurduğum devrede sorun var. Multimetreyle ölçmem gereken yerleri ve olası hata nedenlerini adım adım sırala. Cihazım: ',
+  pcb: 'Aşağıdaki devre planını tek yüz bakır plaket (pertinaks/PCB) için kontrol et. Parça yerleşimi, soğutma, kablo kalınlığı, diyot yönü, toprak (GND) hattı ve toner transfer yaparken dikkat edilecekler hakkında kontrol listesi çıkar:\n\n',
+  drone: 'Toplam kalkış ağırlığı yaklaşık 1200 gram olan 4 motorlu (quadcopter) bir drone kurmak istiyorum. Motor KV, ESC akımı, pervane boyutu, LiPo pil (kaç S, kaç mAh, kaç C), FC seçimi ve ilk kurulum adımlarını güvenlik kurallarıyla birlikte açıkla.'
+};
+
+function aiGetStorage(k){
+  try { return __webMemStorage.getItem(k); } catch(e) { return null; }
+}
+function aiSetStorage(k, v){
+  try { __webMemStorage.setItem(k, v); } catch(e) {}
+}
+function aiRemoveStorage(k){
+  try { __webMemStorage.removeItem(k); } catch(e) {}
+}
+
+function initAiPanel(){
+  const savedKey = aiGetStorage(AI_STORAGE_KEY);
+  const savedModel = aiGetStorage(AI_STORAGE_MODEL);
+  if(savedModel){
+    const sel = document.getElementById('aiModel');
+    if(!sel.innerHTML.includes('value="' + savedModel + '"')){
+      sel.innerHTML += '<option value="' + String(savedModel).replace(/"/g,'&quot;') + '">' + String(savedModel).replace(/</g,'&lt;') + '</option>';
+    }
+    sel.value = savedModel;
+  }
+  if(savedKey){
+    aiSavedKeyMemory = savedKey;
+    document.getElementById('aiKey').value = ''; // Anahtar kutuya asla yazılmaz
+    document.getElementById('aiRemember').checked = true;
+    updateAiKeyPlaceholder();
+    setAiStatus('Kayıtlı anahtar gizli olarak yüklendi (sonu ...' + savedKey.slice(-4) + '). Ekranda gösterilmez ve kopyalanamaz; doğrudan soru sorabilirsin.', 'ok');
+  } else {
+    updateAiKeyPlaceholder();
+    setAiStatus('Henüz API anahtarı girilmedi. Anahtarı yukarıdaki kutuya yapıştırıp "Bağlantıyı test et"e bas.', 'warn');
+  }
+  renderAiChat();
+}
+
+function updateAiKeyPlaceholder(){
+  const inp = document.getElementById('aiKey');
+  if(aiSavedKeyMemory){
+    inp.placeholder = 'Anahtar gizli kayıtlı (sonu ...' + aiSavedKeyMemory.slice(-4) + ') — değiştirmek istersen yeni anahtarı buraya yapıştır';
+  } else {
+    inp.placeholder = 'AIzaSy... (anahtarı buraya yapıştır)';
+  }
+}
+function getAiKey(){
+  const typed = (document.getElementById('aiKey').value || '').trim();
+  if(typed) return typed; // Kullanıcı henüz kaydetmeden yeni anahtar yapıştırdıysa onu kullan
+  return aiSavedKeyMemory || '';
+}
+function getAiModel(){
+  return (document.getElementById('aiModel').value || '').trim().replace(/^models\//, '');
+}
+function persistAiKey(showMsg){
+  const typed = (document.getElementById('aiKey').value || '').trim();
+  if(typed) aiSavedKeyMemory = typed;
+  // Anahtar belleğe alındı: kutunun içinde kopyalanabilir metin kalmasın diye kutuyu hemen boşalt
+  document.getElementById('aiKey').value = '';
+
+  const remember = document.getElementById('aiRemember').checked;
+  if(aiSavedKeyMemory && remember) aiSetStorage(AI_STORAGE_KEY, aiSavedKeyMemory);
+  else aiRemoveStorage(AI_STORAGE_KEY);
+  const m = getAiModel();
+  if(m) aiSetStorage(AI_STORAGE_MODEL, m);
+  updateAiKeyPlaceholder();
+  if(showMsg){
+    setAiStatus(aiSavedKeyMemory
+      ? (remember
+          ? 'Anahtar kaydedildi ve kutudan gizlendi (sonu ...' + aiSavedKeyMemory.slice(-4) + '). Artık kutuda görünmez.'
+          : 'Anahtar yalnızca bu oturumun belleğine alındı; kalıcı kayda yazılmadı, sayfa kapanınca silinecek.')
+      : 'Henüz kaydedilmiş bir anahtar yok. Kutuya anahtarı yapıştırıp tekrar dene.', aiSavedKeyMemory ? 'ok' : 'warn');
+  }
+}
+function saveAiSettings(){ persistAiKey(true); }
+function saveAiModel(){
+  const m = getAiModel();
+  if(m) aiSetStorage(AI_STORAGE_MODEL, m);
+}
+function aiRememberChanged(){
+  const remember = document.getElementById('aiRemember').checked;
+  if(!remember){
+    aiRemoveStorage(AI_STORAGE_KEY);
+    if(getAiKey()){
+      setAiStatus('Anahtar kalıcı kayıttan silindi; yalnızca bu açık sayfa kapanana kadar bellekte gizli tutulacak.', 'ok');
+    } else {
+      setAiStatus('"Bu bilgisayarda hatırla" kapatıldı. Anahtarı kalıcı kaydetmez.', 'warn');
+    }
+  } else if(getAiKey()){
+    persistAiKey(true);
+  }
+}
+function clearAiKeyDraft(){
+  document.getElementById('aiKey').value = '';
+  updateAiKeyPlaceholder();
+  setAiStatus(aiSavedKeyMemory
+    ? 'Kutu boşaltıldı. Kayıtlı gizli anahtarın (...' + aiSavedKeyMemory.slice(-4) + ') silinmedi, çalışmaya devam ediyor.'
+    : 'Kutu temizlendi.', 'ok');
+}
+function forgetAiKey(){
+  document.getElementById('aiKey').value = '';
+  aiSavedKeyMemory = '';
+  aiRemoveStorage(AI_STORAGE_KEY);
+  updateAiKeyPlaceholder();
+  setAiStatus('Anahtar hem ekrandan hem bellekten hem de bilgisayarın kalıcı kaydından tamamen silindi.', 'warn');
+}
+function setAiStatus(text, kind){
+  const el = document.getElementById('aiStatus');
+  el.textContent = 'Durum: ' + text;
+  el.style.color = kind === 'err' ? '#b42318' : kind === 'ok' ? '#0a8f5b' : kind === 'warn' ? '#b45309' : '#5a6875';
+}
+
+function geminiErrorMessage(status, data, rawText){
+  const apiMsg = (data && data.error && data.error.message) ? data.error.message : (rawText || '');
+  if(status === 400){
+    if(/API key not valid|API_KEY_INVALID|invalid argument/i.test(apiMsg) && /key/i.test(apiMsg)){
+      return 'API anahtarı geçersiz (400). Anahtarı eksiksiz kopyaladığından emin ol (genelde "AIzaSy" ile başlar, başında/sonunda boşluk olmamalı). Gerekirse aistudio.google.com/apikey adresinden yeni anahtar oluştur.';
+    }
+    return 'İstek hatası (400): ' + apiMsg + ' — Model adı hatalı olabilir; "Modelleri getir" ile listeden model seç.';
+  }
+  if(status === 403){
+    return 'Erişim reddedildi (403). Anahtarın bu API yetkisine sahip olmayabilir veya bölge kısıtlaması olabilir. Mesaj: ' + apiMsg;
+  }
+  if(status === 404){
+    return 'Model bulunamadı (404): "' + getAiModel() + '" adında kullanılabilir model yok. Yukarıdaki "Modelleri getir" butonuna basıp listeden bir model seç.';
+  }
+  if(status === 429){
+    return 'Ücretsiz kota / hız limiti aşıldı (429). Yaklaşık 1 dakika bekle ve tekrar dene. Sık oluyorsa model adında "flash-lite" olan bir model seç (limitleri daha geniştir).';
+  }
+  if(status >= 500){
+    return 'Google sunucusunda geçici bir hata var (' + status + '). 15-30 saniye sonra tekrar dene.';
+  }
+  return 'Beklenmeyen hata (' + status + '): ' + apiMsg;
+}
+
+async function geminiRequest(model, bodyObj){
+  const key = getAiKey();
+  if(!key){
+    throw { status: 0, friendly: 'Önce API anahtarını kutuya yapıştır. Anahtarı https://aistudio.google.com/apikey adresinden ücretsiz alabilirsin.' };
+  }
+  persistAiKey(false);
+  const cleanModel = (model || getAiModel()).trim().replace(/^models\//, '');
+  const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(cleanModel) + ':generateContent';
+  let res;
+  try {
+    res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify(bodyObj)
+    });
+  } catch(netErr){
+    throw { status: 0, friendly: 'İnternete bağlanılamadı ("Failed to fetch"). İnternet bağlantını kontrol et; antivirüs/güvenlik duvarı tarayıcının Google API adresine erişimini engelliyor olabilir.' };
+  }
+  const rawText = await res.text();
+  let data = null;
+  try { data = JSON.parse(rawText); } catch(e) {}
+  if(!res.ok){
+    throw { status: res.status, triedModel: cleanModel, friendly: geminiErrorMessage(res.status, data, rawText) };
+  }
+  return data;
+}
+
+function extractGeminiText(data){
+  if(data && data.promptFeedback && data.promptFeedback.blockReason){
+    return { text: '', err: 'İstek Google güvenlik filtresine takıldı (' + data.promptFeedback.blockReason + '). Soruyu biraz daha teknik/elektronik bağlamında yeniden yazmayı dene.' };
+  }
+  const cand = data && data.candidates && data.candidates[0];
+  if(!cand || !cand.content || !cand.content.parts){
+    return { text: '', err: 'Yanıt boş döndü. Model yük altında olabilir veya cevap filtreye takılmış olabilir; tekrar dene.' };
+  }
+  const txt = cand.content.parts.filter(p => p && typeof p.text === 'string' && !p.thought).map(p => p.text).join('\n');
+  if(!txt.trim()){
+    return { text: '', err: 'Model metin üretmedi (finishReason: ' + (cand.finishReason || '?') + '). Tekrar dene veya farklı bir "flash" modeli seç.' };
+  }
+  return { text: txt, err: '' };
+}
+
+async function fetchModelsListRaw(){
+  const key = getAiKey();
+  if(!key) throw { status: 0, friendly: 'Önce API anahtarını kutuya yapıştır.' };
+  persistAiKey(false);
+  let res;
+  try {
+    res = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', {
+      method: 'GET',
+      headers: { 'x-goog-api-key': key }
+    });
+  } catch(netErr){
+    throw { status: 0, friendly: 'Model listesi alınamadı: İnternet bağlantısını kontrol et.' };
+  }
+  const rawText = await res.text();
+  let data = null;
+  try { data = JSON.parse(rawText); } catch(e) {}
+  if(!res.ok) throw { status: res.status, friendly: geminiErrorMessage(res.status, data, rawText) };
+
+  return (data.models || []).filter(m =>
+    m.supportedGenerationMethods &&
+    m.supportedGenerationMethods.includes('generateContent') &&
+    !/embed|aqa|imagen|veo|tts|audio|image|nano-banana/i.test(m.name)
+  ).map(m => ({
+    id: String(m.name).replace(/^models\//, ''),
+    label: m.displayName || m.name
+  }));
+}
+
+// Modelleri "ücretsiz anahtarda cevap verme olasılığı en yüksek" sırasına dizer
+function rankModelCandidates(list){
+  const score = (id) => {
+    const s = id.toLowerCase();
+    const isPreview = /preview|exp/.test(s) ? 1 : 0;
+    const isLite = /flash-lite|lite/.test(s) ? 1 : 0;
+    const isFlash = /flash/.test(s) ? 1 : 0;
+    if(isPreview && isLite && isFlash) return 15;
+    if(!isPreview && isFlash && isLite) return 10;
+    if(!isPreview && isFlash && !isLite) return 20;
+    if(isFlash) return 30;
+    if(!isPreview && /pro/.test(s)) return 40;
+    return 60;
+  };
+  return list.slice().sort((a, b) => {
+    const sa = score(a.id), sb = score(b.id);
+    if(sa !== sb) return sa - sb;
+    return b.id.localeCompare(a.id, undefined, { numeric: true });
+  });
+}
+
+function populateModelSelect(list, selectedId){
+  const sel = document.getElementById('aiModel');
+  const items = (list && list.length) ? list : [{ id: selectedId || 'gemini-2.5-flash' }];
+  sel.innerHTML = items.map(m => `<option value="${String(m.id).replace(/"/g,'&quot;')}">${String(m.id).replace(/</g,'&lt;')}</option>`).join('');
+  if(selectedId && items.some(m => m.id === selectedId)) sel.value = selectedId;
+  else if(items[0]) sel.value = items[0].id;
+  saveAiModel();
+}
+
+let aiWorkingModel = ''; // Bu oturumda gerçekten cevap verdiği doğrulanmış model
+
+async function generateWithAutoModel(bodyObj){
+  // Aday sırası: bu oturumda çalışan model -> kutuda seçili model -> canlı listedeki sıralı modeller
+  const ordered = [];
+  if(aiWorkingModel) ordered.push(aiWorkingModel);
+  const cur = getAiModel();
+  if(cur && !ordered.includes(cur)) ordered.push(cur);
+
+  let listCache = null;
+  const ensureList = async () => {
+    if(!listCache) {
+      const rawList = await fetchModelsListRaw();
+      listCache = rankModelCandidates(rawList);
+      if(!listCache.length) throw { status: 404, friendly: 'Hesabında metin üreten model listelenemedi.' };
+      populateModelSelect(listCache, aiWorkingModel || cur);
+    }
+    return listCache;
+  };
+
+  const MAX_TRIES = 8;
+  let lastErr = null;
+  const triedIds = [];
+
+  for(let attempt = 0; attempt < MAX_TRIES; attempt++){
+    let candidate = ordered[attempt];
+    if(!candidate || triedIds.includes(candidate)){
+      const list = await ensureList();
+      candidate = list.map(m => m.id).find(id => !triedIds.includes(id));
+      if(!candidate) break;
+      if(!ordered.includes(candidate)) ordered.push(candidate);
+    }
+    triedIds.push(candidate);
+    setAiStatus('Cevap veren model aranıyor (' + triedIds.length + '): ' + candidate + ' deneniyor...', 'warn');
+    try {
+      const data = await geminiRequest(candidate, bodyObj);
+      const outCheck = extractGeminiText(data);
+      if(outCheck.err){
+        lastErr = { status: 200, friendly: outCheck.err };
+        continue;
+      }
+      aiWorkingModel = candidate;
+      try {
+        if(listCache && listCache.length) populateModelSelect(listCache, candidate);
+        else {
+          const sel = document.getElementById('aiModel');
+          if(!sel.innerHTML.includes('value="' + candidate + '"')){
+            sel.innerHTML += '<option value="' + candidate.replace(/"/g,'&quot;') + '">' + candidate.replace(/</g,'&lt;') + '</option>';
+          }
+          sel.value = candidate;
+        }
+        saveAiModel();
+      } catch(_e){}
+      return { data: data, usedModel: candidate };
+    } catch(e){
+      lastErr = e;
+      const st = e.status || 0;
+      const isKeyErr = st === 400 && /geçersiz|API_KEY_INVALID/i.test(e.friendly || '');
+      if(st === 403 || st === 0 || isKeyErr) throw e;
+      continue;
+    }
+  }
+
+  if(lastErr && lastErr.status === 429){
+    throw { status: 429, friendly: 'Denenen ' + triedIds.length + ' modelin de kota/hız limiti dolu (429). Ücretsiz kotanın dakikalık veya günlük sınırı dolmuş olabilir; 1-5 dakika bekleyip tekrar dene.' };
+  }
+  if(lastErr && lastErr.status === 404){
+    throw { status: 404, friendly: 'Denenen ' + triedIds.length + ' model (' + triedIds.join(', ') + ') hiçbiri cevap vermedi (404). Bu API anahtarının bağlı olduğu Google projesinde ücretsiz metin üretimi kapalı olabilir. https://aistudio.google.com/apikey adresinde yeni bir proje seçerek yeni anahtar oluşturmayı dene veya bana bu mesajı göster.' };
+  }
+  throw lastErr || { status: 0, friendly: 'Beklenmeyen bağlantı hatası.' };
+}
+
+async function testGeminiConnection(){
+  if(!getAiKey()){
+    setAiStatus('Önce anahtarı kutuya yapıştır.', 'err');
+    return;
+  }
+  setAiStatus('Bağlantı test ediliyor...', 'warn');
+  try {
+    const r = await generateWithAutoModel({
+      systemInstruction: { parts: [{ text: 'Kısa cevap ver.' }] },
+      contents: [{ role: 'user', parts: [{ text: 'Sadece "Bağlantı başarılı" yaz.' }] }],
+      generationConfig: { maxOutputTokens: 1024, temperature: 0 }
+    });
+    setAiStatus('Bağlantı başarılı! Senin anahtarında çalışan model: "' + r.usedModel + '". Cevap: ' + (extractGeminiText(r.data).text || '').trim().slice(0,80) + ' — Artık sohbet edebilirsin.', 'ok');
+  } catch(e){
+    setAiStatus(e.friendly || ('Bağlantı hatası: ' + (e.message || e)), 'err');
+  }
+}
+
+async function fetchGeminiModels(){
+  const key = getAiKey();
+  if(!key){
+    setAiStatus('Önce API anahtarını kutuya yapıştır.', 'err');
+    return;
+  }
+  setAiStatus('Hesabındaki modeller Google\'dan çekiliyor ve çalışan model test ediliyor...', 'warn');
+  try {
+    const list = rankModelCandidates(await fetchModelsListRaw());
+    if(!list.length){
+      setAiStatus('Hesabında metin üreten model listelenemedi.', 'warn');
+      return;
+    }
+    populateModelSelect(list, list[0].id);
+    await testGeminiConnection();
+  } catch(e){
+    setAiStatus(e.friendly || ('Model listesi alınamadı: ' + (e.message || 'Ağ hatası')), 'err');
+  }
+}
+
+function escAi(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function formatAiMarkdown(text){
+  const partsArr = String(text).split(/```([\s\S]*?)```/g);
+  let html = '';
+  for(let i=0; i<partsArr.length; i++){
+    if(i % 2 === 1){
+      // Kod bloğu: dil etiketini temizle
+      let code = partsArr[i];
+      code = code.replace(/^(c\+\+|cpp|arduino|ino|python|py|javascript|js|bash|sh|ini|text)?\n/i, '');
+      html += '<pre style="margin:8px 0;user-select:all">' + escAi(code.replace(/\n$/,'')) + '</pre>';
+    } else {
+      let seg = escAi(partsArr[i]);
+      seg = seg.replace(/`([^`\n]+)`/g, '<code class="inline">$1</code>');
+      seg = seg.replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>');
+      seg = seg.replace(/\n/g, '<br>');
+      html += seg;
+    }
+  }
+  return html;
+}
+
+function renderAiChat(){
+  const log = document.getElementById('aiChatLog');
+  if(!aiChatItems.length){
+    log.innerHTML = '<div class="muted" style="text-align:center;padding:30px 10px">Henüz mesaj yok.<br>Sol alttaki hazır örnek butonlardan birine basabilir veya aşağıya kendi sorunu yazabilirsin.<br><span class="small">Örnek: "12V solenoid vana ile musluğu 5 saniye açan devreyi ESP32 ile tasarla."</span></div>';
+    return;
+  }
+  log.innerHTML = aiChatItems.map((m, idx) => {
+    const cls = m.role === 'user' ? 'chat-user' : m.role === 'error' ? 'chat-err' : 'chat-ai';
+    const who = m.role === 'user' ? 'Sen' : m.role === 'error' ? '⚠️ Hata / Uyarı' : '🤖 Elektronik Asistan';
+    const isTemp = m.text === '⏳ Gemini düşünüyor...';
+    const saveBtn = (m.role === 'ai' && !isTemp)
+      ? `<div style="margin-top:8px"><button class="secondary lib-btn-sm" onclick="saveAiBubbleToLibrary(${idx})">💾 Bu cevabı projeye kaydet</button></div>` : '';
+    return `<div class="chat-bubble ${cls}"><div class="small muted" style="margin-bottom:4px;font-weight:700">${who}</div><div>${formatAiMarkdown(m.text)}</div>${saveBtn}</div>`;
+  }).join('');
+  log.scrollTop = log.scrollHeight;
+}
+
+function aiPromptKey(ev){
+  if(ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)){
+    ev.preventDefault();
+    sendAiMessage();
+  }
+}
+
+function setAiPreset(key){
+  const el = document.getElementById('aiPrompt');
+  el.value = AI_PRESETS[key] || '';
+  el.focus();
+}
+
+function clearAiChat(){
+  aiHistory = [];
+  aiChatItems = [];
+  renderAiChat();
+  setAiStatus('Sohbet geçmişi temizlendi. (Kayıtlı API anahtarın durmaya devam ediyor.)', 'ok');
+}
+
+function exportAiChat(){
+  if(!aiChatItems.length){ alert('Henüz indirilecek mesaj yok.'); return; }
+  const text = aiChatItems.map(m => {
+    const who = m.role === 'user' ? 'SEN' : m.role === 'error' ? 'HATA' : 'ELEKTRONİK ASİSTAN';
+    return '=== ' + who + ' ===\n' + m.text + '\n';
+  }).join('\n----------------------------------------\n\n');
+  const blob = new Blob(['\ufeff' + text], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'elektronik_asistan_sohbet.txt';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  // İndirilen proje arşivde de kaybolmasın diye otomatik bir kopyasını Kayıtlı Projeler'e ekle
+  if(typeof saveLibRecordDirect === 'function'){
+    const firstUser = (aiChatItems.find(x => x.role === 'user') || {}).text || 'Yapay Zekâ Sohbeti';
+    const htmlBody = aiChatItems.filter(x => x.role !== 'error').map(x => {
+      const who = x.role === 'user' ? '👤 Sen' : '🤖 Elektronik Asistan';
+      return `<div class="small muted" style="font-weight:700;margin-top:10px">${who}</div>` + formatAiMarkdown(x.text);
+    }).join('<hr style="border:0;border-top:1px dashed #cbd5e1;margin:10px 0">');
+    saveLibRecordDirect(suggestLibTitle(firstUser), 'Yapay Zekâ', text, htmlBody, '');
+    setAiStatus('Sohbet .txt olarak indirildi VE 📚 Kayıtlı Projeler arşivine de otomatik kaydedildi.', 'ok');
+  }
+}
+
+async function sendAiMessage(){
+  if(aiBusy) return;
+  const inp = document.getElementById('aiPrompt');
+  const userText = inp.value.trim();
+  if(!userText) return;
+  if(!getAiKey()){
+    setAiStatus('Önce yukarıdaki kutuya Gemini API anahtarını yapıştır ve "Ayarları kaydet"e bas.', 'err');
+    document.getElementById('aiKey').focus();
+    return;
+  }
+
+  // Bağlam ekleri
+  let fullUserText = userText;
+  const extras = [];
+  if(document.getElementById('aiAttachProj').checked){
+    const projEl = document.getElementById('projOut');
+    const cleanProj = (projEl.textContent || projEl.innerText || '').trim().slice(0, 6000);
+    if(cleanProj) extras.push('Kullanıcının programda şu an açık olan proje taslağı (bağlam olarak incele; istenirse eleştir/düzelt/geliştir):\n---\n' + cleanProj + '\n---');
+  }
+  if(document.getElementById('aiAskSchematic').checked){
+    extras.push('Eğer bu mesaj yeni bir devre/proje tasarımı isteğiyse cevabında pin-pin bağlantı tablosu (hangi uç nereye bağlanacak) ve mümkünse basit ASCII bağlantı şeması bulunsun. Sadece kısa bir takip sorusuysa şemayı tekrarlama.');
+  }
+  if(extras.length) fullUserText = userText + '\n\n' + extras.join('\n\n');
+
+  const btn = document.getElementById('aiSendBtn');
+  aiBusy = true;
+  btn.disabled = true;
+  btn.textContent = 'Düşünüyor...';
+
+  const userMsg = { role: 'user', parts: [{ text: fullUserText }] };
+  const contents = aiHistory.concat([userMsg]);
+  const modelUsed = getAiModel();
+
+  aiChatItems.push({ role: 'user', text: userText });
+  aiChatItems.push({ role: 'ai', text: '⏳ Gemini düşünüyor...' });
+  inp.value = '';
+  renderAiChat();
+
+  try {
+    const r = await generateWithAutoModel({
+      systemInstruction: { parts: [{ text: AI_SYSTEM_PROMPT }] },
+      contents: contents,
+      generationConfig: { temperature: 0.35, maxOutputTokens: 8192 }
+    });
+    const data = r.data;
+    const out = extractGeminiText(data);
+    aiChatItems.pop(); // "düşünüyor" satırını kaldır
+    if(out.err){
+      aiChatItems.push({ role: 'error', text: out.err });
+      setAiStatus(out.err, 'warn');
+    } else {
+      aiChatItems.push({ role: 'ai', text: out.text });
+      // Başarılı mesajları geçmişe kaydet (son 20 mesajı tut, context şişmesin)
+      aiHistory.push(userMsg);
+      aiHistory.push({ role: 'model', parts: [{ text: out.text }] });
+      if(aiHistory.length > 20) aiHistory = aiHistory.slice(aiHistory.length - 20);
+      setAiStatus('Cevap alındı (' + r.usedModel + '). Devam sorusu sorabilirsin.', 'ok');
+    }
+  } catch(e){
+    aiChatItems.pop();
+    aiChatItems.push({ role: 'error', text: e.friendly || ('Beklenmeyen hata: ' + (e.message || e)) });
+    setAiStatus(e.friendly || 'Beklenmeyen bir hata oluştu.', 'err');
+  } finally {
+    aiBusy = false;
+    btn.disabled = false;
+    btn.textContent = 'Gönder';
+    renderAiChat();
+  }
+}
+
+// Başlangıç / Asistan sekmesinden soruyu doğrudan yapay zekâya aktar
+function sendHomeQuestionToAi(fromAssistant){
+  const txt = (document.getElementById(fromAssistant ? 'assistantInput' : 'q').value || '').trim();
+  openTab('ai');
+  if(txt) document.getElementById('aiPrompt').value = txt;
+  if(getAiKey() && txt){
+    sendAiMessage();
+  } else {
+    setAiStatus('Sorun aşağıdaki kutuya kopyalandı. Göndermek için Gemini API anahtarını yukarıya yapıştır.', 'warn');
+    document.getElementById('aiKey').focus();
+  }
+}
+
+initAiPanel();
+</script>
+<script>
+// ================= KAYITLI PROJELER (ELEKTRONİK ASİSTAN İÇ ARŞİVİ) =================
+const LIB_STORAGE_KEY = 'ea_saved_projects_v1';
+const LIB_CATS = ['Yapay Zekâ', 'Otomasyon', 'Şematik / PCB', 'Drone', 'Not / Arşiv'];
+let libItems = [];
+let libPendingPayload = null;
+let libModalMode = 'save';
+let libRenameTargetId = '';
+let libOpenDetailId = '';
+let libBannerText = '';
+
+function libLoadStorage(){
+  try {
+    const raw = __webMemStorage.getItem(LIB_STORAGE_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    libItems = Array.isArray(arr) ? arr.filter(x => x && x.id && typeof x.title === 'string') : [];
+  } catch(e) {
+    libItems = [];
+  }
+}
+function libSaveStorage(){
+  try {
+    __webMemStorage.setItem(LIB_STORAGE_KEY, JSON.stringify(libItems));
+    return true;
+  } catch(e) {
+    alert('Arşiv hafızası doldu veya yazılamadı! Önce "Tümünü Yedekle (.json)" ile yedek al, sonra en alttaki Arşiv Çöp Kutusundan gereksiz kayıtları kalıcı sil.');
+    return false;
+  }
+}
+function libMakeId(){
+  return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+}
+function libFormatDate(ts){
+  try {
+    return new Date(ts).toLocaleString('tr-TR', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
+  } catch(e) { return ''; }
+}
+function libNormCat(cat){
+  return LIB_CATS.includes(cat) ? cat : 'Not / Arşiv';
+}
+function guessLibCategory(text){
+  const s = String(text || '').toLowerCase();
+  if(/drone|quadcopter|pervane|\blipo\b|betaflight|motor\s*kv/.test(s)) return 'Drone';
+  if(/pcb|kicad|pertinaks|lehim|toner transfer|şematik çiz|netlist/.test(s)) return 'Şematik / PCB';
+  if(/vana|musluk|sulama|solenoid|kapı kilidi|zaman rölesi|motor sürüc|hız kontrol/.test(s)) return 'Otomasyon';
+  return 'Yapay Zekâ';
+}
+function suggestLibTitle(raw){
+  const clean = String(raw || '').replace(/\s+/g, ' ').trim();
+  if(!clean) return 'Elektronik Projesi';
+  if(clean.length <= 48) return clean;
+  const cut = clean.slice(0, 48);
+  const lastSpace = cut.lastIndexOf(' ');
+  return (lastSpace > 20 ? cut.slice(0, lastSpace) : cut) + '...';
+}
+function htmlToPlainText(html){
+  const src = String(html || '');
+  try {
+    const div = document.createElement('div');
+    div.innerHTML = src.replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|li|h[1-6]|pre|ul)>/gi, '\n').replace(/<li>/gi, '• ');
+    const t = (div.textContent || div.innerText || '').trim();
+    if(t && t.length > 5 && t !== src) return t.replace(/\n{3,}/g, '\n\n');
+  } catch(e) {}
+  return src
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(p|li|h[1-6]|pre|ul)>/gi, '\n')
+    .replace(/<li>/gi, '• ')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+    .replace(/\n{3,}/g, '\n\n').trim();
+}
+function downloadBlobHelper(blob, filename){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function libSafeFilename(s){
+  const trMap = { 'ç':'c','Ç':'C','ğ':'g','Ğ':'G','ı':'i','İ':'I','ö':'o','Ö':'O','ş':'s','Ş':'S','ü':'u','Ü':'U' };
+  const mapped = String(s || 'proje').split('').map(ch => trMap[ch] || ch).join('');
+  return mapped.replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 60) || 'proje';
+}
+
+function saveLibRecordDirect(title, cat, text, html, svg){
+  const item = {
+    id: libMakeId(),
+    title: String(title || 'Adsız Proje').trim() || 'Adsız Proje',
+    cat: libNormCat(cat),
+    text: String(text || ''),
+    html: html || formatAiMarkdown(text || ''),
+    svg: svg || '',
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    deletedAt: 0
+  };
+  libItems.unshift(item);
+  if(!libSaveStorage()){
+    libItems = libItems.filter(x => x.id !== item.id);
+    return null;
+  }
+  return item;
+}
+
+// --- Kaydetme Modalı ---
+function openLibSaveModal(payload, defaultTitle, defaultCat){
+  libModalMode = 'save';
+  libPendingPayload = payload;
+  document.getElementById('libModalHeading').textContent = 'Projeyi Arşive Kaydet';
+  document.getElementById('libModalTitle').value = defaultTitle || 'Elektronik Projesi';
+  document.getElementById('libModalCat').value = libNormCat(defaultCat);
+  document.getElementById('libSaveModal').style.display = 'flex';
+  const inp = document.getElementById('libModalTitle');
+  inp.focus();
+  if(typeof inp.select === 'function') inp.select();
+}
+function openLibRenameModal(id){
+  const it = libItems.find(x => x.id === id);
+  if(!it) return;
+  libModalMode = 'rename';
+  libRenameTargetId = id;
+  libPendingPayload = null;
+  document.getElementById('libModalHeading').textContent = 'Proje Adını / Kategorisini Değiştir';
+  document.getElementById('libModalTitle').value = it.title;
+  document.getElementById('libModalCat').value = libNormCat(it.cat);
+  document.getElementById('libSaveModal').style.display = 'flex';
+}
+function closeLibModal(){
+  document.getElementById('libSaveModal').style.display = 'none';
+  libPendingPayload = null;
+}
+function confirmLibSave(){
+  const title = (document.getElementById('libModalTitle').value || '').trim() || 'Adsız Proje';
+  const cat = libNormCat(document.getElementById('libModalCat').value);
+
+  if(libModalMode === 'rename'){
+    const it = libItems.find(x => x.id === libRenameTargetId);
+    if(it){
+      it.title = title;
+      it.cat = cat;
+      it.updatedAt = Date.now();
+      libSaveStorage();
+      closeLibModal();
+      libBannerText = '✔ Proje adı güncellendi: ' + title;
+      renderLibrary();
+      if(libOpenDetailId === it.id) openLibDetail(it.id);
+    }
+    return;
+  }
+
+  if(libModalMode === 'save' && libPendingPayload){
+    const p = libPendingPayload;
+    const item = saveLibRecordDirect(title, cat, p.text, p.html, p.svg);
+    closeLibModal();
+    if(item){
+      libOpenDetailId = item.id;
+      libBannerText = '✔ "' + item.title + '" arşive kaydedildi! Bundan sonra üstteki turuncu "📚 Kayıtlı Projeler" sekmesinden her zaman açabilirsin.';
+      openTab('library');
+      renderLibrary();
+      openLibDetail(item.id);
+    }
+  }
+}
+
+// --- Farklı bölümlerden kaydetme girişleri ---
+function saveWholeAiChatToLibrary(){
+  const items = aiChatItems.filter(x => x.role !== 'error' && x.text !== '⏳ Gemini düşünüyor...');
+  if(!items.length){
+    alert('Henüz kaydedilecek sohbet yok. Önce bir soru sor ve cevap al.');
+    return;
+  }
+  const text = items.map(m => '=== ' + (m.role === 'user' ? 'SEN' : 'ELEKTRONİK ASİSTAN') + ' ===\n' + m.text + '\n').join('\n----------------------------------------\n\n');
+  const html = items.map(m => {
+    const who = m.role === 'user' ? '👤 Sen' : '🤖 Elektronik Asistan';
+    return `<div class="small muted" style="font-weight:700;margin-top:10px">${who}</div>` + formatAiMarkdown(m.text);
+  }).join('<hr style="border:0;border-top:1px dashed #cbd5e1;margin:10px 0">');
+  const firstUser = (items.find(x => x.role === 'user') || {}).text || 'Yapay Zekâ Sohbeti';
+  openLibSaveModal({ text, html, svg: '' }, suggestLibTitle(firstUser), guessLibCategory(text));
+}
+
+function saveAiBubbleToLibrary(idx){
+  const m = aiChatItems[idx];
+  if(!m || m.role !== 'ai' || m.text === '⏳ Gemini düşünüyor...') return;
+  let userQ = '';
+  for(let i = idx - 1; i >= 0; i--){
+    if(aiChatItems[i].role === 'user'){ userQ = aiChatItems[i].text; break; }
+  }
+  const text = (userQ ? 'SORU:\n' + userQ + '\n\n' : '') + 'ELEKTRONİK ASİSTAN CEVABI:\n' + m.text;
+  const html = (userQ ? '<div class="note" style="margin-top:0"><b>Soru:</b><br>' + formatAiMarkdown(userQ) + '</div>' : '') + formatAiMarkdown(m.text);
+  openLibSaveModal({ text, html, svg: '' }, suggestLibTitle(userQ || m.text), guessLibCategory(text));
+}
+
+function saveTemplateProjectToLibrary(){
+  if(typeof generateProject === 'function') generateProject();
+  const outHtml = document.getElementById('projOut').innerHTML || '';
+  const svgStr = document.getElementById('projSvg').innerHTML || '';
+  const m = outHtml.match(/<h3>([\s\S]*?)<\/h3>/);
+  const title = m ? m[1].replace(/<[^>]+>/g, '') : 'Proje Tasarla Planı';
+  const text = htmlToPlainText(outHtml);
+  openLibSaveModal({ text, html: outHtml, svg: svgStr }, title, 'Otomasyon');
+}
+
+function savePcbToLibrary(){
+  const svgEl = document.getElementById('pcbSvg');
+  const inner = svgEl ? svgEl.innerHTML : '';
+  const svgStr = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" font-family="Segoe UI, Arial, sans-serif" style="width:100%;max-width:760px">' + inner + '</svg>';
+  const netText = (document.getElementById('pcbNetlist') || {}).textContent || '';
+  const pCount = (typeof parts !== 'undefined') ? parts.length : 0;
+  const partsText = (typeof parts !== 'undefined') ? parts.map(p => '#' + p.id + ' ' + p.label).join(', ') : '';
+  const text = 'PARÇALAR:\n' + (partsText || '(yok)') + '\n\nBAĞLANTI (NET) LİSTESİ:\n' + netText;
+  const html = '<h3>Parçalar</h3><p>' + escAi(partsText || '(parça yok)') + '</p><h3>Bağlantı (Net) Listesi</h3><pre>' + escAi(netText) + '</pre>';
+  openLibSaveModal({ text, html, svg: svgStr }, 'Devre Şeması (' + pCount + ' parça)', 'Şematik / PCB');
+}
+
+// --- Listeleme ve Arama ---
+function showLibInfo(msg){
+  libBannerText = msg || '';
+  const bar = document.getElementById('libInfoBar');
+  if(bar){
+    bar.textContent = libBannerText;
+    bar.style.display = libBannerText ? 'block' : 'none';
+  }
+}
+
+function renderLibrary(){
+  const listEl = document.getElementById('libList');
+  if(!listEl) return;
+
+  const trashItems = libItems.filter(x => x.deletedAt);
+  const activeItems = libItems.filter(x => !x.deletedAt);
+
+  const tc = document.getElementById('libTrashCount');
+  if(tc) tc.textContent = String(trashItems.length);
+  const tl = document.getElementById('libTrashList');
+  if(tl){
+    tl.innerHTML = trashItems.length
+      ? trashItems.map(it => `<div class="lib-card" style="border-left-color:#94a3b8;opacity:0.85">
+          <b>${escAi(it.title)}</b> <span class="small muted">(${escAi(it.cat)} — silinme: ${libFormatDate(it.deletedAt)})</span>
+          <div style="margin-top:6px">
+            <button class="lib-btn-sm" onclick="restoreLibItem('${it.id}')">Geri yükle</button>
+            <button class="secondary lib-btn-sm" onclick="purgeLibItem('${it.id}')">Kalıcı sil</button>
+          </div>
+        </div>`).join('')
+      : '<p class="small muted">Çöp kutusu boş.</p>';
+  }
+
+  const q = (document.getElementById('libSearch').value || '').toLowerCase().trim();
+  const fc = document.getElementById('libFilterCat').value || '';
+  const filtered = activeItems.filter(it => {
+    if(fc && it.cat !== fc) return false;
+    if(q && !(it.title.toLowerCase().includes(q) || (it.text || '').toLowerCase().includes(q))) return false;
+    return true;
+  });
+
+  showLibInfo(libBannerText);
+
+  if(!activeItems.length){
+    listEl.innerHTML = `<div class="note" style="margin-top:0">
+      <b>Arşivin henüz boş.</b> Projelerini buraya eklemek için 4 kolay yol var:<br>
+      <ul>
+        <li>🤖 <b>Yapay Zekâ</b> sekmesinde bir cevabın altındaki <b>"💾 Bu cevabı projeye kaydet"</b> butonuna bas veya sohbetin tamamını kaydet.</li>
+        <li>⚙️ <b>Proje Tasarla</b> sekmesinde <b>"💾 Planı ve Şemayı Kaydet"</b> butonuna bas (şemasıyla birlikte kaydeder).</li>
+        <li>🔌 <b>Şematik / PCB</b> sekmesinde çizdiğin devrede <b>"💾 Devreyi Kaydet"</b> butonuna bas.</li>
+        <li>📄 İnternetten veya eskiden indirdiğin <b>.txt</b> dosyalarını yukarıdaki <b>".txt Dosyasından Yükle"</b> butonuyla içeri al.</li>
+      </ul>
+    </div>`;
+  } else if(!filtered.length){
+    listEl.innerHTML = '<p class="muted">Aramana / filtreye uygun proje bulunamadı.</p>';
+  } else {
+    listEl.innerHTML = filtered.map(it => {
+      const snip = (it.text || '').replace(/\s+/g, ' ').slice(0, 160);
+      return `<div class="lib-card">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center">
+          <b style="font-size:16px">${escAi(it.title)}</b>
+          <span class="badge-cat">${escAi(it.cat)}</span>
+        </div>
+        <div class="small muted" style="margin:4px 0">📅 ${libFormatDate(it.createdAt)}${it.svg ? ' • 📐 Şeması kayıtlı' : ''}</div>
+        <div class="small" style="color:#334155;margin:6px 0">${escAi(snip)}${(it.text || '').length > 160 ? '...' : ''}</div>
+        <div style="margin-top:8px">
+          <button class="lib-btn-sm" onclick="openLibDetail('${it.id}')">Aç</button>
+          <button class="secondary lib-btn-sm" onclick="openLibEditor('${it.id}')">Düzenle</button>
+          <button class="secondary lib-btn-sm" onclick="sendLibItemToAi('${it.id}')">🤖 Yapay Zekâ'da Aç</button>
+          <button class="secondary lib-btn-sm" onclick="downloadLibItemTxt('${it.id}')">.txt İndir</button>
+          <button class="secondary lib-btn-sm" onclick="copyLibItemText('${it.id}')">Kopyala</button>
+          <button class="secondary lib-btn-sm" onclick="deleteLibItem('${it.id}')">Sil</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  if(libOpenDetailId){
+    const openIt = libItems.find(x => x.id === libOpenDetailId && !x.deletedAt);
+    if(!openIt) closeLibDetail();
+  }
+}
+
+// --- Detay görünümü ---
+function openLibDetail(id){
+  const it = libItems.find(x => x.id === id && !x.deletedAt);
+  if(!it) return;
+  libOpenDetailId = id;
+  const card = document.getElementById('libDetailCard');
+  const bodyHtml = it.html || formatAiMarkdown(it.text || '');
+  card.innerHTML = `
+    <div style="margin-bottom:10px">
+      <button class="secondary lib-btn-sm" onclick="closeLibDetail()">← Listeye dön</button>
+      <button class="lib-btn-sm" onclick="openLibEditor('${it.id}')">✏️ Düzenle</button>
+      <button class="lib-btn-sm" onclick="sendLibItemToAi('${it.id}')">🤖 Yapay Zekâ ile Devam Et</button>
+      <button class="secondary lib-btn-sm" onclick="downloadLibItemTxt('${it.id}')">.txt indir</button>
+      ${it.svg ? `<button class="secondary lib-btn-sm" onclick="downloadLibItemSvg('${it.id}')">Şemayı SVG indir</button>` : ''}
+      <button class="secondary lib-btn-sm" onclick="copyLibItemText('${it.id}')">Kopyala</button>
+      <button class="secondary lib-btn-sm" onclick="openLibRenameModal('${it.id}')">Adını değiştir</button>
+      <button class="secondary lib-btn-sm" onclick="deleteLibItem('${it.id}')">Sil</button>
+    </div>
+    <span class="badge-cat">${escAi(it.cat)}</span>
+    <h2 style="margin-top:8px">${escAi(it.title)}</h2>
+    <p class="small muted">Kayıt tarihi: ${libFormatDate(it.createdAt)}</p>
+    ${it.svg ? `<div style="margin:12px 0;background:#fff;padding:8px;border:1px solid var(--line);border-radius:10px">${it.svg}</div>` : ''}
+    <div class="lib-detail-body">${bodyHtml}</div>
+    <details style="margin-top:14px">
+      <summary style="cursor:pointer" class="small muted">Düz metin / hizalı ASCII şema görünümü</summary>
+      <pre style="margin-top:8px;background:#f8fafc;color:#0f172a;border:1px solid #cbd5e1">${escAi(it.text || '')}</pre>
+    </details>
+  `;
+  card.style.display = 'block';
+  if(typeof card.scrollIntoView === 'function') card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function closeLibDetail(){
+  libOpenDetailId = '';
+  const card = document.getElementById('libDetailCard');
+  card.style.display = 'none';
+  card.innerHTML = '';
+}
+
+// --- Editör (yeni not veya mevcut proje düzenleme) ---
+function openLibEditor(id){
+  const card = document.getElementById('libEditorCard');
+  const it = id ? libItems.find(x => x.id === id) : null;
+  document.getElementById('libEditorId').value = it ? it.id : '';
+  document.getElementById('libEditorHeading').textContent = it ? 'Projeyi Düzenle' : 'Yeni Not / Proje Ekle';
+  document.getElementById('libEditorTitle').value = it ? it.title : '';
+  document.getElementById('libEditorCat').value = it ? libNormCat(it.cat) : 'Not / Arşiv';
+  document.getElementById('libEditorText').value = it ? (it.text || '') : '';
+  card.style.display = 'block';
+  if(typeof card.scrollIntoView === 'function') card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.getElementById('libEditorTitle').focus();
+}
+function closeLibEditor(){
+  document.getElementById('libEditorCard').style.display = 'none';
+}
+function saveLibEditor(){
+  const id = document.getElementById('libEditorId').value;
+  const title = (document.getElementById('libEditorTitle').value || '').trim() || 'Adsız Proje';
+  const cat = libNormCat(document.getElementById('libEditorCat').value);
+  const text = document.getElementById('libEditorText').value || '';
+  let savedId = id;
+
+  if(id){
+    const it = libItems.find(x => x.id === id);
+    if(it){
+      const textChanged = text !== it.text;
+      it.title = title;
+      it.cat = cat;
+      it.text = text;
+      if(textChanged || !it.html) it.html = formatAiMarkdown(text);
+      it.updatedAt = Date.now();
+      libSaveStorage();
+    }
+  } else {
+    const item = saveLibRecordDirect(title, cat, text, formatAiMarkdown(text), '');
+    if(!item) return;
+    savedId = item.id;
+  }
+  closeLibEditor();
+  libOpenDetailId = savedId;
+  libBannerText = '✔ "' + title + '" kaydedildi.';
+  renderLibrary();
+  openLibDetail(savedId);
+}
+
+// --- Silme (çöp kutusu), geri yükleme, yeniden adlandırma ---
+function deleteLibItem(id){
+  const it = libItems.find(x => x.id === id);
+  if(!it) return;
+  it.deletedAt = Date.now();
+  libSaveStorage();
+  if(libOpenDetailId === id) closeLibDetail();
+  libBannerText = 'Proje arşiv içi Çöp Kutusu\'na taşındı. Sayfanın en altındaki "Arşiv Çöp Kutusu"ndan geri yükleyebilirsin.';
+  renderLibrary();
+}
+function restoreLibItem(id){
+  const it = libItems.find(x => x.id === id);
+  if(!it) return;
+  it.deletedAt = 0;
+  libSaveStorage();
+  libBannerText = '✔ "' + it.title + '" arşive geri yüklendi.';
+  renderLibrary();
+}
+function purgeLibItem(id){
+  const it = libItems.find(x => x.id === id);
+  if(!it) return;
+  if(!confirm('"' + it.title + '" kalıcı olarak silinsin mi? Bu işlem geri alınamaz.')) return;
+  libItems = libItems.filter(x => x.id !== id);
+  libSaveStorage();
+  libBannerText = 'Kalıcı olarak silindi.';
+  renderLibrary();
+}
+
+// --- İndirme / Kopyalama / Yapay Zekâya aktarma ---
+function libFullText(it){
+  return 'PROJE: ' + it.title + '\nKategori: ' + it.cat + '\nTarih: ' + libFormatDate(it.createdAt) + '\n' + '='.repeat(50) + '\n\n' + (it.text || '') + '\n';
+}
+function downloadLibItemTxt(id){
+  const it = libItems.find(x => x.id === id);
+  if(!it) return;
+  downloadBlobHelper(new Blob(['\ufeff' + libFullText(it)], { type: 'text/plain;charset=utf-8' }), libSafeFilename(it.title) + '.txt');
+}
+function downloadLibItemSvg(id){
+  const it = libItems.find(x => x.id === id);
+  if(!it || !it.svg) return;
+  downloadBlobHelper(new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + it.svg], { type: 'image/svg+xml;charset=utf-8' }), libSafeFilename(it.title) + '.svg');
+}
+function copyLibItemText(id){
+  const it = libItems.find(x => x.id === id);
+  if(!it) return;
+  const txt = libFullText(it);
+  const fallback = () => {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      if(document.body) document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      if(ta.remove) ta.remove();
+      alert('Proje metni panoya kopyalandı!');
+    } catch(e) {
+      alert('Otomatik kopyalama engellendi. Projeyi açıp metni fareyle seçerek Ctrl+C ile kopyalayabilirsin.');
+    }
+  };
+  try {
+    if(typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(() => alert('Proje metni panoya kopyalandı!')).catch(fallback);
+    } else fallback();
+  } catch(e) { fallback(); }
+}
+function sendLibItemToAi(id){
+  const it = libItems.find(x => x.id === id && !x.deletedAt);
+  if(!it) return;
+  openTab('ai');
+  const inp = document.getElementById('aiPrompt');
+  inp.value = 'Aşağıda Elektronik Asistan arşivimden kayıtlı bir projem var:\n\n=== KAYITLI PROJE: ' + it.title + ' ===\n' + (it.text || '').slice(0, 14000) + '\n=== PROJE SONU ===\n\nBu proje hakkında isteğim: ';
+  setAiStatus('Kayıtlı proje ("' + it.title + '") mesaj kutusuna eklendi. Son satıra ne değiştirmek istediğini yazıp "Gönder"e bas.', 'ok');
+  inp.focus();
+  if(typeof inp.setSelectionRange === 'function') inp.setSelectionRange(inp.value.length, inp.value.length);
+}
+
+// --- Yedekleme (.json), Katalog (.html) ve İçe Aktarma ---
+function exportLibraryJson(){
+  const data = {
+    app: 'ElektronikAsistan',
+    type: 'project-library-backup',
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    items: libItems
+  };
+  downloadBlobHelper(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' }), 'Elektronik_Asistan_Projeler_Yedek.json');
+  showLibInfo('✔ Yedek dosyası (Elektronik_Asistan_Projeler_Yedek.json) senin bilgisayarına indirildi (İndirilenler klasörü).');
+}
+
+function exportLibraryHtml(){
+  const active = libItems.filter(x => !x.deletedAt);
+  if(!active.length){ alert('Katalog oluşturmak için arşivde kayıtlı proje olmalı.'); return; }
+  const body = active.map(it => `<section style="margin-bottom:28px;border:1px solid #d9e2ec;border-radius:10px;padding:16px;page-break-inside:avoid">
+    <h2 style="margin-top:0;color:#0b3d66">${escAi(it.title)}</h2>
+    <p style="color:#555;font-size:13px">Kategori: ${escAi(it.cat)} | Tarih: ${libFormatDate(it.createdAt)}</p>
+    ${it.svg ? `<div style="margin:10px 0">${it.svg}</div>` : ''}
+    <div>${it.html || formatAiMarkdown(it.text || '')}</div>
+  </section>`).join('\n');
+  const fullHtml = '<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>Elektronik Asistan - Kayıtlı Projelerim</title>' +
+    '<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:980px;margin:24px auto;padding:0 16px;color:#1e293b;line-height:1.5}pre{background:#0f1720;color:#e7eef7;padding:12px;border-radius:8px;overflow:auto;white-space:pre-wrap}svg{max-width:100%;height:auto}</style>' +
+    '</head><body><h1>📚 Elektronik Asistan — Kayıtlı Projelerim</h1><p>Oluşturma tarihi: ' + libFormatDate(Date.now()) + '</p>' + body + '</body></html>';
+  downloadBlobHelper(new Blob([fullHtml], { type: 'text/html;charset=utf-8' }), 'Elektronik_Asistan_Proje_Katalogu.html');
+  showLibInfo('✔ Tüm projeleri içeren katalog dosyası (Elektronik_Asistan_Proje_Katalogu.html) indirildi. Çift tıklayarak arşivi açmadan da okuyabilirsin.');
+}
+
+async function importLibraryTxt(ev){
+  const input = ev.target;
+  const files = input && input.files ? Array.from(input.files) : [];
+  if(!files.length) return;
+  const created = [];
+  for(const f of files){
+    try {
+      const txt = await f.text();
+      const title = String(f.name || 'İçe Aktarılan Proje').replace(/\.txt$/i, '').trim() || 'İçe Aktarılan Proje';
+      const it = saveLibRecordDirect(title, guessLibCategory(txt), txt, formatAiMarkdown(txt), '');
+      if(it) created.push(it);
+    } catch(e) {}
+  }
+  if(input) input.value = '';
+  libBannerText = '✔ ' + created.length + ' adet .txt dosyası Elektronik Asistan arşivine eklendi! Artık dosya indirmene gerek kalmadan buradan açabilirsin.';
+  renderLibrary();
+}
+
+async function importLibraryJson(ev){
+  const input = ev.target;
+  const file = input && input.files && input.files[0] ? input.files[0] : null;
+  if(!file) return;
+  try {
+    const raw = await file.text();
+    const data = JSON.parse(raw);
+    const arr = Array.isArray(data) ? data : (data && Array.isArray(data.items) ? data.items : null);
+    if(!arr) throw new Error('Dosya Elektronik Asistan yedek biçiminde değil.');
+    let added = 0;
+    arr.forEach(x => {
+      if(!x || typeof x.title !== 'string') return;
+      const id = x.id || libMakeId();
+      if(libItems.some(ex => ex.id === id)) return;
+      libItems.push({
+        id: id,
+        title: x.title,
+        cat: libNormCat(x.cat),
+        text: String(x.text || ''),
+        html: x.html || formatAiMarkdown(x.text || ''),
+        svg: x.svg || '',
+        createdAt: x.createdAt || Date.now(),
+        updatedAt: x.updatedAt || x.createdAt || Date.now(),
+        deletedAt: x.deletedAt || 0
+      });
+      added++;
+    });
+    libSaveStorage();
+    if(input) input.value = '';
+    libBannerText = '✔ Yedekten geri yükleme tamamlandı: ' + added + ' yeni proje eklendi (zaten var olanlar tekrar eklenmedi).';
+    renderLibrary();
+  } catch(err){
+    alert('Yedek dosyası okunamadı: ' + (err.message || err));
+  }
+}
+
+// Sayfa açılışında arşivi yükle
+libLoadStorage();
+renderLibrary();
+</script>
+<script>
+// ================= CANLI PROJE SAYFASI / SEYİR DEFTERİ YARDIMCILARI =================
+const SEYIR_RULE_PHRASE = 'Reis, seyir defterini güncelleyip yeni sohbette devam edelim';
+const SEYIR_DOC_URL = 'https://github.com/kareas35/elec-n/blob/elektronik-akademi-v3.8-multistep/ELEKTRONIK-AKADEMI-DEVAM.md';
+const LIVE_FLIPFLOP_URL = 'https://kareas35.github.io/elec-n/Projeler/iki-transistorlu-led-flipflop/';
+
+function liveSetStatus(msg, isErr){
+  const el = document.getElementById('liveProjStatus');
+  if(el){ el.textContent = msg; el.style.color = isErr ? '#b42318' : '#0a8f5b'; }
+}
+
+function copyLiveText(txt, okMsg){
+  const fallback = function(){
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      if(document.body && document.body.appendChild) document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      if(ta.remove) ta.remove();
+      if(ok){ liveSetStatus(okMsg || 'Panoya kopyalandı.'); return; }
+      throw new Error('copy failed');
+    } catch(e) {
+      liveSetStatus('Otomatik kopyalama engellendi. Metni fareyle seçip Ctrl+C ile kopyalayabilirsin.', true);
+    }
+  };
+  try {
+    if(typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ liveSetStatus(okMsg || 'Panoya kopyalandı.'); }).catch(fallback);
+    } else fallback();
+  } catch(e) { fallback(); }
+}
+
+function copySeyirRule(){
+  const txt = SEYIR_RULE_PHRASE + '\n\nKural: Kesin sohbet sınırı görülmediği için uyarı sohbetin gidişine göre verilir. Yeni sohbete geçmeden önce son commit, açık iş ve sıradaki adım GitHub ortak devam notuna yazılır. Yeni sohbet ve OpenCode aynı kayıttan devam eder.\nOrtak devam notu (Seyir Defteri): ' + SEYIR_DOC_URL + '\nReferans commit: 7dbb33b (https://github.com/kareas35/elec-n/commit/7dbb33bc8d9f05a5690e7c21b18bff3aa8257f30)';
+  copyLiveText(txt, 'Seyir defteri kuralı panoya kopyalandı.');
+}
+
+function buildSeyirDefteriMarkdown(){
+  const d = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  const dateStr = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const cEl = document.getElementById('seyirCommitInput');
+  const nEl = document.getElementById('seyirNoteInput');
+  const commit = ((cEl && cEl.value) || '').trim() || 'belirtilmedi';
+  const note = ((nEl && nEl.value) || '').trim() || 'Açık iş: Flip-flop 9 V fiziksel prototip ölçümleri ve fiziksel güvenlik onayı.';
+  const bullets = note.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(l => '- ' + l.replace(/^[-•]\s*/, '')).join('\n');
+  return '\n\n## ' + dateStr + ' — Elektronik Asistan oturum kaydı\n\n' +
+    '- Son commit: `' + commit + '`\n' +
+    '- Canlı proje sayfası: ' + LIVE_FLIPFLOP_URL + '\n' +
+    bullets + '\n' +
+    '- Sohbet geçiş kuralı: Sohbet uzadığında "' + SEYIR_RULE_PHRASE + '" denir; kesin sınır görülemediği için uyarı sohbetin gidişine göre verilir. Geçiş öncesi son commit, açık iş ve sıradaki adım bu dosyaya yazılır. Yeni sohbet ve OpenCode aynı kayıttan devam eder.';
+}
+
+function copySeyirNote(){
+  copyLiveText(buildSeyirDefteriMarkdown().trim(), 'Devam notu (seyir defteri) bloğu panoya kopyalandı. GitHub dosyasının sonuna yapıştırabilirsin.');
+}
+
+function buildLiveProjectPlainText(){
+  const cEl = document.getElementById('seyirCommitInput');
+  const nEl = document.getElementById('seyirNoteInput');
+  const commit = ((cEl && cEl.value) || '').trim() || '8c839c3';
+  const note = ((nEl && nEl.value) || '').trim();
+  return [
+    'CANLI PROJE SAYFASI — ELEKTRONİK AKADEMİ (FLIP-FLOP)',
+    'Canlı Flip-Flop Sayfası: ' + LIVE_FLIPFLOP_URL,
+    'Ana Site: https://kareas35.github.io/elec-n/',
+    'Ortak Devam Notu (Seyir Defteri): ' + SEYIR_DOC_URL,
+    'Repo: kareas35/elec-n | Geliştirme dalı: elektronik-akademi-v3.8-multistep | Yayın dalı: index.html',
+    'Kuralın kaydedildiği commit: 7dbb33b',
+    '',
+    '[7dbb33b anındaki not]',
+    'Flip-flop PCB’si açık. Sen PCB’yi hazırlamadığını söylemiştin, o iş bende. Önce transistör seçimini ve 9 V’ta gerilimleri doğrulayacağız. Ardından KiCad şemasını ve PCB’yi hazırlayacağım.',
+    '',
+    '[Sonraki ilerleme — 8c839c3]',
+    'Parça seçimi: BC547B (TO-92, 1=C 2=B 3=E), 1N4148 ters B–E kelepçesi (katot baza, anot GND), 100 µF bipolar C1/C2, 100 nF C3, 330 Ω LED, 10 kΩ baz dirençleri.',
+    '9 V kontrolü: kelepçesiz baz ≈ −8,1 V (BC547B 5 V V(BR)EBO sınırını aşar); 1N4148 ile baz ≈ −0,7 V\'ta kelepçelenir. Hesaplanan f ≈ 3,2 Hz (T = 0,312 sn).',
+    'KiCad 10 şema + PCB hazırlandı ve canlı sayfaya kondu: ERC=0, DRC=0, 22/22 bağlantı, Gerber ZIP yayında. Orijinal SimulIDE .sim1 dosyası değiştirilmedi.',
+    '',
+    '[Güncel son commit ve açık iş / sıradaki adım]',
+    'Son commit: ' + commit,
+    note,
+    '',
+    '[Seyir Defteri Kuralı]',
+    'Sohbet uzadığında: "' + SEYIR_RULE_PHRASE + '"',
+    'Kesin sohbet sınırı görülemediği için uyarı sohbetin gidişine göre verilir. Geçmeden önce son commit, açık iş ve sıradaki adım GitHub\'daki ortak devam notuna (ELEKTRONIK-AKADEMI-DEVAM.md) yazılır. Yeni sohbet ve OpenCode aynı kayıttan devam eder.',
+    'Yayın kuralı: PCB fiziksel güvenlik onayı olmadan satılmayacak; fiziksel prototip ölçümleri tamamlanmadan seri üretim yapılmayacak.'
+  ].join('\n');
+}
+
+function askAiSeyirDefteri(){
+  openTab('ai');
+  const inp = document.getElementById('aiPrompt');
+  if(!inp) return;
+  inp.value = 'Elektronik Akademi seyir defteri (ortak devam notu) için yeni bir kayıt taslağı hazırla. Aşağıdaki güncel bilgileri kullan:\n\n' +
+    buildLiveProjectPlainText() + '\n\n' +
+    'İstediğim çıktı:\n' +
+    '1) ELEKTRONIK-AKADEMI-DEVAM.md dosyasının sonuna doğrudan yapıştırılabilecek kısa ve düzenli bir Markdown bölümü (tarih başlığı, son commit, açık iş, sıradaki adım, korunan kurallar).\n' +
+    '2) Reis\'in fiziksel 9 V DC prototipte multimetre ile yapacağı ölçüm listesi: hangi iki nokta arası ölçülecek, beklenen değer aralığı (BC547B Vce/Vbe, 1N4148 kelepçeli baz gerilimi, C1/C2 uçları, 330 Ω LED direnci üzerindeki gerilimden akım hesabı) ve anormal değerde ilk yapılacak kontrol.';
+  if(typeof setAiStatus === 'function') setAiStatus('Seyir defteri taslağı mesaj kutusuna hazırlandı. İstersen düzenle ve "Gönder"e bas.', 'ok');
+  liveSetStatus('Yapay Zekâ sekmesine hazırlandı; Gönder\'e basman yeterli.');
+  inp.focus();
+}
+
+function saveLiveProjectToLibrary(){
+  const text = buildLiveProjectPlainText() + '\n\n---\n' + buildSeyirDefteriMarkdown().trim();
+  const esc = (typeof escAi === 'function') ? escAi : function(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+  const html = '<div>' + text.split(/\r?\n/).filter(function(l){ return l.trim(); }).map(function(l){
+    return '<p style="margin:4px 0">' + esc(l) + '</p>';
+  }).join('') + '</div>';
+  openLibSaveModal({ text: text, html: html, svg: '' }, 'Canlı Proje — Flip-Flop Seyir Defteri', 'Not / Arşiv');
+}
+</script>
+
+<!-- ÇIKIŞ VE BİLGİSAYARA KAYDETME PENCERESİ -->
+<div id="webLogoutModal" style="display:none;position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(15,23,42,0.6);z-index:10002;align-items:center;justify-content:center;padding:20px">
+  <div class="card" style="max-width:500px;width:100%;margin:0;box-shadow:0 24px 60px rgba(0,0,0,0.35)">
+    <h2 style="margin-top:0">🚪 Oturumu Kapat</h2>
+    <p class="small" id="webLogoutSummary" style="color:#334155"></p>
+    <p class="small muted" style="margin-top:0">
+      Çıkış yaptığında <b>kaydı bu sitede değil, senin bilgisayarında</b> tutarsın. Dosya indirildikten sonra bu sekmedeki API anahtarın, sohbet geçmişin ve projelerin tamamen silinir.
+    </p>
+    <div id="webLogoutChoices">
+      <button type="button" onclick="logoutWithDownload()" style="width:100%;padding:12px;font-size:15px;background:#0a8f5b">💾 Bilgisayarıma Kaydet (.html) ve Çık</button>
+      <div style="margin-top:8px">
+        <button type="button" class="secondary" onclick="logoutWithoutSaving()" style="width:100%;color:#b42318;border-color:#f2b8b8">Kaydetmeden Çık (Bu oturumu tamamen sil)</button>
+      </div>
+      <div style="margin-top:8px;text-align:right">
+        <button type="button" class="secondary" onclick="closeLogoutModal()">Vazgeç, devam edeceğim</button>
+      </div>
+    </div>
+    <div id="webLogoutProgress" class="ok" style="display:none">
+      <b>Dosya indirilmeye başladı!</b> Tarayıcının <b>İndirilenler</b> klasörünü kontrol edebilirsin.<br>
+      <span class="small">3 saniye içinde oturum kapanacak ve bu sekmedeki tüm bilgiler silinecek...</span>
+      <div style="margin-top:10px">
+        <button type="button" onclick="finishWebLogout()" style="font-size:13px;padding:7px 12px">İndirmeyi gördüm — Hemen oturumu kapat</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+// ================= WEB SÜRÜMÜ OTURUM YÖNETİMİ (KALICI DEPOLAMA YOK) =================
+let webSessionActive = false;
+let webSessionUserName = '';
+let webLoginBusy = false;
+let webLogoutTimer = null;
+let webLogoutDone = false;
+
+// Kalıcı anahtar saklama fonksiyonlarını web sürümünde tamamen etkisizleştir:
+function persistAiKey(showMsg){
+  const kInp = document.getElementById('aiKey');
+  if(kInp) kInp.value = '';
+  updateAiKeyPlaceholder();
+  if(showMsg){
+    setAiStatus(aiSavedKeyMemory
+      ? 'Anahtarın yalnızca bu oturumun geçici belleğinde tutuluyor (sonu ...' + aiSavedKeyMemory.slice(-4) + '). Hiçbir yere kaydedilmez.'
+      : 'Oturum anahtarı bulunamadı. Çıkış yapıp anahtarınla tekrar giriş yap.', aiSavedKeyMemory ? 'ok' : 'warn');
+  }
+}
+function aiRememberChanged(){ persistAiKey(false); }
+function saveAiModel(){ /* Model seçimi yalnızca bu oturumun RAM'indeki seçim kutusunda tutulur */ }
+function forgetAiKey(){ openLogoutModal(); }
+
+function webLoginSetStatus(msg, kind){
+  const el = document.getElementById('webLoginStatus');
+  el.textContent = msg;
+  el.style.color = kind === 'err' ? '#b42318' : kind === 'ok' ? '#0a8f5b' : '#0b3d66';
+}
+
+function withTimeout(promise, ms, msg){
+  return new Promise((resolve, reject) => {
+    const t = setTimeout(() => reject({ status: 0, friendly: msg || 'İşlem zaman aşımına uğradı.' }), ms);
+    Promise.resolve(promise).then(v => { clearTimeout(t); resolve(v); }, e => { clearTimeout(t); reject(e); });
+  });
+}
+
+async function webDoLogin(){
+  if(webLoginBusy) return;
+  const nameInp = document.getElementById('webLoginName');
+  const keyInp = document.getElementById('webLoginKey');
+  const name = ((nameInp && nameInp.value) || '').trim() || 'Misafir';
+  const key = ((keyInp && keyInp.value) || '').trim();
+
+  if(!key || key.length < 20){
+    webLoginSetStatus('Lütfen kendi Gemini API anahtarını eksiksiz yapıştır. Giriş yapabilmek için anahtar zorunludur. Anahtarı https://aistudio.google.com/apikey adresinden ücretsiz alabilirsin.', 'err');
+    if(keyInp) keyInp.focus();
+    return;
+  }
+
+  // Anahtarı anında DOM kutusundan belleğe al ve kutuyu boşalt (DOM'da kopyalanabilir metin kalmaz)
+  aiSavedKeyMemory = key;
+  aiWorkingModel = '';
+  if(keyInp) keyInp.value = '';
+  const aiKeyHidden = document.getElementById('aiKey');
+  if(aiKeyHidden) aiKeyHidden.value = '';
+
+  webLoginBusy = true;
+  const btn = document.getElementById('webLoginBtn');
+  if(btn){ btn.disabled = true; btn.textContent = 'Anahtarın doğrulanıyor...'; }
+  webLoginSetStatus('Anahtarın Google Gemini servisinde doğrulanıyor, model listesi alınıyor...', 'info');
+
+  let unlocked = false;
+  try {
+    const rawList = await withTimeout(fetchModelsListRaw(), 30000, 'Google servisine 30 saniyede ulaşılamadı. İnternet bağlantını kontrol et.');
+    const list = rankModelCandidates(rawList);
+    if(list.length){
+      populateModelSelect(list, list[0].id);
+    }
+    unlocked = true;
+    unlockWebSession(name, 'Anahtarın doğrulandı! Senin hesabında ' + list.length + ' kullanılabilir model bulundu. İlk sohbet öncesi en uygun model otomatik seçiliyor...');
+    // Arka planda gerçekten cevap veren modeli önceden bul (ilk soruda 404 beklememek için)
+    testGeminiConnection();
+  } catch(e){
+    const st = e.status || 0;
+    if(st === 400 || st === 403){
+      // Kesin anahtar hatası: içeri alma, bellekteki anahtarı da sil
+      aiSavedKeyMemory = '';
+      aiWorkingModel = '';
+      webLoginSetStatus('Giriş başarısız: ' + (e.friendly || 'Anahtar geçersiz.') + ' Anahtarı yeniden yapıştırıp dene.', 'err');
+    } else {
+      // Ağ / geçici kota / listeleme sorunu: kullanıcıyı kilitleme, giriş yaptır ve uyar
+      unlocked = true;
+      unlockWebSession(name, 'İçeri girildi (anahtar bellekte). Not: ' + (e.friendly || 'Model listesi şu an alınamadı; soru gönderdiğinde program çalışan modeli otomatik arayacak.'));
+      setAiStatus('Oturum açıldı (sonu ...' + key.slice(-4) + '). İlk soruda program senin anahtarınla çalışan modeli otomatik bulacak.', 'warn');
+    }
+  } finally {
+    webLoginBusy = false;
+    if(!unlocked){
+      if(btn){ btn.disabled = false; btn.textContent = '🚀 Giriş Yap ve Başla'; }
+    }
+  }
+}
+
+function unlockWebSession(name, statusMsg){
+  webSessionActive = true;
+  webSessionUserName = name;
+  const tail = aiSavedKeyMemory ? aiSavedKeyMemory.slice(-4) : '....';
+
+  document.getElementById('webSessionUser').textContent = name;
+  document.getElementById('webSessionKeyInfo').textContent = '...' + tail;
+  document.getElementById('aiActiveUserLabel').textContent = name;
+  document.getElementById('aiKeyTailLabel').textContent = '...' + tail;
+
+  document.getElementById('webLoginOverlay').style.display = 'none';
+  document.getElementById('webLoginStatus').textContent = '';
+  document.getElementById('webAppShell').style.display = 'block';
+  const bar = document.getElementById('webSessionBar');
+  bar.style.display = 'flex';
+
+  const btn = document.getElementById('webLoginBtn');
+  if(btn){ btn.disabled = false; btn.textContent = '🚀 Giriş Yap ve Başla'; }
+
+  renderAiChat();
+  renderLibrary();
+  // Kullanıcının istediği Proje Tasarla sayfası ile aç
+  openTab('projects');
+  if(statusMsg) setAiStatus(statusMsg, 'ok');
+}
+
+function webLoginKeyHandler(ev){
+  if(ev && ev.key === 'Enter'){
+    ev.preventDefault();
+    webDoLogin();
+  }
+}
+
+// Proje Tasarla planını tek tıkla kendi anahtarıyla yapay zekâya gönder
+function improveCurrentPlanWithAi(){
+  if(!webSessionActive || !aiSavedKeyMemory){
+    openLogoutModal();
+    return;
+  }
+  const outEl = document.getElementById('projOut');
+  const planText = (outEl.textContent || outEl.innerText || '').trim();
+  openTab('ai');
+  document.getElementById('aiPrompt').value =
+    'Proje Tasarla bölümünde şu taslağı oluşturdum:\n\n' + planText.slice(0, 8000) +
+    '\n\nLütfen bu taslağı detaylı incele: eksik güvenlik önlemlerini, malzeme seçimi hatalarını ve daha uygun parça alternatiflerini yaz. Gerekirse geliştirilmiş Arduino/ESP32 kodunu tam olarak ver.';
+  sendAiMessage();
+}
+
+// İndirilecek arşiv dosyasının içeriği (API anahtarı asla eklenmez!)
+function webStripScripts(s){
+  return String(s || '').replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<\/?script[^>]*>/gi, '');
+}
+function buildSessionArchiveHtml(){
+  const now = new Date();
+  const user = webSessionUserName || 'Kullanıcı';
+  const activeLib = libItems.filter(x => !x.deletedAt);
+  const chatList = aiChatItems.filter(m => m.text !== '⏳ Gemini düşünüyor...');
+
+  const libHtml = activeLib.length ? activeLib.map((it, i) =>
+    '<div class="exp-card" style="border:1px solid #d9e2ec;border-left:5px solid #d97706;border-radius:10px;padding:14px;margin-bottom:14px">' +
+      '<div style="font-size:12px;color:#92400e;font-weight:700">' + escAi(it.cat) + ' • ' + libFormatDate(it.createdAt) + '</div>' +
+      '<h3 style="margin:4px 0 8px">' + (i+1) + '. ' + escAi(it.title) + '</h3>' +
+      (it.svg ? '<div style="background:#fff;padding:8px;border:1px solid #e2e8f0;border-radius:8px;margin-bottom:10px">' + webStripScripts(it.svg) + '</div>' : '') +
+      '<div>' + webStripScripts(it.html || formatAiMarkdown(it.text || '')) + '</div>' +
+      '<details style="margin-top:8px"><summary style="cursor:pointer;font-size:12px;color:#555">Düz metin hali</summary><pre>' + escAi(it.text || '') + '</pre></details>' +
+    '</div>').join('') : '<p style="color:#64748b">Oturum arşivine ayrıca proje eklenmedi. Aşağıdaki sohbet, Proje Tasarla planı ve şematik çizimi bu dosyaya dahil edildi.</p>';
+
+  const chatHtml = chatList.length ? chatList.map(m => {
+    const who = m.role === 'user' ? '👤 Sen' : m.role === 'error' ? '⚠️ Uyarı/Hata' : '🤖 Elektronik Asistan';
+    const bg = m.role === 'user' ? '#eef6ff' : m.role === 'error' ? '#fff1f1' : '#f8fafc';
+    return '<div class="exp-card" style="background:' + bg + ';border:1px solid #e2e8f0;border-radius:10px;padding:12px;margin-bottom:10px"><div style="font-weight:700;font-size:13px;margin-bottom:4px">' + who + '</div><div>' + formatAiMarkdown(m.text) + '</div></div>';
+  }).join('') : '<p style="color:#64748b">Bu oturumda sohbet mesajı yok.</p>';
+
+  const projOutHtml = webStripScripts(document.getElementById('projOut').innerHTML || '');
+  const projSvgHtml = webStripScripts(document.getElementById('projSvg').innerHTML || '');
+  const pcbInner = webStripScripts(document.getElementById('pcbSvg').innerHTML || '');
+  const netText = escAi(document.getElementById('pcbNetlist').textContent || '');
+  const jsonBackup = JSON.stringify({ app: 'ElektronikAsistanWeb', exportedAt: now.toISOString(), userName: user, items: activeLib }, null, 2).replace(/</g, '\\u003c');
+
+  return '<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Elektronik Projelerim — ' + escAi(user) + '</title>' +
+    '<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:1000px;margin:20px auto;padding:0 16px;color:#1e293b;background:#f6f8fb;line-height:1.5}pre{background:#0f1720;color:#e7eef7;padding:12px;border-radius:8px;overflow:auto;white-space:pre-wrap;font-size:13px}code{font-family:Consolas,monospace}svg{max-width:100%;height:auto}h2{margin-top:28px;border-bottom:2px solid #0b6bcb;padding-bottom:6px;color:#0b3d66}.exp-card{page-break-inside:avoid}@media print{body{background:#fff}.noprint{display:none}}</style>' +
+    '</head><body>' +
+    '<h1>📚 Elektronik Asistan — Bilgisayarıma Kaydedilen Projelerim</h1>' +
+    '<p style="color:#475569">Kullanıcı: <b>' + escAi(user) + '</b> • Kayıt tarihi: ' + libFormatDate(now.getTime()) + '<br>Bu dosya senin kendi bilgisayarında durur; internet olmadan açılır. İçinde hiçbir API anahtarı bulunmaz.</p>' +
+    '<div class="noprint" style="background:#fff;padding:10px;border-radius:8px;border:1px solid #cbd5e1;position:sticky;top:0"><label>Ara: <input type="text" oninput="var q=this.value.toLowerCase();document.querySelectorAll(\'.exp-card\').forEach(function(c){c.style.display=(!q||c.textContent.toLowerCase().indexOf(q)>-1)?\'\':\'none\';})" placeholder="Başlık veya içerik ara..." style="padding:6px 10px;width:70%;font-size:14px"></label></div>' +
+    '<h2>1) Oturum Arşivindeki Projeler (' + activeLib.length + ')</h2>' + libHtml +
+    '<h2>2) Yapay Zekâ Sohbeti (' + chatList.length + ' mesaj)</h2>' + chatHtml +
+    '<h2>3) Proje Tasarla — Son Plan ve Şema</h2><div class="exp-card" style="background:#fff;border:1px solid #d9e2ec;border-radius:10px;padding:14px;margin-bottom:12px">' + projOutHtml + (projSvgHtml ? '<div style="margin-top:10px">' + projSvgHtml + '</div>' : '') + '</div>' +
+    '<h2>4) Şematik / PCB Çizimi ve Bağlantı Listesi</h2><div class="exp-card" style="background:#fff;border:1px solid #d9e2ec;border-radius:10px;padding:14px">' + (pcbInner ? '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" style="width:100%;max-width:760px">' + pcbInner + '</svg>' : '<p>Çizim yok.</p>') + '<pre style="margin-top:10px">' + netText + '</pre></div>' +
+    '<p style="color:#64748b;font-size:12px;margin-top:24px">Elektronik Asistan Web Sürümü — Bu çıktı yalnızca senin bilgisayarına indirilmiştir, hiçbir siteye yüklenmemiştir.</p>' +
+    '<\x73cript type="application/json" id="eaJsonBackup">' + jsonBackup + '<\/script>' +
+    '</body></html>';
+}
+
+function downloadSessionArchiveFile(){
+  const stamp = new Date().toISOString().slice(0, 16).replace(/[-T:]/g, '');
+  const fname = 'Elektronik_Projelerim_' + libSafeFilename(webSessionUserName || 'Kullanici') + '_' + stamp + '.html';
+  const htmlContent = buildSessionArchiveHtml();
+  downloadBlobHelper(new Blob(['\ufeff' + htmlContent], { type: 'text/html;charset=utf-8' }), fname);
+  return fname;
+}
+
+function downloadSessionArchiveManual(){
+  try {
+    const fname = downloadSessionArchiveFile();
+    if(typeof setAiStatus === 'function'){
+      setAiStatus('Proje çıktısı bilgisayarına indirildi: ' + fname + ' (İndirilenler klasörüne bak). Oturumun açık kalmaya devam ediyor.', 'ok');
+    }
+  } catch(e) {
+    alert('Dosya oluşturulamadı: ' + (e.message || e));
+  }
+}
+
+function openLogoutModal(){
+  const count = libItems.filter(x => !x.deletedAt).length;
+  const chatCount = aiChatItems.filter(m => m.role !== 'error').length;
+  document.getElementById('webLogoutSummary').innerHTML = 'Bu oturumda <b>' + count + ' arşiv projesi</b> ve <b>' + chatCount + ' sohbet mesajı</b> var.';
+  document.getElementById('webLogoutChoices').style.display = 'block';
+  document.getElementById('webLogoutProgress').style.display = 'none';
+  document.getElementById('webLogoutModal').style.display = 'flex';
+}
+function closeLogoutModal(){
+  document.getElementById('webLogoutModal').style.display = 'none';
+}
+
+function logoutWithDownload(){
+  let fname;
+  try {
+    fname = downloadSessionArchiveFile();
+  } catch(e) {
+    alert('Dosya indirilemedi, bu yüzden oturumu kapatmadım (projelerin kaybolmasın): ' + (e.message || e));
+    return;
+  }
+  webSessionActive = false; // beforeunload uyarısını kapat
+  document.getElementById('webLogoutChoices').style.display = 'none';
+  document.getElementById('webLogoutProgress').style.display = 'block';
+  if(webLogoutTimer) clearTimeout(webLogoutTimer);
+  webLogoutDone = false;
+  webLogoutTimer = setTimeout(finishWebLogout, 3000);
+}
+
+function logoutWithoutSaving(){
+  const hasData = libItems.some(x => !x.deletedAt) || aiChatItems.length > 0;
+  if(hasData && !confirm('Bu oturumdaki projeler ve sohbetler bilgisayarına indirilmeden tamamen silinecek. Emin misin?')) return;
+  finishWebLogout();
+}
+
+function wipeWebSessionMemory(){
+  // 1) Bellekteki tüm hassas verileri boşalt
+  aiSavedKeyMemory = '';
+  aiWorkingModel = '';
+  aiHistory = [];
+  aiChatItems = [];
+  aiBusy = false;
+  libItems = [];
+  libPendingPayload = null;
+  libOpenDetailId = '';
+  libBannerText = '';
+  libRenameTargetId = '';
+  webSessionUserName = '';
+  webSessionActive = false;
+  try { __webMemStorage.clear(); } catch(e) {}
+
+  // 2) DOM'daki kutuları ve listeleri temizle
+  const clearIds = ['aiKey','aiPrompt','q','assistantInput','webLoginKey','webLoginName','libModalTitle','libEditorTitle','libEditorText','libSearch','seyirCommitInput','seyirNoteInput'];
+  clearIds.forEach(id => { const el = document.getElementById(id); if(el) el.value = ''; });
+  const clearHtmlIds = ['aiChatLog','libList','libDetailCard','libTrashList'];
+  clearHtmlIds.forEach(id => { const el = document.getElementById(id); if(el) el.innerHTML = ''; });
+
+  if(typeof closeLibModal === 'function') closeLibModal();
+  if(typeof closeLibEditor === 'function') closeLibEditor();
+  if(typeof closeLibDetail === 'function') closeLibDetail();
+  closeLogoutModal();
+
+  // 3) Giriş ekranına dön
+  document.getElementById('webAppShell').style.display = 'none';
+  document.getElementById('webSessionBar').style.display = 'none';
+  document.getElementById('webLoginOverlay').style.display = 'flex';
+  document.getElementById('webLoginStatus').textContent = '';
+  const btn = document.getElementById('webLoginBtn');
+  if(btn){ btn.disabled = false; btn.textContent = '🚀 Giriş Yap ve Başla'; }
+}
+
+function finishWebLogout(){
+  if(webLogoutDone) return;
+  webLogoutDone = true;
+  if(webLogoutTimer) clearTimeout(webLogoutTimer);
+  wipeWebSessionMemory();
+  // Sayfayı tamamen yeniden yükle: RAM'deki bütün JS değişkenleri sıfırlanır, iz kalmaz.
+  try { window.location.reload(); } catch(e) { try { location.reload(); } catch(_e) {} }
+}
+
+// Sekme kapanırken / geri-ileri önbelleğinden (bfcache) dönüldüğünde oturum koruması
+window.addEventListener('beforeunload', function(ev){
+  if(webSessionActive && (libItems.some(x => !x.deletedAt) || aiChatItems.length > 0)){
+    ev.preventDefault();
+    ev.returnValue = '';
+    return '';
+  }
+});
+window.addEventListener('pagehide', function(){
+  // Sayfadan çıkılırken bellekteki anahtarı ve listeleri sıfırla
+  wipeWebSessionMemory();
+});
+window.addEventListener('pageshow', function(ev){
+  if(ev && ev.persisted){
+    // Tarayıcının geri tuşu önbelleğinden eski oturum geri gelmesin
+    wipeWebSessionMemory();
+  }
+});
+
+// Giriş kutularında Enter desteği
+(function(){
+  const k = document.getElementById('webLoginKey');
+  const n = document.getElementById('webLoginName');
+  if(k) k.addEventListener('keydown', webLoginKeyHandler);
+  if(n) n.addEventListener('keydown', webLoginKeyHandler);
+})();
+</script>
+</body>
+</html>
