@@ -82,3 +82,10 @@ Ilk 1 TL ugur parasi olarak saklanacak.
 - Ana sayfada (`https://kareas35.github.io/elec-n/`) üst menüye ("Ana Sayfa" yanına) "🤖 Elektronik Asistan" bağlantısı, hero alanında "Hesaplayıcılara Git" yanına yeşil buton ve tanıtım kartı eklendi. Mevcut dersler, projeler ve menü öğeleri korundu.
 - Sayfa kalıcı tarayıcı hafızası kullanmaz; ziyaretçi kendi Gemini API anahtarıyla ve kendi kotasıyla giriş yapar, çıkışta projelerini `.html` olarak kendi bilgisayarına indirir ve oturum belleği sıfırlanır.
 - Açık iş (değişmedi): Flip-flop 9 V DC fiziksel prototip ölçümleri ve fiziksel güvenlik onayı (tasarım/KiCad/Gerber paketi `8c839c3` ile yayında). Sohbet uzadığında "Reis, seyir defterini güncelleyip yeni sohbette devam edelim" kuralı geçerli.
+
+## 30 Aralik 2026 — Elektronik Asistan web: "Bu bilgisayarda beni hatirla" eklendi
+
+- Yayin dalina `b07f77a` commit'i ile islendi: https://kareas35.github.io/elec-n/elektronik-asistan/
+- Giris ekranindaki "Bu bilgisayarda beni hatirla" kutusu varsayilan KAPALI; yalniz sahibi kendi PC'sinde isaretlerse API anahtarini o tarayiciya (`ea_web_owner_remember_v1`) kaydeder ve sonraki acilislarda anahtar sormadan iceri girer.
+- Projeler/sohbetler yine hicbir yerde saklanmaz; kisisel programin anahtar/arşiv kayitlarina (`ea_gemini_api_key_v1`, `ea_saved_projects_v1`) dokunulmaz. Ziyaretciler kendi cihazlarinda yine kendi anahtarlarini girer.
+- Cikis penceresine "Anahtari Silerek Cik", giris ekranina "Kayitli Anahtarla Hemen Gir" ve "Beni Unut" butonlari eklendi.
