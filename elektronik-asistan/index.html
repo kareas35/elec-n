@@ -320,7 +320,7 @@
       </div>
       <div style="margin-top:8px">
         <label style="font-weight:normal;display:inline-block;margin-right:16px"><input type="checkbox" id="aiAttachProj" style="width:auto;margin-right:4px" /> "Proje Tasarla" sekmesindeki planı da bağlam olarak ekle</label>
-        <label style="font-weight:normal"><input type="checkbox" id="aiAskSchematic" checked style="width:auto;margin-right:4px" /> Pin-pin bağlantı tablosu ve şema (ASCII) ekle</label>
+        <label style="font-weight:normal"><input type="checkbox" id="aiAskSchematic" checked style="width:auto;margin-right:4px" /> Pin-pin bağlantı tablosu ve görsel bağlantı şeması (SVG) ekle</label>
       </div>
       <div style="margin-top:10px">
         <button id="aiSendBtn" onclick="sendAiMessage()">Gönder</button>
@@ -1429,7 +1429,9 @@ const AI_SYSTEM_PROMPT = [
   'Devre/proje istendiğinde şunları düzenli başlıklarla ver:',
   '1) Kısa çözüm mantığı (hangi yöntemle, neden bu yöntem).',
   '2) Malzeme listesi (tam parça adları, örnek modeller ve gerilim/akım değerleriyle).',
-  '3) Pin-pin bağlantı tablosu ve basit metinsel (ASCII) bağlantı şeması.',
+  '3) Pin-pin bağlantı tablosu (hangi parçanın hangi ucu nereye bağlanacak, net uç adlarıyla) ve GÖRSEL BAĞLANTI ŞEMASI. ASCII karakter çizimi (+-----, | , --> ile metin şema) KESİNLİKLE KULLANMA; kullanıcı ASCII şema yerine gerçek görsel şema istiyor. Görsel şemayı yalnızca aşağıdaki semaskema kod bloğu biçiminde ver (etiket tam olarak semaskema olsun, içinde yalnızca geçerli JSON olsun):\n' +
+  '```semaskema\n{"title":"Devrenin adı","subtitle":"Kısa tanım / besleme gerilimi","blocks":[{"id":"guc","label":"12V Güç Kaynağı","sub":"5A DC adaptör","col":0,"row":1,"role":"power"}],"wires":[{"from":"guc","to":"mcu","fromPin":"+12V","toPin":"VIN","label":"+12V","type":"power"}],"notes":["Tüm GND hatları ortak bağlanır"]}\n```\n' +
+  'semaskema kuralları: (a) Her bloğun benzersiz kısa id değeri olsun; wires içindeki from ve to değerleri blocks içindeki id değerleriyle birebir aynı olsun (isim değil id yaz). (b) col (0..4) soldan sağa akışı belirler: besleme ve giriş sensörleri solda (col 0), kontrol kartı ortada (col 1-2), sürücü ve yükler sağda (col 2-4). row (0..5) aynı sütundaki dikey sırayı belirler (üstten alta 0,1,2...). Aynı col ve row değerini iki blokta kullanma. (c) fromPin ve toPin alanlarına gerçek uç isimlerini yaz (örn. GPIO25, Gate, Drain, VCC, GND, SIG, IN1). (d) wire type değerleri: power (+besleme hattı), gnd (GND/toprak hattı), signal (kontrol/PWM/sinyal), data (veri/I2C/seri haberleşme), warn (koruma/uyarı/interlock hattı). Ortak GND bağlantılarını da wire olarak göster (fromPin GND, toPin GND, type gnd). (e) block role değerleri: power (besleme/pil/adaptör), control (Arduino/ESP32/kontrolcü), driver (MOSFET/röle/sürücü), sensor (sensör/buton/şamandıra), load (motor/vana/lamba/yük), other. (f) blocks sayısını 3 ile 10 arasında tut; her tel bağlantısını ayrı bir wire nesnesi olarak yaz. (g) notes dizisine en kritik 2-4 güvenlik/bağlantı notunu kısa yaz (flyback diyotu yönü, ortak GND, gerilim uyumu vb.). Pin-pin bağlantı tablosunu ayrıca metin olarak da ver ki hem tablo hem görsel şema birlikte olsun.',
   '4) Kod istenirse (Arduino veya ESP32) eksiksiz ve derlenebilir kod bloğu; pin numaraları net olsun.',
   '5) Test sırası (önce güçsüz kontrol, sonra sınırlı akımla açma) ve sık yapılan hatalar.',
   'GÜVENLİK KURALLARI (asla atlama, gereken yerlerde uyar):',
@@ -1473,11 +1475,11 @@ function initAiPanel(){
     sel.value = savedModel;
   }
   if(savedKey){
-    aiSavedKeyMemory = savedKey;
+    aiSavedKeyMemory = cleanApiKey(savedKey);
     document.getElementById('aiKey').value = ''; // Anahtar kutuya asla yazılmaz
     document.getElementById('aiRemember').checked = true;
     updateAiKeyPlaceholder();
-    setAiStatus('Kayıtlı anahtar gizli olarak yüklendi (sonu ...' + savedKey.slice(-4) + '). Ekranda gösterilmez ve kopyalanamaz; doğrudan soru sorabilirsin.', 'ok');
+    setAiStatus('Kayıtlı anahtar gizli olarak yüklendi (sonu ...' + aiSavedKeyMemory.slice(-4) + '). Ekranda gösterilmez ve kopyalanamaz; doğrudan soru sorabilirsin.', 'ok');
   } else {
     updateAiKeyPlaceholder();
     setAiStatus('Henüz API anahtarı girilmedi. Anahtarı yukarıdaki kutuya yapıştırıp "Bağlantıyı test et"e bas.', 'warn');
@@ -1493,16 +1495,21 @@ function updateAiKeyPlaceholder(){
     inp.placeholder = 'AIzaSy... (anahtarı buraya yapıştır)';
   }
 }
+function cleanApiKey(raw){
+  // Kopyalama sırasında karışan boşluk, satır sonu, BOM, sıfır-genişlikli veya Türkçe karakterleri temizler.
+  // Gemini API anahtarları yalnızca İngilizce harf, rakam, alt çizgi ve tire içerir.
+  return String(raw || '').replace(/[^A-Za-z0-9_-]/g, '');
+}
 function getAiKey(){
-  const typed = (document.getElementById('aiKey').value || '').trim();
+  const typed = cleanApiKey(document.getElementById('aiKey').value);
   if(typed) return typed; // Kullanıcı henüz kaydetmeden yeni anahtar yapıştırdıysa onu kullan
-  return aiSavedKeyMemory || '';
+  return cleanApiKey(aiSavedKeyMemory || '');
 }
 function getAiModel(){
-  return (document.getElementById('aiModel').value || '').trim().replace(/^models\//, '');
+  return String(document.getElementById('aiModel').value || '').trim().replace(/^models\//, '').replace(/[^\x20-\x7E]/g, '');
 }
 function persistAiKey(showMsg){
-  const typed = (document.getElementById('aiKey').value || '').trim();
+  const typed = cleanApiKey(document.getElementById('aiKey').value);
   if(typed) aiSavedKeyMemory = typed;
   // Anahtar belleğe alındı: kutunun içinde kopyalanabilir metin kalmasın diye kutuyu hemen boşalt
   document.getElementById('aiKey').value = '';
@@ -1588,6 +1595,26 @@ function aiNetSleep(ms){
   });
 }
 
+function buildAiHeaderFailText(label, rawMsg){
+  const msg = String(rawMsg || '').replace(/"/g, '').slice(0, 180);
+  return label + ' tarayıcıda istek hazırlanırken durdu (ağ bağlantısı kurulamadı; hata: "' + msg + '").\n\n' +
+    'Bu hata Wi-Fi veya AdBlock kaynaklı değildir: API anahtarına veya model alanına görünmez/Türkçe bir karakter karışmış olabilir. Sırayla şunları yap:\n' +
+    '1) "Anahtarı Sil / Beni Unut" (web sürümünde "Anahtarı Değiştir / Çıkış") ile kayıtlı anahtarı temizle.\n' +
+    '2) Google AI Studio (https://aistudio.google.com/apikey) sayfasından anahtarı yeniden kopyala; başka siteden değil doğrudan AI Studio\'dan kopyala.\n' +
+    '3) Anahtarı yapıştırıp kaydet, ardından "🔄 Son Soruyu Tekrar Gönder" düğmesine bas (sorun kaybolmaz).';
+}
+
+function sanitizeFetchHeaders(headers){
+  if(!headers || typeof headers !== 'object') return headers;
+  const out = {};
+  Object.keys(headers).forEach(k => {
+    const name = String(k).replace(/[^\x21-\x7E]/g, '');
+    if(!name) return;
+    out[name] = String(headers[k]).replace(/[^\x20-\x7E\t]/g, '');
+  });
+  return out;
+}
+
 function buildAiNetworkFailText(label, lastErr, timedOut, maxAttempts){
   const offline = (typeof navigator !== 'undefined' && navigator.onLine === false);
   const rawMsg = (lastErr && (lastErr.message || lastErr.name)) ? String(lastErr.message || lastErr.name) : 'Failed to fetch';
@@ -1617,6 +1644,7 @@ async function fetchWithNetRetry(url, opts, label, timeoutMs){
     let timer = null;
     let timedOut = false;
     const fetchOpts = Object.assign({}, opts || {});
+    if(fetchOpts.headers) fetchOpts.headers = sanitizeFetchHeaders(fetchOpts.headers);
     if(ctrl){
       fetchOpts.signal = ctrl.signal;
       if(typeof clearTimeout === 'function'){
@@ -1634,6 +1662,10 @@ async function fetchWithNetRetry(url, opts, label, timeoutMs){
       if(timer) clearTimeout(timer);
       lastErr = netErr;
       lastTimedOut = timedOut;
+      const errMsg = String((netErr && netErr.message) || netErr || '');
+      if(/non ISO-8859-1|RequestInit|is not a valid HTTP method/i.test(errMsg)){
+        throw { status: 0, friendly: buildAiHeaderFailText(label, errMsg) };
+      }
       // Gerçek HTTP cevabı dönmediyse (ağ hatası / zaman aşımı) tekrar dene
       if(attempt < MAX_ATTEMPTS){
         if(typeof setAiStatus === 'function'){
@@ -1849,14 +1881,772 @@ async function fetchGeminiModels(){
 function escAi(s){
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }
+// ================= GÖRSEL BAĞLANTI ŞEMASI (SVG) ÜRETİCİSİ =================
+const CIRCUIT_ROLE_STYLES = {
+  power:   { fill: '#fff1f2', stroke: '#dc2626', header: '#dc2626', title: '#7f1d1d', tag: 'BESLEME' },
+  control: { fill: '#eff6ff', stroke: '#2563eb', header: '#1d4ed8', title: '#1e3a8a', tag: 'KONTROL' },
+  driver:  { fill: '#f5f3ff', stroke: '#7c3aed', header: '#6d28d9', title: '#4c1d95', tag: 'SÜRÜCÜ' },
+  sensor:  { fill: '#f0fdfa', stroke: '#0d9488', header: '#0f766e', title: '#134e4a', tag: 'SENSÖR / GİRİŞ' },
+  load:    { fill: '#fff7ed', stroke: '#ea580c', header: '#c2410c', title: '#7c2d12', tag: 'YÜK / ÇIKIŞ' },
+  ground:  { fill: '#f1f5f9', stroke: '#334155', header: '#334155', title: '#0f172a', tag: 'TOPRAK' },
+  other:   { fill: '#f8fafc', stroke: '#0b3d66', header: '#0b3d66', title: '#0b3d66', tag: 'PARÇA / BLOK' }
+};
+function circuitRoleStyle(role){
+  const r = String(role || '').toLowerCase();
+  if(CIRCUIT_ROLE_STYLES[r]) return CIRCUIT_ROLE_STYLES[r];
+  if(/guc|power|supply|pil|batarya|adapt/.test(r)) return CIRCUIT_ROLE_STYLES.power;
+  if(/mcu|control|kontrol|arduino|esp|pico/.test(r)) return CIRCUIT_ROLE_STYLES.control;
+  if(/sens|giris|input|buton/.test(r)) return CIRCUIT_ROLE_STYLES.sensor;
+  if(/surucu|driver|mosfet|r[öo]le/.test(r)) return CIRCUIT_ROLE_STYLES.driver;
+  if(/yuk|load|motor|vana|cikis|output|led/.test(r)) return CIRCUIT_ROLE_STYLES.load;
+  if(/gnd|ground/.test(r)) return CIRCUIT_ROLE_STYLES.ground;
+  return CIRCUIT_ROLE_STYLES.other;
+}
+const CIRCUIT_WIRE_COLORS = {
+  power: '#dc2626', gnd: '#334155', ground: '#334155',
+  signal: '#2563eb', pwm: '#2563eb', data: '#16a34a', i2c: '#16a34a',
+  warn: '#d97706', safety: '#d97706'
+};
+function circuitWireColor(w){
+  const t = String((w && w.type) || '').toLowerCase();
+  if(CIRCUIT_WIRE_COLORS[t]) return CIRCUIT_WIRE_COLORS[t];
+  const lbl = String((w && w.label) || '').toLowerCase();
+  if(/gnd|toprak/.test(lbl)) return '#334155';
+  if(/12v|5v|3\.3v|vcc|besleme|\+/.test(lbl)) return '#dc2626';
+  return '#2563eb';
+}
+function svgCleanText(s){
+  return String(s === undefined || s === null ? '' : s).replace(/[\uD800-\uDFFF]/g, '');
+}
+function wrapCircuitText(str, maxChars, maxLines){
+  const words = svgCleanText(str).replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+  const lines = [];
+  let cur = '';
+  for(let i = 0; i < words.length; i++){
+    let w = words[i];
+    while(w.length > maxChars){
+      if(cur){ lines.push(cur); cur = ''; }
+      lines.push(w.slice(0, maxChars));
+      w = w.slice(maxChars);
+    }
+    if(!w) continue;
+    const next = cur ? (cur + ' ' + w) : w;
+    if(next.length <= maxChars) cur = next;
+    else { if(cur) lines.push(cur); cur = w; }
+  }
+  if(cur) lines.push(cur);
+  if(!lines.length) lines.push('');
+  if(lines.length > maxLines){
+    const kept = lines.slice(0, maxLines);
+    let last = kept[maxLines - 1];
+    if(last.length >= maxChars) last = last.slice(0, Math.max(1, maxChars - 3));
+    kept[maxLines - 1] = last + '...';
+    return kept;
+  }
+  return lines;
+}
+function roundedOrthoPath(pts, radius){
+  const clean = [];
+  pts.forEach(p => {
+    const prev = clean[clean.length - 1];
+    if(!prev || Math.abs(prev.x - p.x) > 0.6 || Math.abs(prev.y - p.y) > 0.6){
+      clean.push({ x: Math.round(p.x * 10) / 10, y: Math.round(p.y * 10) / 10 });
+    }
+  });
+  if(clean.length < 2) return '';
+  let d = 'M ' + clean[0].x + ' ' + clean[0].y;
+  for(let i = 1; i < clean.length - 1; i++){
+    const prev = clean[i - 1], cur = clean[i], next = clean[i + 1];
+    const v1x = cur.x - prev.x, v1y = cur.y - prev.y;
+    const v2x = next.x - cur.x, v2y = next.y - cur.y;
+    const len1 = Math.sqrt(v1x * v1x + v1y * v1y), len2 = Math.sqrt(v2x * v2x + v2y * v2y);
+    const rad = Math.min(radius, len1 / 2, len2 / 2);
+    if(rad < 0.8){ d += ' L ' + cur.x + ' ' + cur.y; continue; }
+    const ax = cur.x - (v1x / len1) * rad, ay = cur.y - (v1y / len1) * rad;
+    const bx = cur.x + (v2x / len2) * rad, by = cur.y + (v2y / len2) * rad;
+    d += ' L ' + Math.round(ax * 10) / 10 + ' ' + Math.round(ay * 10) / 10 + ' Q ' + cur.x + ' ' + cur.y + ' ' + Math.round(bx * 10) / 10 + ' ' + Math.round(by * 10) / 10;
+  }
+  const last = clean[clean.length - 1];
+  d += ' L ' + last.x + ' ' + last.y;
+  return d;
+}
+
+function routeCircuitWiresAStar(wires, blocks, W, topLimit, bottomLimit){
+  const dirVec = { E: {x:1, y:0}, W: {x:-1, y:0}, S: {x:0, y:1}, N: {x:0, y:-1} };
+  const dirCode = { E: 0, S: 1, W: 2, N: 3 };
+  const stepDirs = [{dx:1,dy:0,code:0},{dx:0,dy:1,code:1},{dx:-1,dy:0,code:2},{dx:0,dy:-1,code:3}];
+  const stubLen = 30;
+  const padObs = 14;
+
+  const mustX = new Set(), mustY = new Set();
+  wires.forEach(w => {
+    if(!w.p1 || !w.p2) return;
+    const nA = dirVec[w.sideA] || {x:1,y:0}, nB = dirVec[w.sideB] || {x:-1,y:0};
+    w._sA = { x: Math.round(w.p1.x + nA.x * stubLen), y: Math.round(w.p1.y + nA.y * stubLen) };
+    w._sB = { x: Math.round(w.p2.x + nB.x * stubLen), y: Math.round(w.p2.y + nB.y * stubLen) };
+    [w.p1.x, w.p2.x, w._sA.x, w._sB.x].forEach(v => mustX.add(Math.round(v)));
+    [w.p1.y, w.p2.y, w._sA.y, w._sB.y].forEach(v => mustY.add(Math.round(v)));
+  });
+
+  const rawX = [20, W - 20, topLimit], rawY = [topLimit, bottomLimit];
+  rawX.length = 2;
+  blocks.forEach(b => {
+    rawX.push(b._x - 52, b._x - 30, b._x - 16, b._x + b._w + 16, b._x + b._w + 30, b._x + b._w + 52, b._x + Math.round(b._w / 2));
+    rawY.push(b._y - 52, b._y - 30, b._y - 16, b._y + b._h + 16, b._y + b._h + 30, b._y + b._h + 52);
+  });
+  mustX.forEach(v => rawX.push(v));
+  mustY.forEach(v => rawY.push(v));
+
+  function buildCoords(arr, mustSet, minV, maxV){
+    arr = arr.map(v => Math.max(minV, Math.min(maxV, Math.round(v)))).sort((a,b) => a - b);
+    const out = [];
+    for(let i = 0; i < arr.length; i++){
+      const v = arr[i];
+      if(!out.length){ out.push(v); continue; }
+      const prev = out[out.length - 1];
+      if(Math.abs(v - prev) < 5 && !mustSet.has(v) && !mustSet.has(prev)) continue;
+      if(v !== prev || mustSet.has(v)) out.push(v);
+    }
+    return out;
+  }
+  const xs = buildCoords(rawX, mustX, 18, W - 18);
+  const ys = buildCoords(rawY, mustY, Math.ceil(topLimit), Math.floor(bottomLimit));
+  const NX = xs.length, NY = ys.length;
+  if(!NX || !NY) return;
+
+  const total = NX * NY;
+  const blocked = new Uint8Array(total);
+  function pointInObstacle(x, y, pad){
+    if(x < 14 || x > W - 14 || y < topLimit || y > bottomLimit) return true;
+    for(let i = 0; i < blocks.length; i++){
+      const b = blocks[i];
+      if(x > b._x - pad && x < b._x + b._w + pad && y > b._y - pad && y < b._y + b._h + pad) return true;
+    }
+    return false;
+  }
+  for(let iy = 0; iy < NY; iy++){
+    for(let ix = 0; ix < NX; ix++){
+      blocked[iy * NX + ix] = pointInObstacle(xs[ix], ys[iy], padObs) ? 1 : 0;
+    }
+  }
+
+  function nearestIdx(arr, val){
+    let lo = 0, hi = arr.length - 1;
+    while(lo < hi){
+      const mid = (lo + hi) >> 1;
+      if(arr[mid] < val) lo = mid + 1; else hi = mid;
+    }
+    if(lo > 0 && Math.abs(arr[lo - 1] - val) <= Math.abs(arr[lo] - val)) return lo - 1;
+    return lo;
+  }
+
+  const usage = new Uint16Array(total);
+
+  // İkili min-heap (A* açık liste)
+  function makeHeap(){
+    const heap = [];
+    return {
+      push(item){
+        heap.push(item);
+        let i = heap.length - 1;
+        while(i > 0){
+          const p = (i - 1) >> 1;
+          if(heap[p].f <= heap[i].f) break;
+          const t = heap[p]; heap[p] = heap[i]; heap[i] = t; i = p;
+        }
+      },
+      pop(){
+        const top = heap[0], last = heap.pop();
+        if(heap.length){
+          heap[0] = last;
+          let i = 0;
+          while(true){
+            let l = i * 2 + 1, r = l + 1, m = i;
+            if(l < heap.length && heap[l].f < heap[m].f) m = l;
+            if(r < heap.length && heap[r].f < heap[m].f) m = r;
+            if(m === i) break;
+            const t = heap[m]; heap[m] = heap[i]; heap[i] = t; i = m;
+          }
+        }
+        return top;
+      },
+      get size(){ return heap.length; }
+    };
+  }
+
+  wires.forEach(w => {
+    if(!w.p1 || !w.p2 || !w._sA || !w._sB) return;
+    let six = nearestIdx(xs, w._sA.x), siy = nearestIdx(ys, w._sA.y);
+    let gix = nearestIdx(xs, w._sB.x), giy = nearestIdx(ys, w._sB.y);
+    const sCell = siy * NX + six, gCell = giy * NX + gix;
+    // Başlangıç ve bitiş hücreleri engelden muaf ama komşu segmentler kontrol edilir
+    blocked[sCell] = 0; blocked[gCell] = 0;
+
+    const startDir = dirCode[w.sideA] !== undefined ? dirCode[w.sideA] : 0;
+    const startState = sCell * 4 + startDir;
+    const gCost = new Float64Array(total * 4).fill(Infinity);
+    const came = new Int32Array(total * 4).fill(-1);
+    const closed = new Uint8Array(total * 4);
+    const heap = makeHeap();
+    gCost[startState] = 0;
+    const gxW = xs[gix], gyW = ys[giy];
+    heap.push({ s: startState, cell: sCell, dir: startDir, f: Math.abs(xs[six] - gxW) + Math.abs(ys[siy] - gyW) });
+
+    let foundState = -1;
+    let iter = 0;
+    const maxIter = total * 4;
+    while(heap.size && iter++ < maxIter){
+      const cur = heap.pop();
+      if(closed[cur.s]) continue;
+      closed[cur.s] = 1;
+      if(cur.cell === gCell){ foundState = cur.s; break; }
+      const cx = cur.cell % NX, cy = (cur.cell / NX) | 0;
+      const px = xs[cx], py = ys[cy];
+      for(let d = 0; d < 4; d++){
+        const nd = stepDirs[d];
+        if((cur.dir + 2) % 4 === d) continue; // Geri dönüş yok
+        const nx = cx + nd.dx, ny = cy + nd.dy;
+        if(nx < 0 || ny < 0 || nx >= NX || ny >= NY) continue;
+        const nCell = ny * NX + nx;
+        if(blocked[nCell]) continue;
+        // Kenar orta noktası engel içinde mi? (iki ızgara hattı arasındaki noktalar için)
+        const mx = (px + xs[nx]) / 2, my = (py + ys[ny]) / 2;
+        if(pointInObstacle(mx, my, padObs) && nCell !== gCell) continue;
+        const turnCost = (d !== cur.dir) ? 42 : 0;
+        const moveCost = Math.abs(xs[nx] - px) + Math.abs(ys[ny] - py);
+        const reuseCost = usage[nCell] * 14;
+        const ng = gCost[cur.s] + moveCost + turnCost + reuseCost;
+        const ns = nCell * 4 + d;
+        if(ng < gCost[ns]){
+          gCost[ns] = ng;
+          came[ns] = cur.s;
+          const h = Math.abs(xs[nx] - gxW) + Math.abs(ys[ny] - gyW);
+          heap.push({ s: ns, cell: nCell, dir: d, f: ng + h });
+        }
+      }
+    }
+
+    let midPts = [];
+    if(foundState !== -1){
+      const chain = [];
+      let st = foundState;
+      while(st !== -1){
+        const c = (st / 4) | 0;
+        chain.push({ x: xs[c % NX], y: ys[(c / NX) | 0], cell: c });
+        st = came[st];
+      }
+      chain.reverse();
+      chain.forEach(p => { usage[p.cell]++; });
+      midPts = chain.map(p => ({ x: p.x, y: p.y }));
+    } else {
+      // A* yol bulamazsa L-şeklinde yedek (nadiren olur)
+      midPts = [{ x: w._sA.x, y: w._sB.y }];
+    }
+
+    const full = [{ x: w.p1.x, y: w.p1.y }, { x: w._sA.x, y: w._sA.y }];
+    midPts.forEach(p => {
+      const prev = full[full.length - 1];
+      if(Math.abs(prev.x - p.x) > 0.6 || Math.abs(prev.y - p.y) > 0.6) full.push({ x: p.x, y: p.y });
+    });
+    const addEnd = (p) => {
+      const prev = full[full.length - 1];
+      if(Math.abs(prev.x - p.x) > 0.6 || Math.abs(prev.y - p.y) > 0.6) full.push({ x: p.x, y: p.y });
+    };
+    addEnd({ x: w._sB.x, y: w._sB.y });
+    addEnd({ x: w.p2.x, y: w.p2.y });
+
+    // Ara noktalarda doğru açı kırılmaları olsun: S-B'ye yataydan bağlıysa ve stubB dikeyse araya köşe ekle
+    const pts = [];
+    for(let i = 0; i < full.length; i++){
+      const cur = full[i];
+      if(pts.length){
+        const prev = pts[pts.length - 1];
+        if(Math.abs(prev.x - cur.x) > 0.6 && Math.abs(prev.y - cur.y) > 0.6){
+          // Köşegen birleşmeyi dik açıya çevir
+          pts.push({ x: cur.x, y: prev.y });
+        }
+      }
+      pts.push(cur);
+    }
+    w._routePts = pts;
+  });
+}
+
+function buildCircuitDiagramSvg(spec){
+  const blocksRaw = Array.isArray(spec.blocks) ? spec.blocks : [];
+  const blocks = [];
+  const byId = Object.create(null);
+  blocksRaw.slice(0, 14).forEach((b, i) => {
+    if(!b || typeof b !== 'object') return;
+    const id = svgCleanText(b.id !== undefined ? b.id : ('b' + i)).trim() || ('b' + i);
+    if(byId[id]) return;
+    const obj = {
+      id: id,
+      label: svgCleanText(b.label || b.name || id).trim() || id,
+      sub: svgCleanText(b.sub || b.value || b.desc || '').trim(),
+      role: String(b.role || 'other'),
+      _col: 0, _row: 0
+    };
+    byId[id] = obj;
+    blocks.push(obj);
+  });
+  if(!blocks.length) return '';
+
+  // 1) Sütun / satır yerleşimi (AI vermezse role göre otomatik akış)
+  const autoRowUsed = {};
+  let fallbackIdx = 0;
+  blocks.forEach((b) => {
+    const rawCol = (b.col !== undefined ? b.col : (b.x !== undefined ? b.x : undefined));
+    const rawRow = (b.row !== undefined ? b.row : (b.y !== undefined ? b.y : undefined));
+    let col = parseInt(rawCol, 10);
+    let row = parseInt(rawRow, 10);
+    if(isNaN(col)){
+      const st = circuitRoleStyle(b.role);
+      if(st === CIRCUIT_ROLE_STYLES.power || st === CIRCUIT_ROLE_STYLES.sensor) col = 0;
+      else if(st === CIRCUIT_ROLE_STYLES.load || st === CIRCUIT_ROLE_STYLES.driver) col = 2;
+      else col = 1;
+    }
+    col = Math.max(0, Math.min(5, col));
+    if(isNaN(row)){
+      row = autoRowUsed[col] || 0;
+      autoRowUsed[col] = row + 1;
+    }
+    row = Math.max(0, Math.min(8, row));
+    b._col = col;
+    b._row = row;
+    fallbackIdx++;
+  });
+  const occupied = Object.create(null);
+  blocks.forEach(b => {
+    while(occupied[b._col + ',' + b._row]){
+      b._row++;
+    }
+    occupied[b._col + ',' + b._row] = true;
+  });
+
+  // 2) Bağlantıları filtrele ve çıkış/giriş yönlerini belirle
+  const wires = [];
+  (Array.isArray(spec.wires) ? spec.wires : []).slice(0, 60).forEach((w, idx) => {
+    if(!w || typeof w !== 'object') return;
+    const a = byId[String(w.from || '').trim()];
+    const b = byId[String(w.to || '').trim()];
+    if(!a || !b || a === b) return;
+    const dCol = b._col - a._col;
+    const dRow = b._row - a._row;
+    let sideA, sideB;
+    if(dCol === 0 || (dRow !== 0 && Math.abs(dRow) > Math.abs(dCol) * 1.4)){
+      if(dRow >= 0){ sideA = 'S'; sideB = 'N'; } else { sideA = 'N'; sideB = 'S'; }
+    } else {
+      if(dCol >= 0){ sideA = 'E'; sideB = 'W'; } else { sideA = 'W'; sideB = 'E'; }
+    }
+    const type = String(w.type || '').toLowerCase();
+    wires.push({
+      from: a.id, to: b.id, a: a, b: b,
+      fromPin: svgCleanText(w.fromPin !== undefined ? w.fromPin : (w.pinFrom || '')).trim().slice(0, 18),
+      toPin: svgCleanText(w.toPin !== undefined ? w.toPin : (w.pinTo || '')).trim().slice(0, 18),
+      label: svgCleanText(w.label || '').trim().slice(0, 32),
+      color: circuitWireColor(w),
+      dashed: (type === 'warn' || type === 'safety'),
+      sideA: sideA, sideB: sideB, idx: idx
+    });
+  });
+
+  // 3) Blok kenarlarına pin yerleştir (tel çaprazlaşmasını azaltmak için hedefe göre sırala)
+  blocks.forEach(b => { b.sidePins = { E: [], W: [], N: [], S: [] }; });
+  wires.forEach(w => {
+    if(w.fromPin){
+      w.a.sidePins[w.sideA].push({ pin: w.fromPin, wire: w, other: w.b, isSource: true, pos: 0 });
+    }
+    if(w.toPin){
+      w.b.sidePins[w.sideB].push({ pin: w.toPin, wire: w, other: w.a, isSource: false, pos: 0 });
+    }
+  });
+  blocks.forEach(b => {
+    ['E', 'W', 'N', 'S'].forEach(s => {
+      const list = b.sidePins[s];
+      list.sort((p1, p2) => {
+        if(s === 'E' || s === 'W'){
+          if(p1.other._row !== p2.other._row) return p1.other._row - p2.other._row;
+          return p1.other._col - p2.other._col;
+        } else {
+          if(p1.other._col !== p2.other._col) return p1.other._col - p2.other._col;
+          return p1.other._row - p2.other._row;
+        }
+      });
+      list.forEach((p, k) => {
+        p.pos = k; p.total = list.length;
+        p.pillText = p.pin.length > 10 ? (p.pin.slice(0, 9) + '…') : p.pin;
+        p.pillW = Math.max(24, Math.min(76, p.pillText.length * 5.8 + 10));
+      });
+    });
+  });
+
+  // 4) Blok boyutları (pin etiketleri ve metin çakışmasın diye serbest orta alan hesabı)
+  const BLOCK_W = 230;
+  blocks.forEach(b => {
+    const st = circuitRoleStyle(b.role);
+    b._st = st;
+    // Üst/alt pin etiketleri yan yana sığsın diye gereken minimum blok genişliği
+    let reqW = BLOCK_W;
+    ['N', 'S'].forEach(side => {
+      const list = b.sidePins[side];
+      if(list.length < 2) return;
+      let span = list[0].pillW / 2 + list[list.length - 1].pillW / 2 + 28;
+      for(let i = 1; i < list.length; i++) span += (list[i - 1].pillW + list[i].pillW) / 2 + 8;
+      reqW = Math.max(reqW, Math.ceil(span));
+    });
+    b._w = Math.min(420, reqW);
+    const padL = b.sidePins.W.length ? 50 : 12;
+    const padR = b.sidePins.E.length ? 50 : 12;
+    const textW = Math.max(90, b._w - padL - padR);
+    b._textCenter = b._w / 2 - padR / 2 + padL / 2;
+    b._labelLines = wrapCircuitText(b.label, Math.max(12, Math.floor(textW / 7.4)), 2);
+    b._subLines = b.sub ? wrapCircuitText(b.sub, Math.max(14, Math.floor(textW / 5.9)), 2) : [];
+    let h = 26 + 10 + b._labelLines.length * 18;
+    if(b._subLines.length) h += 3 + b._subLines.length * 15;
+    h += 12 + (b.sidePins.S.length ? 22 : 0) + (b.sidePins.N.length ? 8 : 0);
+    const maxSideCount = Math.max(b.sidePins.E.length, b.sidePins.W.length);
+    h = Math.max(h, 56 + (maxSideCount + 1) * 20);
+    b._h = Math.max(92, h);
+  });
+
+  // 5) Piksel konumları (sütun genişliği sabit 230, aralık 180; satır yüksekliği o satırın en büyük bloğuna göre)
+  const distinctCols = [];
+  blocks.forEach(b => { if(distinctCols.indexOf(b._col) === -1) distinctCols.push(b._col); });
+  distinctCols.sort((a, b) => a - b);
+  const colXMap = {};
+  distinctCols.forEach((c, idx) => { colXMap[c] = 80 + idx * (BLOCK_W + 192); });
+
+  const distinctRows = [];
+  blocks.forEach(b => { if(distinctRows.indexOf(b._row) === -1) distinctRows.push(b._row); });
+  distinctRows.sort((a, b) => a - b);
+  const rowH = {};
+  blocks.forEach(b => { rowH[b._row] = Math.max(rowH[b._row] || 0, b._h); });
+
+  const title = svgCleanText(spec.title || 'Devre Bağlantı Şeması').trim() || 'Devre Bağlantı Şeması';
+  const subtitle = svgCleanText(spec.subtitle || '').trim();
+  const legendY = subtitle ? 78 : 58;
+  let curY = legendY + 44;
+  const rowYMap = {};
+  distinctRows.forEach(r => {
+    rowYMap[r] = curY;
+    curY += rowH[r] + 106;
+  });
+
+  blocks.forEach(b => {
+    b._x = colXMap[b._col];
+    b._y = rowYMap[b._row];
+    // Pin noktalarının koordinatları
+    ['E', 'W', 'N', 'S'].forEach(s => {
+      b.sidePins[s].forEach(p => {
+        let px, py;
+        if(s === 'E' || s === 'W'){
+          px = (s === 'E') ? (b._x + b._w) : b._x;
+          const top = b._y + 30, bot = b._y + b._h - 26;
+          py = (bot > top) ? (top + (bot - top) * ((p.pos + 1) / (p.total + 1))) : (b._y + b._h / 2);
+        } else {
+          py = (s === 'S') ? (b._y + b._h) : b._y;
+          const left = b._x + 24, right = b._x + b._w - 24;
+          px = left + (right - left) * ((p.pos + 1) / (p.total + 1));
+        }
+        p.px = px; p.py = py;
+      });
+    });
+  });
+  wires.forEach(w => {
+    w.p1 = null; w.p2 = null;
+    w.a.sidePins[w.sideA].some(p => { if(p.wire === w && p.isSource){ w.p1 = { x: p.px, y: p.py }; return true; } return false; });
+    w.b.sidePins[w.sideB].some(p => { if(p.wire === w && !p.isSource){ w.p2 = { x: p.px, y: p.py }; return true; } return false; });
+  });
+
+  // Notlar ve toplam kanvas boyutu
+  const maxRight = Math.max.apply(null, blocks.map(b => b._x + b._w));
+  const W = Math.max(860, maxRight + 108);
+  const notes = [];
+  (Array.isArray(spec.notes) ? spec.notes : []).slice(0, 5).forEach(n => {
+    if(typeof n === 'string' && n.trim()){
+      wrapCircuitText('• ' + n.trim(), Math.max(60, Math.floor((W - 80) / 6.3)), 2).forEach(line => notes.push(line));
+    }
+  });
+  const notesStartY = curY - 62;
+  const H = notes.length ? (notesStartY + notes.length * 19 + 24) : (curY - 38);
+  const rootObj = (typeof window !== 'undefined') ? window : globalThis;
+  rootObj.__eaCircuitSeq = (rootObj.__eaCircuitSeq || 0) + 1;
+  const uid = 'cd' + rootObj.__eaCircuitSeq;
+
+  let s = '';
+  s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff" rx="10"/>';
+  s += '<rect x="1" y="1" width="' + (W - 2) + '" height="' + (H - 2) + '" fill="none" stroke="#e2e8f0" stroke-width="2" rx="10"/>';
+
+  // Başlık
+  s += '<text x="44" y="36" font-size="20" font-weight="700" fill="#0b3d66">' + escAi(title.slice(0, 70)) + '</text>';
+  if(subtitle){
+    s += '<text x="44" y="56" font-size="13" fill="#475569">' + escAi(subtitle.slice(0, 110)) + '</text>';
+  }
+
+  // Renk açıklama şeridi (lejant)
+  s += '<rect x="30" y="' + legendY + '" width="' + (W - 60) + '" height="28" rx="8" fill="#f1f5f9"/>';
+  const legendItems = [
+    ['#dc2626', '+ Besleme (power)'],
+    ['#334155', 'GND / Toprak (gnd)'],
+    ['#2563eb', 'Sinyal / Kontrol (signal)'],
+    ['#16a34a', 'Veri / I2C (data)'],
+    ['#d97706', 'Uyarı / Koruma (warn)']
+  ];
+  legendItems.forEach((it, idx) => {
+    const lx = 46 + idx * Math.min(168, (W - 110) / 5);
+    s += '<line x1="' + lx + '" y1="' + (legendY + 14) + '" x2="' + (lx + 22) + '" y2="' + (legendY + 14) + '" stroke="' + it[0] + '" stroke-width="3.5" stroke-linecap="round"/>';
+    s += '<text x="' + (lx + 28) + '" y="' + (legendY + 18.5) + '" font-size="11.5" font-weight="600" fill="#1e293b">' + escAi(it[1]) + '</text>';
+  });
+
+  // 6) Teller: A* ile kutuların içinden geçmeyen otomatik yönlendirme
+  const routeTop = legendY + 36;
+  const routeBottom = notes.length ? (notesStartY - 22) : (H - 18);
+  routeCircuitWiresAStar(wires, blocks, W, routeTop, routeBottom);
+
+  // Tel etiketleri için çakışmasız konum seçimi (bloklara ve diğer etiketlere binmez)
+  const placedLabels = [];
+  const labelCollides = (rect, forWire) => {
+    if(rect.x < 8 || rect.y < 8 || rect.x + rect.w > W - 8 || rect.y + rect.h > H - 8) return true;
+    for(let i = 0; i < blocks.length; i++){
+      const b = blocks[i];
+      if(rect.x < b._x + b._w + 4 && b._x - 4 < rect.x + rect.w && rect.y < b._y + b._h + 4 && b._y - 4 < rect.y + rect.h) return true;
+    }
+    for(let i = 0; i < placedLabels.length; i++){
+      const p = placedLabels[i];
+      if(rect.x < p.x + p.w + 4 && p.x - 4 < rect.x + rect.w && rect.y < p.y + p.h + 4 && p.y - 4 < rect.y + rect.h) return true;
+    }
+    // Başka bir telin üstüne oturmasın diye tel kenarlarına da yakınlık kontrolü
+    return false;
+  };
+
+  s += '<g fill="none" stroke-linecap="round" stroke-linejoin="round">';
+  wires.forEach(w => {
+    const pts = w._routePts;
+    if(!pts || pts.length < 2) return;
+    w._pts = pts;
+    // En uzun segmentlerde etiket için aday yerleri dene
+    const segs = [];
+    for(let i = 0; i < pts.length - 1; i++){
+      const a = pts[i], b = pts[i + 1];
+      const len = Math.abs(b.x - a.x) + Math.abs(b.y - a.y);
+      if(len > 1) segs.push({ a, b, len, horiz: Math.abs(b.y - a.y) < 0.6 });
+    }
+    segs.sort((s1, s2) => s2.len - s1.len);
+    if(w.label && segs.length){
+      const shortLbl = w.label.length > 28 ? (w.label.slice(0, 27) + '…') : w.label;
+      const pw = Math.min(230, Math.max(34, shortLbl.length * 6.2 + 14));
+      w._lblShort = shortLbl; w._lblW = pw;
+      const fractions = [0.5, 0.38, 0.62, 0.28, 0.72, 0.2, 0.8, 0.14, 0.86];
+      let chosen = null;
+      for(let pass = 0; pass < 2 && !chosen; pass++){
+        for(let si = 0; si < segs.length && !chosen; si++){
+          const sg = segs[si];
+          if(pass === 0 && sg.len < Math.min(56, pw * 0.6)) continue;
+          for(let fi = 0; fi < fractions.length; fi++){
+            const t = fractions[fi];
+            const cx = sg.horiz ? (sg.a.x + (sg.b.x - sg.a.x) * t) : ((sg.a.x + sg.b.x) / 2);
+            const cy = sg.horiz ? ((sg.a.y + sg.b.y) / 2) : (sg.a.y + (sg.b.y - sg.a.y) * t);
+            const rect = { x: cx - pw / 2, y: cy - 10, w: pw, h: 20 };
+            if(!labelCollides(rect, w)){ chosen = rect; break; }
+          }
+          if(chosen) break;
+        }
+      }
+      // Son çare: en uzun segmentin hemen yanına (üstüne değil bitişiğine) yerleştir
+      if(!chosen && segs.length){
+        const sg = segs[0];
+        const mx = (sg.a.x + sg.b.x) / 2, my = (sg.a.y + sg.b.y) / 2;
+        const offsets = [[0,-24],[0,24],[-30,0],[30,0],[0,-44],[0,44]];
+        for(let oi = 0; oi < offsets.length; oi++){
+          const rect = { x: mx + offsets[oi][0] - pw / 2, y: my + offsets[oi][1] - 10, w: pw, h: 20 };
+          if(!labelCollides(rect, w)){ chosen = rect; break; }
+        }
+      }
+      if(chosen){
+        w._lblRect = chosen;
+        placedLabels.push(chosen);
+      }
+    }
+    const d = roundedOrthoPath(pts, 9);
+    s += '<path d="' + d + '" stroke="' + w.color + '" stroke-width="2.4"' + (w.dashed ? ' stroke-dasharray="6 5"' : '') + ' opacity="0.92"/>';
+  });
+  s += '</g>';
+
+  // 7) Blok kutuları ve başlıkları
+  s += '<defs>';
+  blocks.forEach((b, i) => {
+    s += '<clipPath id="' + uid + '_b' + i + '"><rect x="' + b._x + '" y="' + b._y + '" width="' + b._w + '" height="' + b._h + '" rx="12"/></clipPath>';
+  });
+  s += '</defs>';
+
+  blocks.forEach((b, i) => {
+    const st = b._st;
+    s += '<g>';
+    s += '<rect x="' + (b._x + 2) + '" y="' + (b._y + 3) + '" width="' + b._w + '" height="' + b._h + '" rx="12" fill="#0f172a" opacity="0.06"/>';
+    s += '<rect x="' + b._x + '" y="' + b._y + '" width="' + b._w + '" height="' + b._h + '" rx="12" fill="' + st.fill + '" stroke="' + st.stroke + '" stroke-width="2"/>';
+    s += '<g clip-path="url(#' + uid + '_b' + i + ')"><rect x="' + b._x + '" y="' + b._y + '" width="' + b._w + '" height="26" fill="' + st.header + '"/></g>';
+    if(!b.sidePins.N.length){
+      s += '<text x="' + (b._x + 12) + '" y="' + (b._y + 17) + '" font-size="10.5" font-weight="700" fill="#ffffff" letter-spacing="0.5">' + escAi(st.tag) + '</text>';
+    }
+    let ty = b._y + 44;
+    b._labelLines.forEach(line => {
+      if(line){
+        s += '<text x="' + Math.round(b._x + b._textCenter) + '" y="' + ty + '" text-anchor="middle" font-size="14" font-weight="700" fill="' + st.title + '">' + escAi(line) + '</text>';
+      }
+      ty += 18;
+    });
+    if(b._subLines.length) ty += 2;
+    b._subLines.forEach(line => {
+      if(line){
+        s += '<text x="' + Math.round(b._x + b._textCenter) + '" y="' + ty + '" text-anchor="middle" font-size="11.5" fill="#475569">' + escAi(line) + '</text>';
+      }
+      ty += 15;
+    });
+    s += '</g>';
+  });
+
+  // 8) Pin noktaları ve pin isim etiketleri (kutuların üstünde)
+  blocks.forEach(b => {
+    ['E', 'W', 'N', 'S'].forEach(side => {
+      b.sidePins[side].forEach(p => {
+        s += '<circle cx="' + p.px + '" cy="' + p.py + '" r="4.2" fill="' + p.wire.color + '" stroke="#ffffff" stroke-width="1.4"/>';
+        let rx = 0, ry = 0;
+        if(side === 'E'){ rx = b._x + b._w - 3 - p.pillW; ry = p.py - 8.5; }
+        else if(side === 'W'){ rx = b._x + 3; ry = p.py - 8.5; }
+        else if(side === 'N'){ rx = Math.max(b._x + 4, Math.min(b._x + b._w - p.pillW - 4, p.px - p.pillW / 2)); ry = b._y + 5; }
+        else { rx = Math.max(b._x + 4, Math.min(b._x + b._w - p.pillW - 4, p.px - p.pillW / 2)); ry = b._y + b._h - 22; }
+        s += '<rect x="' + Math.round(rx * 10) / 10 + '" y="' + Math.round(ry * 10) / 10 + '" width="' + Math.round(p.pillW) + '" height="17" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>';
+        s += '<text x="' + (Math.round(rx * 10) / 10 + Math.round(p.pillW / 2)) + '" y="' + (Math.round(ry * 10) / 10 + 12) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">' + escAi(p.pillText) + '</text>';
+      });
+    });
+  });
+
+  // 9) Tel etiketleri ve ok uçları (en üstte ki her şey net okunsun)
+  wires.forEach(w => {
+    if(!w.p1 || !w.p2) return;
+    if(w.label && w._lblRect){
+      const lx = Math.round(w._lblRect.x * 10) / 10;
+      const ly = Math.round(w._lblRect.y * 10) / 10;
+      const pw = Math.round(w._lblRect.w);
+      s += '<rect x="' + lx + '" y="' + ly + '" width="' + pw + '" height="20" rx="6" fill="#ffffff" stroke="' + w.color + '" stroke-width="1.2"/>';
+      s += '<text x="' + (lx + pw / 2) + '" y="' + (ly + 14) + '" text-anchor="middle" font-size="11" font-weight="700" fill="' + w.color + '">' + escAi(w._lblShort) + '</text>';
+    }
+    const x2 = w.p2.x, y2 = w.p2.y;
+    let dx = 0, dy = 0;
+    if(w.sideB === 'W') dx = 1;
+    else if(w.sideB === 'E') dx = -1;
+    else if(w.sideB === 'N') dy = 1;
+    else dy = -1;
+    const bx = x2 - dx * 11, by = y2 - dy * 11;
+    const p1x = x2, p1y = y2;
+    const p2x = bx + (-dy) * 4.8, p2y = by + dx * 4.8;
+    const p3x = bx - (-dy) * 4.8, p3y = by - dx * 4.8;
+    s += '<polygon points="' + Math.round(p1x) + ',' + Math.round(p1y) + ' ' + Math.round(p2x * 10) / 10 + ',' + Math.round(p2y * 10) / 10 + ' ' + Math.round(p3x * 10) / 10 + ',' + Math.round(p3y * 10) / 10 + '" fill="' + w.color + '"/>';
+  });
+
+  // 10) Güvenlik / bağlantı notları
+  if(notes.length){
+    s += '<line x1="30" y1="' + (notesStartY - 14) + '" x2="' + (W - 30) + '" y2="' + (notesStartY - 14) + '" stroke="#e2e8f0" stroke-width="1.5"/>';
+    notes.forEach((line, idx) => {
+      s += '<text x="40" y="' + (notesStartY + idx * 19) + '" font-size="12" fill="#334155">' + escAi(line) + '</text>';
+    });
+  }
+
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" font-family="Segoe UI, Arial, sans-serif" style="max-width:100%;height:auto;display:block" role="img">' + s + '</svg>';
+}
+
+function renderCircuitDiagramHtml(spec){
+  let svg = '';
+  try {
+    svg = buildCircuitDiagramSvg(spec);
+  } catch(e) {
+    return '';
+  }
+  if(!svg) return '';
+  const safeSvg = svg;
+  let dataUri = '';
+  try { dataUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(safeSvg); } catch(e) { dataUri = ''; }
+  const fname = libSafeFilename(spec.title || 'Devre_Semasi') + '.svg';
+  const dlLink = dataUri
+    ? '<a href="' + dataUri + '" download="' + fname + '" class="secondary lib-btn-sm" style="text-decoration:none;display:inline-block;padding:6px 12px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;color:#1d4ed8;font-weight:600">⬇️ Şemayı SVG olarak indir</a>'
+    : '';
+  return '<div class="ea-circuit-diagram" style="margin:10px 0;background:#ffffff;border:1px solid #cbd5e1;border-radius:12px;padding:10px;overflow-x:auto">' +
+    '<div style="min-width:560px">' + safeSvg + '</div>' + (dlLink ? '<div class="ea-diagram-actions" style="margin-top:8px">' + dlLink + '</div>' : '') + '</div>';
+}
+
+function sanitizeRawSvgMarkup(raw){
+  let s = String(raw || '');
+  const start = s.indexOf('<svg');
+  const end = s.lastIndexOf('</svg>');
+  if(start === -1 || end === -1 || end <= start) return '';
+  s = s.slice(start, end + 6);
+  if(s.length > 200000) return '';
+  s = s.replace(/<script[\s\S]*?<\/script>/gi, '');
+  s = s.replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi, '');
+  s = s.replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+  s = s.replace(/javascript:/gi, '');
+  s = s.replace(/(<(?:link|image)\b[^>]*?)href\s*=\s*["']https?:[^"']*["']/gi, '$1');
+  if(s.indexOf('xmlns=') === -1) s = s.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+  s = s.replace('<svg', '<svg style="max-width:100%;height:auto;background:#fff;display:block"');
+  return s;
+}
+
+function renderRawSvgHtml(svgMarkup, title){
+  let dataUri = '';
+  try { dataUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgMarkup); } catch(e) {}
+  const fname = libSafeFilename(title || 'Devre_Semasi') + '.svg';
+  const dl = dataUri ? '<div class="ea-diagram-actions" style="margin-top:8px"><a href="' + dataUri + '" download="' + fname + '" class="secondary lib-btn-sm" style="text-decoration:none;display:inline-block;padding:6px 12px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;color:#1d4ed8;font-weight:600">⬇️ Şemayı SVG olarak indir</a></div>' : '';
+  return '<div class="ea-circuit-diagram" style="margin:10px 0;background:#ffffff;border:1px solid #cbd5e1;border-radius:12px;padding:10px;overflow-x:auto">' + svgMarkup + dl + '</div>';
+}
+
+function parseSemaskemaBlock(codeBody){
+  let txt = String(codeBody || '').trim();
+  // Akış hatası/tırnak temizliği: akıllı tırnakları düz tırnağa çevir
+  txt = txt.replace(/[\u201C\u201D]/g, '"').replace(/[\u2018\u2019]/g, "'");
+  const candidates = [txt];
+  const firstBrace = txt.indexOf('{'), lastBrace = txt.lastIndexOf('}');
+  if(firstBrace !== -1 && lastBrace > firstBrace){
+    candidates.push(txt.slice(firstBrace, lastBrace + 1));
+  }
+  for(let i = 0; i < candidates.length; i++){
+    let t = candidates[i];
+    try {
+      const obj = JSON.parse(t);
+      if(obj && Array.isArray(obj.blocks) && obj.blocks.length) return obj;
+    } catch(e) {}
+    // Sondaki virgül gibi küçük JSON hatalarını tolere et
+    try {
+      const cleaned = t.replace(/,\s*([}\]])/g, '$1');
+      const obj = JSON.parse(cleaned);
+      if(obj && Array.isArray(obj.blocks) && obj.blocks.length) return obj;
+    } catch(e) {}
+  }
+  return null;
+}
+
 function formatAiMarkdown(text){
   const partsArr = String(text).split(/```([\s\S]*?)```/g);
   let html = '';
   for(let i=0; i<partsArr.length; i++){
     if(i % 2 === 1){
-      // Kod bloğu: dil etiketini temizle
-      let code = partsArr[i];
-      code = code.replace(/^(c\+\+|cpp|arduino|ino|python|py|javascript|js|bash|sh|ini|text)?\n/i, '');
+      // Kod bloğu: özel semaskema / svg şema bloklarını gerçek görsel şemaya çevir
+      const rawBlock = partsArr[i];
+      const tagMatch = rawBlock.match(/^\s*([a-zA-Z0-9_+-]+)[ \t]*\r?\n([\s\S]*)$/);
+      const tag = tagMatch ? tagMatch[1].toLowerCase() : '';
+      if(tag === 'semaskema' || tag === 'devre-semasi' || tag === 'circuit-schema' || tag === 'circuit'){
+        const body = tagMatch ? tagMatch[2] : rawBlock;
+        const spec = parseSemaskemaBlock(body);
+        if(spec){
+          const rendered = renderCircuitDiagramHtml(spec);
+          if(rendered){ html += rendered; continue; }
+        }
+      } else if(tag === 'svg' || rawBlock.trim().indexOf('<svg') === 0){
+        const cleanSvg = sanitizeRawSvgMarkup(rawBlock);
+        if(cleanSvg){ html += renderRawSvgHtml(cleanSvg, 'Devre_Semasi'); continue; }
+      }
+      let code = rawBlock;
+      code = code.replace(/^(c\+\+|cpp|arduino|ino|python|py|javascript|js|bash|sh|ini|text|semaskema|json)?\n/i, '');
       html += '<pre style="margin:8px 0;user-select:all">' + escAi(code.replace(/\n$/,'')) + '</pre>';
     } else {
       let seg = escAi(partsArr[i]);
@@ -2144,10 +2934,10 @@ async function sendAiMessage(){
     if(cleanProj) extras.push('Kullanıcının programda şu an açık olan proje taslağı (bağlam olarak incele; istenirse eleştir/düzelt/geliştir):\n---\n' + cleanProj + '\n---');
   }
   if(document.getElementById('aiAskSchematic').checked){
-    extras.push('Eğer bu mesaj yeni bir devre/proje tasarımı isteğiyse cevabında pin-pin bağlantı tablosu (hangi uç nereye bağlanacak) ve mümkünse basit ASCII bağlantı şeması bulunsun. Sadece kısa bir takip sorusuysa şemayı tekrarlama.');
+    extras.push('Görsel şema kuralı: Eğer bu mesaj yeni bir devre/proje tasarımı isteğiyse (veya kullanıcı görsel şema / bağlantı şeması istediyse) cevabında pin-pin bağlantı tablosu (hangi uç nereye bağlanacak) VE sistem talimatındaki ```semaskema ...``` biçiminde JSON görsel bağlantı şeması bloğu bulunsun. ASCII metin şeması (+-----, --> ile çizim) verme; program semaskema bloğunu otomatik olarak renkli SVG görsel şemaya dönüştürüyor. Sadece kısa bir takip sorusuysa şemayı tekrarlama.');
   }
   if(img){
-    extras.push('Görsel analizi kuralı: Kullanıcı bir fotoğraf/şema görseli ekledi. Önce görselde net gördüğün parçaları, bacakları ve bağlantıları kısaca doğrula. Üzerindeki yazı okunmuyorsa veya parça fotoğraftan kesin seçilemiyorsa tahminde bulunma; kullanıcıdan parçanın üzerindeki kodu yazmasını iste. Gördüğün devreyi mevcut projeye entegre edip yeni/geliştirilmiş bir ürün haline getirecek somut öneriler (pin-pin bağlantı tablosu, malzeme listesi, ASCII şema, kod, güvenlik notları) sun.');
+    extras.push('Görsel analizi kuralı: Kullanıcı bir fotoğraf/şema görseli ekledi. Önce görselde net gördüğün parçaları, bacakları ve bağlantıları kısaca doğrula. Üzerindeki yazı okunmuyorsa veya parça fotoğraftan kesin seçilemiyorsa tahminde bulunma; kullanıcıdan parçanın üzerindeki kodu yazmasını iste. Gördüğün devreyi mevcut projeye entegre edip yeni/geliştirilmiş bir ürün haline getirecek somut öneriler (pin-pin bağlantı tablosu, malzeme listesi, semaskema formatında görsel bağlantı şeması — ASCII şema değil —, kod, güvenlik notları) sun.');
   }
   if(extras.length) fullUserText = userText + '\n\n' + extras.join('\n\n');
 
@@ -2949,9 +3739,10 @@ async function webDoLogin(overrideOpts){
   const name = (overrideOpts && overrideOpts.name !== undefined)
     ? (String(overrideOpts.name || '').trim() || 'Reis')
     : (((nameInp && nameInp.value) || '').trim() || 'Misafir');
-  const key = (overrideOpts && overrideOpts.key !== undefined)
-    ? String(overrideOpts.key || '').trim()
-    : ((keyInp && keyInp.value) || '').trim();
+  const rawKey = (overrideOpts && overrideOpts.key !== undefined)
+    ? String(overrideOpts.key || '')
+    : ((keyInp && keyInp.value) || '');
+  const key = (typeof cleanApiKey === 'function') ? cleanApiKey(rawKey) : rawKey.replace(/[^A-Za-z0-9_-]/g, '');
 
   if(!key || key.length < 20){
     webLoginSetStatus('Lütfen kendi Gemini API anahtarını eksiksiz yapıştır. Giriş yapabilmek için anahtar zorunludur. Anahtarı https://aistudio.google.com/apikey adresinden ücretsiz alabilirsin.', 'err');
