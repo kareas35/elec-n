@@ -161,6 +161,9 @@
     </div>
 
     <div id="webLoginStatus" class="small" style="margin-top:12px;line-height:1.45"></div>
+    <div style="margin-top:10px;text-align:center">
+      <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#0b6bcb;color:#fff;text-decoration:none;padding:9px 14px;border-radius:8px;font-size:13px;font-weight:700">🔑 Google AI Studio'yu Aç — Anahtarı Kopyala veya Yeni Anahtar Oluştur ↗</a>
+    </div>
 
     <p class="small muted" style="margin-top:14px;margin-bottom:0;border-top:1px solid #e2e8f0;padding-top:10px">
       Anahtarın yok mu? Google AI Studio'dan <b>ücretsiz</b> alabilirsin (2 dakika):<br>
@@ -1497,8 +1500,20 @@ function updateAiKeyPlaceholder(){
 }
 function cleanApiKey(raw){
   // Kopyalama sırasında karışan boşluk, satır sonu, BOM, sıfır-genişlikli veya Türkçe karakterleri temizler.
-  // Gemini API anahtarları yalnızca İngilizce harf, rakam, alt çizgi ve tire içerir.
-  return String(raw || '').replace(/[^A-Za-z0-9_-]/g, '');
+  // Gemini API anahtarları "AIza" ile başlar ve yalnızca İngilizce harf, rakam, alt çizgi ve tire içerir.
+  const s = String(raw || '').replace(/[\u200B-\u200D\uFEFF]/g, '');
+  // "key=AIza..." / "API Anahtarı: AIza..." gibi etiketlerle kopyalandıysa gerçek AIza parçasını ayıkla
+  const m = s.match(/AIza[A-Za-z0-9_-]{15,}/);
+  if(m){
+    let k = m[0];
+    // Art arda iki kere yapıştırıldıysa ilk anahtarda kes
+    if(k.length > 45){
+      const idx2 = k.indexOf('AIza', 4);
+      if(idx2 >= 30 && idx2 <= 60) k = k.slice(0, idx2);
+    }
+    return k;
+  }
+  return s.replace(/[^A-Za-z0-9_-]/g, '');
 }
 function getAiKey(){
   const typed = cleanApiKey(document.getElementById('aiKey').value);
@@ -1570,7 +1585,7 @@ function geminiErrorMessage(status, data, rawText){
   const apiMsg = (data && data.error && data.error.message) ? data.error.message : (rawText || '');
   if(status === 400){
     if(/API key not valid|API_KEY_INVALID|invalid argument/i.test(apiMsg) && /key/i.test(apiMsg)){
-      return 'API anahtarı geçersiz (400). Anahtarı eksiksiz kopyaladığından emin ol (genelde "AIzaSy" ile başlar, başında/sonunda boşluk olmamalı). Gerekirse aistudio.google.com/apikey adresinden yeni anahtar oluştur.';
+      return 'API anahtarı geçersiz (400). Bu hata internetten değil, anahtarın kendisinden gelir: ya kopyalamaya eksik/fazla karakter karıştı ya da bu anahtar Google AI Studio\'da silindi veya yenilendi. aistudio.google.com/apikey sayfasını açıp anahtarın yanındaki "Kopyala" simgesine basarak doğrudan oradan kopyala (eski notlarından değil); listede yoksa "Create API key" ile yeni oluştur (yeni anahtar 1 dakika içinde aktif olur).';
     }
     return 'İstek hatası (400): ' + apiMsg + ' — Model adı hatalı olabilir; "Modelleri getir" ile listeden model seç.';
   }
@@ -3746,6 +3761,15 @@ function showWebLoginGate(msg){
   if(msg) webLoginSetStatus(msg, 'err');
 }
 
+function describeApiKeyShape(key){
+  const k = String(key || "");
+  const info = "Anahtar uzunluğu: " + k.length + " karakter (sonu ..." + (k ? k.slice(-4) : "----") + "). ";
+  if(k.length === 39 && /^AIza/.test(k)){
+    return info + "Biçimi standart Gemini anahtarıyla birebir aynı (39 karakter, AIza ile başlıyor). Yani kopyalamada karakter kayması yok: Google bu anahtarı tanımıyor — büyük olasılıkla AI Studio'da silindi veya yenilendi. Aşağıdaki mavi 'Google AI Studio'yu Aç' düğmesiyle mevcut anahtarı kopyala ya da yeni oluştur (yeniyse 1 dakika bekle).";
+  }
+  return info + "Standart Gemini API anahtarı 39 karakterdir ve 'AIza' ile başlar. Kopyaya eksik/fazla karakter veya fazladan yazı karışmış olabilir. Lütfen aşağıdaki mavi düğmeyle AI Studio'yu açıp anahtarın yanındaki 'Kopyala' simgesiyle yeniden kopyala.";
+}
+
 function unlockWebSessionWithWarning(name, key, e, keepTab){
   const why = (e && e.friendly) ? e.friendly : ('Model listesi şu an alınamadı (kod: ' + ((e && e.status) || 'ağ') + ').');
   unlockWebSession(name, 'İçeri girildi (anahtar bellekte).', { keepTab: !!keepTab });
@@ -3764,6 +3788,7 @@ async function webDoLogin(overrideOpts){
     ? String(overrideOpts.key || '')
     : ((keyInp && keyInp.value) || '');
   const key = (typeof cleanApiKey === 'function') ? cleanApiKey(rawKey) : rawKey.replace(/[^A-Za-z0-9_-]/g, '');
+  const fmtDiag = (typeof describeApiKeyShape === 'function') ? describeApiKeyShape(key) : ('(uzunluk: ' + key.length + ' karakter)');
 
   if(!key || key.length < 20){
     if(isSilentRestore){
@@ -3825,14 +3850,25 @@ async function webDoLogin(overrideOpts){
     if(attemptId !== webLoginAttemptSeq) return; // eski/iptal edilmiş deneme sonucu oturumu geri açmasın
     const st = e.status || 0;
     if(st === 400){
-      // Kesin geçersiz anahtar (400 API_KEY_INVALID): içeri alma, hatırlanan anahtarı da temizle (sonsuz döngü olmasın)
+      // Kesin geçersiz anahtar (400 API_KEY_INVALID): içeri alma.
+      // Hatırlanan kaydı yalnızca HATALI OLAN ANAHTAR hatırlanan kayıtsa temizle (elle yanlış deneme eski sağlam kaydı silmesin).
       aiSavedKeyMemory = '';
       aiWorkingModel = '';
-      try { if(window.__webOwnerStore) window.__webOwnerStore.clear(); } catch(_e) {}
+      let clearedStored = false;
+      try {
+        if(window.__webOwnerStore){
+          const prev = window.__webOwnerStore.read();
+          const prevKey = prev && prev.k ? cleanApiKey(prev.k) : '';
+          if(!prevKey || prevKey === key){
+            window.__webOwnerStore.clear();
+            clearedStored = !!prevKey;
+          }
+        }
+      } catch(_e) {}
       const cbR = document.getElementById('webRememberPc');
-      if(cbR) cbR.checked = false;
+      if(cbR && clearedStored) cbR.checked = false;
       refreshOwnerRememberBar();
-      showWebLoginGate('Giriş başarısız: ' + (e.friendly || 'Anahtar geçersiz.') + ' (Bu bilgisayarda hatırlanan eski kayıt varsa temizlendi.) Anahtarı yeniden yapıştırıp dene.');
+      showWebLoginGate('Giriş başarısız: ' + (e.friendly || 'Anahtar geçersiz.') + ' ' + fmtDiag + (clearedStored ? ' (Bu bilgisayardaki eski hatırlanan anahtar da aynı olduğu için temizlendi.)' : '') + ' Anahtarı yeniden yapıştırıp dene.');
     } else if(isSilentRestore){
       // Hatırlanan anahtarla otomatik girişte 403 / 429 / ağ / zaman aşımı: ANAHTARI SİLME, doğrudan içeri al!
       unlockWebSessionWithWarning(name, key, e, true);
