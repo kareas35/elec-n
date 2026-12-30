@@ -120,3 +120,10 @@ Ilk 1 TL ugur parasi olarak saklanacak.
 - Canlıda `sitemap.xml` (16 URL) ve `elec-n/robots.txt` HTTP 200 doğrulandı. Kök `https://kareas35.github.io/robots.txt` 404 (normal, engelleme değil; ayrı `kareas35.github.io` kullanıcı sitesi reposu yok).
 - SEO meta/üst bant Türkçe düzeltmesi `c3e53eb` ile yayında.
 - Sıradaki isteğe bağlı adım: Topluluk/YouTube tanıtım metinleri hazırlamak (Reis'ten YouTube kanal bilgisi, sahip olduğu platformlar/Blogger adresi ve öne çıkarılacak özellik beklenecek). Takip için Google'da `site:kareas35.github.io/elec-n` araması.
+
+## 30 Aralık 2026 — Ana sayfaya Elektronik Asistan bağlantıları eklendi (dizinleme desteği)
+
+- URL Denetimi `/elektronik-asistan/` için "Tarandı – şu anda dizine eklenmiş değil", "Yönlendiren sayfa: Hiç yönlendiren sayfa algılanmadı" ve "Site Haritaları: Geçici işleme hatası" gösteriyordu (son tarama sitemap düzeltmesinden 17 dk önceydi).
+- Kontrolde canlı ana sayfada (`index.html`) Elektronik Asistan'a giden hiçbir `<a href>` olmadığı görüldü.
+- Ana sayfadaki menüye (`Elektronik Asistan (AI)`) ve hero altına `.card` tasarımıyla tanıtım kartına `<a href="elektronik-asistan/">` eklendi ve yayınlandı (commit `79c9229`, dal `index.html`, yalnız kök `index.html` değişti).
+- Sonraki adım: Google'ın ana sayfayı yeniden tarayıp linke tıklaması için ana sayfa URL denetiminden 1 kez dizine ekleme istenecek; harici link (Blogger/YouTube) eklenecek.
