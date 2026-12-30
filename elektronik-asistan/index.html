@@ -308,6 +308,16 @@
       <div id="aiChatLog" style="max-height:480px;overflow-y:auto;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px"></div>
       <label style="margin-top:10px">Mesajın</label>
       <textarea id="aiPrompt" placeholder="Örn: Elimde 12V normalde kapalı solenoid vana var. ESP32 ile butona basınca 5 saniye açıp kapatsın. Malzeme listesi, pin pin bağlantısı ve kod yazar mısın?" style="min-height:85px" onkeydown="aiPromptKey(event)"></textarea>
+      <input type="file" id="aiImageInput" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none" onchange="aiImagePicked(this)" />
+      <div id="aiImagePreviewBox" style="display:none;align-items:center;gap:10px;margin-top:8px;padding:8px 10px;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:10px;flex-wrap:wrap">
+        <img id="aiImageThumb" src="" alt="Secilen gorsel onizlemesi" style="max-height:64px;max-width:110px;border-radius:6px;border:1px solid #cbd5e1;background:#fff" />
+        <span id="aiImageName" style="font-size:13px;font-weight:700;color:#0b3d66;word-break:break-all">-</span>
+        <button type="button" class="secondary lib-btn-sm" onclick="removeAiImage()">✖ Görseli Kaldır</button>
+      </div>
+      <div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <button type="button" class="secondary" onclick="triggerAiImagePicker()" title="Devre şeması, breadboard/PCB fotoğrafı veya komponent etiketi ekle">📷 Görsel Ekle</button>
+        <span class="small muted">Devre şeması / parça fotoğrafı ekle; Ctrl+V ile ekran görüntüsü yapıştırabilirsin. Görsel sadece senin anahtarınla Google'a gider, kaydedilmez.</span>
+      </div>
       <div style="margin-top:8px">
         <label style="font-weight:normal;display:inline-block;margin-right:16px"><input type="checkbox" id="aiAttachProj" style="width:auto;margin-right:4px" /> "Proje Tasarla" sekmesindeki planı da bağlam olarak ekle</label>
         <label style="font-weight:normal"><input type="checkbox" id="aiAskSchematic" checked style="width:auto;margin-right:4px" /> Pin-pin bağlantı tablosu ve şema (ASCII) ekle</label>
@@ -1874,7 +1884,9 @@ function renderAiChat(){
       ? `<div style="margin-top:8px"><button class="secondary lib-btn-sm" onclick="saveAiBubbleToLibrary(${idx})">💾 Bu cevabı projeye kaydet</button></div>` : '';
     const retryBtn = (m.role === 'error' && hasUserMsg)
       ? `<div style="margin-top:8px"><button type="button" class="secondary lib-btn-sm" onclick="retryLastAiMessage()" ${aiBusy ? 'disabled' : ''}>🔄 Son Soruyu Tekrar Gönder</button></div>` : '';
-    return `<div class="chat-bubble ${cls}"><div class="small muted" style="margin-bottom:4px;font-weight:700">${who}</div><div>${formatAiMarkdown(m.text)}</div>${saveBtn}${retryBtn}</div>`;
+    const thumbHtml = (m.role === 'user' && m._img && m._img.thumbDataUrl && m._img.thumbDataUrl.indexOf('data:image/jpeg;base64,') === 0)
+      ? `<div style="margin-top:6px"><img src="${m._img.thumbDataUrl}" alt="Eklenen görsel" style="max-height:120px;max-width:220px;border-radius:8px;border:1px solid #cbd5e1" /></div>` : '';
+    return `<div class="chat-bubble ${cls}"><div class="small muted" style="margin-bottom:4px;font-weight:700">${who}</div><div>${formatAiMarkdown(m.text)}</div>${thumbHtml}${saveBtn}${retryBtn}</div>`;
   }).join('');
   log.scrollTop = log.scrollHeight;
 }
@@ -1889,9 +1901,13 @@ async function retryLastAiMessage(){
     setAiStatus('Tekrar gönderilecek bir soru bulunamadı. Mesaj kutusuna sorunu yazıp Gönder\'e bas.', 'warn');
     return;
   }
-  const lastText = aiChatItems[lastUserIdx].text;
+  let lastText = aiChatItems[lastUserIdx].text;
+  const lastImg = aiChatItems[lastUserIdx]._img || null;
+  lastText = lastText.replace(/\n📷 \[Görsel eklendi:[^\]]*\]\s*$/, '').replace(/\[Görsel eklendi:[^\]]*\]\s*$/, '');
   // Başarısız soru ve ardından gelen hata balonlarını kaldır; temiz şekilde yeniden gönder
   aiChatItems.splice(lastUserIdx);
+  aiPendingImage = lastImg;
+  renderAiImagePreview();
   const inp = document.getElementById('aiPrompt');
   inp.value = lastText;
   renderAiChat();
@@ -1943,6 +1959,122 @@ async function diagnoseAiNetwork(){
   renderAiChat();
 }
 
+let aiPendingImage = null; // { mimeType, data (base64), thumbDataUrl, name } - yalnizca RAM'de
+
+function triggerAiImagePicker(){
+  const inp = document.getElementById('aiImageInput');
+  if(inp) inp.click();
+}
+
+function aiImagePicked(inputEl){
+  const f = inputEl && inputEl.files && inputEl.files[0];
+  if(f) loadAiImageFile(f);
+  try { if(inputEl) inputEl.value = ''; } catch(e) {}
+}
+
+function aiPromptPaste(ev){
+  try {
+    const items = ev.clipboardData && ev.clipboardData.items;
+    if(!items) return;
+    for(let i = 0; i < items.length; i++){
+      const it = items[i];
+      if(it.kind === 'file' && it.type && it.type.indexOf('image/') === 0){
+        const f = it.getAsFile();
+        if(f){
+          ev.preventDefault();
+          loadAiImageFile(f);
+          return;
+        }
+      }
+    }
+  } catch(e) {}
+}
+
+function aiFileToDataUrl(file){
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result || ''));
+    r.onerror = () => reject(new Error('Dosya okunamadi'));
+    r.readAsDataURL(file);
+  });
+}
+
+function aiLoadImageEl(dataUrl){
+  return new Promise((resolve, reject) => {
+    const im = new Image();
+    im.onload = () => resolve(im);
+    im.onerror = () => reject(new Error('Görsel dosyası açılamadı (bozuk veya desteklenmeyen biçim).'));
+    im.src = dataUrl;
+  });
+}
+
+function aiCanvasJpeg(im, maxSide, quality){
+  const scale = Math.min(1, maxSide / Math.max(im.naturalWidth || im.width || 1, im.naturalHeight || im.height || 1));
+  const w = Math.max(1, Math.round((im.naturalWidth || im.width) * scale));
+  const h = Math.max(1, Math.round((im.naturalHeight || im.height) * scale));
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, w, h);
+  ctx.drawImage(im, 0, 0, w, h);
+  return c.toDataURL('image/jpeg', quality);
+}
+
+async function processAiImageFile(file){
+  if(!file.type || file.type.indexOf('image/') !== 0){
+    throw new Error('Lütfen bir resim dosyası seç (JPG, PNG, WEBP, GIF).');
+  }
+  if(file.size && file.size > 15 * 1024 * 1024){
+    throw new Error('Resim 15 MB sınırını aşıyor. Daha küçük bir fotoğraf seç (veya ekran görüntüsü al).');
+  }
+  const rawDataUrl = await aiFileToDataUrl(file);
+  const im = await aiLoadImageEl(rawDataUrl);
+  let fullUrl = aiCanvasJpeg(im, 1536, 0.85);
+  if(fullUrl.length > 3400000) fullUrl = aiCanvasJpeg(im, 1280, 0.7);
+  const thumbUrl = aiCanvasJpeg(im, 320, 0.75);
+  const comma = fullUrl.indexOf(',');
+  const data = comma === -1 ? fullUrl : fullUrl.slice(comma + 1);
+  if(!data || data.length > 4600000){
+    throw new Error('Görsel sıkıştırıldığı hâlde çok büyük kaldı. Daha küçük bir kırpma/fotoğraf dene.');
+  }
+  const cleanName = String(file.name || 'yapistirilan_gorsel.jpg').slice(0, 80);
+  return { mimeType: 'image/jpeg', data: data, thumbDataUrl: thumbUrl, name: cleanName };
+}
+
+async function loadAiImageFile(file){
+  setAiStatus('Görsel hazırlanıyor...', 'warn');
+  try {
+    const img = await processAiImageFile(file);
+    aiPendingImage = img;
+    renderAiImagePreview();
+    setAiStatus('Görsel eklendi: ' + img.name + '. Sorunu yazıp "Gönder"e bas (istersen sadece görselle de gönderebilirsin).', 'ok');
+  } catch(e) {
+    setAiStatus(e.message || 'Görsel eklenemedi.', 'err');
+  }
+}
+
+function renderAiImagePreview(){
+  const box = document.getElementById('aiImagePreviewBox');
+  const th = document.getElementById('aiImageThumb');
+  const nm = document.getElementById('aiImageName');
+  if(!box || !th || !nm) return;
+  if(aiPendingImage){
+    th.src = aiPendingImage.thumbDataUrl || '';
+    nm.textContent = '📷 ' + aiPendingImage.name;
+    box.style.display = 'flex';
+  } else {
+    th.src = '';
+    nm.textContent = '-';
+    box.style.display = 'none';
+  }
+}
+
+function removeAiImage(){
+  aiPendingImage = null;
+  renderAiImagePreview();
+}
+
 function aiPromptKey(ev){
   if(ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)){
     ev.preventDefault();
@@ -1959,6 +2091,8 @@ function setAiPreset(key){
 function clearAiChat(){
   aiHistory = [];
   aiChatItems = [];
+  aiPendingImage = null;
+  renderAiImagePreview();
   renderAiChat();
   setAiStatus('Sohbet geçmişi temizlendi. (Kayıtlı API anahtarın durmaya devam ediyor.)', 'ok');
 }
@@ -1990,8 +2124,11 @@ function exportAiChat(){
 async function sendAiMessage(){
   if(aiBusy) return;
   const inp = document.getElementById('aiPrompt');
-  const userText = inp.value.trim();
-  if(!userText) return;
+  const typedText = inp.value.trim();
+  const img = aiPendingImage;
+  if(!typedText && !img) return;
+  const userText = typedText || 'Bu görseldeki devreyi/komponenti görsel olarak analiz et: ne işe yaradığını, gördüğün parçaları, bağlantıları ve nasıl geliştirilebileceğini açıkla.';
+  const shownUserText = typedText || 'Görsel analizi isteği';
   if(!getAiKey()){
     setAiStatus('Önce yukarıdaki kutuya Gemini API anahtarını yapıştır ve "Ayarları kaydet"e bas.', 'err');
     document.getElementById('aiKey').focus();
@@ -2009,6 +2146,9 @@ async function sendAiMessage(){
   if(document.getElementById('aiAskSchematic').checked){
     extras.push('Eğer bu mesaj yeni bir devre/proje tasarımı isteğiyse cevabında pin-pin bağlantı tablosu (hangi uç nereye bağlanacak) ve mümkünse basit ASCII bağlantı şeması bulunsun. Sadece kısa bir takip sorusuysa şemayı tekrarlama.');
   }
+  if(img){
+    extras.push('Görsel analizi kuralı: Kullanıcı bir fotoğraf/şema görseli ekledi. Önce görselde net gördüğün parçaları, bacakları ve bağlantıları kısaca doğrula. Üzerindeki yazı okunmuyorsa veya parça fotoğraftan kesin seçilemiyorsa tahminde bulunma; kullanıcıdan parçanın üzerindeki kodu yazmasını iste. Gördüğün devreyi mevcut projeye entegre edip yeni/geliştirilmiş bir ürün haline getirecek somut öneriler (pin-pin bağlantı tablosu, malzeme listesi, ASCII şema, kod, güvenlik notları) sun.');
+  }
   if(extras.length) fullUserText = userText + '\n\n' + extras.join('\n\n');
 
   const btn = document.getElementById('aiSendBtn');
@@ -2016,13 +2156,19 @@ async function sendAiMessage(){
   btn.disabled = true;
   btn.textContent = 'Düşünüyor...';
 
-  const userMsg = { role: 'user', parts: [{ text: fullUserText }] };
+  const parts = [{ text: fullUserText }];
+  if(img){
+    parts.push({ inlineData: { mimeType: img.mimeType, data: img.data } });
+  }
+  const userMsg = { role: 'user', parts: parts };
   const contents = aiHistory.concat([userMsg]);
   const modelUsed = getAiModel();
 
-  aiChatItems.push({ role: 'user', text: userText });
+  aiChatItems.push({ role: 'user', text: shownUserText + (img ? '\n[Görsel eklendi: ' + img.name + ']' : ''), _img: img });
   aiChatItems.push({ role: 'ai', text: '⏳ Gemini düşünüyor...' });
   inp.value = '';
+  aiPendingImage = null;
+  renderAiImagePreview();
   renderAiChat();
 
   try {
@@ -2040,7 +2186,9 @@ async function sendAiMessage(){
     } else {
       aiChatItems.push({ role: 'ai', text: out.text });
       // Başarılı mesajları geçmişe kaydet (son 20 mesajı tut, context şişmesin)
-      aiHistory.push(userMsg);
+      aiHistory.push(img
+        ? { role: 'user', parts: [{ text: fullUserText + '\n[Not: Bu soruyla birlikte "' + img.name + '" adlı bir devre/komponent görseli paylaşıldı ve analiz edildi.]' }] }
+        : userMsg);
       aiHistory.push({ role: 'model', parts: [{ text: out.text }] });
       if(aiHistory.length > 20) aiHistory = aiHistory.slice(aiHistory.length - 20);
       setAiStatus('Cevap alındı (' + r.usedModel + '). Devam sorusu sorabilirsin.', 'ok');
