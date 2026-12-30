@@ -104,3 +104,10 @@ Ilk 1 TL ugur parasi olarak saklanacak.
 - Gorsel FileReader + Image + canvas ile en fazla 1536px'e kucultulup JPEG (0.85) olarak `inlineData` ile gonderiliyor; yalnizca kullanicinin kendi Gemini API anahtariyla gider.
 - Gorsel base64'u kalici hafizaya, indirilen arsive, .txt ciktisina ve `aiHistory`'ye YAZILMIYOR (aiHistory'de sadece metin notu tutulur). `retryLastAiMessage` gorseli de yeniden gonderir.
 - Testler: Tum mevcut regresyonlar + yeni `test_ea_image.js` (hem kisisel hem web) + gercek Chrome uctan-uca canvas/JPEG testi (3200x2000 PNG -> ~22 KB JPEG, fetch taklitli, sifir dis istek) gecti.
+
+## 30 Aralık 2026 — Elektronik Asistan web: üst bant ve meta Türkçe karakter düzeltmesi
+
+- Search Console URL denetimi "Görünüm" çıktısında web üst bandında ve `<meta name="description">` içinde Türkçe harfler/emoji yerine düz `?` karakteri görüldü (eski PowerShell borusuyla yazım hatası). Kişisel HTML ve ana sayfa temizdi.
+- `build_web_version.js` içindeki `webHeader`, `description` ve `og:description` metinleri temiz UTF-8 Türkçe/emoji ile düzeltildi; yeni Türkçe açıklamalarda "görsel analiz" de yer aldı.
+- Tüm regresyon testleri (web A–J, canlı proje, kütüphane, otomatik model, gizlilik, ağ yeniden deneme, görsel) yeniden koşuldu ve geçti. Zip paketi yenilendi.
+- Yayın commit'i: `c3e53eb` (dal: `index.html`, yalnız `elektronik-asistan/index.html`).
