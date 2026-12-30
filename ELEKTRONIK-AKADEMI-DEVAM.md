@@ -164,3 +164,23 @@ Ilk 1 TL ugur parasi olarak saklanacak.
   - `Kullanim_Kilavuzu.txt` güncellendi, `Elektronik_Asistan_Web_Paketi.zip` (yalnız `index.html`) yenilendi.
 - Testler: Tüm eski regresyon testleri (test_ea, liveproject, library kişisel+web, auto, privacy, web A-J, netretry kişisel+web, image kişisel+web) + yeni `test_ea_circuit_svg.js` (kişisel+web) geçti. Geometri stres denetimi (`audit_svg_stress.js`): 8-blok/10-blok/auto-layout senaryolarında Bezier eğrisi örneklemesinde kutu içinden geçen tel=0, pin etiket çakışması=0, tel etiketi-blok ve tel etiketi-etiket çakışması=0, etiket yerleşimi %100, süre ~10-90 ms.
 - Web yayın dosyası: `refs/heads/index.html` dalında yalnızca `elektronik-asistan/index.html` güncellendi (izole GIT_INDEX_FILE + commit-tree + force'suz push; `.git/index` ve working tree değişmedi).
+
+## 30 Aralık 2026 - Web sürümü "Bu bilgisayarda beni hatırla" düzeltmesi (giriş ekranı artık gösterilmiyor, 403'te anahtar silinmiyor)
+
+- Reis, ana sayfadaki (`https://kareas35.github.io/elec-n/` kök `index.html`, dal `index.html`) karttaki **"Elektronik Asistan'ı Aç →"** (`href="elektronik-asistan/"`) düğmesine tıkladığında yeni giriş ekranının gelmesinden şikayet etti. Seçeneklerden **"Web sürümü bu PC'de beni unutmasın"** seçeneğini seçti.
+- Tespit edilen nedenler:
+  - Otomatik giriş olsa bile `webDoLogin` model listesini doğrularken (`await fetchModelsListRaw`, 30 sn'ye kadar) `webLoginOverlay` açık kalıyor ve anahtar kutusunu / giriş formunu gösteriyordu.
+  - Hatırlanan anahtarla otomatik girişte `403` dönerse kod "kesin anahtar hatası" sayıp `__webOwnerStore` kaydını **siliyordu** (oysa 403 çoğu zaman referrer/alan adı kısıtı, kota veya geçici yetki sorunudur). Elle girişte 403 de önceden hatırlanmış sağlam anahtarı siliyordu.
+  - Sayfadan çıkışta (`pagehide`) `webLoginBusy` sıfırlanmadığı için devam eden eski giriş isteği yeni girişi kilitleyebiliyor; geç gelen eski cevap silinmiş oturumu geri açabiliyordu.
+- Yapılan değişiklikler (`C:\Users\karea\AppData\Local\Temp\opencode\build_web_version.js` düzenlendi, kişisel `Elektronik_Asistan.html` değişmedi, `Web_Surumu\index.html` yeniden üretildi):
+  - `webDoLogin({..., silentRestore: true})`: Hatırlanan kayıt varsa (`__webOwnerStore.read()`) ve URL'de `#cikis` yoksa giriş ekranı **hiç gösterilmeden** uygulama kabuğu anında açılıyor (`webAppShell` block, `webLoginOverlay` none), model listesi arka planda doğrulanıyor. Açılış IIFE, `pageshow` (bfcache) ve `ownerQuickLogin` bu modu kullanıyor.
+  - `silentRestore` modunda yalnızca **HTTP 400** (kesin `API_KEY_INVALID`) hatırlanan kaydı siler ve giriş ekranına döner (`showWebLoginGate`). **403 / 429 / 503 / ağ kopması / zaman aşımı** durumlarında hatırlanan kayıt SİLİNMEZ (`unlockWebSessionWithWarning`) ve kullanıcı doğrudan içeri alınır; `aiStatus` uyarı yazar.
+  - Elle girişte (normal buton) 400 davranışı korundu (reddedilir, bellek temizlenir); 403'te ise artık PC'de önceden hatırlanmış sağlam anahtar silinmiyor, giriş ekranında açıklayıcı mesaj gösteriliyor ve `webOwnerRememberBar` üzerinden tek tıkla kayıtlı anahtarla girilebiliyor.
+  - `webLoginAttemptSeq` deneme numarası eklendi: `wipeWebSessionMemory` (pagehide/çıkış/bfcache) sayacı artırıp `webLoginBusy = false` yapıyor; eski devam eden isteğin geç gelen cevabı yok sayılıyor, yeni giriş kilitlenmiyor.
+  - Arka plan doğrulaması biterken kullanıcı başka sekmeye geçtiyse sekme zorla `projects`'e çekilmiyor (`unlockWebSession(name, msg, { keepTab: true })`).
+  - Giriş kutusundaki hatırlama etiketi ve açıklaması netleştirildi ("sonraki girişlerde giriş ekranı ve anahtar sormasın, doğrudan açılsın"). Ziyaretçi gizliliği korundu: kutu varsayılan KAPALI, opt-in olmadan kalıcı depoya yazma yok, kişisel programın `ea_gemini_api_key_v1` / `ea_saved_projects_v1` anahtarlarına hiç dokunulmuyor.
+- Testler:
+  - `test_ea_web.js` (A–J + yeni J7–J10: otomatik girişte 403/429/503/ağ kopmasında giriş ekranı hiç görünmemesi ve anahtarın korunması, elle girişte 403'ün kayıtlı anahtarı silmemesi, pagehide sonrası eski isteğin oturumu geri açamaması) geçti.
+  - Gerçek tarayıcı E2E (`e2e_remember_browser.js`, başsız Edge + yerel HTTP sunucusu + gerçek tarayıcı localStorage'ı + simüle 403): PASS (`webLoginOverlay` display:none, `webAppShell` display:block, anahtar kaydı korundu).
+  - Web regresyonları (privacy, library, netretry, image, circuit_svg) geçti. `Elektronik_Asistan_Web_Paketi.zip` yenilendi.
+  - Yayın: `index.html` dalında yalnızca `elektronik-asistan/index.html` izole GIT_INDEX_FILE + commit-tree + force'suz push ile güncellendi; `.git/index` SHA256 ve çalışma ağacı değişmedi.
