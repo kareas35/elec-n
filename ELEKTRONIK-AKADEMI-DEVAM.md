@@ -184,3 +184,15 @@ Ilk 1 TL ugur parasi olarak saklanacak.
   - Gerçek tarayıcı E2E (`e2e_remember_browser.js`, başsız Edge + yerel HTTP sunucusu + gerçek tarayıcı localStorage'ı + simüle 403): PASS (`webLoginOverlay` display:none, `webAppShell` display:block, anahtar kaydı korundu).
   - Web regresyonları (privacy, library, netretry, image, circuit_svg) geçti. `Elektronik_Asistan_Web_Paketi.zip` yenilendi.
   - Yayın: `index.html` dalında yalnızca `elektronik-asistan/index.html` izole GIT_INDEX_FILE + commit-tree + force'suz push ile güncellendi; `.git/index` SHA256 ve çalışma ağacı değişmedi.
+
+## 30 Aralık 2026 - 400 API_KEY_INVALID anahtar hatası tanısı ve akıllı anahtar ayıklama
+
+- Reis web girişinde `Giriş başarısız: API anahtarı geçersiz (400)...` mesajı aldı. `400 API_KEY_INVALID` Google'ın anahtarın kendisini tanımadığını gösterir (Wi-Fi/kota değildir; kota=429, referrer kısıtı=403).
+- Riskli bulgu: eski `cleanApiKey` yalnızca ASCII dışını siliyordu; `key=AIza...` veya `API Anahtarı: AIza...` gibi bir metin yapıştırılırsa `keyAIza...` / harfleri birleştirip Google'a bozuk anahtar gönderebiliyordu. Ayrıca çift yapıştırma (78 karakter) kontrolü yoktu.
+- Yapılanlar (`Elektronik_Asistan.html` `cleanApiKey` + `geminiErrorMessage` ve `build_web_version.js` web girişi):
+  - `cleanApiKey` artık zero-width/BOM temizledikten sonra metin içinde `/AIza[A-Za-z0-9_-]{15,}/` eşleşmesini arar; etiketli metinden gerçek anahtar parçasını ayıklar. Anahtar 45 karakterden uzunsa ve içinde ikinci bir `AIza` varsa (çift yapıştırma) ilk anahtarda keser. Eşleşme yoksa eski temizliğe düşer (geriye dönük uyumlu).
+  - `geminiErrorMessage` 400 metni güncellendi: bunun internet/kota değil anahtar sorunu olduğunu, AI Studio'dan Kopyala düğmesiyle yeniden kopyalamayı veya listede yoksa `Create API key` ile yenisini oluşturmayı söylüyor.
+  - Web girişinde `describeApiKeyShape` eklendi: 400 hatasında anahtar uzunluğunu ve son 4 hanesini gösterir; 39 karakter + `AIza` ile başlıyorsa "biçim doğru, anahtar Google'da silinmiş/yenilenmiş olabilir" der, değilse standart uzunluk uyarısı verir.
+  - Giriş ekranındaki durum kutusunun hemen altına `https://aistudio.google.com/apikey` adresini yeni sekmede açan mavi `🔑 Google AI Studio'yu Aç` düğmesi eklendi.
+  - Elle girişte 400 alınsa bile `__webOwnerStore` kaydı yalnızca hatalı anahtar hatırlanan kaydın kendisiyse temizlenir (elle yanlış anahtar denemek önceden kayıtlı anahtarı artık silmez).
+- Testler: tüm regresyonlar (test_ea, liveproject, library, auto, privacy, web A–J + J7–J10, netretry, image, circuit_svg + yeni 6b akıllı anahtar ayıklama senaryoları) kişisel ve web için geçti. `Elektronik_Asistan_Web_Paketi.zip` yenilendi. Kişisel `Elektronik_Asistan.html` yalnızca yerelde güncellendi (genel repoya yüklenmedi).
