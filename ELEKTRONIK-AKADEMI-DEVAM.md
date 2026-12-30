@@ -140,3 +140,12 @@ Ilk 1 TL ugur parasi olarak saklanacak.
   1. Google dizinini birkaç gün içinde `site:kareas35.github.io/elec-n` ile kontrol etmek.
   2. (İsteğe bağlı) Blogger bloguna Elektronik Asistan tanıtım yazısı + link koymak (dizinleme hızlandırıcı harici link).
   3. (İsteğe bağlı) Reis isterse YouTube / DonanımHaber / Technopat / Facebook için hazır tanıtım metinleri (Reis'ten platform/YouTube kanal bilgisi beklenecek).
+
+## 30 Aralık 2026 — Blogger tanıtım yazısı yayınlandı + sohbet kapatma notu
+
+- Reis, hazırlanan Elektronik Asistan tanıtım metnini Blogger'a HTML olarak yayınladı. Blog ana sayfa: https://16f84pic.blogspot.com/
+- Yazının kalıcı linki: https://16f84pic.blogspot.com/2026/12/merhaba-elektronik-projeler-icin.html
+- Yazıda iki hedef link var: https://kareas35.github.io/elec-n/elektronik-asistan/ ve https://kareas35.github.io/elec-n/
+- Bu dış link, Google'ın /elektronik-asistan/ sayfasını daha hızlı fark etmesine yardımcı olabilir.
+- Açık/isteğe bağlı işler değişmedi: birkaç gün içinde `site:kareas35.github.io/elec-n` ile dizin kontrolü; istenirse YouTube/DonanımHaber/Technopat/Facebook tanıtım metinleri. Flip-flop 9 V DC fiziksel prototip ölçümleri/güvenlik onayı hâlâ açık.
+- Bu sohbet burada kapatıldı; yeni sohbette seyir defteri okunarak buradan devam edilecek.
