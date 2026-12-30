@@ -4,13 +4,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="referrer" content="no-referrer" />
-  <meta name="description" content="Elektronik Asistan: otomasyon, Arduino/ESP32, devre ve PCB plan?, proje tasar?m? ve yapay zeka yard?m?. Kendi Gemini API anahtar?nla, kendi kotanla ?al???r." />
+  <meta name="description" content="Elektronik Asistan: otomasyon, Arduino/ESP32, devre ve PCB planı, proje tasarımı, görsel analiz ve yapay zekâ yardımcısı. Kendi Gemini API anahtarınla, kendi kotanla çalışır." />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <link rel="canonical" href="https://kareas35.github.io/elec-n/elektronik-asistan/" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="tr_TR" />
   <meta property="og:title" content="Elektronik Asistan - Elektronik Akademi" />
-  <meta property="og:description" content="Otomasyon, Arduino/ESP32, devre/PCB plan? ve proje tasar?m? i?in web asistan. Kendi Gemini API anahtar?nla ?al???r; ?erez/proje kayd? yok." />
+  <meta property="og:description" content="Otomasyon, Arduino/ESP32, devre/PCB planı, görsel analiz ve proje tasarımı için web asistanı. Kendi Gemini API anahtarınla çalışır; çerez/proje kaydı yok." />
   <meta property="og:url" content="https://kareas35.github.io/elec-n/elektronik-asistan/" />
   <title>Elektronik Asistan — Web (Kendi API Anahtarınla)</title>
   <style>
@@ -171,16 +171,16 @@
 </div>
 
 <header>
-  <h1>?? Elektronik Asistan - Web S?r?m?</h1>
-  <p>Otomasyon, komponent bilgisi, ?ematik/PCB plan?, proje tasar?m? ve yapay zeka yard?mc?s?. Herkes kendi Gemini API anahtar?yla, kendi kotas?yla ?al???r.</p>
+  <h1>🔧 Elektronik Asistan - Web Sürümü</h1>
+  <p>Otomasyon, komponent bilgisi, şematik/PCB planı, proje tasarımı ve yapay zekâ yardımcısı. Herkes kendi Gemini API anahtarıyla, kendi kotasıyla çalışır.</p>
   <div style="margin-top:6px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-    <a href="https://kareas35.github.io/elec-n/" target="_blank" rel="noopener" style="color:#fff;font-size:13px;text-decoration:underline">? Elektronik Akademi Ana Sayfas? (Dersler, Projeler, Hesaplay?c?lar)</a>
-    <span style="font-size:12px;opacity:.95;background:rgba(255,255,255,.14);padding:4px 8px;border-radius:999px" title="Gizlilik dostu saya?: yaln?zca sayfa g?r?nt?leme say?s?n? g?sterir; sohbet/proje/API anahtar? kaydedilmez.">?? Ziyaret: <img src="https://hits.sh/kareas35.github.io/elec-n/elektronik-asistan.svg?view=today-total&style=flat-square&label=bugun%20%2F%20toplam&color=0a8f5b&labelColor=0b3d66" alt="Ziyaret sayac? (bug?n / toplam)" style="vertical-align:middle;height:20px;margin-left:4px" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></span>
+    <a href="https://kareas35.github.io/elec-n/" target="_blank" rel="noopener" style="color:#fff;font-size:13px;text-decoration:underline">🏠 Elektronik Akademi Ana Sayfası (Dersler, Projeler, Hesaplayıcılar)</a>
+    <span style="font-size:12px;opacity:.95;background:rgba(255,255,255,.14);padding:4px 8px;border-radius:999px" title="Gizlilik dostu sayaç: yalnızca sayfa görüntüleme sayısını gösterir; sohbet/proje/API anahtarı kaydedilmez.">👁️ Ziyaret: <img src="https://hits.sh/kareas35.github.io/elec-n/elektronik-asistan.svg?view=today-total&style=flat-square&label=bugun%20%2F%20toplam&color=0a8f5b&labelColor=0b3d66" alt="Ziyaret sayacı (bugün / toplam)" style="vertical-align:middle;height:20px;margin-left:4px" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></span>
   </div>
   <div id="webSessionBar" style="display:none;margin-top:10px;gap:10px;flex-wrap:wrap;align-items:center;background:rgba(0,0,0,0.18);padding:8px 12px;border-radius:10px">
-    <span style="font-size:13px">?? <b id="webSessionUser">-</b> &nbsp;?&nbsp; ?? Anahtar: <b id="webSessionKeyInfo">...</b> <span id="webSessionKeyModeLabel">(sadece bellekte)</span></span>
-    <button type="button" onclick="downloadSessionArchiveManual()" style="background:#fff;color:#0b3d66;padding:6px 11px;font-size:13px">?? Projelerimi Bilgisayar?ma ?ndir</button>
-    <button type="button" onclick="openLogoutModal()" style="background:#fef3c7;color:#92400e;padding:6px 11px;font-size:13px;font-weight:700">?? ??k?? Yap</button>
+    <span style="font-size:13px">👤 <b id="webSessionUser">-</b> &nbsp;|&nbsp; 🔑 Anahtar: <b id="webSessionKeyInfo">...</b> <span id="webSessionKeyModeLabel">(sadece bellekte)</span></span>
+    <button type="button" onclick="downloadSessionArchiveManual()" style="background:#fff;color:#0b3d66;padding:6px 11px;font-size:13px">📥 Projelerimi Bilgisayarıma İndir</button>
+    <button type="button" onclick="openLogoutModal()" style="background:#fef3c7;color:#92400e;padding:6px 11px;font-size:13px;font-weight:700">🚪 Çıkış Yap</button>
   </div>
 </header>
 <div id="webAppShell" style="display:none">
