@@ -111,3 +111,12 @@ Ilk 1 TL ugur parasi olarak saklanacak.
 - `build_web_version.js` içindeki `webHeader`, `description` ve `og:description` metinleri temiz UTF-8 Türkçe/emoji ile düzeltildi; yeni Türkçe açıklamalarda "görsel analiz" de yer aldı.
 - Tüm regresyon testleri (web A–J, canlı proje, kütüphane, otomatik model, gizlilik, ağ yeniden deneme, görsel) yeniden koşuldu ve geçti. Zip paketi yenilendi.
 - Yayın commit'i: `c3e53eb` (dal: `index.html`, yalnız `elektronik-asistan/index.html`).
+
+## 30 Aralık 2026 — Google Search Console kurulumu tamamlandı
+
+- Mülk (`https://kareas35.github.io/elec-n/`) doğrulandı (Blogger/Google hesabı üzerinden; HTML meta etiketi gerekmedi). Ana sayfa zaten Google dizinindeydi.
+- 28 Kas tarihli eski hatalı sitemap kaydı silinip `sitemap.xml` sıfırdan gönderildi -> **"Site haritası başarıyla gönderildi"** alındı (16 URL).
+- `https://kareas35.github.io/elec-n/elektronik-asistan/` için URL Denetimi üzerinden **"Dizine eklenmesini istendi"** onayı alındı (öncelikli tarama kuyruğunda). Tekrar tekrar göndermenin faydası yok.
+- Canlıda `sitemap.xml` (16 URL) ve `elec-n/robots.txt` HTTP 200 doğrulandı. Kök `https://kareas35.github.io/robots.txt` 404 (normal, engelleme değil; ayrı `kareas35.github.io` kullanıcı sitesi reposu yok).
+- SEO meta/üst bant Türkçe düzeltmesi `c3e53eb` ile yayında.
+- Sıradaki isteğe bağlı adım: Topluluk/YouTube tanıtım metinleri hazırlamak (Reis'ten YouTube kanal bilgisi, sahip olduğu platformlar/Blogger adresi ve öne çıkarılacak özellik beklenecek). Takip için Google'da `site:kareas35.github.io/elec-n` araması.
