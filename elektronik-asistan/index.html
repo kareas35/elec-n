@@ -141,10 +141,10 @@
     <div style="margin-top:12px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc">
       <label for="webRememberPc" style="display:flex;align-items:flex-start;gap:8px;margin:0;font-weight:700;color:#0b3d66;cursor:pointer;font-size:14px">
         <input type="checkbox" id="webRememberPc" onchange="webRememberPcChanged()" style="width:auto;margin-top:3px" />
-        <span>Bu bilgisayarda beni hatırla (sonraki girişte anahtar sormasın)</span>
+        <span>Bu bilgisayarda beni hatırla (sonraki girişlerde giriş ekranı ve anahtar sormasın, doğrudan açılsın)</span>
       </label>
       <p class="small muted" style="margin:6px 0 0;line-height:1.45">
-        <b>Yalnızca kendi özel bilgisayarında</b> işaretle. İşaretleyip bir kere giriş yaptığında bu tarayıcı seni hatırlar ve bir daha anahtar yapıştırmadan doğrudan açar. Ortak bilgisayarda işaretleme; diğer insanların kendi cihazlarından girmesi bu kutudan etkilenmez, onlar yine kendi anahtarını girer.
+        <b>Yalnızca kendi özel bilgisayarında</b> işaretle. İşaretleyip bir kere giriş yaptığında bu tarayıcı seni hatırlar; ana sayfadaki <b>"Elektronik Asistan'ı Aç"</b> düğmesine her bastığında <b>giriş ekranını göstermeden doğrudan içeri girer</b> (anahtar arka planda sessizce doğrulanır; geçici 403/kota/ağ hatasında hatırlanan anahtar silinmez). Ortak bilgisayarda işaretleme; diğer insanların kendi cihazlarından girmesi bu kutudan etkilenmez, onlar yine kendi anahtarını girer.
       </p>
     </div>
 
@@ -3701,6 +3701,7 @@ function saveLiveProjectToLibrary(){
 let webSessionActive = false;
 let webSessionUserName = '';
 let webLoginBusy = false;
+let webLoginAttemptSeq = 0;
 let webLogoutTimer = null;
 let webLogoutDone = false;
 
@@ -3732,8 +3733,28 @@ function withTimeout(promise, ms, msg){
   });
 }
 
+function showWebLoginGate(msg){
+  webSessionActive = false;
+  const shell = document.getElementById('webAppShell');
+  const sBar = document.getElementById('webSessionBar');
+  const ov = document.getElementById('webLoginOverlay');
+  if(shell) shell.style.display = 'none';
+  if(sBar) sBar.style.display = 'none';
+  if(ov) ov.style.display = 'flex';
+  const btn = document.getElementById('webLoginBtn');
+  if(btn){ btn.disabled = false; btn.textContent = '🚀 Giriş Yap ve Başla'; }
+  if(msg) webLoginSetStatus(msg, 'err');
+}
+
+function unlockWebSessionWithWarning(name, key, e, keepTab){
+  const why = (e && e.friendly) ? e.friendly : ('Model listesi şu an alınamadı (kod: ' + ((e && e.status) || 'ağ') + ').');
+  unlockWebSession(name, 'İçeri girildi (anahtar bellekte).', { keepTab: !!keepTab });
+  setAiStatus('Oturum açıldı (sonu ...' + key.slice(-4) + '). Not: ' + why + ' Hatırlanan anahtarın silinmedi; soru gönderdiğinde program senin anahtarınla çalışan modeli otomatik bulacak.', 'warn');
+}
+
 async function webDoLogin(overrideOpts){
-  if(webLoginBusy) return;
+  const isSilentRestore = !!(overrideOpts && overrideOpts.silentRestore);
+  if(webLoginBusy && !overrideOpts) return;
   const nameInp = document.getElementById('webLoginName');
   const keyInp = document.getElementById('webLoginKey');
   const name = (overrideOpts && overrideOpts.name !== undefined)
@@ -3745,12 +3766,19 @@ async function webDoLogin(overrideOpts){
   const key = (typeof cleanApiKey === 'function') ? cleanApiKey(rawKey) : rawKey.replace(/[^A-Za-z0-9_-]/g, '');
 
   if(!key || key.length < 20){
-    webLoginSetStatus('Lütfen kendi Gemini API anahtarını eksiksiz yapıştır. Giriş yapabilmek için anahtar zorunludur. Anahtarı https://aistudio.google.com/apikey adresinden ücretsiz alabilirsin.', 'err');
-    if(keyInp) keyInp.focus();
+    if(isSilentRestore){
+      try { if(window.__webOwnerStore) window.__webOwnerStore.clear(); } catch(_e) {}
+      refreshOwnerRememberBar();
+      showWebLoginGate('Bu bilgisayarda kayıtlı anahtarın biçimi geçersiz olduğu için temizlendi. Lütfen Gemini API anahtarını yeniden yapıştırıp "Bu bilgisayarda beni hatırla" kutusunu işaretle.');
+    } else {
+      webLoginSetStatus('Lütfen kendi Gemini API anahtarını eksiksiz yapıştır. Giriş yapabilmek için anahtar zorunludur. Anahtarı https://aistudio.google.com/apikey adresinden ücretsiz alabilirsin.', 'err');
+      if(keyInp) keyInp.focus();
+    }
     return;
   }
 
   // Anahtarı anında DOM kutusundan belleğe al ve kutuyu boşalt (DOM'da kopyalanabilir metin kalmaz)
+  const attemptId = ++webLoginAttemptSeq;
   aiSavedKeyMemory = key;
   aiWorkingModel = '';
   if(keyInp) keyInp.value = '';
@@ -3759,40 +3787,68 @@ async function webDoLogin(overrideOpts){
 
   webLoginBusy = true;
   const btn = document.getElementById('webLoginBtn');
-  if(btn){ btn.disabled = true; btn.textContent = 'Anahtarın doğrulanıyor...'; }
-  webLoginSetStatus('Anahtarın Google Gemini servisinde doğrulanıyor, model listesi alınıyor...', 'info');
 
-  let unlocked = false;
+  if(isSilentRestore){
+    // Hatırlanan anahtar var: giriş ekranını HİÇ gösterme, uygulamayı anında aç; doğrulama arka planda sürsün.
+    const cbS = document.getElementById('webRememberPc');
+    if(cbS) cbS.checked = true;
+    webSessionActive = true;
+    webSessionUserName = name;
+    document.getElementById('webSessionUser').textContent = name;
+    document.getElementById('webSessionKeyInfo').textContent = '...' + key.slice(-4);
+    const modeLblS = document.getElementById('webSessionKeyModeLabel');
+    if(modeLblS) modeLblS.textContent = '(bu bilgisayarda hatırlanıyor — arka planda doğrulanıyor)';
+    document.getElementById('aiActiveUserLabel').textContent = name;
+    document.getElementById('aiKeyTailLabel').textContent = '...' + key.slice(-4);
+    document.getElementById('webLoginOverlay').style.display = 'none';
+    document.getElementById('webAppShell').style.display = 'block';
+    const barS = document.getElementById('webSessionBar');
+    if(barS) barS.style.display = 'flex';
+    openTab('projects');
+    setAiStatus('Hatırlanan anahtarınla (' + name + ', sonu ...' + key.slice(-4) + ') oturum açıldı — model listesi arka planda doğrulanıyor...', 'info');
+  } else {
+    if(btn){ btn.disabled = true; btn.textContent = 'Anahtarın doğrulanıyor...'; }
+    webLoginSetStatus('Anahtarın Google Gemini servisinde doğrulanıyor, model listesi alınıyor...', 'info');
+  }
+
   try {
     const rawList = await withTimeout(fetchModelsListRaw(), 30000, 'Google servisine 30 saniyede ulaşılamadı. İnternet bağlantını kontrol et.');
+    if(attemptId !== webLoginAttemptSeq) return; // arada çıkış yapıldı veya daha yeni giriş denemesi başladı
     const list = rankModelCandidates(rawList);
     if(list.length){
       populateModelSelect(list, list[0].id);
     }
-    unlocked = true;
-    unlockWebSession(name, 'Anahtarın doğrulandı! Senin hesabında ' + list.length + ' kullanılabilir model bulundu. İlk sohbet öncesi en uygun model otomatik seçiliyor...');
+    unlockWebSession(name, 'Anahtarın doğrulandı! Senin hesabında ' + list.length + ' kullanılabilir model bulundu. İlk sohbet öncesi en uygun model otomatik seçiliyor...', { keepTab: isSilentRestore });
     // Arka planda gerçekten cevap veren modeli önceden bul (ilk soruda 404 beklememek için)
     testGeminiConnection();
   } catch(e){
+    if(attemptId !== webLoginAttemptSeq) return; // eski/iptal edilmiş deneme sonucu oturumu geri açmasın
     const st = e.status || 0;
-    if(st === 400 || st === 403){
-      // Kesin anahtar hatası: içeri alma, bellekteki ve bu PC'de hatırlanan anahtarı da sil (sonsuz döngü olmasın)
+    if(st === 400){
+      // Kesin geçersiz anahtar (400 API_KEY_INVALID): içeri alma, hatırlanan anahtarı da temizle (sonsuz döngü olmasın)
       aiSavedKeyMemory = '';
       aiWorkingModel = '';
       try { if(window.__webOwnerStore) window.__webOwnerStore.clear(); } catch(_e) {}
       const cbR = document.getElementById('webRememberPc');
       if(cbR) cbR.checked = false;
       refreshOwnerRememberBar();
-      webLoginSetStatus('Giriş başarısız: ' + (e.friendly || 'Anahtar geçersiz.') + ' (Bu bilgisayarda hatırlanan eski kayıt varsa temizlendi.) Anahtarı yeniden yapıştırıp dene.', 'err');
+      showWebLoginGate('Giriş başarısız: ' + (e.friendly || 'Anahtar geçersiz.') + ' (Bu bilgisayarda hatırlanan eski kayıt varsa temizlendi.) Anahtarı yeniden yapıştırıp dene.');
+    } else if(isSilentRestore){
+      // Hatırlanan anahtarla otomatik girişte 403 / 429 / ağ / zaman aşımı: ANAHTARI SİLME, doğrudan içeri al!
+      unlockWebSessionWithWarning(name, key, e, true);
+    } else if(st === 403){
+      // Elle girişte 403: bu PC'de daha önce hatırlanmış sağlam anahtar varsa onu SILME.
+      aiSavedKeyMemory = '';
+      aiWorkingModel = '';
+      showWebLoginGate('Giriş başarısız (403): ' + (e.friendly || 'Erişim reddedildi.') + ' Not: Bu çoğu zaman anahtardaki alan adı (referrer) / API kısıtı veya geçici kota-yetki sorunudur. Bu bilgisayarda daha önce hatırlanan anahtar silinmedi.', 'err');
+      refreshOwnerRememberBar();
     } else {
       // Ağ / geçici kota / listeleme sorunu: kullanıcıyı kilitleme, giriş yaptır ve uyar
-      unlocked = true;
-      unlockWebSession(name, 'İçeri girildi (anahtar bellekte). Not: ' + (e.friendly || 'Model listesi şu an alınamadı; soru gönderdiğinde program çalışan modeli otomatik arayacak.'));
-      setAiStatus('Oturum açıldı (sonu ...' + key.slice(-4) + '). İlk soruda program senin anahtarınla çalışan modeli otomatik bulacak.', 'warn');
+      unlockWebSessionWithWarning(name, key, e, false);
     }
   } finally {
-    webLoginBusy = false;
-    if(!unlocked){
+    if(attemptId === webLoginAttemptSeq){
+      webLoginBusy = false;
       if(btn){ btn.disabled = false; btn.textContent = '🚀 Giriş Yap ve Başla'; }
     }
   }
@@ -3827,7 +3883,7 @@ function clearCikisHash(){
   } catch(e) {}
 }
 
-function unlockWebSession(name, statusMsg){
+function unlockWebSession(name, statusMsg, opts){
   webSessionActive = true;
   webSessionUserName = name;
   const tail = aiSavedKeyMemory ? aiSavedKeyMemory.slice(-4) : '....';
@@ -3864,8 +3920,8 @@ function unlockWebSession(name, statusMsg){
 
   renderAiChat();
   renderLibrary();
-  // Kullanıcının istediği Proje Tasarla sayfası ile aç
-  openTab('projects');
+  // Kullanıcının istediği Proje Tasarla sayfası ile aç (arka plan doğrulamasında kullanıcının sekmesini değiştirme)
+  if(!(opts && opts.keepTab)) openTab('projects');
   if(statusMsg) setAiStatus(statusMsg, 'ok');
 }
 
@@ -3887,7 +3943,7 @@ function ownerQuickLogin(){
   const cb = document.getElementById('webRememberPc');
   if(cb) cb.checked = true;
   clearCikisHash();
-  webDoLogin({ key: rec.k, name: rec.n || 'Reis' });
+  webDoLogin({ key: rec.k, name: rec.n || 'Reis', silentRestore: true });
 }
 
 function ownerForgetRememberedKey(){
@@ -4040,6 +4096,8 @@ function logoutWithoutSaving(){
 
 function wipeWebSessionMemory(){
   // 1) Bellekteki tüm hassas verileri boşalt
+  webLoginAttemptSeq++; // devam eden eski bir doğrulama isteği varsa sonucunu geçersiz kıl
+  webLoginBusy = false;
   aiSavedKeyMemory = '';
   aiWorkingModel = '';
   aiHistory = [];
@@ -4117,7 +4175,7 @@ window.addEventListener('pageshow', function(ev){
     if(rec){
       const cb = document.getElementById('webRememberPc');
       if(cb) cb.checked = true;
-      webDoLogin({ key: rec.k, name: rec.n || 'Reis' });
+      webDoLogin({ key: rec.k, name: rec.n || 'Reis', silentRestore: true });
     }
   }
 });
@@ -4136,7 +4194,7 @@ window.addEventListener('pageshow', function(ev){
   if(rec){
     const cb = document.getElementById('webRememberPc');
     if(cb) cb.checked = true;
-    webDoLogin({ key: rec.k, name: rec.n || 'Reis' });
+    webDoLogin({ key: rec.k, name: rec.n || 'Reis', silentRestore: true });
   }
 })();
 </script>
