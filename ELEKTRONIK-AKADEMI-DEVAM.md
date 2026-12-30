@@ -127,3 +127,16 @@ Ilk 1 TL ugur parasi olarak saklanacak.
 - Kontrolde canlı ana sayfada (`index.html`) Elektronik Asistan'a giden hiçbir `<a href>` olmadığı görüldü.
 - Ana sayfadaki menüye (`Elektronik Asistan (AI)`) ve hero altına `.card` tasarımıyla tanıtım kartına `<a href="elektronik-asistan/">` eklendi ve yayınlandı (commit `79c9229`, dal `index.html`, yalnız kök `index.html` değişti).
 - Sonraki adım: Google'ın ana sayfayı yeniden tarayıp linke tıklaması için ana sayfa URL denetiminden 1 kez dizine ekleme istenecek; harici link (Blogger/YouTube) eklenecek.
+
+## 30 Aralık 2026 — Ana sayfa dizine ekleme isteği tamam + Yeni sohbet hafıza kurulumu
+
+- Ana sayfa (`https://kareas35.github.io/elec-n/`) URL Denetimi sonucu: **"URL Google'da mevcut"** ve **"Dizine eklenmesi istendi → Sayfa dizine eklendi"** alındı. Artık ana sayfadaki yeni `Elektronik Asistan (AI)` linklerinin Google tarafından görülüp `/elektronik-asistan/` sayfasını dizine ekletmesi beklenecek (birkaç gün–2 hafta). Takip: Google'da `site:kareas35.github.io/elec-n` araması.
+- Reis yeni sohbet açtığında asistanın onu tanımaması üzerine kalıcı OpenCode hafızası kuruldu:
+  - `C:\\Users\\karea\\.config\\opencode\\AGENTS.md` (tüm klasörlerde Reis kimliği + seyir defterini otomatik okuma kuralı)
+  - `C:\\SalonAsistan\\ElektronikAsistan\\AGENTS.md` (proje dosya yolları, yayın kuralları, testler, UTF-8 tuzağı, gizlilik kuralları)
+  - `C:\\SalonAsistan\\yatirim_takip\\AGENTS.md` (bu çalışma alanında Elektronik konularında yönlendirme)
+  - Yerel seyir defteri aynası: `C:\\SalonAsistan\\ElektronikAsistan\\ELEKTRONIK-AKADEMI-DEVAM.md` (bundan sonra her seyir defteri commit'inde bu yerel kopya da güncellenmeli!)
+- Açık / sonraki isteğe bağlı işler:
+  1. Google dizinini birkaç gün içinde `site:kareas35.github.io/elec-n` ile kontrol etmek.
+  2. (İsteğe bağlı) Blogger bloguna Elektronik Asistan tanıtım yazısı + link koymak (dizinleme hızlandırıcı harici link).
+  3. (İsteğe bağlı) Reis isterse YouTube / DonanımHaber / Technopat / Facebook için hazır tanıtım metinleri (Reis'ten platform/YouTube kanal bilgisi beklenecek).
