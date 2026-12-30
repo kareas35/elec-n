@@ -96,3 +96,11 @@ Ilk 1 TL ugur parasi olarak saklanacak.
 - Neden: Kullanici arsivdeki drone projesini AI'ya sorarken "Failed to fetch" aldi. Tanida DNS/HTTPS/CORS ve temiz Chrome'un Google API'ye ulastigi, hatanin tek seferlik fetch kopmasinda aninda pes edilmesinden (yeniden deneme ve zaman asimi yoktu) kaynaklandigi dogrulandi.
 - Cozum (hem kisisel Elektronik_Asistan.html hem web surumu): `fetchWithNetRetry` (ag kopmasinda 4 denemeye kadar otomatik yeniden deneme, 90 sn uretim / 25 sn model listesi zaman asimi, 400/403/404/429 HTTP hatalarinda bosuna tekrar yok), hata balonunda "🔄 Son Soruyu Tekrar Gonder" dugmesi (`retryLastAiMessage`, yazilan soruyu korur, aiHistory'yi kirletmez), "🩺 Ag Tanisi" dugmesi (`diagnoseAiNetwork`, Gemini API ile genel Google sunucusunu ayri ayri olcer).
 - Testler: Tum mevcut regresyon testleri + yeni `test_ea_netretry.js` (6 senaryo, hem kisisel hem web) gecti.
+
+## 30 Aralik 2026 — Elektronik Asistan: "Gorsel Ekle" (devre/semma/komponent fotografi) destegi
+
+- Yayin dali `9d824a4` commit'i ile islendi: https://kareas35.github.io/elec-n/elektronik-asistan/
+- Kullanici mevcut devre/sema/komponent fotografini ekleyip gelistirme onerisi almak istedi. Hem kisisel Elektronik_Asistan.html hem web surumune "📷 Gorsel Ekle" dugmesi, onizleme + kaldirma, Ctrl+V ekran goruntusu yapistirma ve sadece-gorselle gonderme eklendi.
+- Gorsel FileReader + Image + canvas ile en fazla 1536px'e kucultulup JPEG (0.85) olarak `inlineData` ile gonderiliyor; yalnizca kullanicinin kendi Gemini API anahtariyla gider.
+- Gorsel base64'u kalici hafizaya, indirilen arsive, .txt ciktisina ve `aiHistory`'ye YAZILMIYOR (aiHistory'de sadece metin notu tutulur). `retryLastAiMessage` gorseli de yeniden gonderir.
+- Testler: Tum mevcut regresyonlar + yeni `test_ea_image.js` (hem kisisel hem web) + gercek Chrome uctan-uca canvas/JPEG testi (3200x2000 PNG -> ~22 KB JPEG, fetch taklitli, sifir dis istek) gecti.
