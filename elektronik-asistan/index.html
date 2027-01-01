@@ -82,8 +82,17 @@
   function nativeLs(){
     try { return window['local' + 'Storage'] || null; } catch(e){ return null; }
   }
+  // HERKESE AÇIK SÜRÜM: kalıcı anahtar kaydı KAPALI.
+  // true yapılırsa eski "Bu bilgisayarda beni hatırla" davranışı geri gelir (kod silinmedi).
+  var OWNER_REMEMBER_ENABLED = false;
+  window.__webOwnerRememberEnabled = OWNER_REMEMBER_ENABLED;
+  // Kapalıyken: önceki sürümün bu tarayıcıya yazdığı anahtarı OKUMADAN sil.
+  if(!OWNER_REMEMBER_ENABLED){
+    try { var ls0 = nativeLs(); if(ls0) ls0.removeItem(OWNER_LS_KEY); } catch(e){}
+  }
   window.__webOwnerStore = {
     read: function(){
+      if(!OWNER_REMEMBER_ENABLED) return null;
       try {
         var ls = nativeLs();
         if(!ls) return null;
@@ -95,6 +104,7 @@
       } catch(e) { return null; }
     },
     save: function(k, n){
+      if(!OWNER_REMEMBER_ENABLED) return false;
       try {
         var ls = nativeLs();
         if(!ls || !k) return false;
@@ -127,8 +137,8 @@
       <ul style="margin-top:4px">
         <li>Yapay zekâ soruların <b>sadece senin anahtarınla</b> ve <b>kendi kotandan</b> harcanır; doğrudan Google'a gider.</li>
         <li>Anahtarın ekranda açık metin olarak gösterilmez; yapıştırdığın kutudan anında silinir.</li>
-        <li>Varsayılan olarak projelerin ve sohbetlerin <b>hiçbir yere kaydedilmez</b>. "Bu bilgisayarda beni hatırla" kutusunu <b>sen işaretlersen</b> yalnızca API anahtarın kendi tarayıcına kaydedilir (başka bilgisayarlara/kişilere gitmez).</li>
-        <li><b>Çıkış Yap</b> dediğinde projelerin <b>kendi bilgisayarına dosya olarak indirilir</b>, oturumun kapanır. Anahtarı bu PC'de hatırlamaya devam edebilir veya tek düğmeyle silebilirsin.</li>
+        <li>Projelerin, sohbetlerin ve <b>API anahtarın hiçbir yere kaydedilmez</b>. Anahtar yalnızca bu açık oturum boyunca bellekte tutulur; sekmeyi kapatınca veya sayfayı yenileyince silinir, her girişte yeniden yapıştırırsın.</li>
+        <li><b>Çıkış Yap</b> dediğinde projelerin <b>kendi bilgisayarına dosya olarak indirilir</b>, oturumun kapanır ve anahtarın bellekten silinir.</li>
       </ul>
     </div>
 
@@ -138,9 +148,10 @@
     <label for="webLoginKey" style="margin-top:10px">Gemini API Anahtarın (zorunlu)</label>
     <input id="webLoginKey" type="password" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="AIzaSy... kendi anahtarını buraya yapıştır" style="font-family:Consolas,monospace" />
 
-    <div style="margin-top:12px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc">
+    <!-- Herkese açık sürümde kapalı: kutu gizli ve devre dışı (kod silinmedi) -->
+    <div style="display:none;margin-top:12px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc">
       <label for="webRememberPc" style="display:flex;align-items:flex-start;gap:8px;margin:0;font-weight:700;color:#0b3d66;cursor:pointer;font-size:14px">
-        <input type="checkbox" id="webRememberPc" onchange="webRememberPcChanged()" style="width:auto;margin-top:3px" />
+        <input type="checkbox" id="webRememberPc" disabled onchange="webRememberPcChanged()" style="width:auto;margin-top:3px" />
         <span>Bu bilgisayarda beni hatırla (sonraki girişlerde giriş ekranı ve anahtar sormasın, doğrudan açılsın)</span>
       </label>
       <p class="small muted" style="margin:6px 0 0;line-height:1.45">
@@ -274,7 +285,7 @@
       <h2>🤖 Gerçek Yapay Zekâ (Google Gemini) — Senin Anahtarın, Senin Kotan</h2>
       <div class="note" style="margin-top:0">
         Aktif oturum: <b id="aiActiveUserLabel">-</b> — Girişte kendi verdiğin Gemini API anahtarıyla çalışıyorsun (anahtarın sonu: <b id="aiKeyTailLabel">...</b>).<br>
-        Soruların <b>doğrudan tarayıcından Google'a</b> gönderilir; aracı sunucu yoktur. Harcanan kota/limit <b>senin Google hesabına</b> aittir. Anahtarın ekranda açık gösterilmez ve başka hiçbir kullanıcıyla paylaşılmaz. Proje ve sohbetlerin kalıcı hafızaya yazılmaz; "Bu bilgisayarda beni hatırla" seçtiysen yalnız API anahtarın kendi tarayıcında saklanır.
+        Soruların <b>doğrudan tarayıcından Google'a</b> gönderilir; aracı sunucu yoktur. Harcanan kota/limit <b>senin Google hesabına</b> aittir. Anahtarın ekranda açık gösterilmez ve başka hiçbir kullanıcıyla paylaşılmaz. Proje, sohbet ve API anahtarın kalıcı hafızaya yazılmaz; anahtar yalnızca bu açık oturum boyunca bellekte tutulur.
       </div>
       <input type="hidden" id="aiKey" value="" autocomplete="off" />
       <input type="hidden" id="aiRemember" value="" />
@@ -3692,7 +3703,7 @@ function saveLiveProjectToLibrary(){
     </p>
     <div id="webLogoutChoices">
       <button type="button" onclick="logoutWithDownload()" style="width:100%;padding:12px;font-size:15px;background:#0a8f5b">💾 Bilgisayarıma Kaydet (.html) ve Çık</button>
-      <div style="margin-top:8px">
+      <div style="display:none;margin-top:8px">
         <button type="button" class="secondary" onclick="logoutAndForgetKey()" style="width:100%;color:#b42318;border-color:#fca5a5;font-weight:600">🔑 Projeleri İndir + Bu PC'deki Hatırlanan Anahtarı Silerek Çık</button>
       </div>
       <div style="margin-top:8px">
