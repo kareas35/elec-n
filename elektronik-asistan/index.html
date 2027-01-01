@@ -127,8 +127,8 @@
 <body>
 
 <!-- ZORUNLU KULLANICI + KENDİ API ANAHTARI GİRİŞ EKRANI -->
-<div id="webLoginOverlay" style="position:fixed;left:0;top:0;right:0;bottom:0;background:linear-gradient(135deg,#0b3d66 0%,#0b6bcb 55%,#0a8f5b 100%);z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto">
-  <div class="card" style="max-width:540px;width:100%;margin:0;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,0.3)">
+<div id="webLoginOverlay" style="position:fixed;left:0;top:0;right:0;bottom:0;background:linear-gradient(135deg,#0b3d66 0%,#0b6bcb 55%,#0a8f5b 100%);z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:20px;overflow-y:auto">
+  <div class="card" style="max-width:540px;width:100%;margin:auto 0 16px;flex-shrink:0;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,0.3)">
     <h1 style="margin-top:0;font-size:23px;color:#0b3d66">🔧 Elektronik Asistan — Giriş</h1>
     <p class="muted" style="margin-top:0">Elektronik, otomasyon, şematik/PCB ve proje tasarım yardımcısı. <b>Proje Tasarla</b> ve diğer bölümleri kullanmak için kendi Gemini API anahtarınla giriş yap.</p>
 
@@ -182,6 +182,35 @@
     </p>
     <p class="small muted" style="margin-top:10px;margin-bottom:0;text-align:center"><a href="https://kareas35.github.io/elec-n/" target="_blank" rel="noopener" style="color:#475569">← Elektronik Akademi ana sayfasına dön (dersler, projeler, hesaplayıcılar)</a></p>
   </div>
+
+  <!-- GİRİŞ YAPMADAN GÖRÜNEN TANITIM (ziyaretçi ve arama motorları için) -->
+  <section class="card" aria-labelledby="webIntroTitle" style="max-width:540px;width:100%;margin:0 0 auto;flex-shrink:0;padding:22px 26px;box-shadow:0 24px 60px rgba(0,0,0,0.3);font-size:14px;line-height:1.55">
+    <h2 id="webIntroTitle" style="margin-top:0;font-size:19px;color:#0b3d66">Elektronik Asistan nedir?</h2>
+    <p style="margin-top:0">Elektronik Asistan; hobi elektroniği, Arduino ve ESP32 projeleri, otomasyon ve devre tasarımı için hazırlanmış <b>ücretsiz, Türkçe bir web aracıdır</b>. Kurulum gerektirmez, tarayıcıda çalışır. Yapay zekâ bölümü Google Gemini'yi senin kendi API anahtarınla kullanır; diğer bölümler hazır bilgi ve hesaplama araçlarıdır.</p>
+
+    <h3 style="font-size:15px;color:#0b3d66;margin:14px 0 6px">Neler yapabilirsin?</h3>
+    <ul style="margin:0;padding-left:20px">
+      <li><b>Proje Tasarla:</b> Proje tipini, beslemeyi ve kontrol kartını seç; malzeme listesi, bağlantı planı ve örnek kod içeren bir taslak üretir.</li>
+      <li><b>Yapay Zekâ (Gemini) sohbeti:</b> Devre, komponent seçimi, arıza teşhisi ve kod hakkında Türkçe soru sor; önceki mesajları hatırlayarak devam eder.</li>
+      <li><b>Şematik / PCB / Lehim:</b> Otomatik SVG devre şeması, basit devre çizici, tek yüz PCB planı, bağlantı (net) listesi ve evde baskı devre ile lehim yöntemleri.</li>
+      <li><b>Komponent Bilgi Bankası:</b> Direnç, kondansatör, diyot, transistör, röle gibi parçaların ne işe yaradığı ve nasıl seçileceği.</li>
+      <li><b>Otomasyon Temelleri:</b> Röle, MOSFET ve SSR ile yük anahtarlama, sensör bağlantıları, musluk / solenoid vana otomasyonu mantığı.</li>
+      <li><b>Drone Tasarımı:</b> Kavramsal tasarım, boyutlandırma, zorunlu donanım listesi ve basit quad bağlantı şeması.</li>
+      <li><b>Hesaplayıcılar:</b> Ohm kanunu, LED seri direnci, direnç renk kodu (4 bant) ve pil / batarya çalışma süresi tahmini.</li>
+    </ul>
+
+    <h3 style="font-size:15px;color:#0b3d66;margin:14px 0 6px">Nasıl kullanılır?</h3>
+    <ol style="margin:0;padding-left:20px">
+      <li>Google AI Studio'dan ücretsiz bir Gemini API anahtarı al.</li>
+      <li>Anahtarı yukarıdaki kutuya yapıştır ve <b>Giriş Yap ve Başla</b> düğmesine bas.</li>
+      <li>Üstteki sekmelerden istediğin bölümü aç; projelerini çıkışta bilgisayarına dosya olarak indir.</li>
+    </ol>
+
+    <h3 style="font-size:15px;color:#0b3d66;margin:14px 0 6px">Gizlilik</h3>
+    <p style="margin:0">Hesap açmak gerekmez. API anahtarın, sohbetlerin ve projelerin bu sitede veya tarayıcında kalıcı olarak saklanmaz; anahtar yalnızca açık oturum boyunca bellekte tutulur. Soruların aracı bir sunucuya uğramadan doğrudan tarayıcından Google'a gider.</p>
+
+    <p class="small muted" style="margin:14px 0 0;border-top:1px solid #e2e8f0;padding-top:10px">Elektronik Asistan, <a href="https://kareas35.github.io/elec-n/" style="color:#0b6bcb;font-weight:700">Elektronik Akademi</a>'nin bir parçasıdır. Dersler, adım adım projeler ve diğer hesaplayıcılar için ana sayfaya göz at.</p>
+  </section>
 </div>
 
 <header>
